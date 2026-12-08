@@ -914,6 +914,13 @@ docs/RULES.md               the rules this engine implements
 - [romanian_whist_desktop](https://github.com/conectionist/romanian_whist_desktop) —
   Qt desktop client. Its [QT_CLIENT_PLAN.md](https://github.com/conectionist/romanian_whist_desktop/blob/master/docs/QT_CLIENT_PLAN.md)
   is the worked example of running the engine on a thread of its own
+- [romanian_whist_server](https://github.com/conectionist/romanian_whist_server) —
+  server for online tables and for the browser client,
+  [romanian_whist_web](https://github.com/conectionist/romanian_whist_web), played at
+  [online.ewhist.ro](https://online.ewhist.ro)
+
+The game's website, [ewhist.ro](https://ewhist.ro), has the downloads, screenshots and the rules in
+brief.
 
 ## License
 
