@@ -42,6 +42,12 @@ In both structures the 1-card and 8-card rounds repeat once per player.
 `Scoreboard::initialize` (`src/Scoreboard.cpp`) lays the whole schedule out at `start()`, which is
 why `GameEngine::getRound(index)` can name a round that has not been played yet.
 
+A client can give the schedule outright instead, one `RoundSetup` per round (`GameSetup::rounds`,
+`include/romanian_whist/RoundSetup.h`), each 1 to 8 cards, with an optional fixed deal. The rules
+below apply to those rounds unchanged, and seat 0 still opens the first round. Forehead and Hidden
+rounds stay one-card rounds, and `GameEngine::start()` throws `std::invalid_argument` for one of
+any other size.
+
 ## 4. Trump
 
 For rounds below 8 cards, the next card off the deck is turned as trump. **8-card rounds have no

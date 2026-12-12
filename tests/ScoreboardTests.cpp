@@ -4,12 +4,14 @@
 
 #include <romanian_whist/AiMoveProvider.h>
 #include <romanian_whist/PlayerList.h>
+#include <romanian_whist/RoundSetup.h>
 #include <romanian_whist/RoundType.h>
 #include <romanian_whist/Seat.h>
 #include <romanian_whist/Scoreboard.h>
 #include <romanian_whist/strategies/FirstCardStrategy.h>
 
 #include <stdexcept>
+#include <vector>
 
 using namespace romanian_whist;
 
@@ -342,6 +344,36 @@ TEST_CASE("Scoreboard all1GamesAreForehead", "[scoreboard]")
 
         if(i + 1 < roundCount)
             scoreboard.incrementCurrentRound();
+    }
+}
+
+TEST_CASE("Scoreboard lays out a schedule given outright", "[scoreboard]")
+{
+    const unsigned int n = 3;
+    PlayerList players = buildPlayers(n);
+
+    std::vector<RoundSetup> schedule(4);
+    schedule[0].cards = 5;
+    schedule[1].cards = 1;
+    schedule[1].type = RoundType::Hidden;
+    schedule[2].cards = 8;
+    schedule[3].cards = 2;
+
+    Scoreboard scoreboard;
+    scoreboard.initialize(schedule, players);
+
+    REQUIRE(scoreboard.getRoundCount() == 4);
+
+    // The opener moves on one seat a round from seat 0, and wraps.
+    const std::vector<unsigned int> openers{ 0, 1, 2, 0 };
+
+    for(unsigned int i = 0 ; i < 4 ; i++)
+    {
+        const Round& round = scoreboard.getRound(i);
+
+        REQUIRE(round.getTrickCount() == schedule[i].cards);
+        REQUIRE(round.getRoundType() == schedule[i].type);
+        REQUIRE(round.getRoundLeaderSeat() == Seat{openers[i]});
     }
 }
 

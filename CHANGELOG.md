@@ -3,6 +3,25 @@
 This project follows [Semantic Versioning](https://semver.org/). The version lives in
 `CMakeLists.txt` and reaches consumers as `romanian_whist::VersionString`.
 
+## Unreleased
+
+### Added
+
+- **`GameSetup::rounds`: a schedule given outright, with an optional fixed deal per round.** Each
+  entry is a `RoundSetup` (`<romanian_whist/RoundSetup.h>`) with `cards`, `type`, `hands` and
+  `trump`. Empty, the default, keeps the standard schedule from `structure`,
+  `endWithForeheadAndHidden` and `all1GamesAreForehead`, and no existing call changes.
+  - A round with `hands` is dealt exactly those hands and that trump in place of the shuffle. A
+    round without is shuffled as before, so games with `shuffleSeed` stay reproducible.
+  - Seat 0 opens the first round and the opener moves on one seat a round, as in the standard
+    schedule.
+  - `start()` throws `std::invalid_argument` naming the round (`rounds[i]`) for a round outside 1
+    to 8 cards, a Forehead or Hidden round of other than one card, a wrong number of hands, a hand
+    of the wrong size, a card outside the pack or dealt twice (the trump included), a fixed round
+    below 8 cards with no trump, and a trump for a round of 8 or for a shuffled round.
+  - `Deck::arrange()` and `Deck::contains()`, which it is built on.
+  - `Scoreboard::initialize()` has a second overload taking the list.
+
 ## 5.2.0
 
 **The streak bonus and penalty pay every fifth round, not only the first.** A run of five exact

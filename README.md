@@ -267,9 +267,9 @@ game.start(std::move(setup));
 `start(std::move(setup))`.
 
 `start()` throws `std::invalid_argument` if the setup is not playable — fewer than 2 or more than
-6 seats, an empty name, or two names equal byte for byte. It validates the whole setup before
-applying any of it, so a rejected `start()` leaves the **engine** untouched and still
-`NotStarted`, ready to be started again.
+6 seats, an empty name, two names equal byte for byte, or a given schedule that cannot be dealt
+(see below). It validates the whole setup before applying any of it, so a rejected `start()`
+leaves the **engine** untouched and still `NotStarted`, ready to be started again.
 
 The `GameSetup` does not survive the attempt. `start()` takes it **by value**, so
 `start(std::move(setup))` empties `setup.seats` — destroying the move providers it owned — before
@@ -283,6 +283,38 @@ registered afterwards has already missed the game beginning.
 its own randomness — `RandomCardStrategy`'s default constructor still draws from
 `std::random_device` — so a fully reproducible game needs every such provider seeded too, which is
 what `RandomCardStrategy(std::uint32_t)` is for.
+
+### A schedule given outright
+
+`GameSetup::rounds` replaces the standard schedule with one you list, round by round, each with an
+optional fixed deal. While it is empty, `structure`, `endWithForeheadAndHidden` and
+`all1GamesAreForehead` lay the schedule out as before. Once it is not, those three are ignored.
+
+```cpp
+RoundSetup round;
+round.cards = 3;                            // 1 to 8: cards per seat, and the round's tricks
+round.type  = RoundType::Normal;            // Forehead and Hidden are one-card rounds
+round.hands = { {ace, king, queen}, ... };  // one hand per seat, in seat order; empty: shuffled
+round.trump = turnedCard;                   // needed with `hands` below 8 cards, else left out
+
+setup.rounds = { round };
+```
+
+A round with `hands` is dealt exactly those hands, each card in the order listed, and that trump,
+in place of the shuffle. A round without `hands` is shuffled as in any game, from the deck as the
+round before it left it, so a game with `shuffleSeed` set is still reproducible. Seat 0 opens the
+first round and the opener moves on one seat a round, whichever schedule is used. Everything
+else — bidding, the bidding restriction, scoring, streaks (one-card rounds stay out of them) and
+`getRound()` for any round — follows the rounds as listed.
+
+`start()` throws `std::invalid_argument`, naming the round as `rounds[i]`, for:
+
+- a round of fewer than 1 or more than 8 cards;
+- a Forehead or Hidden round of more than one card;
+- a number of hands other than the number of seats, or a hand whose size is not `cards`;
+- a card outside the pack for that many seats, or a card dealt twice, the trump included;
+- a fixed round below 8 cards with no trump;
+- a trump given for a round of 8, which deals the whole pack, or for a round with no hands.
 
 ---
 
@@ -888,12 +920,13 @@ include/romanian_whist/     public headers — this is the include root
 ├── Snapshot.h              the game as one viewer may see it, by value
 ├── Card.h                  Rank, Suit, Card
 ├── RoundType.h             Normal / Forehead / Hidden
+├── RoundSetup.h            one round of a schedule given outright, with its fixed deal
 ├── Round.h                 one round: bets, tricks, trump, type
 ├── Trick.h                 PlayedCard (a card and its seat), and the trick
 ├── Player.h                name, hand, score, streaks
 ├── PlayerList.h            the table, indexed by seat
 ├── Scoreboard.h            the round schedule and GameStructure
-├── Deck.h                  composition and the seeded shuffle
+├── Deck.h                  composition, the seeded shuffle and arranging
 ├── CardValidator.h         legal-move rules and the trick ranking
 ├── AiMoveProvider.h        AI player driven by an IStrategy
 ├── strategies/             IStrategy + the six bundled strategies

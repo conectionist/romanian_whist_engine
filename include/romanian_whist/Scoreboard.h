@@ -2,6 +2,7 @@
 #define SCOREBOARD_H
 
 #include <romanian_whist/Round.h>
+#include <romanian_whist/RoundSetup.h>
 #include <romanian_whist/PlayerList.h>
 
 #include <vector>
@@ -31,7 +32,12 @@ public:
                     bool endWithForeheadAndHidden, 
                     bool all1GamesAreForehead,
                     PlayerList& players);
-    
+
+    // A schedule given outright. Seat 0 opens the first round and the opener
+    // moves on one seat a round, as in the standard schedule. The hands and
+    // trump are the engine's to deal from, so only the count and type are read.
+    void initialize(const std::vector<RoundSetup>& schedule, PlayerList& players);
+
     void incrementCurrentRound();
     Round& getCurrentRound();
     const Round& getCurrentRound() const;

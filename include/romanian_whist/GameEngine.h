@@ -2,6 +2,7 @@
 #define GAME_ENGINE_H
 
 #include <romanian_whist/PlayerList.h>
+#include <romanian_whist/RoundSetup.h>
 #include <romanian_whist/Scoreboard.h>
 #include <romanian_whist/Deck.h>
 
@@ -91,6 +92,11 @@ struct GameSetup
     // instance, still draws from std::random_device), so a fully reproducible
     // game additionally requires seeding every such provider.
     std::optional<std::uint32_t> shuffleSeed;
+
+    // The schedule given outright; empty means the standard one, laid out by
+    // the three fields above, which a given schedule overrides. A round with
+    // hands is dealt them, not shuffled, and seat 0 still opens round 1.
+    std::vector<RoundSetup> rounds;
 };
 
 // A seat's place in the final standings. Carries the seat, so two players who
@@ -198,8 +204,9 @@ public:
     // reads start(std::move(setup)).
     //
     // Throws std::invalid_argument if the setup is not playable: fewer than 2 or
-    // more than 6 seats, an empty name, or two names equal byte for byte (see
-    // GameSetup::seats). Throws std::logic_error if the game has already been
+    // more than 6 seats, an empty name, two names equal byte for byte (see
+    // GameSetup::seats), or a given schedule that cannot be dealt (see
+    // RoundSetup). Throws std::logic_error if the game has already been
     // started - a second start() would deal over a game in progress, and on a
     // finished one it would replay a schedule whose scores are already counted.
     //
@@ -462,16 +469,25 @@ private:
     // depend on the player count, so every seat must be in place first.
     void initializeScoreboard(const GameStructure& structure,
                               bool endWithForeheadAndHidden,
-                              bool all1GamesAreForehead);
+                              bool all1GamesAreForehead,
+                              std::vector<RoundSetup> rounds);
 
     // Builds the deck for the seats already added; it reads its own player
     // count rather than being told one that has to match.
     void initializeDeck();
 
+    // GameSetup::rounds, kept for its fixed deals; empty for the standard
+    // schedule. Indexed like the scoreboard's rounds.
+    std::vector<RoundSetup> givenRounds;
+
     // ---- the loop's own primitives ----
     // Likewise the public API a client used to drive the game with. playRound()
     // is that order now, so they are its business alone.
     void shuffleDeck();
+
+    // For a round with a fixed deal: puts the deck in the order dealCards()
+    // reads, so each seat gets exactly its hand and the next card is the trump.
+    void arrangeDeck(const RoundSetup& round);
 
     // Deals the current round's hands (and its trump card, below 8 tricks) out
     // of the deck. Needs both the deck (the cards) and the schedule (the trick

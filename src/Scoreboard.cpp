@@ -17,8 +17,6 @@ void Scoreboard::initialize(const GameStructure &structure,
                             bool all1GamesAreForehead, 
                             PlayerList &players)
 {
-    Seat opener{0};
-
     std::vector<unsigned int> gameNumbers;
 
     if(structure == GameStructure::S_181)
@@ -56,32 +54,44 @@ void Scoreboard::initialize(const GameStructure &structure,
             gameNumbers.push_back(8);
     }
 
-    const unsigned int seatCount = static_cast<unsigned int>(players.size());
+    std::vector<RoundSetup> schedule;
 
-    for(int i : gameNumbers)
+    for(unsigned int i : gameNumbers)
     {
-        Round r(i, opener, seatCount);
+        RoundSetup round;
+        round.cards = i;
 
         if(i == 1 && all1GamesAreForehead)
-            r.setRoundType(RoundType::Forehead);
+            round.type = RoundType::Forehead;
 
-        addRound(std::move(r));
-
-        opener = players.nextSeat(opener);
+        schedule.push_back(round);
     }
 
     if(endWithForeheadAndHidden)
     {
-        std::vector<RoundType> roundTypes = { RoundType::Forehead, RoundType::Hidden };
-
-        for(auto type : roundTypes)
+        for(RoundType type : { RoundType::Forehead, RoundType::Hidden })
         {
-            Round r(1, opener, seatCount, type);
+            RoundSetup round;
+            round.cards = 1;
+            round.type = type;
 
-            addRound(std::move(r));
-
-            opener = players.nextSeat(opener);
+            schedule.push_back(round);
         }
+    }
+
+    initialize(schedule, players);
+}
+
+void Scoreboard::initialize(const std::vector<RoundSetup>& schedule, PlayerList& players)
+{
+    const unsigned int seatCount = static_cast<unsigned int>(players.size());
+    Seat opener{0};
+
+    for(const RoundSetup& setup : schedule)
+    {
+        addRound(Round(setup.cards, opener, seatCount, setup.type));
+
+        opener = players.nextSeat(opener);
     }
 }
 
