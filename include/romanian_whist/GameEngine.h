@@ -94,8 +94,8 @@ struct GameSetup
     std::optional<std::uint32_t> shuffleSeed;
 
     // The schedule given outright; empty means the standard one, laid out by
-    // the three fields above, which a given schedule overrides. A round with
-    // hands is dealt them, not shuffled, and seat 0 still opens round 1.
+    // structure, endWithForeheadAndHidden and all1GamesAreForehead, which a
+    // given one overrides. Hands are dealt, not shuffled; seat 0 opens round 1.
     std::vector<RoundSetup> rounds;
 };
 
@@ -465,8 +465,9 @@ private:
     // reaching them out of sequence.
     void addPlayer(const std::string& name, std::unique_ptr<IMoveProvider> moveProvider);
 
-    // Lays out the round schedule. Its length and the opener rotation both
-    // depend on the player count, so every seat must be in place first.
+    // Lays out the round schedule. The standard one is as long as the player
+    // count makes it and a given one as long as its list; the opener rotation
+    // depends on the player count either way, so every seat is in place first.
     void initializeScoreboard(const GameStructure& structure,
                               bool endWithForeheadAndHidden,
                               bool all1GamesAreForehead,
@@ -485,8 +486,8 @@ private:
     // is that order now, so they are its business alone.
     void shuffleDeck();
 
-    // For a round with a fixed deal: puts the deck in the order dealCards()
-    // reads, so each seat gets exactly its hand and the next card is the trump.
+    // For a round with a fixed deal: puts its hands and trump at the front of
+    // the deck.
     void arrangeDeck(const RoundSetup& round);
 
     // Deals the current round's hands (and its trump card, below 8 tricks) out

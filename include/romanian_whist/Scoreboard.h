@@ -33,9 +33,9 @@ public:
                     bool all1GamesAreForehead,
                     PlayerList& players);
 
-    // A schedule given outright. Seat 0 opens the first round and the opener
-    // moves on one seat a round, as in the standard schedule. The hands and
-    // trump are the engine's to deal from, so only the count and type are read.
+    // A schedule given outright. It must already be valid: this checks
+    // nothing, and GameEngine::start() rejects a bad one. Seat 0 opens round 1,
+    // the opener moves on a seat a round, and only count and type are read.
     void initialize(const std::vector<RoundSetup>& schedule, PlayerList& players);
 
     void incrementCurrentRound();

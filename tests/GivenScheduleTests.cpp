@@ -13,6 +13,7 @@
 #include <romanian_whist/strategies/FirstCardStrategy.h>
 
 #include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <iterator>
@@ -99,13 +100,18 @@ RoundSetup lessonRound()
 }
 
 // The pack of a table of `seatCount`, listed here on its own rather than read
-// from the engine, so that a pack the engine got wrong is not agreed with.
+// from the engine, so that a pack the engine got wrong is not agreed with. The
+// lowest ranks are docs/RULES.md's: Ace down to Jack for 2 seats, and so on.
 std::vector<Card> packOf(unsigned int seatCount)
 {
+    const std::array<Rank, 5> lowest = { Rank::Jack, Rank::Nine, Rank::Seven, Rank::Five,
+                                         Rank::Three };
+    const int first = static_cast<int>(lowest.at(seatCount - 2));
+
     std::vector<Card> pack;
 
     for(int s = 0 ; s < 4 ; s++)
-        for(int r = 1 + (6 - static_cast<int>(seatCount)) * 2 ; r < 13 ; r++)
+        for(int r = first ; r <= static_cast<int>(Rank::Ace) ; r++)
             pack.emplace_back(static_cast<Rank>(r), static_cast<Suit>(s));
 
     return pack;
@@ -525,10 +531,9 @@ TEST_CASE("The lesson deal plays to the end as scripted", "[given-schedule]")
 
 TEST_CASE("Streaks count the rounds given, and skip a one-card round", "[given-schedule]")
 {
-    // Two seats, and seat 0 holds the higher spades in every round, so it wins
-    // every trick whoever opens. It bids what it wins, and seat 1 bids 1 and
-    // wins nothing. The 1-card round in the third place must not break or
-    // advance either run, so the +10 and the -10 come at the sixth round.
+    // Seat 0 holds the higher spades, so it wins every trick whoever opens and
+    // bids what it wins; seat 1 bids 1 and wins nothing. The 1-card third round
+    // must not break or advance either run, so the +10 and the -10 come sixth.
     auto dealOf = [](unsigned int cards, std::vector<Card> first, std::vector<Card> second)
     {
         RoundSetup setup;
