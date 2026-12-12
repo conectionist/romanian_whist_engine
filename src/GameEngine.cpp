@@ -10,6 +10,95 @@
 
 namespace romanian_whist
 {
+namespace
+{
+// Two ranks per seat across the four suits, which is what makes a round of 8
+// deal the whole pack.
+Deck packFor(unsigned int playerCount)
+{
+    Deck pack;
+
+    for(int s = 0 ; s < 4 ; s++)
+        for(int r = 1 + (6 - static_cast<int>(playerCount)) * 2 ; r < 13 ; r++)
+            pack.addCard(Card(static_cast<Rank>(r), static_cast<Suit>(s)));
+
+    return pack;
+}
+
+void requireValidRounds(const std::vector<RoundSetup>& rounds, unsigned int seatCount)
+{
+    const Deck pack = packFor(seatCount);
+
+    for(std::size_t i = 0 ; i < rounds.size() ; i++)
+    {
+        const RoundSetup& round = rounds[i];
+        const std::string where = "GameEngine::start: rounds[" + std::to_string(i) + "]";
+
+        if(round.cards < 1 || round.cards > 8)
+            throw std::invalid_argument(where + " has " + std::to_string(round.cards)
+                                        + " cards, and a round deals 1 to 8");
+
+        if(round.type != RoundType::Normal && round.cards != 1)
+            throw std::invalid_argument(where + " is a Forehead or Hidden round of "
+                                        + std::to_string(round.cards)
+                                        + " cards, and those are one-card rounds");
+
+        if(round.hands.empty())
+        {
+            if(round.trump)
+                throw std::invalid_argument(where + " is shuffled, so it takes no trump of its own");
+
+            continue;
+        }
+
+        if(round.hands.size() != seatCount)
+            throw std::invalid_argument(where + " has " + std::to_string(round.hands.size())
+                                        + " hands for " + std::to_string(seatCount) + " seats");
+
+        std::vector<Card> dealt;
+
+        const auto take = [&](const Card& card)
+        {
+            if(!pack.contains(card))
+                throw std::invalid_argument(where + " holds " + card.toString()
+                                            + ", which is not in the pack for "
+                                            + std::to_string(seatCount) + " seats");
+
+            if(std::find(dealt.begin(), dealt.end(), card) != dealt.end())
+                throw std::invalid_argument(where + " deals " + card.toString() + " twice");
+
+            dealt.push_back(card);
+        };
+
+        for(std::size_t seat = 0 ; seat < round.hands.size() ; seat++)
+        {
+            if(round.hands[seat].size() != round.cards)
+                throw std::invalid_argument(where + " gives seat " + std::to_string(seat)
+                                            + " a hand of " + std::to_string(round.hands[seat].size())
+                                            + " cards, not " + std::to_string(round.cards));
+
+            for(const Card& card : round.hands[seat])
+                take(card);
+        }
+
+        if(round.cards == 8)
+        {
+            if(round.trump)
+                throw std::invalid_argument(where + " is a round of 8, which deals the whole "
+                                            "pack and has no trump");
+        }
+        else
+        {
+            if(!round.trump)
+                throw std::invalid_argument(where + " is a fixed round below 8 cards, so it "
+                                            "needs a trump");
+
+            take(*round.trump);
+        }
+    }
+}
+} // namespace
+
 GameEngine::GameEngine() : status(GameStatus::NotStarted)
 {}
 
@@ -56,6 +145,8 @@ void GameEngine::start(GameSetup setup)
                                             setup.seats[i].name);
         }
 
+    requireValidRounds(setup.rounds, static_cast<unsigned int>(setup.seats.size()));
+
     generator.seed(setup.shuffleSeed.value_or(std::random_device{}()));
 
     for(SeatSetup& seat : setup.seats)
@@ -66,7 +157,8 @@ void GameEngine::start(GameSetup setup)
     // deck is built for the same count.
     initializeScoreboard(setup.structure,
                          setup.endWithForeheadAndHidden,
-                         setup.all1GamesAreForehead);
+                         setup.all1GamesAreForehead,
+                         std::move(setup.rounds));
     initializeDeck();
 
     status = GameStatus::InProgress;
@@ -85,9 +177,17 @@ void GameEngine::addPlayer(const std::string &name, std::unique_ptr<IMoveProvide
 
 void GameEngine::initializeScoreboard(const GameStructure &structure, 
                                       bool endWithForeheadAndHidden, 
-                                      bool all1GamesAreForehead)
+                                      bool all1GamesAreForehead,
+                                      std::vector<RoundSetup> rounds)
 {
-    scoreboard.initialize(structure, endWithForeheadAndHidden, all1GamesAreForehead, players);
+    if(rounds.empty())
+    {
+        scoreboard.initialize(structure, endWithForeheadAndHidden, all1GamesAreForehead, players);
+        return;
+    }
+
+    scoreboard.initialize(rounds, players);
+    givenRounds = std::move(rounds);
 }
 
 void GameEngine::initializeDeck()
@@ -95,14 +195,7 @@ void GameEngine::initializeDeck()
     // Its own count, rather than one passed in that had to match: dealCards()
     // indexes the deck by players.size(), so that was always the number this
     // wanted and a second copy of it was only ever a way to disagree.
-    const unsigned int playerCount = static_cast<unsigned int>(players.size());
-
-    for(int s = 0 ; s < 4 ; s++)
-        for(int r = 1 + (6 - static_cast<int>(playerCount)) * 2 ; r < 13 ; r++)
-        {
-            Card card(static_cast<Rank>(r), static_cast<Suit>(s));
-            deck.addCard(std::move(card));
-        }
+    deck = packFor(static_cast<unsigned int>(players.size()));
 }
 
 GameStatus GameEngine::getStatus() const
@@ -262,7 +355,13 @@ void GameEngine::requestStop()
 
 void GameEngine::dealRound()
 {
-    shuffleDeck();
+    const unsigned int index = scoreboard.getCurrentRoundIndex();
+
+    if(index < givenRounds.size() && !givenRounds[index].hands.empty())
+        arrangeDeck(givenRounds[index]);
+    else
+        shuffleDeck();
+
     dealCards();
 
     // A fresh round starts with an empty table, not with the previous round's
@@ -412,6 +511,22 @@ void GameEngine::requireInProgress() const
 void GameEngine::shuffleDeck()
 {
     deck.shuffle(generator);
+}
+
+void GameEngine::arrangeDeck(const RoundSetup& round)
+{
+    // dealCards() reads seat j's i-th card at deck[cards * j + i] and the trump
+    // right after the last hand, so the front of the deck is the hands in seat
+    // order, then the trump.
+    std::vector<Card> front;
+
+    for(const std::vector<Card>& hand : round.hands)
+        front.insert(front.end(), hand.begin(), hand.end());
+
+    if(round.trump)
+        front.push_back(*round.trump);
+
+    deck.arrange(front);
 }
 
 void GameEngine::dealCards()

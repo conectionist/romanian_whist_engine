@@ -9,6 +9,8 @@
 #include <romanian_whist/strategies/LowRiskStrategy.h>
 
 #include <random>
+#include <stdexcept>
+#include <vector>
 
 using namespace romanian_whist;
 using namespace romanian_whist::test;
@@ -70,6 +72,52 @@ TEST_CASE("Deck::shuffle is a portable, seeded Fisher-Yates", "[deck]")
         orderAgain.push_back(card.rank);
 
     REQUIRE(order == orderAgain);
+}
+
+TEST_CASE("Deck::arrange puts the given cards first and keeps the rest in order", "[deck]")
+{
+    Deck deck;
+    for(int r = static_cast<int>(Rank::Ten) ; r <= static_cast<int>(Rank::Ace) ; r++)
+        deck.addCard(Card(static_cast<Rank>(r), Suit::Spades));
+
+    const Card ace(Rank::Ace, Suit::Spades);
+    const Card jack(Rank::Jack, Suit::Spades);
+    const Card ten(Rank::Ten, Suit::Spades);
+
+    SECTION("the front keeps the order it was given in")
+    {
+        deck.arrange({ ace, jack });
+
+        const std::vector<Card> expected{ ace, jack, ten, Card(Rank::Queen, Suit::Spades),
+                                          Card(Rank::King, Suit::Spades) };
+
+        REQUIRE(std::vector<Card>(deck.begin(), deck.end()) == expected);
+    }
+
+    SECTION("an empty front changes nothing")
+    {
+        const std::vector<Card> before(deck.begin(), deck.end());
+
+        deck.arrange({});
+
+        REQUIRE(std::vector<Card>(deck.begin(), deck.end()) == before);
+    }
+
+    SECTION("a card the deck does not hold is rejected")
+    {
+        REQUIRE_THROWS_AS(deck.arrange({ Card(Rank::Ace, Suit::Hearts) }), std::invalid_argument);
+    }
+
+    SECTION("a card listed twice is rejected")
+    {
+        REQUIRE_THROWS_AS(deck.arrange({ ace, ace }), std::invalid_argument);
+    }
+
+    SECTION("contains answers for a card of the deck and for one that is not")
+    {
+        REQUIRE(deck.contains(ace));
+        REQUIRE_FALSE(deck.contains(Card(Rank::Ace, Suit::Hearts)));
+    }
 }
 
 TEST_CASE("Two engines given the same seed play an identical game", "[deck]")

@@ -21,6 +21,13 @@ public:
     void addCard(Card&& card);
     void shuffle(std::mt19937& generator);
 
+    // Puts `front` first, in the order given, and leaves the rest behind it in
+    // their current order. Throws std::invalid_argument for a card the deck
+    // does not hold or one listed twice.
+    void arrange(const std::vector<Card>& front);
+
+    bool contains(const Card& card) const;
+
     Card& operator[](size_type index);
     const Card& operator[](size_type index) const;
 

@@ -13,6 +13,7 @@ add_executable(romanian_whist_engine_tests
     CardValidatorTests.cpp
     DeckTests.cpp
     GameEngineTests.cpp
+    GivenScheduleTests.cpp
     ObserverTests.cpp
     SnapshotTests.cpp
     ScoreboardTests.cpp
