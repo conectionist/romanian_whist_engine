@@ -206,7 +206,7 @@ TEST_CASE("Cyborg tournament: section 6 play against heuristic play, pinned per 
     // without trumps. These numbers measure that, and they are why section 6 play
     // is the default. Re-pinned after section 4.4's expected-score bid, which both
     // arms use, and after Phase 4's BALANCE lead change; the small five-player
-    // loss is still there. See docs/cyborg-implementation-plan.md.
+    // loss is still there. See docs/archive/cyborg-implementation-plan.md.
     //
     // Moved by: card play. Also by bidding, since both arms bid by section 4.
     //
