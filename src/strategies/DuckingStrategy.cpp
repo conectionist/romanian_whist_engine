@@ -1,5 +1,6 @@
 #include <romanian_whist/strategies/DuckingStrategy.h>
 
+#include <romanian_whist/CardValidator.h>
 #include <romanian_whist/strategies/TrickHeuristics.h>
 
 namespace romanian_whist
@@ -15,7 +16,7 @@ unsigned int DuckingStrategy::getBestBet(const BetContext &context)
 
 std::optional<Card> DuckingStrategy::getBestChoice(const PlayContext &context)
 {
-    const std::vector<Card> legalCards = cardValidator.getLegalCards(context.hand,
+    const std::vector<Card> legalCards = CardValidator::getLegalCards(context.hand,
                                                                       context.trump,
                                                                       context.leadSuit);
 

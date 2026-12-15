@@ -8,6 +8,7 @@
 
 namespace romanian_whist
 {
+// Holds no state, so every function is static and no object is needed.
 class CardValidator
 {
 public:
@@ -15,15 +16,12 @@ public:
     // empty `leadSuit` means this player is leading and so is the one setting
     // it. Both used to be pointers whose null meant "none", which is what an
     // optional says outright.
-    std::vector<Card> getLegalCards(const std::vector<Card>& hand,
-                                    std::optional<Card> trump,
-                                    std::optional<Suit> leadSuit) const;
+    static std::vector<Card> getLegalCards(const std::vector<Card>& hand,
+                                           std::optional<Card> trump,
+                                           std::optional<Suit> leadSuit);
 
     // The one ranking rule in the game: trump beats plain, otherwise the lead
     // suit beats an off-suit discard, and within a suit the higher rank wins.
-    // Static because it is a pure function of its arguments - GameEngine calls
-    // it without holding a validator, and every IStrategy gets it for free
-    // through the one it inherits.
     static bool beats(const Card& candidate, const Card& currentBest,
                       Suit leadSuit, std::optional<Card> trump);
 
@@ -34,7 +32,7 @@ public:
                                               Suit leadSuit, std::optional<Card> trump);
 
 private:
-    bool hasSuit(const std::vector<Card>& hand, Suit suit) const;
+    static bool hasSuit(const std::vector<Card>& hand, Suit suit);
 };
 
 } // namespace romanian_whist

@@ -1,10 +1,12 @@
 # Cyborg — implementation plan for the remaining phases
 
+> **Archived and no longer updated.** Some of what it says, such as the CI setup, has changed since.
+
 This file is meant to be enough for a fresh session with no chat history to pick up the Cyborg work
 where it stopped. It covers what already exists, the conventions this work follows, the lessons that
 cost time the first time round, and Phases 2–4 in detail.
 
-The **design** lives in [romanian-whist-cyborg-ai.md](romanian-whist-cyborg-ai.md) and is the
+The **design** lives in [romanian-whist-cyborg-ai.md](../romanian-whist-cyborg-ai.md) and is the
 authority on *what* Cyborg does. This file is only about *how to land it*. Where they disagree, fix
 the design document in the same PR — Phases 0 and 1 each found real errors in it.
 

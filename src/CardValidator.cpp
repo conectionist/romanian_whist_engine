@@ -4,7 +4,7 @@ namespace romanian_whist
 {
 std::vector<Card> CardValidator::getLegalCards(const std::vector<Card>& hand,
                                                std::optional<Card> trump,
-                                               std::optional<Suit> leadSuit) const
+                                               std::optional<Suit> leadSuit)
 {
     std::vector<Card> legalCards;
 
@@ -83,7 +83,7 @@ std::optional<Card> CardValidator::getWinningCard(const std::vector<Card>& playe
     return best;
 }
 
-bool CardValidator::hasSuit(const std::vector<Card>& hand, Suit suit) const
+bool CardValidator::hasSuit(const std::vector<Card>& hand, Suit suit)
 {
     for(const Card& card : hand)
     {

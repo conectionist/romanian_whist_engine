@@ -3,7 +3,7 @@
 > **Status: shipped in engine 4.3.0 as `CyborgStrategy`.** Everything below describes what the code
 > does, except §6.5 (endgame enumeration), which is not implemented. Where building it proved a
 > section wrong, the section was rewritten and says what changed; the phases and the measurements
-> behind each change are in [cyborg-implementation-plan.md](cyborg-implementation-plan.md).
+> behind each change are in [cyborg-implementation-plan.md](archive/cyborg-implementation-plan.md).
 > Measured at four players, one Cyborg scores 14.5 points a game more than three LowRisk and 14.7
 > fewer than a Reckoner `beta()`, at about half a microsecond a decision.
 > `tests/CyborgTournamentTests.cpp` pins both results.

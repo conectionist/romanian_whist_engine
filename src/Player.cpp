@@ -89,7 +89,7 @@ void Player::addToScore(int points)
     currentRoundScore += points;
 }
 
-void Player::resetCurrentRoundScore()
+void Player::commitRoundScore()
 {
     totalScore += currentRoundScore;
     currentRoundScore = 0;

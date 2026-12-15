@@ -53,6 +53,16 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
 These fixes change bids, so games with a Cyborg in them may play out differently. The pinned totals
 in `CyborgTournamentTests.cpp` move.
 
+### Changed
+
+- **`CardValidator::getLegalCards()` is static.** Call it as `CardValidator::getLegalCards(...)`,
+  with no object. Existing calls through an object still compile. `IStrategy::cardValidator` stays
+  until the next major version, for strategies written outside the engine that use it.
+- **`Player::resetCurrentRoundScore()` is now `commitRoundScore()`.** It adds the round's score to
+  the total and clears it, which the old name did not say. `GameEngine` hands out players only
+  through `const` references, so code that gets its players from the engine is not affected. Code
+  that creates its own `Player` or `PlayerList` and calls the old name must rename the call.
+
 ## 5.2.0
 
 **The streak bonus and penalty pay every fifth round, not only the first.** A run of five exact

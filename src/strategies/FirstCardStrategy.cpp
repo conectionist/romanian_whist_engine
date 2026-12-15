@@ -1,4 +1,5 @@
 #include <romanian_whist/strategies/FirstCardStrategy.h>
+#include <romanian_whist/CardValidator.h>
 #include <algorithm>
 
 namespace romanian_whist
@@ -13,9 +14,9 @@ unsigned int FirstCardStrategy::getBestBet(const BetContext &context)
 
 std::optional<Card> FirstCardStrategy::getBestChoice(const PlayContext &context)
 {
-    const std::vector<Card> legalCards = cardValidator.getLegalCards(context.hand,
-                                                                context.trump,
-                                                                context.leadSuit);
+    const std::vector<Card> legalCards = CardValidator::getLegalCards(context.hand,
+                                                                      context.trump,
+                                                                      context.leadSuit);
 
     if(legalCards.empty())
         return std::nullopt;

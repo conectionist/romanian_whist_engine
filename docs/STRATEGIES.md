@@ -484,6 +484,7 @@ Implement `IStrategy` and add the source to the library's explicit source list i
 `CMakeLists.txt`.
 
 ```cpp
+#include <romanian_whist/CardValidator.h>
 #include <romanian_whist/strategies/IStrategy.h>
 #include <romanian_whist/strategies/TrickHeuristics.h>
 
@@ -513,8 +514,8 @@ public:
     std::optional<romanian_whist::Card> getBestChoice(
         const romanian_whist::PlayContext& context) override
     {
-        // cardValidator is inherited from IStrategy.
-        const auto legal = cardValidator.getLegalCards(context.hand, context.trump, context.leadSuit);
+        const auto legal = romanian_whist::CardValidator::getLegalCards(
+            context.hand, context.trump, context.leadSuit);
 
         if(legal.empty())
             return std::nullopt;

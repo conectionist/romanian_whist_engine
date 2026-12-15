@@ -427,7 +427,6 @@ bool GameEngine::runBidding()
 void GameEngine::playTrick()
 {
     Round& round = scoreboard.getCurrentRound();
-    const CardValidator validator;
 
     Seat seat = round.getTrickLeaderSeat();
 
@@ -447,7 +446,7 @@ void GameEngine::playTrick()
         // erases the chosen card from the hand as part of the same call - after
         // it returns there is no longer a hand to judge the choice against.
         // A copy of the cards, so it stays meaningful across that erase.
-        const std::vector<Card> legalCards = validator.getLegalCards(player.getHand(), trump, leadSuit);
+        const std::vector<Card> legalCards = CardValidator::getLegalCards(player.getHand(), trump, leadSuit);
 
         // The trick so far, plus what this player owes on their bid, so a
         // strategy can tell whether a card would actually win and whether it

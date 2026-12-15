@@ -1,5 +1,6 @@
 #include <romanian_whist/strategies/LowRiskStrategy.h>
 
+#include <romanian_whist/CardValidator.h>
 #include <romanian_whist/strategies/TrickHeuristics.h>
 
 namespace romanian_whist
@@ -28,7 +29,7 @@ unsigned int LowRiskStrategy::getBestBet(const BetContext &context)
 
 std::optional<Card> LowRiskStrategy::getBestChoice(const PlayContext &context)
 {
-    const std::vector<Card> legalCards = cardValidator.getLegalCards(context.hand,
+    const std::vector<Card> legalCards = CardValidator::getLegalCards(context.hand,
                                                                       context.trump,
                                                                       context.leadSuit);
 

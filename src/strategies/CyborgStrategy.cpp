@@ -1,6 +1,7 @@
 #include <romanian_whist/strategies/CyborgStrategy.h>
 
 #include <romanian_whist/AiMoveProvider.h>
+#include <romanian_whist/CardValidator.h>
 #include <romanian_whist/strategies/TrickHeuristics.h>
 #include <romanian_whist/strategies/cyborg/Bidding.h>
 #include <romanian_whist/strategies/cyborg/Play.h>
@@ -294,7 +295,7 @@ std::optional<Card> CyborgStrategy::getBestChoice(const PlayContext& context)
     // is a replica of the position built from callbacks; the context is the
     // engine's own account of it.
     const std::vector<Card> legal =
-        cardValidator.getLegalCards(context.hand, context.trump, context.leadSuit);
+        CardValidator::getLegalCards(context.hand, context.trump, context.leadSuit);
 
     if(legal.empty())
         return std::nullopt;

@@ -1,5 +1,6 @@
 #include <romanian_whist/strategies/RandomCardStrategy.h>
 
+#include <romanian_whist/CardValidator.h>
 #include <romanian_whist/detail/RandomDraw.h>
 
 namespace romanian_whist
@@ -32,9 +33,9 @@ unsigned int RandomCardStrategy::getBestBet(const BetContext &context)
 
 std::optional<Card> RandomCardStrategy::getBestChoice(const PlayContext &context)
 {
-    const std::vector<Card> legalCards = cardValidator.getLegalCards(context.hand,
-                                                                context.trump,
-                                                                context.leadSuit);
+    const std::vector<Card> legalCards = CardValidator::getLegalCards(context.hand,
+                                                                      context.trump,
+                                                                      context.leadSuit);
 
     if (legalCards.empty())
         return std::nullopt;

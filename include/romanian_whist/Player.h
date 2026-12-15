@@ -38,7 +38,7 @@ public:
     int getTotalScore() const;
     int getCurrentRoundScore() const;
     void addToScore(int points);
-    void resetCurrentRoundScore();
+    void commitRoundScore();
     void incrementConsecutiveWins();
     void incrementConsecutiveLosses();
     void resetConsecutiveWins();

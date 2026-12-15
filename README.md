@@ -485,11 +485,10 @@ engine's public API; "none" is an empty `std::optional`.
 
 std::optional<std::size_t> playCard(const romanian_whist::PlayContext& context) override
 {
-    romanian_whist::CardValidator validator;
-
     // Applies the rules for you: follow suit, else trump, else anything.
     const std::vector<romanian_whist::Card> legal =
-        validator.getLegalCards(context.hand, context.trump, context.leadSuit);
+        romanian_whist::CardValidator::getLegalCards(context.hand, context.trump,
+                                                     context.leadSuit);
 
     if(legal.empty())
         return std::nullopt;
