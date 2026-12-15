@@ -16,13 +16,9 @@
 using namespace romanian_whist;
 using namespace romanian_whist::test;
 
-// CyborgStrategy decides from state that arrives somewhere other than the
-// argument it was called with. These are the cases about what happens when that
-// state is absent, stale, or describes a different table - not about how well it
-// plays, which CyborgStrategyTests covers.
-//
-// Ported from ReckonerRobustnessTests, which faces the same hazards for the same
-// reason. Cyborg diverges in one place, and case 4 is it.
+// CyborgStrategy decides from state that arrives apart from its arguments. These
+// cases cover that state being absent, stale or about another table. Unlike the
+// Reckoner, the Cyborg refuses to start under a name that matches no seat.
 
 TEST_CASE("CyborgStrategy: an unregistered strategy refuses to decide", "[cyborg][robustness]")
 {

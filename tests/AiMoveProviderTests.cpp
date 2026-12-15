@@ -15,20 +15,9 @@
 
 using namespace romanian_whist;
 
-// AiMoveProvider is the whole of the bridge between strategies, which reason in
-// cards, and the engine, which takes an index into the hand. It is three lines,
-// it runs on every AI seat on every trick, and nothing exercised it directly.
-//
-// Its throw is the load-bearing part. Before cards were held by value, a
-// strategy returning a card the player did not hold was caught downstream by
-// the engine's own legality check. That check is now structurally unreachable -
-// an in-range index names a card in the hand by construction - so this throw is
-// the ONLY remaining thing standing between a buggy strategy and an index that
-// silently means a different card.
-//
-// IStrategy is a public header, so this is a real extension point rather than a
-// private detail: the four bundled strategies all return a member of
-// getLegalCards() and cannot trip it, but the fifth one someone writes might.
+// AiMoveProvider bridges strategies, which reason in cards, to the engine,
+// which takes an index into the hand. IStrategy is public, so a client's
+// strategy may return a card the player does not hold; the throw catches that.
 
 namespace
 {
@@ -64,10 +53,8 @@ TEST_CASE("AiMoveProvider returns the position of the card the strategy chose", 
     PlayContext context{ hand, nothingPlayed, std::nullopt, std::nullopt, 0, 0 };
 
     // Each position in turn, and the ends matter as much as the middle: a
-    // bridge that always answered 0, or that was off by one, would still hand
-    // back a legal card from a legal hand and be caught by nothing else in the
-    // suite - the same blind spot that made the engine's positional-erase test
-    // inadequate until it was tied to the provider's intent.
+    // bridge that always answered 0, or was off by one, would still hand back a
+    // legal card from a legal hand, and nothing else in the suite would notice.
     SECTION("first card")
     {
         REQUIRE(providerChoosing(SpadesQueen)->playCard(context) == std::size_t{0});

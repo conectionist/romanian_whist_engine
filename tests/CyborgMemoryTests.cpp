@@ -13,17 +13,9 @@
 using namespace romanian_whist;
 using namespace romanian_whist::test;
 
-// What GoldenGameTests does for scores, this does for the shared round tracker.
-//
-// The two suites play the SAME games - same seed, same round-robin line-up - and
-// differ only in what they measure, so a failure here and a pass next door means
-// the change is in common::RoundMemory rather than in the engine.
-//
-// Everything asserted below is an integer or a bitmask. That is deliberate and
-// it is the whole reason this file exists: the Reckoner score pin in
-// ReckonerStrategyTests is float-derived and therefore only meaningful on one
-// toolchain (see the comment there), which left the class that commit c831612
-// actually extracted guarded only on Linux. These vectors hold everywhere.
+// What GoldenGameTests does for scores, this does for common::RoundMemory, on the
+// same games: if only this fails, the change is in the memory. It asserts integers
+// and bitmasks, which hold on every toolchain, unlike the Reckoner's score pin.
 
 namespace
 {

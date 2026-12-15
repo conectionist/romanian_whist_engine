@@ -33,11 +33,9 @@ TEST_CASE("Deck exposes size and const iteration", "[deck]")
 
 TEST_CASE("Deck::shuffle is a portable, seeded Fisher-Yates", "[deck]")
 {
-    // Frozen against a fixed seed. Verified by independently reimplementing
-    // the same rejection-sampling Fisher-Yates in a standalone scratch
-    // program against std::mt19937(12345) and confirming every swap
-    // (deck[12]<->deck[8], deck[11]<->deck[9], ..., deck[1]<->deck[1])
-    // before this was written down - not pasted from the code under test.
+    // Frozen against a fixed seed. The expected order matches, swap for swap, an
+    // independent implementation of the same rejection-sampling Fisher-Yates over
+    // std::mt19937(12345). It is not pasted from the code under test.
     constexpr std::uint32_t seed = 12345;
 
     Deck deck;

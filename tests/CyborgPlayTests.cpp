@@ -441,9 +441,9 @@ TEST_CASE("Cyborg play: with trumps the BALANCE lead coasts unless a plain winne
 
     SECTION("a winner that is merely likely is kept too")
     {
-        // The queen of trumps is the plan's winner but the king may yet beat it.
-        // An earlier rule cashed it now; measured in Phase 4, coasting on the
-        // loser does better at every table size, so the seven goes.
+        // The queen of trumps is the plan's winner but the king may yet beat
+        // it. Coasting on the loser scores better than cashing it now at every
+        // table size, so the seven goes.
         const std::vector<Card> hand{QueenSpades, SevenHearts, EightHearts};
 
         const OddsContext ctx = makeContext(4,
@@ -490,14 +490,9 @@ TEST_CASE("Cyborg play: with trumps the BALANCE lead coasts unless a plain winne
 
 TEST_CASE("Cyborg play: without trumps the BALANCE lead cashes its certainties", "[cyborg]")
 {
-    // Without trumps nothing can ruff, so a sure winner is lost only by losing the
-    // lead or being forced to discard it - and leading a loser to "keep" the
-    // winners gives up exactly that. So a no-trump BALANCE lead runs TAKE's
-    // cashing rules. The trump-round rules in the test case above measured badly
-    // here (Phase 3c).
-    //
-    // Every card is dealt in a no-trump round, so these fixtures keep the unseen
-    // cards and the opponents' hands to the same count.
+    // Without trumps nothing ruffs, so a sure winner is lost only by losing the
+    // lead or by a forced discard: BALANCE cashes as TAKE does. Every card is
+    // dealt, so here the unseen cards are exactly the opponents' hands.
     const CyborgKnobs knobs{};
 
     const Card AceSpades{Rank::Ace, Suit::Spades};
@@ -571,15 +566,9 @@ TEST_CASE("Cyborg play: without trumps the BALANCE lead cashes its certainties",
 
 TEST_CASE("Cyborg play: without trumps SHED is judged on certainties", "[cyborg]")
 {
-    // With every card dealt, a card with a higher card still out scores only the
-    // duck term - the chance its beater's holder ducks under it. Summed over a
-    // hand, that made ordinary hands look over-strong and sent no-trump rounds
-    // into SHED that then ended short of the bid.
-    //
-    // Four players, no trump: this hand holds the king and queen of every suit
-    // with every ace out. Nothing here is certain, but every card carries a real
-    // duck term, because each suit's five low cards are out too. (A hand with a
-    // genuine surplus of certainties still sheds - see the mode test above.)
+    // Kings and queens, with every ace and five low cards of each suit out: nothing
+    // is certain, but each card scores the chance that the ace's holder ducks.
+    // Summing those would call an ordinary hand over-strong and send it into SHED.
     const CyborgKnobs knobs{};
 
     std::vector<Card> hand;
@@ -756,11 +745,9 @@ TEST_CASE("Cyborg play: worked example 7.3 finishes hearts before starting diamo
 TEST_CASE("CyborgStrategy: the cashing suit follows this seat's cashes, not its every lead",
           "[cyborg]")
 {
-    // The hint section 6.1 needs is the only thing card play carries between
-    // tricks, so it is worth pinning what it MEANS: the suit this hand is
-    // part-way through cashing. A lead that was not a cash ends the run, and
-    // recording it anyway is what sent a later TAKE lead chasing the suit of a
-    // discard - section 7.3's whole point, inverted.
+    // The suit this hand is part-way through cashing is all that card play carries
+    // between tricks. Any other lead ends the run: recording it too would send a
+    // later TAKE lead chasing the suit of a discard.
     cyborg::CyborgKnobs knobs;
     knobs.useHeuristicPlay = false; // the hint is only ever read by section 6 play
 

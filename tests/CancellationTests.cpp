@@ -213,8 +213,8 @@ TEST_CASE("A stop during a round's final trick leaves that round unscored", "[ca
     REQUIRE(tally.gameOver == 0);
 
     // The round was played out in full and then abandoned. Without a stop check
-    // after the trick loop this fell straight through to scoring and committed
-    // the very round the stop was meant to abandon.
+    // after the trick loop this would fall straight through to scoring and
+    // commit the very round the stop was meant to abandon.
     REQUIRE(tally.tricksWon == 8);
     REQUIRE(tally.roundsStarted == 1);
     REQUIRE(tally.roundsScored == 0);
@@ -233,10 +233,9 @@ TEST_CASE("A stop on the last trick of the last round stops rather than finishes
     engine->start(scriptedSetup(GameStructure::S_181));
     engine->run();
 
-    // The stop wins. run()'s own boundary check cannot help here - the schedule
-    // has no next round to catch it at - so the game used to end Finished with
-    // onGameOver() and never fire onGameStopped() at all, despite requestStop()
-    // promising status -> Stopped.
+    // The stop wins. run()'s own boundary check cannot help, as no next round
+    // exists to catch it; without the read after the last trick the game would
+    // end Finished and never fire onGameStopped().
     REQUIRE(engine->getStatus() == GameStatus::Stopped);
     REQUIRE(tally.gameStopped == 1);
     REQUIRE(tally.gameOver == 0);
@@ -359,9 +358,9 @@ TEST_CASE("A terminal game cannot be restarted through start()", "[cancellation]
 
         REQUIRE(engine->getStatus() == GameStatus::Stopped);
 
-        // This used to be allowed, and the stop flag is never cleared - so the
-        // restarted engine stopped again at once and fired onGameStopped() a
-        // second time, against its "Fires once" contract.
+        // The stop flag is never cleared, so a restarted engine would stop
+        // again at once and fire onGameStopped() a second time, against its
+        // "Fires once" contract.
         REQUIRE_THROWS_AS(engine->start(scriptedSetup()), std::logic_error);
 
         REQUIRE(engine->getStatus() == GameStatus::Stopped);
@@ -379,10 +378,8 @@ TEST_CASE("A terminal game cannot be restarted through start()", "[cancellation]
 
         REQUIRE(engine->getStatus() == GameStatus::Finished);
 
-        // This used to be allowed too, and left the engine InProgress on a
-        // schedule still parked at its last round: run() re-dealt that round,
-        // overwrote its bets, and threw from inside Round::addTrick - two calls
-        // away from the mistake.
+        // start() adds seats and rounds but clears nothing, so a restart would play
+        // on top of the finished game's seats, schedule and scores.
         REQUIRE_THROWS_AS(engine->start(scriptedSetup(GameStructure::S_181)), std::logic_error);
 
         REQUIRE(engine->getStatus() == GameStatus::Finished);
@@ -393,11 +390,9 @@ TEST_CASE("A terminal game cannot be restarted through start()", "[cancellation]
 
 TEST_CASE("playRound() reads the stop flag before it deals", "[cancellation]")
 {
-    // playRound() is a documented entry point, not just run()'s helper, so it
-    // owes a stop the same answer run() gives. The check used to live only in
-    // run()'s loop, which left a client driving rounds itself dealing one more
-    // round after requestStop() - and, with a human provider, asking every
-    // player to bid on a hand thrown away a moment later.
+    // playRound() is a documented entry point and must honour a stop as run()
+    // does; otherwise a client driving rounds itself would deal one more round
+    // after requestStop() and have a human bid on a hand thrown away.
     const auto engine = std::make_unique<GameEngine>();
     Tally tally;
     engine->addObserver(&tally);
@@ -421,12 +416,9 @@ TEST_CASE("playRound() reads the stop flag before it deals", "[cancellation]")
 
 TEST_CASE("The trick number moves with the round index", "[cancellation]")
 {
-    // getCurrentTrickNumber() counts tricks within the round getCurrentRoundIndex()
-    // names, so the two have to advance together. completeCurrentRound() used to
-    // move the index alone and leave the finished round's last trick number
-    // standing - visible at onRoundComplete(), and at onGameStopped() for a stop
-    // honoured between rounds. In an S_818 game that reads as "trick 8" over a
-    // round with one trick in it.
+    // getCurrentTrickNumber() counts tricks within the round
+    // getCurrentRoundIndex() names, so the two advance together; a stale number
+    // would read, in an S_818 game, as "trick 8" over a round with one trick.
     struct Watcher : IGameObserver
     {
         GameEngine* engine = nullptr;
@@ -501,10 +493,9 @@ TEST_CASE("The trick number moves with the round index", "[cancellation]")
 TEST_CASE("A stop raised during bidding is honoured before the next seat bids",
           "[cancellation]")
 {
-    // Bidding is a boundary in its own right. Without one, a stop raised in
-    // onRoundStarted() or in an early onBetPlaced() still walked the rest of
-    // the table collecting bids for a hand it was about to throw away - with a
-    // human provider, three prompts for a round nobody will ever play.
+    // Bidding is a boundary in its own right: without one, a stop raised in
+    // onRoundStarted() or an early onBetPlaced() would still collect bids from
+    // the rest of the table for a hand about to be thrown away.
     struct Bidder : IGameObserver
     {
         GameEngine* engine = nullptr;

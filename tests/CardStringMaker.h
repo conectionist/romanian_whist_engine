@@ -17,16 +17,9 @@
 
 #include <string>
 
-// Cards are compared by value all over the suite now, and without this every
-// mismatch prints as "{ {?}, {?} }" - which says two hands differ but not how.
-//
-// This lives in its own header rather than in GameHarness.h because the two
-// files with the heaviest by-value Card assertions - CardValidatorTests.cpp and
-// TrickTests.cpp - do not use the harness at all, and so were still printing
-// "{?}". It also has to be VISIBLE in every translation unit that compares
-// Cards: a TU that instantiates the primary template while another explicitly
-// specialises it is ill-formed with no diagnostic required. Include this at the
-// top of every test file, and the two properties hold together.
+// Without this, mismatched Cards print as "{ {?}, {?} }". Every test file that
+// compares Cards must include it, whether or not it uses GameHarness.h: if only
+// some see the specialisation, the program is ill-formed, no diagnostic required.
 namespace Catch
 {
 template<>

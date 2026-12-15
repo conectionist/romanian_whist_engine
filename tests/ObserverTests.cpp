@@ -85,10 +85,8 @@ TEST_CASE("GameEngine fires onGameStarted when the game starts", "[observer]")
 
     SECTION("and only once, because a second start is refused outright")
     {
-        // setStatus() used to let InProgress be re-set as a silent no-op, which
-        // kept the count at one by not doing anything. start() rejects it
-        // instead: there is no longer a way to ask for a start that is not a
-        // start, and a game that is already running has nothing to re-do.
+        // A silent no-op would also keep the count at one, so the refusal itself is
+        // checked as well as the count.
         REQUIRE_THROWS_AS(engine.start(observerSetup(3)), std::logic_error);
 
         REQUIRE(observer.gameStarted == 1);
@@ -98,12 +96,9 @@ TEST_CASE("GameEngine fires onGameStarted when the game starts", "[observer]")
 
     SECTION("and neither ending can be asked for from outside")
     {
-        // Both terminal states belong to the engine, and both owe observers a
-        // callback: onGameOver() arrives with the last round, onGameStopped()
-        // at the trick boundary requestStop() lands on. There is no longer any
-        // way to write one from outside at all - setStatus() is gone, and
-        // start() only ever moves NotStarted to InProgress - so what used to
-        // need three rejections is now absent from the API.
+        // The engine owns both endings: onGameOver() comes with the last round, and
+        // onGameStopped() at the boundary a stop lands on. No function sets a
+        // status directly, and start() only moves NotStarted to InProgress.
         REQUIRE(engine.getStatus() == GameStatus::InProgress);
         REQUIRE(engine.isInProgress());
     }
@@ -595,13 +590,9 @@ TEST_CASE("Each callback sees the state IGameObserver promises", "[observer]")
 
 TEST_CASE("run() and playRound() are refused while a round is in flight", "[observer]")
 {
-    // A callback or a provider that drives the game re-enters playRound() on an
-    // engine that is halfway through a round: dealRound() clears the hands the
-    // outer trick loop is still playing from and overwrites the bets it scores
-    // against. What used to happen was either an assertion deep in Round ("round
-    // already has all its tricks") or, for a nested run(), the whole rest of the
-    // schedule playing to completion and onGameOver() firing before the outer
-    // loop had even finished its trick.
+    // A callback or provider that re-enters playRound() mid-round would deal
+    // over the outer trick loop's hands and bets; a nested run() would play out
+    // the whole schedule and fire onGameOver() before the outer trick ends.
     struct Reenterer : IGameObserver
     {
         GameEngine* engine = nullptr;

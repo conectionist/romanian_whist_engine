@@ -16,16 +16,9 @@
 using namespace romanian_whist;
 using namespace romanian_whist::test;
 
-// Legality used to live entirely in the move providers: AiMoveProvider goes
-// through a strategy that calls CardValidator, ConsoleMoveProvider calls it
-// directly, and placeBet() recorded whatever it was handed "without judging
-// it". That is defensible only while every provider ships in the same repo as
-// the rules. The first WebMoveProvider is a thin shim over an untrusted
-// browser, and an index arriving over HTTP would reach Round unchecked.
-//
-// None of the four bundled strategies can trip any of these throws, which is
-// why the golden scores do not move - and also why only a scripted provider can
-// test that the engine now checks.
+// The engine judges every bid and card itself, since a move provider may be a
+// thin shim over an untrusted client such as a browser. No bundled strategy can
+// trip these throws, so only a scripted provider can test the checks.
 
 namespace
 {
@@ -94,15 +87,9 @@ TEST_CASE("A card index outside the hand is rejected", "[validation]")
     std::vector<ScriptedMoveProvider*> seats;
     const auto engine = buildGame(seats);
 
-    // This used to be "a card the player was never dealt", tested by handing
-    // the engine a fabricated Card and watching it fail a membership check.
-    // That move no longer exists: the boundary is an index into the hand, so a
-    // card the player does not hold cannot be named at all, and the only
-    // remaining bad answer is a position past the end of the hand.
-    //
-    // The check that replaced it is strictly stronger - a range check against a
-    // hand the engine already holds, rather than a search a hostile caller
-    // could hope to satisfy - and it is the whole point of the index boundary.
+    // The boundary is an index into the hand, so a card the player does not
+    // hold cannot be named; the only bad answer left is a position past the end
+    // of the hand, caught by a range check on a hand the engine holds.
     seats[0]->playOutOfRangeIndex = true;
 
     REQUIRE_THROWS_AS(engine->run(), std::logic_error);
@@ -127,19 +114,9 @@ TEST_CASE("Playing a card removes exactly that card, and nothing else moves", "[
     std::vector<ScriptedMoveProvider*> seats;
     const auto engine = buildGame(seats);
 
-    // The invariant the index boundary creates, and the one thing it could get
-    // wrong that a card-returning boundary could not: the engine now erases by
-    // POSITION, so an off-by-one would quietly play a different card than the
-    // one the provider chose. Nothing else in the suite would notice - the card
-    // erased would still be a legal card from a legal hand.
-    //
-    // Which is why the provider's INTENT is checked here as well as the hand.
-    // Comparing the played card against the hand snapshot alone cannot catch
-    // the bug this test is named for: Player::playCard reads the card it
-    // reports and erases the card it removes at the same index, so a consistent
-    // off-by-one plays a different card than was chosen while every hand-shape
-    // assertion below still holds. lastIntendedCard is the only record of what
-    // the provider actually meant, taken before the index crossed the boundary.
+    // The engine erases by position, so an off-by-one would play a different card
+    // than the provider chose. The hand cannot show that, as Player::playCard reads
+    // and erases at one index; only lastIntendedCard records what was meant.
     struct HandWatcher : IGameObserver
     {
         std::vector<Card> before;

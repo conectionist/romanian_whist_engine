@@ -197,9 +197,8 @@ TEST_CASE("Cyborg odds: worked example 7.5, leading a queen that cannot win", "[
 
 TEST_CASE("Cyborg odds: a card nothing can beat is not a sure loser", "[cyborg]")
 {
-    // The regression for a bug in the document's own §3.2: its three conditions
-    // are all vacuously true for a card with no beaters, so an ace with nothing
-    // live below it reported as a sure LOSER.
+    // Without §3.2's first condition, that a beater exists at all, an ace would
+    // count as a sure loser when everything is dealt and nothing below it is live.
     constexpr unsigned int n = 4;
 
     const Card ace{Rank::Ace, Suit::Hearts};
@@ -306,9 +305,9 @@ TEST_CASE("Cyborg odds: pHolds is exact at both ends", "[cyborg]")
 
 TEST_CASE("Cyborg odds: pHolds counts trumps from seats not yet proved void", "[cyborg]")
 {
-    // The regression for pHolds treating "no void shown" as "must follow". My
-    // ace of hearts has no heart above it, but two seats are still to act and
-    // either may be out of hearts without having shown it - and then must ruff.
+    // "No void shown" does not mean "must follow". My ace of hearts has no heart
+    // above it, but two seats are still to act, and either may be out of hearts
+    // without having shown it, and then must ruff.
     constexpr unsigned int n = 4;
 
     const Card ace{Rank::Ace, Suit::Hearts};
@@ -345,9 +344,9 @@ TEST_CASE("Cyborg odds: pHolds counts trumps from seats not yet proved void", "[
 
 TEST_CASE("Cyborg odds: another player's void does not rescue a sure loser", "[cyborg]")
 {
-    // The regression for a "no opponent is void in the suit" condition that
-    // §3.2 once carried. Everything is dealt and nothing below the card is live,
-    // so the beater's holder must play it or a player out of the suit must ruff.
+    // A "no opponent is void in the suit" condition would stop this card being
+    // a sure loser, but everything is dealt and nothing below it is live, so
+    // the beater's holder must play it or a player out of the suit must ruff.
     constexpr unsigned int n = 4;
 
     const unsigned int hearts = static_cast<unsigned int>(Suit::Hearts);
@@ -399,12 +398,9 @@ TEST_CASE("Cyborg odds: another player's void does not rescue a sure loser", "[c
 
 TEST_CASE("Cyborg odds: no card is ever both a sure winner and a sure loser", "[cyborg]")
 {
-    // isSureWinner() asks whether any live opponent could hold a card that beats
-    // this one. isSureLoserOnLead() used to ask only whether such a card was still
-    // unplayed. In a consistent deal those agree whenever it matters; they part
-    // company when the memory contradicts itself, and then the same card came back
-    // as a certain winner and a certain loser at once. The play rules rely on the
-    // two excluding each other, so both now ask the same question.
+    // isSureWinner() and isSureLoserOnLead() both ask whether a live opponent
+    // could hold a beater, so a contradictory memory cannot make one card a
+    // sure winner and a sure loser at once, which the play rules rely on.
     constexpr unsigned int n = 4;
 
     const auto hearts = static_cast<std::uint8_t>(1U << static_cast<unsigned int>(Suit::Hearts));

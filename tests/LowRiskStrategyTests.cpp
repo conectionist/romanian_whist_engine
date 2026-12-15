@@ -11,10 +11,9 @@
 
 using namespace romanian_whist;
 
-// The blind-bidding rule was pinned only by one row of the golden game, which
-// covers Forehead alone: deleting the Hidden half of the condition in
-// getBestBet() left the whole suite green. A golden also cannot say WHY a
-// number moved, so the round types are asserted here, directly on the strategy.
+// The golden game reaches the blind-bidding rule through one Forehead row, so
+// it would not notice the Hidden half of getBestBet()'s condition being
+// deleted, nor say why a number moved. The round types are asserted here.
 
 namespace
 {

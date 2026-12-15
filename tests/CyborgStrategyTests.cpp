@@ -15,25 +15,9 @@
 using namespace romanian_whist;
 using namespace romanian_whist::test;
 
-// Cyborg plays exactly the game LowRisk would.
-//
-// Today that is nearly the whole of what the class does, but this test does not
-// become obsolete when the Cyborg rules land on top. It pins two things:
-//
-//   (a) that the WIRING changes nothing - registering an observer, resolving a
-//       seat by name, keeping a round memory and filtering answers through the
-//       card validator leave the deal, the bidding order and every trick exactly
-//       as they were; and
-//   (b) that the heuristic answers reproduce LowRiskStrategy exactly.
-//
-// Since Phase 3c made section 4 bidding and section 6 play the defaults, (b) pins
-// the FALLBACK rather than the shipping path - the answer both decisions give
-// when the memory disagrees with the position. That is still worth pinning. (a)
-// never decays at all. Do not delete this on the grounds that Cyborg has moved on.
-//
-// The comparison is exact rather than statistical because neither strategy
-// consumes randomness and neither touches the engine's generator: the deal
-// depends on the shuffle seed alone.
+// With the parity knobs Cyborg must play LowRisk's game card for card; neither uses
+// randomness. That pins the wiring (observer, seat lookup, round memory), which
+// must change nothing, and the heuristics, which card play still falls back to.
 
 namespace
 {

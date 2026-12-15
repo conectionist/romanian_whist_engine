@@ -52,12 +52,9 @@ GameSetup setupWithNames(std::vector<std::string> names)
     return setup;
 }
 
-// The bidding rules used to be testable by hand: place a bet, ask what is
-// forbidden, place another. placeBet() is the engine's own business now, so the
-// only way in is to watch a real game being played - which is the better test
-// anyway, since it checks the rule in the situation it is actually used in.
-//
-// Every seat is scripted so the game is deterministic and its bids are known.
+// The bidding rules are tested through a real game, because placeBet() is the
+// engine's own business, and that also checks each rule where it is used. Every
+// seat is scripted, so the game is deterministic and its bids are known.
 std::unique_ptr<GameEngine> buildScriptedGame(std::vector<ScriptedMoveProvider*>& seats,
                                               unsigned int playerCount,
                                               GameStructure structure = GameStructure::S_181,
@@ -244,9 +241,9 @@ TEST_CASE("Round-scoped accessors throw before the game is set up", "[game-engin
 
 TEST_CASE("isSetUp(), not the phase, is what says the accessors are safe", "[game-engine]")
 {
-    // getPhase() used to advertise itself for this, and is wrong in both
-    // directions: it is still NotStarted throughout onGameStarted(), where every
-    // round-scoped accessor already answers.
+    // The phase does not say whether the accessors are safe: it is still
+    // NotStarted throughout onGameStarted(), where every round-scoped accessor
+    // already answers.
     struct Checker : IGameObserver
     {
         bool checked = false;
@@ -386,9 +383,8 @@ TEST_CASE("GameEngine::canSeeHand follows the round type", "[game-engine]")
 
 TEST_CASE("GameEngine::start rejects impossible seat counts", "[game-engine]")
 {
-    // The 2..6 check used to live in initializeDeck() and key off an argument.
-    // It is a property of the setup, so it belongs with the rest of the setup
-    // validation - and now reads the seat count it is actually about.
+    // The 2..6 check is a property of the setup, so start() makes it with the rest
+    // of the setup validation, before anything is applied.
     SECTION("1 seat throws")
     {
         GameEngine engine;
@@ -422,9 +418,8 @@ TEST_CASE("GameEngine::start rejects unusable seat names", "[game-engine]")
 {
     SECTION("a duplicate name throws")
     {
-        // Bets and tricks are keyed by Seat, so a shared name no longer
-        // corrupts scoring - it is rejected because two rows a player cannot
-        // tell apart is a bad game, not because it is still a wrong one.
+        // Without this check two seats could share a name, and a client that
+        // labels seats by name would show rows a player cannot tell apart.
         GameEngine engine;
         REQUIRE_THROWS_AS(engine.start(setupWithNames({ "A", "B", "A" })),
                           std::invalid_argument);
@@ -468,10 +463,8 @@ TEST_CASE("GameEngine::start rejects a seat with no move provider", "[game-engin
 
 TEST_CASE("GameEngine::start rejects a second start", "[game-engine]")
 {
-    // One error naming start(), where there used to be four - addPlayer() after
-    // either initializer, initializeDeck() twice and initializeScoreboard()
-    // twice - each complaining about whichever ran first rather than about the
-    // thing the client actually did.
+    // The error names start(), the thing the client did, not whichever internal
+    // step ran first.
     GameEngine engine;
     engine.start(setupFor(3));
 
