@@ -9,6 +9,7 @@
 #include <array>
 #include <bit>
 #include <cmath>
+#include <utility>
 
 namespace romanian_whist::cyborg
 {
@@ -24,7 +25,7 @@ unsigned int clampBid(int bid, unsigned int trickCount)
 {
     if(bid < 0)
         return 0;
-    if(static_cast<unsigned int>(bid) > trickCount)
+    if(std::cmp_greater(bid, trickCount))
         return trickCount;
     return static_cast<unsigned int>(bid);
 }

@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
 // Cards as bits, so that "which of these can beat mine?" is an AND and a
@@ -127,7 +128,7 @@ inline CardId cardToId(const Card& card, unsigned int playerCount)
 {
     const auto& profile = getDeckProfile(playerCount);
     const int r = static_cast<int>(card.rank) - profile.minRankInt;
-    if(r < 0 || r >= static_cast<int>(profile.ranksPerSuit))
+    if(r < 0 || std::cmp_greater_equal(r, profile.ranksPerSuit))
     {
         throw std::invalid_argument("CardMask: card rank "
                                     + std::to_string(static_cast<int>(card.rank))

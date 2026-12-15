@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 namespace romanian_whist::reckoner
 {
@@ -60,7 +61,7 @@ float RolloutEngine::scoreUtility(unsigned int myTricks, const std::array<unsign
 
     if(countsForStreaks(tracker.roundTrickCount))
     {
-        if(myTricks == static_cast<unsigned int>(myBid))
+        if(std::cmp_equal(myTricks, myBid))
         {
             if(tracker.myConsecutiveWins + 1 == StreakLength)
                 own += static_cast<float>(StreakBonus);
@@ -616,7 +617,7 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
     {
         const float e = evalHand(myHand, tracker.mySeat, tracker.initialContext);
         int b = std::clamp(static_cast<int>(std::round(e)), 0, static_cast<int>(R));
-        if(forbiddenBet && static_cast<unsigned int>(b) == *forbiddenBet)
+        if(forbiddenBet && std::cmp_equal(b, *forbiddenBet))
         {
             b = (b == 0) ? 1 : b - 1;
         }
@@ -628,7 +629,7 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
     {
         const float e = evalHand(myHand, tracker.mySeat, tracker.initialContext);
         int b = std::clamp(static_cast<int>(std::round(e)), 0, static_cast<int>(R));
-        if(forbiddenBet && static_cast<unsigned int>(b) == *forbiddenBet)
+        if(forbiddenBet && std::cmp_equal(b, *forbiddenBet))
             b = (b == 0) ? 1 : b - 1;
         return static_cast<unsigned int>(b);
     }
@@ -681,7 +682,7 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
                             {
                                 const float frac = est - std::floor(est);
                                 if(frac >= 0.5f)
-                                    tgt = (tgt < static_cast<int>(R)) ? (tgt + 1) : (tgt - 1);
+                                    tgt = std::cmp_less(tgt, R) ? (tgt + 1) : (tgt - 1);
                                 else
                                     tgt = (tgt > 0) ? (tgt - 1) : (tgt + 1);
                                 tgt = std::clamp(tgt, 0, static_cast<int>(R));
@@ -759,7 +760,7 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
             std::uniform_int_distribution<int> deltaDist(-1, 1);
             int noisy = bestBid + deltaDist(rng);
             noisy = std::clamp(noisy, 0, static_cast<int>(R));
-            if(!forbiddenBet || static_cast<unsigned int>(noisy) != *forbiddenBet)
+            if(!forbiddenBet || std::cmp_not_equal(noisy, *forbiddenBet))
             {
                 bestBid = noisy;
             }

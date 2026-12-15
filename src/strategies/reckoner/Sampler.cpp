@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <numeric>
+#include <utility>
 
 namespace romanian_whist::reckoner
 {
@@ -58,7 +59,7 @@ float Sampler::computeBidLikelihood(const ReckonerTracker& tracker, unsigned int
     {
         const unsigned int simulated = simulateLowRiskBid(startHand, tracker.trumpSuit,
                                                           tracker.playerCount);
-        return (static_cast<int>(simulated) == bid) ? 1.0f : 0.02f;
+        return std::cmp_equal(simulated, bid) ? 1.0f : 0.02f;
     }
 
     const float eO = evalHand(startHand, opponent, tracker.initialContext);

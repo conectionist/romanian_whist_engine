@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 namespace romanian_whist::reckoner
 {
@@ -213,7 +214,7 @@ void ReckonerTracker::recordRoundEnd(const std::vector<int>& /*roundScores*/,
     // Streak update for my seat
     if(countsForStreaks(roundTrickCount))
     {
-        if(bids[mySeat] != UNBID && static_cast<unsigned int>(bids[mySeat]) == won[mySeat])
+        if(bids[mySeat] != UNBID && std::cmp_equal(bids[mySeat], won[mySeat]))
         {
             myConsecutiveWins++;
             myConsecutiveLosses = 0;
