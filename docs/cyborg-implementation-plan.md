@@ -242,8 +242,8 @@ Keep the existing shape: `requireMemory`, blind-round early return, then inside 
   division**; `2*5/3` is not exact in integers. Integer test by epsilon (§3).
 - **§4.2 one trick.** `p = pLeadWins(card, odds)` with duckPropensity forced to 0 (or rely on the formula:
   with one card each `hbar == 1` and the duck term is already zero — Phase 1 has a test proving it).
-  Bid 1 iff `p > 6/13`. Middle seats use the table in §4.2; the last seat bids 0 unless barred.
-- **§4.3 two tricks as leader.** A lookup on the two cards' categories — ten rows, each with a bid **and
+  Bid 1 iff `p > 6/13`. That is the opener; the other seats use the rules in §4.2.
+- **§4.3 two tricks as leader.** A lookup on the two cards' categories — eight rows, each with a bid **and
   an opening lead**. Store the lead. Not the leader: `raw = 1.0·bigTrumps + 0.5·smallTrumps`, non-trumps
   score nothing, then §4.1.
 - **§4.4 three to seven.** *Revised in review:* each card scores P(nothing an opponent holds beats

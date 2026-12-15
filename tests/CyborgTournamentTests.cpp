@@ -177,17 +177,17 @@ TEST_CASE("Cyborg tournament: section 4 bidding against heuristic bidding, pinne
     // (A = section 4 bidding, B = heuristic bidding):
     //
     //     players     A        B      A - B
-    //        2      29.6     19.2    +10.4
-    //        3      54.8     46.2     +8.6
-    //        4      72.9     67.1     +5.8
-    //        5      91.2     85.3     +5.9
-    //        6     108.1    102.9     +5.2
+    //        2      29.9     18.9    +10.9
+    //        3      55.4     46.3     +9.0
+    //        4      73.7     67.1     +6.6
+    //        5      92.0     85.5     +6.5
+    //        6     109.0    103.0     +6.1
     constexpr std::array<Expected, 5> expected{{
-        {2, 4730, 3066},
-        {3, 13160, 11090},
-        {4, 23340, 21471},
-        {5, 36478, 34129},
-        {6, 51910, 49414},
+        {2, 4776, 3028},
+        {3, 13284, 11115},
+        {4, 23578, 21475},
+        {5, 36816, 34210},
+        {6, 52336, 49425},
     }};
 
     checkPins(knobsFor(false, true), knobsFor(true, true), expected);
@@ -213,17 +213,17 @@ TEST_CASE("Cyborg tournament: section 6 play against heuristic play, pinned per 
     // Seeds 30000..30039. Average points per game when pinned:
     //
     //     players     A        B      A - B
-    //        2      32.5     21.1    +11.5
-    //        3      56.3     52.3     +4.0
-    //        4      76.2     72.5     +3.7
-    //        5      90.0     90.4     -0.4
-    //        6     109.2    109.0     +0.2
+    //        2      33.1     22.1    +11.1
+    //        3      57.0     53.1     +4.0
+    //        4      77.3     73.5     +3.8
+    //        5      90.9     91.3     -0.4
+    //        6     110.1    109.9     +0.2
     constexpr std::array<Expected, 5> expected{{
-        {2, 5208, 3374},
-        {3, 13512, 12542},
-        {4, 24368, 23199},
-        {5, 36004, 36174},
-        {6, 52407, 52316},
+        {2, 5302, 3532},
+        {3, 13687, 12737},
+        {4, 24737, 23521},
+        {5, 36343, 36517},
+        {6, 52852, 52737},
     }};
 
     checkPins(knobsFor(false, false), knobsFor(false, true), expected);
@@ -247,17 +247,17 @@ TEST_CASE("Cyborg tournament: section 4 bidding against heuristic bidding under 
     // Seeds 30000..30039. Average points per game when pinned:
     //
     //     players     A        B      A - B
-    //        2      32.6     11.3    +21.3
-    //        3      55.9     45.1    +10.8
-    //        4      75.5     68.0     +7.4
-    //        5      90.9     83.2     +7.7
-    //        6     108.8    103.7     +5.1
+    //        2      32.7     11.3    +21.4
+    //        3      56.5     45.2    +11.2
+    //        4      76.5     68.0     +8.5
+    //        5      91.7     83.4     +8.3
+    //        6     109.7    103.7     +6.0
     constexpr std::array<Expected, 5> expected{{
-        {2, 5216, 1814},
-        {3, 13426, 10828},
-        {4, 24147, 21771},
-        {5, 36364, 33287},
-        {6, 52211, 49762},
+        {2, 5236, 1814},
+        {3, 13556, 10859},
+        {4, 24479, 21762},
+        {5, 36664, 33360},
+        {6, 52655, 49767},
     }};
 
     checkPins(knobsFor(false, false), knobsFor(true, false), expected);
