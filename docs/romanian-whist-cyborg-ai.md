@@ -4,7 +4,7 @@
 > does, except §6.5 (endgame enumeration), which is not implemented. Where building it proved a
 > section wrong, the section was rewritten and says what changed; the phases and the measurements
 > behind each change are in [cyborg-implementation-plan.md](cyborg-implementation-plan.md).
-> Measured at four players, one Cyborg scores 14.4 points a game more than three LowRisk and 14.7
+> Measured at four players, one Cyborg scores 14.5 points a game more than three LowRisk and 14.7
 > fewer than a Reckoner `beta()`, at about half a microsecond a decision.
 > `tests/CyborgTournamentTests.cpp` pins both results.
 
@@ -422,28 +422,67 @@ and note `beaters()` already handles both cases correctly:
   only win when the trick is led in its suit — which is the case the rule below never has to
   evaluate, because it only reaches the probability branch when holding a trump.
 
-**The rules, by seat.** The probability above is the whole answer for the round leader. For the
-seats in the middle the spec prefers a table, because bidding order carries information that the
-card alone does not:
+**The rules, by seat.** The probability above is the whole answer for the round leader. Every later
+seat has heard bids, and they say something about the cards still out:
 
 | Position | Situation | Bid |
 |---|---|---|
 | **First (round leader)** | — | `p > 6/13 ? 1 : 0` |
 | **Middle** | no trump in hand | 0 |
-| | holding a trump, and someone after the opener has bid 1 | `p > 6/13 ? 1 : 0` |
-| | holding a trump, everyone before me bid 0 | 1 |
-| | holding a trump, only the opener bid 1, and my trump is small | 0 |
-| | holding a trump, only the opener bid 1, and my trump is big | 1 |
-| **Last** | 0 is legal | 0 |
-| | 0 is barred | 1 |
+| | holding a trump, and at most one player has bid 1 | `q > 6/13 ? 1 : 0`, with `q` below |
+| | holding a trump, and two or more have bid 1 | count the higher trumps, below |
+| **Last** | 0 is barred | 1 |
+| | 1 is barred | 0 |
+| | nothing is barred, and no trump in hand | 0 |
+| | nothing is barred, and a trump in hand | count the higher trumps, below |
 
-The middle rows read as a claim about what a bid means. A *middle* seat bidding 1 has looked at its
-own card and decided it wins — that is evidence, so fall back to the arithmetic. The *opener* bidding
-1 is much weaker evidence: they had nothing to go on but the odds, and they may simply hold a
-mediocre trump. Against that, a big trump is still worth backing and a small one is not.
+**At most one bid of 1.** `p` treats every other hand as a random draw, which stops being true once
+somebody has bid. `q` is the same question, "is every trump above mine somewhere harmless?", with
+each earlier bid read as evidence:
 
-The last row is not resignation, it is arithmetic: the last bidder in a one-card round is choosing
-between 0 and 1 with one of them possibly barred, so there is nothing to decide.
+- **The opener bid 1.** It holds one of the cards that pass its own `p > 6/13` test, each as likely.
+  At four players and up that means a trump. At three it can also be a plain ace or king, which a
+  trump beats.
+- **A middle seat bid 1.** It holds a trump.
+- **Anyone bid 0.** They hold no higher trump than mine.
+- **Seats still to bid.** A random draw from what is left.
+
+```
+q = (1 − |opener's 1-cards above mine| / |opener's 1-cards|)      if the opener bid 1
+  · hyper0(higher, trumpsUnseen − openerBid1, middleSeatsThatBid1)
+  · hyper0(higher, unseen − bidsPlaced, seatsStillToBid)
+```
+
+With `J♥` turned up at four players, `10♥` has `p = 0.72`. After bids of 0 and 1 it has
+`q = 3/6 · 25/28 = 0.45`, so it bids 0.
+
+`q` reads the bids as if Cyborg had made them, and other players bid differently. LowRisk bids 1 on
+any plain ace, and 0 on every trump below the king, so against it `q` is too low after a 1 and too
+high after only 0s. At six players the lowest trump, after three 0s, wins about 51% of the time among
+Cyborgs and 29% among LowRisk, and Cyborg bids 1 on it either way.
+
+**Two or more bids of 1.** `q` is too generous here, because a seat that bids 1 after another 1 holds
+a good trump, not just any trump. So the rule counts the trumps above mine that are still live:
+
+| Higher trumps live | Two players bid 1 | Three or more bid 1 |
+|---|---|---|
+| none | 1 | 1 |
+| one | 1 | 0 |
+| two or more | 0 | 0 |
+
+The highest live trump always wins. The second highest, after two bids of 1, is a close call. In the
+last seat it wins about 50% of the time among LowRisk. Among Cyborgs it wins 67% at three players but
+only about 40% at four, and at five and six when the opener is one of the two, which is below the 46%
+it needs. A turned-up trump is not live: with `A♥` turned up, the king is the highest.
+
+**The last seat.** If the earlier bids add up to 0 or 1, one of the two bids is barred and there is
+nothing to decide. Otherwise two or more players have bid 1, both bids are legal, and the rule above
+applies.
+
+These rules were measured among Cyborgs, among LowRisk, and after an opener that also backs plain
+aces and kings. The simpler middle-seat rule they were compared with backed any trump after only 0s,
+a big trump after the opener's 1, and `p > 6/13` after a middle seat's 1. They scored better at every
+table size, except at four players among LowRisk, where the two are about level.
 
 ### 4.3 Two-trick rounds
 
@@ -981,8 +1020,9 @@ Written down so the test suite can aim at it.
 
 | Weakness | Why | Mitigation |
 |---|---|---|
-| Opponent hands treated as independent draws | §3.3's duck term ignores that the beater and the low card must be in one hand | `DUCK_PROPENSITY`; or sample, as Reckoner does |
+| Opponent hands treated as independent draws, outside one-card bidding | §3.3's duck term ignores that the beater and the low card must be in one hand | `DUCK_PROPENSITY`; or sample, as Reckoner does |
 | No opponent modelling | It never learns that a seat over-bids or always ducks | Out of scope by design; that is what Reckoner is for |
+| One-card bids assume everyone bids as Cyborg does | §4.2 reads a 1 as a trump and a 0 as no higher trump. LowRisk bids 1 on plain aces and 0 on trumps below the king, so against it Cyborg overbids low trumps after only 0s, and underbids some middling ones after a 1 | None yet; no single reading fits every opponent |
 | Two-trick table is shape-only | It ignores the other bids entirely when leading | Consider blending with the point rule when `previousBidSum` is extreme |
 | Bid and play can disagree | §4.5 credits gap winners that §6.1 must then cash correctly | Test it directly: assert the eight-card lead order |
 | No tempo reasoning | It cannot plan to lose a trick in order to regain the lead later | The `BALANCE` alignment rule approximates it at one ply |

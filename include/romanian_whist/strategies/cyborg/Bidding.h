@@ -48,7 +48,12 @@ unsigned int resolveFraction(float raw, unsigned int previousBidSum, unsigned in
 // §4.2. Round leader in 1-trick round. Bid 1 iff p > 6/13.
 unsigned int bidOneTrickAsLeader(float p);
 
-// §4.2. Complete 1-trick bidding logic (leader, middle seats table, last seat).
+// The chance that the lone trump in a middle seat's hand takes the trick, with each earlier
+// bid read as evidence of what that seat holds. Too high after two or more bids of 1.
+// Precondition: the hand is one trump.
+float pMiddleTrumpWins(const BidInputs& inputs);
+
+// Complete 1-trick bidding logic (leader, middle seats, last seat).
 unsigned int bidOneTrick(const BidInputs& inputs, const CyborgKnobs& knobs);
 
 // §4.3. Two-trick rounds as round leader: 10-row lookup table.
