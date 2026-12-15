@@ -6,6 +6,8 @@
 #include <romanian_whist/strategies/cyborg/Bidding.h>
 #include <romanian_whist/strategies/cyborg/Odds.h>
 
+#include <utility>
+
 using namespace romanian_whist;
 using namespace romanian_whist::cyborg;
 using Catch::Matchers::WithinAbs;
@@ -218,76 +220,178 @@ TEST_CASE("Cyborg bidding: section 4.2 middle and last seat table", "[cyborg]")
         REQUIRE(bidOneTrick(inputs, knobs) == 0);
     }
 
-    SECTION("middle seat: holding trump, someone after opener bid 1, p above 6/13 -> bid 1")
+    SECTION("middle seat: everyone before me bid 0 -> bid 1 on any trump")
     {
-        // Pos 2, bids = {0, 1} -> someone after opener bid 1
-        // Holding Ten of Hearts (p approx 0.72 > 6/13) -> bid 1
-        const BidInputs inputs1 = makeInputs(Card{Rank::Ten, Suit::Hearts}, 2, {0, 1});
-        REQUIRE(bidOneTrick(inputs1, knobs) == 1);
+        REQUIRE(bidOneTrick(makeInputs(Card{Rank::Seven, Suit::Hearts}, 1, {0}), knobs) == 1);
+        REQUIRE(bidOneTrick(makeInputs(Card{Rank::Seven, Suit::Hearts}, 2, {0, 0}), knobs) == 1);
     }
 
-    SECTION("middle seat: holding trump, someone after opener bid 1, p below 6/13 -> bid 0")
+    SECTION("middle seat: only the opener bid 1 -> bid 1 with at most two higher trumps live")
     {
-        // At four players every trump has p > 6/13 (even the 7 is approx 0.4985), so
-        // only a bigger table can show this row bidding 0 - and bidding 0 is what
-        // tells it apart from "everyone before me bid 0 -> 1".
-        //
-        // 6 players, turn-up J hearts, seat 2 holds the 3 of hearts:
-        // deck 48 -> unseen 46, H = 5 opponents with one card each
-        // beaters(3 hearts) = 4 5 6 7 8 9 10 Q K A of hearts = 10 (the jack is dead)
-        // p = hyper0(10, 46, 5) = (36/46)(35/45)(34/44)(33/43)(32/42) approx 0.2750
-        common::RoundMemory mem6;
-        mem6.initRound(6, 1, 2, 0, trumpCard);
-
-        const Card threeOfHearts{Rank::Three, Suit::Hearts};
-        const std::vector<Card> hand{threeOfHearts};
-        const OddsContext ctx = makeOddsContext(mem6, common::cardsToMask(hand, 6), Suit::Hearts, 0.60f);
-
-        constexpr float expectedP =
-            (36.0f / 46.0f) * (35.0f / 45.0f) * (34.0f / 44.0f) * (33.0f / 43.0f) * (32.0f / 42.0f);
-        REQUIRE_THAT(pLeadWins(common::cardToId(threeOfHearts, 6), ctx), WithinAbs(expectedP, 1e-5f));
-
-        BidInputs inputs;
-        inputs.hand = hand;
-        inputs.playerCount = 6;
-        inputs.trickCount = 1;
-        inputs.trump = trumpCard;
-        inputs.biddingPosition = 2;
-        inputs.bidsInBiddingOrder = {0, 1};
-        inputs.odds = ctx;
-        REQUIRE(bidOneTrick(inputs, knobs) == 0);
+        REQUIRE(bidOneTrick(makeInputs(Card{Rank::Queen, Suit::Hearts}, 1, {1}), knobs) == 1);
+        REQUIRE(bidOneTrick(makeInputs(Card{Rank::Ten, Suit::Hearts}, 1, {1}), knobs) == 0);
     }
 
-    SECTION("middle seat: holding trump, everyone before me bid 0 -> bid 1")
+    SECTION("middle seat: another middle seat bid 1 -> bid 1 with at most two higher trumps live")
     {
-        const BidInputs inputs = makeInputs(Card{Rank::Seven, Suit::Hearts}, 1, {0});
-        REQUIRE(bidOneTrick(inputs, knobs) == 1);
+        // Leading, the ten would win 0.72 of the time. The bid of 1 says a trump is out.
+        REQUIRE(bidOneTrick(makeInputs(Card{Rank::Queen, Suit::Hearts}, 2, {0, 1}), knobs) == 1);
+        REQUIRE(bidOneTrick(makeInputs(Card{Rank::Ten, Suit::Hearts}, 2, {0, 1}), knobs) == 0);
+        REQUIRE(bidOneTrick(makeInputs(Card{Rank::Seven, Suit::Hearts}, 2, {0, 1}), knobs) == 0);
     }
 
-    SECTION("middle seat: holding trump, only opener bid 1, small trump -> bid 0")
+    SECTION("middle seat: two seats bid 1 -> bid 1 with at most one higher trump live")
     {
-        // 4 players: big cards are A, K, Q, J. J is trump turn-up.
-        // Small cards are 10, 9, 8, 7.
-        const BidInputs inputs = makeInputs(Card{Rank::Ten, Suit::Hearts}, 1, {1});
-        REQUIRE(bidOneTrick(inputs, knobs) == 0);
+        REQUIRE(bidOneTrick(makeInputs(Card{Rank::Ace, Suit::Hearts}, 2, {1, 1}), knobs) == 1);
+        REQUIRE(bidOneTrick(makeInputs(Card{Rank::King, Suit::Hearts}, 2, {1, 1}), knobs) == 1);
+        REQUIRE(bidOneTrick(makeInputs(Card{Rank::Queen, Suit::Hearts}, 2, {1, 1}), knobs) == 0);
     }
 
-    SECTION("middle seat: holding trump, only opener bid 1, big trump -> bid 1")
-    {
-        const BidInputs inputs = makeInputs(Card{Rank::Queen, Suit::Hearts}, 1, {1});
-        REQUIRE(bidOneTrick(inputs, knobs) == 1);
-    }
-
-    SECTION("last seat: 0 legal -> 0; 0 barred -> 1")
+    SECTION("last seat: one bid barred -> the other, whatever the card")
     {
         BidInputs inputs0 = makeInputs(Card{Rank::Ace, Suit::Hearts}, 3, {0, 0, 0});
-        inputs0.forbiddenBet = 1; // 0 is legal
+        inputs0.forbiddenBet = 1;
         REQUIRE(bidOneTrick(inputs0, knobs) == 0);
 
-        BidInputs inputs1 = makeInputs(Card{Rank::Seven, Suit::Spades}, 3, {0, 0, 0});
-        inputs1.forbiddenBet = 0; // 0 is barred
+        BidInputs inputs1 = makeInputs(Card{Rank::Seven, Suit::Spades}, 3, {1, 0, 0});
+        inputs1.forbiddenBet = 0;
         REQUIRE(bidOneTrick(inputs1, knobs) == 1);
     }
+
+    SECTION("last seat: nothing barred, highest live trump -> bid 1")
+    {
+        REQUIRE(bidOneTrick(makeInputs(Card{Rank::Ace, Suit::Hearts}, 3, {1, 1, 0}), knobs) == 1);
+        REQUIRE(bidOneTrick(makeInputs(Card{Rank::Ace, Suit::Hearts}, 3, {1, 1, 1}), knobs) == 1);
+    }
+
+    SECTION("last seat: nothing barred, one higher trump live -> bid 1 after exactly two 1s")
+    {
+        const Card king{Rank::King, Suit::Hearts};
+        REQUIRE(bidOneTrick(makeInputs(king, 3, {1, 1, 0}), knobs) == 1);
+        REQUIRE(bidOneTrick(makeInputs(king, 3, {0, 1, 1}), knobs) == 1);
+        REQUIRE(bidOneTrick(makeInputs(king, 3, {1, 1, 1}), knobs) == 0);
+    }
+
+    SECTION("last seat: nothing barred, two or more higher trumps live -> bid 0")
+    {
+        // The unconditional odds still favour the queen, at 0.81: it is the two bids
+        // of 1 that say a higher trump is out.
+        REQUIRE(bidOneTrick(makeInputs(Card{Rank::Queen, Suit::Hearts}, 3, {1, 1, 0}), knobs) == 0);
+        REQUIRE(bidOneTrick(makeInputs(Card{Rank::Seven, Suit::Hearts}, 3, {1, 1, 0}), knobs) == 0);
+    }
+
+    SECTION("last seat: nothing barred, no trump -> bid 0")
+    {
+        REQUIRE(bidOneTrick(makeInputs(Card{Rank::Ace, Suit::Spades}, 3, {1, 1, 0}), knobs) == 0);
+    }
+}
+
+TEST_CASE("Cyborg bidding: a middle seat's trump is priced from the bids before it", "[cyborg]")
+{
+    const Card jackUp{Rank::Jack, Suit::Hearts};
+
+    auto priced = [](unsigned int players, const Card& trump, const Card& card, const std::vector<int>& bids) {
+        const auto seat = static_cast<unsigned int>(bids.size());
+        common::RoundMemory mem;
+        mem.initRound(players, 1, seat, 0, trump);
+
+        BidInputs inputs;
+        inputs.hand = {card};
+        inputs.playerCount = players;
+        inputs.trickCount = 1;
+        inputs.trump = trump;
+        inputs.biddingPosition = seat;
+        inputs.bidsInBiddingOrder = bids;
+        inputs.odds = makeOddsContext(mem, common::cardsToMask(inputs.hand, players), trump.suit, 0.60f);
+        return std::pair{pMiddleTrumpWins(inputs), chooseBid(inputs, CyborgKnobs{}).bid};
+    };
+
+    SECTION("nothing live beats the highest trump")
+    {
+        const auto [p, bid] = priced(4, jackUp, Card{Rank::Ace, Suit::Hearts}, {1, 1});
+        REQUIRE_THAT(p, WithinAbs(1.0f, 1e-6f));
+        REQUIRE(bid == 1);
+    }
+
+    SECTION("a middle seat's 1 is one of the live trumps")
+    {
+        // 30 unseen, 6 of them trumps, 3 above the ten. The second seat's trump is below
+        // it half the time, then one card is drawn from the 28 the two bidders left.
+        const auto [p, bid] = priced(4, jackUp, Card{Rank::Ten, Suit::Hearts}, {0, 1});
+        REQUIRE_THAT(p, WithinAbs((3.0f / 6.0f) * (25.0f / 28.0f), 1e-5f));
+        REQUIRE(bid == 0);
+    }
+
+    SECTION("at four players the opener's 1 can only be a trump")
+    {
+        const auto [p, bid] = priced(4, jackUp, Card{Rank::Queen, Suit::Hearts}, {1});
+        REQUIRE_THAT(p, WithinAbs((4.0f / 6.0f) * (27.0f / 29.0f) * (26.0f / 28.0f), 1e-5f));
+        REQUIRE(bid == 1);
+    }
+
+    SECTION("at three players the opener's 1 can be a plain ace or king")
+    {
+        // The opener bids 1 on any of the 4 live trumps and on 6 plain cards, so the
+        // lowest trump is still worth a bid.
+        const auto [p, bid] = priced(3, Card{Rank::Nine, Suit::Hearts}, Card{Rank::Ten, Suit::Hearts}, {1});
+        REQUIRE_THAT(p, WithinAbs((6.0f / 10.0f) * (17.0f / 21.0f), 1e-5f));
+        REQUIRE(bid == 1);
+    }
+
+    SECTION("at six players the lowest trump needs more than one 0 before it")
+    {
+        const Card three{Rank::Three, Suit::Hearts};
+        REQUIRE(priced(6, jackUp, three, {0}).second == 0);
+        REQUIRE(priced(6, jackUp, three, {0, 0, 0, 0}).second == 1);
+    }
+}
+
+TEST_CASE("Cyborg bidding: last seat backs the second-highest trump by how many bid 1", "[cyborg]")
+{
+    const Card trumpCard{Rank::Jack, Suit::Hearts};
+
+    auto bidKing = [&](unsigned int players, const std::vector<int>& bids) {
+        common::RoundMemory mem;
+        mem.initRound(players, 1, players - 1, 0, trumpCard);
+
+        BidInputs inputs;
+        inputs.hand = {Card{Rank::King, Suit::Hearts}};
+        inputs.playerCount = players;
+        inputs.trickCount = 1;
+        inputs.trump = trumpCard;
+        inputs.biddingPosition = players - 1;
+        inputs.bidsInBiddingOrder = bids;
+        inputs.odds = makeOddsContext(mem, common::cardsToMask(inputs.hand, players), Suit::Hearts, 0.60f);
+        return chooseBid(inputs, CyborgKnobs{}).bid;
+    };
+
+    REQUIRE(bidKing(3, {1, 1}) == 1);
+    REQUIRE(bidKing(5, {0, 1, 0, 1}) == 1);
+    REQUIRE(bidKing(5, {1, 1, 0, 1}) == 0);
+    REQUIRE(bidKing(6, {0, 1, 1, 0, 1}) == 0);
+}
+
+TEST_CASE("Cyborg bidding: last seat counts the turned-up trump as out of play", "[cyborg]")
+{
+    // With the ace turned up, the king is the highest trump anyone can hold, so it
+    // wins even when the whole table has bid 1.
+    const Card trumpCard{Rank::Ace, Suit::Hearts};
+    common::RoundMemory mem;
+    mem.initRound(4, 1, 3, 0, trumpCard);
+
+    const std::vector<Card> hand{Card{Rank::King, Suit::Hearts}};
+
+    BidInputs inputs;
+    inputs.hand = hand;
+    inputs.playerCount = 4;
+    inputs.trickCount = 1;
+    inputs.trump = trumpCard;
+    inputs.biddingPosition = 3;
+    inputs.previousBidSum = 3;
+    inputs.bidsInBiddingOrder = {1, 1, 1};
+    inputs.odds = makeOddsContext(mem, common::cardsToMask(hand, 4), Suit::Hearts, 0.60f);
+
+    REQUIRE(chooseBid(inputs, CyborgKnobs{}).bid == 1);
 }
 
 TEST_CASE("Cyborg bidding: section 4.3 two-trick table as leader", "[cyborg]")

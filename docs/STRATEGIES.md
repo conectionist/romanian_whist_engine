@@ -118,7 +118,7 @@ is deterministic: two Cyborgs dealt the same game play it identically.
 
 | Tricks in the round | How it bids |
 |---|---|
-| 1 | Bid 1 if the card wins more than 6 times in 13 — where the expected scores of bidding 1 and 0 cross. Seats in the middle also read the bids before them; the last seat bids 0 unless 0 is barred |
+| 1 | Bid 1 if the card wins more than 6 times in 13 — where the expected scores of bidding 1 and 0 cross. Seats in the middle bid 1 only on a trump, and price it from the bids before them; the last seat bids whatever is not barred, and when nothing is, 1 only on the highest trump still live, or on the second highest after exactly two bids of 1 |
 | 2 | A table of hand shapes when leading; otherwise summed card values, rounded |
 | 3–7 | Each card's chance of winning, combined into the chance of each trick count, and the bid with the best expected score |
 | 8 (no trump) | Aces and unbroken runs from the top count in full; cards just below them count in part |

@@ -422,28 +422,57 @@ and note `beaters()` already handles both cases correctly:
   only win when the trick is led in its suit — which is the case the rule below never has to
   evaluate, because it only reaches the probability branch when holding a trump.
 
-**The rules, by seat.** The probability above is the whole answer for the round leader. For the
-seats in the middle the spec prefers a table, because bidding order carries information that the
-card alone does not:
+**The rules, by seat.** The probability above is the whole answer for the round leader. Every later
+seat has heard bids, and they say something about the cards still out:
 
 | Position | Situation | Bid |
 |---|---|---|
 | **First (round leader)** | — | `p > 6/13 ? 1 : 0` |
 | **Middle** | no trump in hand | 0 |
-| | holding a trump, and someone after the opener has bid 1 | `p > 6/13 ? 1 : 0` |
-| | holding a trump, everyone before me bid 0 | 1 |
-| | holding a trump, only the opener bid 1, and my trump is small | 0 |
-| | holding a trump, only the opener bid 1, and my trump is big | 1 |
-| **Last** | 0 is legal | 0 |
-| | 0 is barred | 1 |
+| | holding a trump | `q > 6/13 ? 1 : 0`, with `q` below |
+| **Last** | 0 is barred | 1 |
+| | 1 is barred | 0 |
+| | nothing is barred, and no trump in hand | 0 |
+| | nothing is barred, and no higher trump is live | 1 |
+| | nothing is barred, one higher trump is live, and exactly two players bid 1 | 1 |
+| | nothing is barred, otherwise | 0 |
 
-The middle rows read as a claim about what a bid means. A *middle* seat bidding 1 has looked at its
-own card and decided it wins — that is evidence, so fall back to the arithmetic. The *opener* bidding
-1 is much weaker evidence: they had nothing to go on but the odds, and they may simply hold a
-mediocre trump. Against that, a big trump is still worth backing and a small one is not.
+**The middle seats.** `p` treats every other hand as a random draw, which stops being true once
+somebody has bid. `q` is the same question, "is every trump above mine somewhere harmless?", with
+each earlier bid read as evidence:
 
-The last row is not resignation, it is arithmetic: the last bidder in a one-card round is choosing
-between 0 and 1 with one of them possibly barred, so there is nothing to decide.
+- **The opener bid 1.** It holds one of the cards that pass its own `p > 6/13` test, each as likely.
+  At four players and up that means a trump. At three it can also be a plain ace or king, which a
+  trump beats.
+- **A middle seat bid 1.** It holds a trump.
+- **Anyone bid 0.** They hold no higher trump than mine.
+- **Seats still to bid.** A random draw from what is left.
+
+```
+q = (1 − |opener's 1-cards above mine| / |opener's 1-cards|)      if the opener bid 1
+  · hyper0(higher, trumpsUnseen − openerBid1, middleSeatsThatBid1)
+  · hyper0(higher, unseen − bidsPlaced, seatsStillToBid)
+```
+
+With `J♥` turned up at four players, `10♥` has `p = 0.72`. After bids of 0 and 1 it has
+`q = 3/6 · 25/28 = 0.45`, so it bids 0.
+
+The reading of a 0 and of a middle seat's 1 is a simplification: a seat that bids 1 after another 1
+holds a better trump than most, and a low trump now bids 0 after a 1. Both are rare enough to leave
+alone. The rule was measured among Cyborgs, among LowRisk, and after an opener that also backs plain
+aces and kings. The simpler rule it was compared with backed any trump after only 0s, a big trump
+after the opener's 1, and `p > 6/13` after a middle seat's 1. `q` scored better at every table size,
+except at four players among LowRisk, where the two are about level.
+
+**The last seat.** If the earlier bids add up to 0 or 1, one of the two bids is barred and there is
+nothing to decide. If they add up to 2 or more, both are legal and the card matters: the highest live
+trump always wins, and bidding 0 on it turns a certain +6 into −1.
+
+`q` is too generous here, because the second and third players to bid 1 hold good trumps, so the rule
+counts the higher trumps still live instead. After two bids of 1 the second-highest trump wins about
+40% to 66% of the time among Cyborgs, depending on the table size, and about 50% among LowRisk. After
+three it wins less than a third of the time against either. A turned-up trump is not live: with `A♥`
+turned up, the king is the highest.
 
 ### 4.3 Two-trick rounds
 

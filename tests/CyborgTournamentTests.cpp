@@ -178,16 +178,16 @@ TEST_CASE("Cyborg tournament: section 4 bidding against heuristic bidding, pinne
     //
     //     players     A        B      A - B
     //        2      29.6     19.2    +10.4
-    //        3      54.7     46.1     +8.6
-    //        4      73.0     67.2     +5.8
-    //        5      90.9     85.4     +5.5
-    //        6     108.0    103.0     +5.0
+    //        3      54.8     46.2     +8.6
+    //        4      72.9     67.1     +5.8
+    //        5      91.2     85.3     +5.9
+    //        6     108.1    102.9     +5.2
     constexpr std::array<Expected, 5> expected{{
         {2, 4730, 3066},
-        {3, 13124, 11060},
-        {4, 23346, 21501},
-        {5, 36356, 34147},
-        {6, 51856, 49456},
+        {3, 13160, 11090},
+        {4, 23340, 21471},
+        {5, 36478, 34129},
+        {6, 51910, 49414},
     }};
 
     checkPins(knobsFor(false, true), knobsFor(true, true), expected);
@@ -214,16 +214,16 @@ TEST_CASE("Cyborg tournament: section 6 play against heuristic play, pinned per 
     //
     //     players     A        B      A - B
     //        2      32.5     21.1    +11.5
-    //        3      55.9     51.9     +4.0
-    //        4      76.3     72.6     +3.7
-    //        5      89.8     90.3     -0.4
+    //        3      56.3     52.3     +4.0
+    //        4      76.2     72.5     +3.7
+    //        5      90.0     90.4     -0.4
     //        6     109.2    109.0     +0.2
     constexpr std::array<Expected, 5> expected{{
         {2, 5208, 3374},
-        {3, 13418, 12448},
-        {4, 24405, 23236},
-        {5, 35933, 36103},
-        {6, 52396, 52305},
+        {3, 13512, 12542},
+        {4, 24368, 23199},
+        {5, 36004, 36174},
+        {6, 52407, 52316},
     }};
 
     checkPins(knobsFor(false, false), knobsFor(false, true), expected);
@@ -248,16 +248,16 @@ TEST_CASE("Cyborg tournament: section 4 bidding against heuristic bidding under 
     //
     //     players     A        B      A - B
     //        2      32.6     11.3    +21.3
-    //        3      55.8     45.0    +10.8
-    //        4      75.5     68.1     +7.4
-    //        5      90.6     83.3     +7.3
-    //        6     108.7    103.8     +4.9
+    //        3      55.9     45.1    +10.8
+    //        4      75.5     68.0     +7.4
+    //        5      90.9     83.2     +7.7
+    //        6     108.8    103.7     +5.1
     constexpr std::array<Expected, 5> expected{{
         {2, 5216, 1814},
-        {3, 13390, 10798},
-        {4, 24153, 21801},
-        {5, 36242, 33305},
-        {6, 52157, 49804},
+        {3, 13426, 10828},
+        {4, 24147, 21771},
+        {5, 36364, 33287},
+        {6, 52211, 49762},
     }};
 
     checkPins(knobsFor(false, false), knobsFor(true, false), expected);

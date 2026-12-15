@@ -4,6 +4,7 @@
 #include <romanian_whist/strategies/cyborg/Halves.h>
 
 #include <algorithm>
+#include <bit>
 #include <cmath>
 
 namespace romanian_whist::cyborg
@@ -68,6 +69,58 @@ unsigned int bidOneTrickAsLeader(float p)
     return (p > THRESHOLD_ONE_TRICK) ? 1u : 0u;
 }
 
+float pMiddleTrumpWins(const BidInputs& inputs)
+{
+    const OddsContext& odds = inputs.odds;
+    const common::CardId myCard = common::cardToId(inputs.hand.front(), inputs.playerCount);
+    const common::Mask higherTrumps = beaters(myCard, odds.unseen, odds);
+    const unsigned int higher = count(higherTrumps);
+
+    const bool openerBid1 = inputs.bidsInBiddingOrder.front() == 1;
+    const auto othersBid1 = static_cast<unsigned int>(
+        std::count(inputs.bidsInBiddingOrder.begin() + 1, inputs.bidsInBiddingOrder.end(), 1));
+
+    float p = 1.0f;
+
+    if(openerBid1)
+    {
+        // The opener bids on the odds alone, so a 1 can be a plain card at a small table.
+        // It holds one of the cards that would have made it bid 1, each as likely.
+        unsigned int candidates = 0;
+        unsigned int candidatesAboveMine = 0;
+
+        for(common::Mask rest = odds.unseen; rest != 0; rest &= rest - 1)
+        {
+            const auto card = static_cast<common::CardId>(std::countr_zero(rest));
+
+            OddsContext openersView = odds;
+            openersView.unseen = (odds.unseen | common::cardBit(myCard)) & ~common::cardBit(card);
+
+            if(bidOneTrickAsLeader(pLeadWins(card, openersView)) == 0)
+                continue;
+
+            ++candidates;
+            if((higherTrumps & common::cardBit(card)) != 0)
+                ++candidatesAboveMine;
+        }
+
+        if(candidates > 0)
+            p *= 1.0f - static_cast<float>(candidatesAboveMine) / static_cast<float>(candidates);
+    }
+
+    // A middle seat bids 1 only on a trump.
+    const unsigned int trumpsUnseen =
+        count(odds.unseen & common::maskSuit(static_cast<unsigned int>(*odds.trumpSuit), odds.profile()));
+    p *= common::hyper0(higher, trumpsUnseen - (openerBid1 ? 1u : 0u), othersBid1);
+
+    // The seats still to bid can hold anything the earlier bidders do not. A bid of 0 is
+    // taken to hold no higher trump.
+    const unsigned int seatsStillToBid = inputs.playerCount - 1 - inputs.biddingPosition;
+    p *= common::hyper0(higher, count(odds.unseen) - inputs.biddingPosition, seatsStillToBid);
+
+    return p;
+}
+
 unsigned int bidOneTrick(const BidInputs& inputs, const CyborgKnobs& /*knobs*/)
 {
     if(inputs.hand.empty())
@@ -83,51 +136,32 @@ unsigned int bidOneTrick(const BidInputs& inputs, const CyborgKnobs& /*knobs*/)
         return bidOneTrickAsLeader(p);
     }
 
-    // Position N-1: Last
-    if(inputs.biddingPosition + 1 >= inputs.playerCount)
-    {
-        if(inputs.forbiddenBet && *inputs.forbiddenBet == 0)
-            return 1u;
-        return 0u;
-    }
-
-    // Middle seats
     const std::optional<Suit> trumpSuit = inputs.trump ? std::optional(inputs.trump->suit) : std::nullopt;
     const bool isTrump = trumpSuit && (card.suit == *trumpSuit);
 
+    // Position N-1: Last
+    if(inputs.biddingPosition + 1 >= inputs.playerCount)
+    {
+        if(inputs.forbiddenBet)
+            return (*inputs.forbiddenBet == 0) ? 1u : 0u;
+
+        if(!isTrump)
+            return 0u;
+
+        // Nothing is barred only when two or more seats bid 1, and those seats likely
+        // hold trumps. pLeadWins() ignores that and would back trumps that mostly lose.
+        const common::CardId cid = common::cardToId(card, inputs.playerCount);
+        const unsigned int higherTrumps = count(beaters(cid, inputs.odds.unseen, inputs.odds));
+        const auto seatsThatBid1 = std::ranges::count(inputs.bidsInBiddingOrder, 1);
+
+        return (higherTrumps == 0 || (higherTrumps == 1 && seatsThatBid1 == 2)) ? 1u : 0u;
+    }
+
+    // Middle seats
     if(!isTrump)
         return 0u;
 
-    // Holding a trump. Who has bid 1 so far? bidsInBiddingOrder[0] is the opener.
-    bool openerBid1 = false;
-    bool someoneAfterOpenerBid1 = false;
-
-    for(std::size_t i = 0; i < inputs.bidsInBiddingOrder.size(); ++i)
-    {
-        if(inputs.bidsInBiddingOrder[i] != 1)
-            continue;
-
-        if(i == 0)
-            openerBid1 = true;
-        else
-            someoneAfterOpenerBid1 = true;
-    }
-
-    // A middle seat's 1 is evidence about the cards, so back only the arithmetic.
-    if(someoneAfterOpenerBid1)
-    {
-        const common::CardId cid = common::cardToId(card, inputs.playerCount);
-        const float p = pLeadWins(cid, inputs.odds);
-        return (p > THRESHOLD_ONE_TRICK) ? 1u : 0u;
-    }
-
-    // Only the opener bid 1: back a big trump, not a small one.
-    if(openerBid1)
-        return isBig(card, inputs.playerCount) ? 1u : 0u;
-
-    // Nobody bid 1, and a one-trick bid is only ever 0 or 1: everyone before me
-    // bid 0.
-    return 1u;
+    return (pMiddleTrumpWins(inputs) > THRESHOLD_ONE_TRICK) ? 1u : 0u;
 }
 
 BidResult bidTwoTricksAsLeader(const BidInputs& inputs)
