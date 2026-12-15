@@ -19,30 +19,16 @@ namespace
 // point here, not which seeds are used.
 constexpr std::uint32_t kPropertySeedCount = 2000;
 
-// Independently reimplements the "follow suit, else trump, else anything"
-// rule, rather than calling CardValidator::getLegalCards() - the strategy
-// under test already calls that function to choose its card, so re-deriving
-// "expected" from the very function that produced "actual" would make this
-// check pass regardless of whether that function is correct.
-//
-// The engine now checks the same thing for itself before it accepts a card
-// (see MoveValidationTests). That does not make this redundant: the engine's
-// check goes through getLegalCards() too, so this is still the only assertion
-// in the suite that would survive that function being wrong.
-//
-// The membership check below is the exception, and it is worth being straight
-// about what it does and does not prove any more. It used to catch a provider
-// returning a card the player did not hold. It cannot fail that way now: the
-// provider boundary is an index, and Player::playCard range-checks it and reads
-// the card straight out of the hand, so whatever arrives here was in there by
-// construction. What it still catches is the engine erasing or reporting the
-// WRONG position - which is a new way to be wrong that the index introduced, so
-// the line stays.
+// Reimplements "follow suit, else trump, else anything" rather than calling
+// CardValidator::getLegalCards(), which the strategy and the engine's own check
+// both use: "expected" derived from it would pass even if it were wrong.
 bool followsTheRules(const std::vector<Card>& hand,
                      std::optional<Card> trump,
                      std::optional<Suit> leadSuit,
                      const Card& playedCard)
 {
+    // Player::playCard reads the card out of the hand, so this fails only if the
+    // engine ever reports a card from anywhere else.
     if(std::find(hand.begin(), hand.end(), playedCard) == hand.end())
         return false;
 
@@ -63,14 +49,9 @@ bool followsTheRules(const std::vector<Card>& hand,
     return true;
 }
 
-// Every invariant the old GameHooks checked, re-expressed against the
-// callbacks the engine actually publishes.
-//
-// Two of them have to move to a different callback than they used to sit on,
-// and the reason is the same in both cases: a hook fired *before* the engine
-// recorded something, whereas an observer is told *after*. So whatever has to
-// be read from the pre-move state gets captured at the matching *Requested
-// callback and checked at the *Placed / *Played one.
+// Checks the rules against the engine's callbacks. An observer is told after a
+// move is recorded, so whatever must be read from the pre-move state is
+// captured at the *Requested callback and checked at the *Placed / *Played one.
 class RuleChecker : public IGameObserver
 {
 public:

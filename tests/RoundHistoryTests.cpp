@@ -18,19 +18,9 @@
 using namespace romanian_whist;
 using namespace romanian_whist::test;
 
-// A Scoreboard keeps every Round it ever built, and a client that renders "the
-// previous round" reads them back through GameEngine::getRound(). That only
-// means anything if a finished round still describes the game that was actually
-// played in it.
-//
-// It did not, until cards were held by value. Each Round stored its trump and
-// its tricks as Card* into the single Deck that GameEngine reshuffles at the
-// top of every round, and std::shuffle permutes values between slots - so the
-// pointers stayed valid and started denoting different cards. From round two
-// onward every finished round misreported itself, and kept changing for the
-// rest of the game.
-//
-// Nothing read history, so nothing caught it. This is that test.
+// A finished round read back through GameEngine::getRound() must still describe
+// the game played in it. Held as pointers into the deck, which is reshuffled
+// every round, its trump and tricks would misreport from round two on.
 
 namespace
 {

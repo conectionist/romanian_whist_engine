@@ -134,10 +134,8 @@ TEST_CASE("CardValidator::beats", "[card-validator]")
 
 TEST_CASE("CardValidator::getWinningCard", "[card-validator]")
 {
-    // The ranking half of what GameEngine::determineTrickWinner() used to be
-    // tested for directly. That method is the engine's own business now, but
-    // the rule it applies is this one, and it is still worth pinning where it
-    // can be asserted without a whole game around it.
+    // The ranking rule GameEngine::determineTrickWinner() applies, pinned here
+    // where it can be asserted without a whole game around it.
     Card heartsTwo(Rank::Two, Suit::Hearts);
     Card heartsKing(Rank::King, Suit::Hearts);
     Card spadesAce(Rank::Ace, Suit::Spades);

@@ -665,9 +665,8 @@ TEST_CASE("Cyborg bidding: section 7.2 worked example mid-round", "[cyborg]")
         REQUIRE_THAT(dist[2], WithinAbs(0.20465, 1e-4));
         REQUIRE_THAT(dist[3], WithinAbs(0.00485, 1e-4));
 
-        // Expected scores: bid 0 -1.214, bid 1 +4.529, bid 2 +0.637. So 1 - and
-        // the bids already made do not move it, where the old rounding rule bid
-        // 1 or 2 depending on them.
+        // Expected scores: bid 0 -1.214, bid 1 +4.529, bid 2 +0.637. So 1, and
+        // the bids already made do not move it.
         CyborgKnobs knobs{};
 
         BidInputs inputs;
@@ -734,8 +733,8 @@ TEST_CASE("Cyborg bidding: section 4.4 one card is worth a bid of 1 from the one
 TEST_CASE("Cyborg bidding: section 4.4 a card is worth less at a bigger table", "[cyborg]")
 {
     // The reason section 4.4 is priced from the odds: more opponents means more
-    // hands a higher card can be in and more chances someone is void. The old
-    // half-point rule scored these cards the same at every table size.
+    // hands a higher card can be in and more chances someone is void, so a flat
+    // score per card would rate these cards the same at every table size.
     const Card turnUp{Rank::Seven, Suit::Spades};
     const Card aceOfSpades{Rank::Ace, Suit::Spades};
     const Card kingOfHearts{Rank::King, Suit::Hearts};
@@ -833,7 +832,8 @@ TEST_CASE("Cyborg bidding: section 4.5 an uncredited card scores 0.5 only with e
 {
     SECTION("six players: a nine has five strangers above it and scores nothing")
     {
-        // The old rule scored any big card 0.5, and at six players the nine is big.
+        // A nine is big at six players, so a rule that scored any big card 0.5
+        // would credit it.
         REQUIRE(countTricksNoTrump({Card{Rank::Nine, Suit::Spades}}, 6, 0.75f, false) == 0.0f);
     }
 

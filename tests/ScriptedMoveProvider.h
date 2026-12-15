@@ -14,18 +14,9 @@
 
 namespace romanian_whist::test
 {
-// A move provider that answers from a script rather than from a strategy.
-//
-// The bundled strategies are all well behaved by construction - none of them
-// can bid a forbidden value or play a card it does not hold - which is exactly
-// why they cannot test the engine's new move validation. This can: it is the
-// only way to hand the engine a move a real client should never produce.
-//
-// It is also what drives the cancellation tests, where what matters is that the
-// game is deterministic and cheap, not that anyone plays well.
-//
-// Anything the script does not cover falls back to the first legal card and to
-// the lowest legal bid, so a short script still plays a whole game out.
+// Answers from a script, so a test can hand the engine a move no bundled strategy
+// would make, or run a cheap deterministic game. What the script leaves out falls
+// back to the first legal card and the lowest legal bid.
 class ScriptedMoveProvider : public IMoveProvider
 {
 public:
@@ -47,11 +38,9 @@ public:
     // using it arrange against.
     bool playFirstIllegalCard = false;
 
-    // Set to name a position past the end of the hand. This is what is left of
-    // "return a card the player was never dealt" now that the boundary is an
-    // index: a fabricated card can no longer be expressed, so the only bad move
-    // a hostile provider can still make is an out-of-range one - and that is a
-    // range check rather than a membership search.
+    // Set to name a position past the end of the hand, which the engine must
+    // reject. The boundary is an index, so a card the player was never dealt cannot
+    // be named.
     bool playOutOfRangeIndex = false;
 
     // The card this provider MEANT to play, recorded at the moment it picked

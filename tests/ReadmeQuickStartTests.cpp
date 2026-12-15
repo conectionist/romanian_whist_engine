@@ -1,16 +1,6 @@
-// The quick start from README.md, compiled - and checked against the README.
-//
-// The body of the first TEST_CASE below is that snippet verbatim, minus the
-// includes and the `int main()` around it. The second TEST_CASE re-reads
-// README.md and compares the two, so editing one without the other fails the
-// suite rather than quietly shipping a stale snippet. A published snippet that
-// does not compile is worse than no snippet, and the v3 README is the proof:
-// every sample in it named an API that had been private or deleted for a year,
-// and nothing ever said so.
-//
-// The assertions in the first case are deliberately thin. What is being tested
-// is that the code a reader copies still builds and still plays a game to the
-// end; the rules it plays by are covered by the rest of the suite.
+// The README.md quick start, compiled and compared with the README: the first
+// TEST_CASE is the snippet verbatim, minus the includes and `int main()`, and
+// the second compares the two, so editing one alone fails the suite.
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -96,6 +86,9 @@ TEST_CASE("the README quick start compiles and plays a game to the end",
     game.run();
     // ---- end part 2 ----
 
+    // Thin on purpose: this tests that the code a reader copies still builds
+    // and plays a game to the end; the rules are covered by the rest of the
+    // suite.
     CHECK(game.getStatus() == GameStatus::Finished);
     CHECK(game.getStandings().size() == 3);
     CHECK_FALSE(output.str().empty());

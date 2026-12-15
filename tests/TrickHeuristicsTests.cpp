@@ -10,22 +10,9 @@
 
 using namespace romanian_whist;
 
-// The ordering these run on is WEAK, not total: two plain cards of the same
-// rank in different suits compare equivalent, and so do two such trumps. Which
-// of a run of equivalents comes back is therefore settled by position, not by
-// the comparator - mostDangerous() and leastDangerous() are max_element and
-// min_element, and both return the FIRST of a run.
-//
-// That is load-bearing. Every strategy plays whatever these return, so the
-// order of the list handed to them decides which card is played, without
-// changing a single rule. getLegalCards(), safeCards() and winningCards() all
-// push in input order to keep it stable.
-//
-// Nothing pinned that before this file. The Phase 4 port was reviewed against
-// exactly this hazard and the invariant was recorded only in comments - so a
-// later edit that reordered any of those three, or reached for an algorithm
-// with a different tie rule, would have changed play and shown up as six moved
-// golden scores rather than as one located failure.
+// Plain cards of equal rank compare equivalent, so mostDangerous() and
+// leastDangerous() return the first. Reordering getLegalCards(), safeCards() or
+// winningCards() would therefore change what every strategy plays.
 
 namespace
 {
