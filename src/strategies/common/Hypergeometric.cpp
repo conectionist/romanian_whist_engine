@@ -1,5 +1,7 @@
 #include <romanian_whist/strategies/common/Hypergeometric.h>
 
+#include <array>
+
 namespace romanian_whist::common
 {
 
@@ -9,7 +11,7 @@ namespace
 struct Hyper0Table
 {
     // n <= 48, k <= 16, h <= 8
-    float table[49][17][9]{};
+    std::array<std::array<std::array<float, 9>, 17>, 49> table{};
 
     constexpr Hyper0Table()
     {

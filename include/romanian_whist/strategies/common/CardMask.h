@@ -3,6 +3,7 @@
 
 #include <romanian_whist/Card.h>
 
+#include <array>
 #include <bit>
 #include <cstdint>
 #include <stdexcept>
@@ -35,9 +36,9 @@ struct DeckProfile
     unsigned int deckSize = 32;
     int minRankInt = 5;
     Mask fullDeckMask = 0xFFFFFFFFULL;
-    Mask suitMasks[4]{};
-    Mask aboveMasks[48]{};
-    Mask belowMasks[48]{};
+    std::array<Mask, 4> suitMasks{};
+    std::array<Mask, 48> aboveMasks{};
+    std::array<Mask, 48> belowMasks{};
 };
 
 namespace detail
@@ -88,7 +89,7 @@ constexpr DeckProfile makeDeckProfile(unsigned int n)
 
 struct ProfileTable
 {
-    DeckProfile profiles[7]{};
+    std::array<DeckProfile, 7> profiles{};
 
     constexpr ProfileTable()
     {

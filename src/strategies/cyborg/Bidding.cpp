@@ -6,6 +6,7 @@
 #include <romanian_whist/strategies/cyborg/Halves.h>
 
 #include <algorithm>
+#include <array>
 #include <bit>
 #include <cmath>
 
@@ -52,7 +53,7 @@ struct TwoCardRule
 };
 
 // clang-format off
-constexpr TwoCardRule twoCardRules[] = {
+constexpr auto twoCardRules = std::to_array<TwoCardRule>({
     {Category::BigTrump,   Category::BigTrump,      2, Lead::Higher},
     {Category::BigTrump,   Category::BigNonTrump,   2, Lead::First},
     {Category::BigTrump,   Category::SmallTrump,    1, Lead::Second},
@@ -60,7 +61,7 @@ constexpr TwoCardRule twoCardRules[] = {
     {Category::SmallTrump, Category::BigNonTrump,   1, Lead::Second},
     {Category::SmallTrump, Category::SmallTrump,    1, Lead::Lower},
     {Category::SmallTrump, Category::SmallNonTrump, 1, Lead::Second},
-};
+});
 // clang-format on
 
 // inFirst and inSecond are the cards in the rule's first and second category. Higher and Lower
@@ -372,7 +373,7 @@ float countTricksNoTrump(const std::vector<Card>& hand, unsigned int playerCount
 {
     const common::DeckProfile& profile = common::getDeckProfile(playerCount);
 
-    std::vector<Card> bySuit[4];
+    std::array<std::vector<Card>, 4> bySuit;
     for(const Card& c : hand)
     {
         bySuit[static_cast<unsigned int>(c.suit)].push_back(c);
@@ -380,9 +381,8 @@ float countTricksNoTrump(const std::vector<Card>& hand, unsigned int playerCount
 
     float raw = 0.0f;
 
-    for(unsigned int s = 0; s < 4; ++s)
+    for(std::vector<Card>& suitCards : bySuit)
     {
-        auto& suitCards = bySuit[s];
         if(suitCards.empty())
             continue;
 
