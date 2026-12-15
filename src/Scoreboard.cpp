@@ -204,10 +204,9 @@ void Scoreboard::calculateScores(PlayerList& players)
 
 void Scoreboard::commitRoundScores(PlayerList& players)
 {
-    // Commit round scores to total scores
     for(auto& player : players)
     {
-        player.resetCurrentRoundScore();
+        player.commitRoundScore();
     }
 }
 

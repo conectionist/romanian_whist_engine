@@ -53,6 +53,12 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
 These fixes change bids, so games with a Cyborg in them may play out differently. The pinned totals
 in `CyborgTournamentTests.cpp` move.
 
+### Changed
+
+- **`Player::resetCurrentRoundScore()` is now `commitRoundScore()`.** It adds the round's score to
+  the total and clears it, which the old name did not say. `GameEngine` hands out players only
+  through `const` references, so code that gets its players from the engine is not affected.
+
 ## 5.2.0
 
 **The streak bonus and penalty pay every fifth round, not only the first.** A run of five exact

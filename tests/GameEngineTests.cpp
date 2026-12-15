@@ -737,10 +737,9 @@ TEST_CASE("places stay consistent with the scores they rank", "[game-engine]")
 
 TEST_CASE("getRoundScore is what the round is worth, getTotalScore what is committed", "[game-engine]")
 {
-    // The split Player::addToScore()/resetCurrentRoundScore() makes: scoring a
-    // round writes the round score, and committing folds it into the total and
-    // clears it. A client rendering only one of the two shows a different number
-    // either side of the commit for the same round.
+    // addToScore() writes the round score and commitRoundScore() folds it into
+    // the total and clears it, so a client rendering only one of the two shows a
+    // different number either side of the commit for the same round.
     struct Checker : IGameObserver
     {
         unsigned int roundsChecked = 0;
