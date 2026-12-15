@@ -106,9 +106,10 @@ A streak starts over once it pays out, so the 10th, 15th, … consecutive exact 
 advance a streak nor break one.
 
 `Scoreboard::calculateScores` (`src/Scoreboard.cpp`) applies it, with `scoreRound()` and the
-bonuses from `include/romanian_whist/Scoring.h`, which the Reckoner and the Cyborg read too. A
-round's score and the committed total are separate — see `GameEngine::getRoundScore()` /
-`getTotalScore()`, and the note in [README.md](../README.md#scores) about which is readable when.
+bonuses from `include/romanian_whist/Scoring.h`. The Reckoner uses all of that header and the
+Cyborg uses `scoreRound()`. A round's score and the committed total are separate — see
+`GameEngine::getRoundScore()` / `getTotalScore()`, and the note in
+[README.md](../README.md#scores) about which is readable when.
 
 ### Winning
 

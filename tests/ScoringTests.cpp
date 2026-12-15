@@ -53,8 +53,6 @@ TEST_CASE("Scoring: a one-card round does not count for streaks, every other rou
     }
 }
 
-// Bidding 0 gains 6 over bidding 1 when the one card loses and bidding 1 gains 7
-// over bidding 0 when it wins, so the two are worth the same at 6/13.
 TEST_CASE("Scoring: the one-card bidding threshold is 6/13", "[scoring]")
 {
     REQUIRE(common::THRESHOLD_ONE_TRICK == 6.0f / 13.0f);

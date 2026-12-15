@@ -45,7 +45,7 @@ unsigned int resolveFraction(float raw, unsigned int previousBidSum, unsigned in
                              unsigned int seatsStillToBid, unsigned int playerCount,
                              const CyborgKnobs& knobs, Rounding& out);
 
-// §4.2. Round leader in 1-trick round. Bid 1 iff p > 6/13.
+// §4.2. Round leader in 1-trick round. Bid 1 iff p > common::THRESHOLD_ONE_TRICK.
 unsigned int bidOneTrickAsLeader(float p);
 
 // The chance that the lone trump in a middle seat's hand takes the trick, with each earlier
@@ -79,10 +79,10 @@ float rawPointsMidRound(const std::vector<Card>& hand, const OddsContext& odds);
 // the hand holds more cards than the round has tricks - is dropped.
 std::vector<double> trickDistribution(const std::vector<float>& cardOdds, unsigned int trickCount);
 
-// §4.4. The bid with the highest expected score over `distribution`, scored as
-// RULES §8 scores it: 5 + bid on a hit, minus the miss otherwise. §4.2's 6/13
-// threshold is this same rule for a single card. Never returns `forbidden`;
-// ties go to the lower bid.
+// §4.4. The bid with the highest expected score over `distribution`, scored by
+// scoreRound() (RULES §8). common::THRESHOLD_ONE_TRICK, §4.2's threshold, is
+// this same rule for a single card. Never returns `forbidden`; ties go to the
+// lower bid.
 unsigned int expectedScoreBid(const std::vector<double>& distribution, std::optional<unsigned int> forbidden);
 
 // §4.5. Raw points for 8-trick rounds (no trump). A card that is not credited as

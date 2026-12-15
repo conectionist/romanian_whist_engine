@@ -609,7 +609,7 @@ unsigned int RolloutEngine::chooseBid(unsigned int R,
         {
             // Base evaluation
             const float e = evalHand(myHand, tracker.mySeat, tracker.initialContext);
-            const unsigned int bid = (e > 0.46f) ? 1 : 0;
+            const unsigned int bid = (e > common::THRESHOLD_ONE_TRICK) ? 1 : 0;
             return (forbiddenBet && *forbiddenBet == bid) ? (1 - bid) : bid;
         }
     }
