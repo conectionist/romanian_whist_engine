@@ -61,8 +61,8 @@ constexpr TwoCardRule twoCardRules[] = {
     {Category::SmallTrump, Category::SmallNonTrump, 1, Lead::Second},
 };
 
-// inFirst and inSecond are the cards in the rule's first and second category. With equal ranks
-// the first of the two is led.
+// inFirst and inSecond are the cards in the rule's first and second category. Higher and Lower
+// lead inFirst when the ranks are equal.
 const Card& leadCard(Lead lead, const Card& inFirst, const Card& inSecond)
 {
     switch(lead)
