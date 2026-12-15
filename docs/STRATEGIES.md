@@ -25,7 +25,7 @@ design document: [romanian-whist-cyborg-ai.md](romanian-whist-cyborg-ai.md) and
 
 ## Why they all want to bid zero
 
-The scoring rule shapes every decision here. From `Scoreboard::calculateRoundScore`:
+The scoring rule shapes every decision here. From `scoreRound()` in `Scoring.h`:
 
 ```
 hit your bid   ->  +5 + bid

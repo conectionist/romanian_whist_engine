@@ -4,16 +4,13 @@
 #include <romanian_whist/Round.h>
 #include <romanian_whist/RoundSetup.h>
 #include <romanian_whist/PlayerList.h>
+#include <romanian_whist/Scoring.h>
 
 #include <vector>
 #include <utility>
 
 namespace romanian_whist
 {
-// Exact bids, or misses, in a row that pay +10 or -10. The run then starts over,
-// so the counters never read more than StreakLength - 1 once a round is scored.
-inline constexpr unsigned int StreakLength = 5;
-
 enum class GameStructure
 {
     S_181,
@@ -57,8 +54,6 @@ public:
 
 private:
     void addRound(Round&& round);
-    int calculateRoundScore(unsigned int bid, unsigned int actual) const;
-    bool shouldCountForStreaks(const Round& round) const;
 };
 
 } // namespace romanian_whist

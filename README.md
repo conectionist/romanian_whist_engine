@@ -935,6 +935,7 @@ include/romanian_whist/     public headers — this is the include root
 ├── Player.h                name, hand, score, streaks
 ├── PlayerList.h            the table, indexed by seat
 ├── Scoreboard.h            the round schedule and GameStructure
+├── Scoring.h               the scoring rule: scoreRound(), the bonuses, StreakLength
 ├── Deck.h                  composition, the seeded shuffle and arranging
 ├── CardValidator.h         legal-move rules and the trick ranking
 ├── AiMoveProvider.h        AI player driven by an IStrategy

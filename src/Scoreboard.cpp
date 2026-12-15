@@ -170,11 +170,11 @@ void Scoreboard::calculateScores(PlayerList& players)
         const unsigned int bid = bids[i];
         const unsigned int actual = round.getTricksWon(seat);
 
-        int roundScore = calculateRoundScore(bid, actual);
+        int roundScore = scoreRound(bid, actual);
         player.addToScore(roundScore);
         
         // Update streak counters
-        if(shouldCountForStreaks(round))
+        if(countsForStreaks(round.getTrickCount()))
         {
             if(bid == actual)
             {
@@ -183,7 +183,7 @@ void Scoreboard::calculateScores(PlayerList& players)
                 
                 if(player.getConsecutiveWins() == StreakLength)
                 {
-                    player.addToScore(10);
+                    player.addToScore(StreakBonus);
                     player.resetConsecutiveWins();
                 }
             }
@@ -194,7 +194,7 @@ void Scoreboard::calculateScores(PlayerList& players)
                 
                 if(player.getConsecutiveLosses() == StreakLength)
                 {
-                    player.addToScore(-10);
+                    player.addToScore(-StreakBonus);
                     player.resetConsecutiveLosses();
                 }
             }
@@ -209,24 +209,6 @@ void Scoreboard::commitRoundScores(PlayerList& players)
     {
         player.resetCurrentRoundScore();
     }
-}
-
-int Scoreboard::calculateRoundScore(unsigned int bid, unsigned int actual) const
-{
-    if(bid == actual)
-    {
-        return 5 + static_cast<int>(bid);
-    }
-    else
-    {
-        return -static_cast<int>(std::abs(static_cast<int>(bid) - static_cast<int>(actual)));
-    }
-}
-
-bool Scoreboard::shouldCountForStreaks(const Round& round) const
-{
-    // 1-card rounds don't count for streaks
-    return round.getTrickCount() != 1;
 }
 
 } // namespace romanian_whist

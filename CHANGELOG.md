@@ -21,6 +21,13 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
     below 8 cards with no trump, and a trump for a round of 8 or for a shuffled round.
   - `Deck::arrange()` and `Deck::contains()`, which it is built on.
   - `Scoreboard::initialize()` has a second overload taking the list.
+- **`<romanian_whist/Scoring.h>`: the scoring rule, written once.** `scoreRound(bid, tricksWon)`,
+  `countsForStreaks(trickCount)` (false for a one-card round), and the named numbers
+  `ExactBidBonus` (5) and `StreakBonus` (10) beside `StreakLength`. The `Scoreboard` and the
+  Reckoner use all of it and the Cyborg uses `scoreRound()`, so the points for a bid and the size
+  of the streak bonus are each changed in one place. `StreakLength` moved here from
+  `Scoreboard.h`, which includes the new header, so existing code still finds it. No score, bid or
+  card played changes.
 
 ### Fixed
 

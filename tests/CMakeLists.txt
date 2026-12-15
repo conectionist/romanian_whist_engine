@@ -17,6 +17,7 @@ add_executable(romanian_whist_engine_tests
     ObserverTests.cpp
     SnapshotTests.cpp
     ScoreboardTests.cpp
+    ScoringTests.cpp
     TrickTests.cpp
     GoldenGameTests.cpp
     RandomPlayPropertyTests.cpp
