@@ -87,9 +87,8 @@ TEST_CASE("A card index outside the hand is rejected", "[validation]")
     std::vector<ScriptedMoveProvider*> seats;
     const auto engine = buildGame(seats);
 
-    // The boundary is an index into the hand, so a card the player does not
-    // hold cannot be named; the only bad answer left is a position past the end
-    // of the hand, caught by a range check on a hand the engine holds.
+    // A position past the end of the hand names no card, so the engine must
+    // range-check it before reading one.
     seats[0]->playOutOfRangeIndex = true;
 
     REQUIRE_THROWS_AS(engine->run(), std::logic_error);

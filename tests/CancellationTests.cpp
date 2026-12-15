@@ -37,9 +37,9 @@ struct Tally : IGameObserver
     GameEngine* stopAfterTrick = nullptr;
     unsigned int stopAfterTrickNumber = 0;
 
-    // Stop on the last trick of the last round instead of on a fixed trick
-    // number - the one boundary run() cannot catch, since there is no next
-    // round for it to check at.
+    // Stop on the last trick of the last round instead of on a fixed trick number.
+    // playRound()'s check before dealing cannot catch this one, since no round
+    // follows.
     bool stopOnFinalTrickOfGame = false;
 
     void onRoundStarted(const GameEngine&) override { roundsStarted++; }
@@ -233,9 +233,9 @@ TEST_CASE("A stop on the last trick of the last round stops rather than finishes
     engine->start(scriptedSetup(GameStructure::S_181));
     engine->run();
 
-    // The stop wins. run()'s own boundary check cannot help, as no next round
-    // exists to catch it; without the read after the last trick the game would
-    // end Finished and never fire onGameStopped().
+    // The stop wins. No round follows whose first check could catch it, so without
+    // the read after the last trick the game would end Finished and never fire
+    // onGameStopped().
     REQUIRE(engine->getStatus() == GameStatus::Stopped);
     REQUIRE(tally.gameStopped == 1);
     REQUIRE(tally.gameOver == 0);
@@ -390,9 +390,9 @@ TEST_CASE("A terminal game cannot be restarted through start()", "[cancellation]
 
 TEST_CASE("playRound() reads the stop flag before it deals", "[cancellation]")
 {
-    // playRound() is a documented entry point and must honour a stop as run()
-    // does; otherwise a client driving rounds itself would deal one more round
-    // after requestStop() and have a human bid on a hand thrown away.
+    // playRound() is a documented entry point and must honour a stop as run() does;
+    // otherwise a client driving rounds itself would see one more round dealt and
+    // announced after requestStop().
     const auto engine = std::make_unique<GameEngine>();
     Tally tally;
     engine->addObserver(&tally);

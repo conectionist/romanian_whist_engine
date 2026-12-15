@@ -17,15 +17,12 @@ using namespace romanian_whist;
 using namespace romanian_whist::test;
 
 // CyborgStrategy decides from state that arrives apart from its arguments. These
-// cases cover that state being absent, stale or about another table. Unlike the
-// Reckoner, the Cyborg refuses to start under a name that matches no seat.
+// cases cover that state being absent, stale or about another table.
 
 TEST_CASE("CyborgStrategy: an unregistered strategy refuses to decide", "[cyborg][robustness]")
 {
-    // THE MISCONFIGURATION THIS CLASS INVITES. Every other IStrategy is complete
-    // once constructed; this one is inert until an engine has been told to feed
-    // it. Constructing one and handing it to AiMoveProvider compiles and looks
-    // right.
+    // Constructed on its own this strategy is inert until an engine feeds it, and
+    // handing it to AiMoveProvider compiles and looks right.
     CyborgStrategy strategy;
 
     // Jack..Ace, because the deck a Cyborg encodes through depends on the seat

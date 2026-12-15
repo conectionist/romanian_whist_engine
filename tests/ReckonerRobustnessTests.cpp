@@ -12,17 +12,15 @@
 
 using namespace romanian_whist;
 
-// ReckonerStrategy is the only strategy in the engine that is also an
-// IGameObserver, and the only one whose answers depend on state that arrives from
-// somewhere other than the argument it was called with. These are the cases about
-// what happens when that state is absent or disagrees with the position - not
-// about how well it plays, which ReckonerStrategyTests and the tournament cover.
+// ReckonerStrategy decides from state that arrives through observer callbacks, not
+// from its arguments alone. These cases are about that state being absent or
+// disagreeing with the position, not about how well it plays.
 
 TEST_CASE("ReckonerStrategy: an unregistered strategy refuses to decide", "[reckoner][robustness]")
 {
-    // Every other IStrategy is complete once constructed; this one is inert
-    // until an engine feeds it, and handing it to AiMoveProvider compiles
-    // anyway. Without the refusal it would play four-handed at any table.
+    // Constructed on its own this strategy is inert until an engine feeds it, and
+    // handing it to AiMoveProvider compiles anyway. Without the refusal it would
+    // play four-handed at any table.
     ReckonerStrategy strategy(reckoner::ReckonerKnobs::alpha(), 42);
 
     // JACK..ACE, because the deck a Reckoner encodes through depends on the seat
@@ -55,8 +53,8 @@ TEST_CASE("ReckonerStrategy: a stale tracker cannot produce an illegal card",
           "[reckoner][robustness]")
 {
     // Alpha, because K_play = 0 keeps choosePlay() out of RolloutEngine::rollout().
-    // With a tracker this inconsistent, the rollout passes INVALID_CARD_ID to
-    // cardBit() and maskSuit() unchecked, which is undefined behaviour.
+    // A tracker this inconsistent gives it INVALID_CARD_ID, which is undefined
+    // behaviour in cardBit() and, through cardSuit(), as an index into suitMasks.
     ReckonerStrategy strategy(reckoner::ReckonerKnobs::alpha(), 7);
 
     // The tracker believes a trick is being led (no cards, no trump) while the

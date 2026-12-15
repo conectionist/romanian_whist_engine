@@ -52,9 +52,9 @@ TEST_CASE("AiMoveProvider returns the position of the card the strategy chose", 
 
     PlayContext context{ hand, nothingPlayed, std::nullopt, std::nullopt, 0, 0 };
 
-    // Each position in turn, and the ends matter as much as the middle: a
-    // bridge that always answered 0, or was off by one, would still hand back a
-    // legal card from a legal hand, and nothing else in the suite would notice.
+    // Each position in turn, and the ends matter as much as the middle: a bridge
+    // that always answered 0, or was off by one, would still hand back a legal
+    // card, so a failure elsewhere would not point at the bridge.
     SECTION("first card")
     {
         REQUIRE(providerChoosing(SpadesQueen)->playCard(context) == std::size_t{0});

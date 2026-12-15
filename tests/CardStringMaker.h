@@ -18,8 +18,8 @@
 #include <string>
 
 // Without this, mismatched Cards print as "{ {?}, {?} }". Every test file that
-// compares Cards must include it, whether or not it uses GameHarness.h: if only
-// some see the specialisation, the program is ill-formed, no diagnostic required.
+// compares Cards must include it, directly or through GameHarness.h: if only some
+// see the specialisation, the program is ill-formed, no diagnostic required.
 namespace Catch
 {
 template<>

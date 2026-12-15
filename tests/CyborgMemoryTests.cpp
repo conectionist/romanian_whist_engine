@@ -13,9 +13,9 @@
 using namespace romanian_whist;
 using namespace romanian_whist::test;
 
-// What GoldenGameTests does for scores, this does for common::RoundMemory, on the
-// same games: if only this fails, the change is in the memory. It asserts integers
-// and bitmasks, which hold on every toolchain, unlike the Reckoner's score pin.
+// What GoldenGameTests does for scores, this does for common::RoundMemory. If only
+// this fails, suspect the memory first; three- and five-player games are pinned
+// here but have no golden game.
 
 namespace
 {

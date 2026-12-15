@@ -18,18 +18,15 @@
 using namespace romanian_whist;
 using namespace romanian_whist::test;
 
-// Three seat-balanced A/B matches, pinned exactly per table size. They are pins,
-// not gates: none asserts that A wins, and a change that moves one is re-pinned on
-// purpose. Every arm sets both decision knobs, so a changed default moves nothing.
-//
-// They hold on every platform only because the engine is built with
-// -ffp-contract=off. If one diverges on arm64, suspect contraction before adding a
-// WHIST_PIN_FLOAT_GOLDENS gate.
+// Three seat-balanced A/B matches, pinned per table size: none asserts that A wins,
+// and a change that moves a total is re-pinned on purpose. If one platform differs,
+// suspect a lost -ffp-contract=off before a WHIST_PIN_FLOAT_GOLDENS gate.
 
 namespace
 {
 cyborg::CyborgKnobs knobsFor(bool heuristicBid, bool heuristicPlay)
 {
+    // Always both, so changing the default of either cannot move a pin.
     cyborg::CyborgKnobs knobs{};
     knobs.useHeuristicBid = heuristicBid;
     knobs.useHeuristicPlay = heuristicPlay;
@@ -238,10 +235,8 @@ TEST_CASE("Cyborg tournament: section 4 bidding against heuristic bidding under 
 }
 
 // ---- The strength bar -----------------------------------------------------------
-//
 // The A/B pins above catch a rule change; these catch the strategy getting worse.
-// They assert standings with margins rather than exact totals, so a deliberate
-// improvement passes them untouched.
+// They use margins, not exact totals, so a deliberate improvement passes.
 
 namespace
 {
@@ -353,9 +348,9 @@ TableResult playCyborgAmongLowRisk(unsigned int playerCount, unsigned int seeds,
 TEST_CASE("Cyborg tournament: one Cyborg beats three LowRisk by a clear margin, within its time budget",
           "[cyborg][tournament]")
 {
-    // Seeds 1000..1019, Cyborg in every seat: 80 games. Measured: Cyborg 75.3,
-    // LowRisk 60.9 a game, a gap of 14.4. The margin is about half of it: a
-    // bare `>` would miss a real slide, and a point or two does not trip it.
+    // Seeds 1000..1019, Cyborg in every seat: 80 games. Cyborg leads by about 15
+    // points a game. The margin is about half of that: a real slide fails, which a
+    // bare `>` would miss, and losing a point or two does not.
     constexpr double kMargin = 7.0;
 
     const TableResult result = playCyborgAmongLowRisk(4, 20, 1000);
@@ -424,9 +419,9 @@ TEST_CASE("Cyborg tournament: Reckoner ahead of Cyborg ahead of LowRisk", "[cybo
     const double lowRiskAvg = static_cast<double>(lowRiskTotal) / (2.0 * kGames);
     CAPTURE(reckonerAvg, cyborgAvg, lowRiskAvg);
 
-    // The design's bar. Measured: Reckoner 87.5, Cyborg 72.7, LowRisk 60.2 a game.
-    // Only the order is asserted, because the Reckoner's floats differ across libm.
-    // If Cyborg ever comes out ahead of it, suspect a bug in one of them.
+    // The design's bar: beat LowRisk, lose to the Reckoner. Only the order is
+    // asserted, because the Reckoner's floats differ across libm. If Cyborg ever
+    // comes out ahead of it, suspect a bug in one of them.
     REQUIRE(reckonerAvg > cyborgAvg);
     REQUIRE(cyborgAvg > lowRiskAvg);
 }
@@ -434,8 +429,7 @@ TEST_CASE("Cyborg tournament: Reckoner ahead of Cyborg ahead of LowRisk", "[cybo
 TEST_CASE("Cyborg tournament: Cyborg beats LowRisk at every table size and in S_818", "[cyborg][tournament]")
 {
     // The weaker bar at the other table sizes: five seeds each, Cyborg in every
-    // seat, plus one S_818 run. Measured points a game ahead of LowRisk: +16.2,
-    // +10.9, +13.1, +9.4 at 2, 3, 5 and 6 players, +3.7 in S_818 at four.
+    // seat, plus one run in the S_818 structure at four players.
     for(const unsigned int playerCount : {2u, 3u, 5u, 6u})
     {
         const TableResult result = playCyborgAmongLowRisk(playerCount, 5, 3000);
