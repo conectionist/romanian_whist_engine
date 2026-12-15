@@ -1,5 +1,5 @@
-#ifndef CARD_VALIDATOR_H
-#define CARD_VALIDATOR_H
+#ifndef ROMANIAN_WHIST_CARD_VALIDATOR_H
+#define ROMANIAN_WHIST_CARD_VALIDATOR_H
 
 #include <romanian_whist/Card.h>
 

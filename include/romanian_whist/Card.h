@@ -1,5 +1,5 @@
-#ifndef CARD_H
-#define CARD_H
+#ifndef ROMANIAN_WHIST_CARD_H
+#define ROMANIAN_WHIST_CARD_H
 
 #include <cstdint>
 #include <string>

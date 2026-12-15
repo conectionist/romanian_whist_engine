@@ -53,6 +53,12 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
 These fixes change bids, so games with a Cyborg in them may play out differently. The pinned totals
 in `CyborgTournamentTests.cpp` move.
 
+- **The engine's headers no longer use generic include guards.** Guards such as `CARD_H` and
+  `ROUND_H` are now `ROMANIAN_WHIST_CARD_H` and `ROMANIAN_WHIST_ROUND_H`, and the same for the
+  other public headers that had one. A header of yours with the same guard, such as your own
+  `Card.h` guarded by `CARD_H`, made the compiler skip one of the two without a warning. Code that
+  tests one of the old guard names, with `#ifdef CARD_H` for instance, must test the new one.
+
 ### Changed
 
 - **`CardValidator::getLegalCards()` is static.** Call it as `CardValidator::getLegalCards(...)`,

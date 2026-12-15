@@ -1,5 +1,5 @@
-#ifndef FIRST_CARD_STRATEGY_H
-#define FIRST_CARD_STRATEGY_H
+#ifndef ROMANIAN_WHIST_FIRST_CARD_STRATEGY_H
+#define ROMANIAN_WHIST_FIRST_CARD_STRATEGY_H
 
 #include <romanian_whist/strategies/IStrategy.h>
 

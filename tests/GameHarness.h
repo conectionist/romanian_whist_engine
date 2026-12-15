@@ -1,5 +1,5 @@
-#ifndef GAME_HARNESS_H
-#define GAME_HARNESS_H
+#ifndef ROMANIAN_WHIST_GAME_HARNESS_H
+#define ROMANIAN_WHIST_GAME_HARNESS_H
 
 #include <romanian_whist/Card.h>
 #include <romanian_whist/GameEngine.h>

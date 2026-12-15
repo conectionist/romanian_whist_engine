@@ -1,5 +1,5 @@
-#ifndef LOW_RISK_STRATEGY_H
-#define LOW_RISK_STRATEGY_H
+#ifndef ROMANIAN_WHIST_LOW_RISK_STRATEGY_H
+#define ROMANIAN_WHIST_LOW_RISK_STRATEGY_H
 
 #include <romanian_whist/strategies/IStrategy.h>
 

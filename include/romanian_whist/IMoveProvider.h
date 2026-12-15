@@ -1,5 +1,5 @@
-#ifndef IMOVEPROVIDER_H
-#define IMOVEPROVIDER_H
+#ifndef ROMANIAN_WHIST_I_MOVE_PROVIDER_H
+#define ROMANIAN_WHIST_I_MOVE_PROVIDER_H
 
 #include <romanian_whist/BetContext.h>
 #include <romanian_whist/Card.h>

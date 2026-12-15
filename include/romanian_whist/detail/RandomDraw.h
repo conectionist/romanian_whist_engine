@@ -1,5 +1,5 @@
-#ifndef RANDOM_DRAW_H
-#define RANDOM_DRAW_H
+#ifndef ROMANIAN_WHIST_RANDOM_DRAW_H
+#define ROMANIAN_WHIST_RANDOM_DRAW_H
 
 #include <random>
 

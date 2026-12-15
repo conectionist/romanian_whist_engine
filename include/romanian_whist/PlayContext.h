@@ -1,5 +1,5 @@
-#ifndef PLAY_CONTEXT_H
-#define PLAY_CONTEXT_H
+#ifndef ROMANIAN_WHIST_PLAY_CONTEXT_H
+#define ROMANIAN_WHIST_PLAY_CONTEXT_H
 
 #include <romanian_whist/Card.h>
 

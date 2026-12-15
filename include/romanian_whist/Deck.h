@@ -1,5 +1,5 @@
-#ifndef DECK_H
-#define DECK_H
+#ifndef ROMANIAN_WHIST_DECK_H
+#define ROMANIAN_WHIST_DECK_H
 
 #include <romanian_whist/Card.h>
 

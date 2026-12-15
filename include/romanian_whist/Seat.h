@@ -1,5 +1,5 @@
-#ifndef SEAT_H
-#define SEAT_H
+#ifndef ROMANIAN_WHIST_SEAT_H
+#define ROMANIAN_WHIST_SEAT_H
 
 namespace romanian_whist
 {
