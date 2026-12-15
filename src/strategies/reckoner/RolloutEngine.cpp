@@ -1,7 +1,7 @@
+#include <romanian_whist/strategies/reckoner/RolloutEngine.h>
 #include <romanian_whist/Scoring.h>
 #include <romanian_whist/strategies/common/OneTrickThreshold.h>
 #include <romanian_whist/strategies/reckoner/ReckonerKnobs.h>
-#include <romanian_whist/strategies/reckoner/RolloutEngine.h>
 
 #include <algorithm>
 #include <cmath>

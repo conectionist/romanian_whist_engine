@@ -1,6 +1,6 @@
+#include <romanian_whist/strategies/ReckonerStrategy.h>
 #include <romanian_whist/AiMoveProvider.h>
 #include <romanian_whist/CardValidator.h>
-#include <romanian_whist/strategies/ReckonerStrategy.h>
 #include <romanian_whist/strategies/common/CardMask.h>
 #include <romanian_whist/strategies/reckoner/RolloutEngine.h>
 
