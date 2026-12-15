@@ -348,7 +348,8 @@ std::vector<DealSample> Sampler::drawSamples(unsigned int K, const ReckonerTrack
         return drawSamples(K, tracker, myHand, rng, /*sigmaMultiplier=*/2.0f,
                            /*confMultiplier=*/0.5f);
     }
-    else if(ess < ESS_MIN * static_cast<float>(K))
+
+    if(ess < ESS_MIN * static_cast<float>(K))
     {
         // Still low after relaxation -> use uniform weights
         const float uniform = 1.0f / static_cast<float>(K);

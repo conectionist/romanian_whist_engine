@@ -103,11 +103,9 @@ unsigned int resolveFraction(float raw, unsigned int previousBidSum, unsigned in
         out = Rounding::Floored;
         return clampBid(static_cast<int>(std::floor(raw)), trickCount);
     }
-    else
-    {
-        out = Rounding::Ceiled;
-        return clampBid(static_cast<int>(std::ceil(raw)), trickCount);
-    }
+
+    out = Rounding::Ceiled;
+    return clampBid(static_cast<int>(std::ceil(raw)), trickCount);
 }
 
 unsigned int bidOneTrickAsLeader(float p)

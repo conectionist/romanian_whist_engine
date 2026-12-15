@@ -603,13 +603,11 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
             const unsigned int bid = (p > common::THRESHOLD_ONE_TRICK) ? 1 : 0;
             return (forbiddenBet && *forbiddenBet == bid) ? (1 - bid) : bid;
         }
-        else
-        {
-            // Base evaluation
-            const float e = evalHand(myHand, tracker.mySeat, tracker.initialContext);
-            const unsigned int bid = (e > common::THRESHOLD_ONE_TRICK) ? 1 : 0;
-            return (forbiddenBet && *forbiddenBet == bid) ? (1 - bid) : bid;
-        }
+
+        // Base evaluation
+        const float e = evalHand(myHand, tracker.mySeat, tracker.initialContext);
+        const unsigned int bid = (e > common::THRESHOLD_ONE_TRICK) ? 1 : 0;
+        return (forbiddenBet && *forbiddenBet == bid) ? (1 - bid) : bid;
     }
 
     // General rounds (R >= 2, §6.1)
