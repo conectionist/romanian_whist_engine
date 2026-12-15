@@ -54,6 +54,7 @@ PrePlayState ReckonerTracker::recordCardPlayed(unsigned int seat, const Card& ca
     return before;
 }
 
+// NOLINTNEXTLINE(readability-function-cognitive-complexity): follows the Reckoner doc, §1.4
 void ReckonerTracker::applyRankGapInferences(unsigned int p, CardId c, CardId bestBefore,
                                              unsigned int /*bestHolderBefore*/,
                                              std::optional<Suit> leadSuit)
