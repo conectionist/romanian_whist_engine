@@ -114,12 +114,12 @@ inline const DeckProfile& getDeckProfile(unsigned int playerCount)
     return detail::PROFILES.profiles[playerCount];
 }
 
-inline constexpr Mask cardBit(CardId c)
+constexpr Mask cardBit(CardId c)
 {
     return 1ULL << c;
 }
 
-inline constexpr int popcount(Mask m)
+constexpr int popcount(Mask m)
 {
     return std::popcount(m);
 }
@@ -153,32 +153,32 @@ inline Card idToCard(CardId c, unsigned int playerCount)
                  static_cast<Suit>(s) };
 }
 
-inline constexpr unsigned int cardSuit(CardId c, unsigned int ranksPerSuit)
+constexpr unsigned int cardSuit(CardId c, unsigned int ranksPerSuit)
 {
     return c / ranksPerSuit;
 }
 
-inline constexpr unsigned int cardRank(CardId c, unsigned int ranksPerSuit)
+constexpr unsigned int cardRank(CardId c, unsigned int ranksPerSuit)
 {
     return c % ranksPerSuit;
 }
 
-inline constexpr Mask maskSuit(unsigned int suit, const DeckProfile& profile)
+constexpr Mask maskSuit(unsigned int suit, const DeckProfile& profile)
 {
     return profile.suitMasks[suit];
 }
 
-inline constexpr Mask maskAbove(CardId c, const DeckProfile& profile)
+constexpr Mask maskAbove(CardId c, const DeckProfile& profile)
 {
     return profile.aboveMasks[c];
 }
 
-inline constexpr Mask maskBelow(CardId c, const DeckProfile& profile)
+constexpr Mask maskBelow(CardId c, const DeckProfile& profile)
 {
     return profile.belowMasks[c];
 }
 
-inline constexpr Mask maskBetween(CardId a, CardId b, const DeckProfile& profile)
+constexpr Mask maskBetween(CardId a, CardId b, const DeckProfile& profile)
 {
     if(cardSuit(a, profile.ranksPerSuit) != cardSuit(b, profile.ranksPerSuit))
         return 0ULL;
