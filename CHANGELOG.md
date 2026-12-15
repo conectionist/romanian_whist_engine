@@ -60,7 +60,8 @@ in `CyborgTournamentTests.cpp` move.
   until the next major version, for strategies written outside the engine that use it.
 - **`Player::resetCurrentRoundScore()` is now `commitRoundScore()`.** It adds the round's score to
   the total and clears it, which the old name did not say. `GameEngine` hands out players only
-  through `const` references, so code that gets its players from the engine is not affected.
+  through `const` references, so code that gets its players from the engine is not affected. Code
+  that creates its own `Player` or `PlayerList` and calls the old name must rename the call.
 
 ## 5.2.0
 
