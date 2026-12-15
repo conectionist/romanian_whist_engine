@@ -12,3 +12,11 @@
 
 This applies to every comment you write or change. Existing comments that break it are cleaned up
 in PRs of their own, one area at a time, not mixed into unrelated changes.
+
+## Formatting
+
+CI checks the C++ in `include/`, `src/` and `tests/` against `.clang-format`. Before committing a
+change there, run `python3 tools/format.py`. It accepts only the clang-format version it pins;
+install that one with
+`pipx install --force clang-format==$(python3 tools/format.py --pinned-version)`.
+A table whose columns must stay aligned goes between `// clang-format off` and `// clang-format on`.
