@@ -163,7 +163,7 @@ std::optional<Card> ReckonerStrategy::getBestChoice(const PlayContext& context)
     // divergence now costs one weak card instead of a std::logic_error out of the
     // engine on the game thread.
     const std::vector<Card> legal =
-        cardValidator.getLegalCards(context.hand, context.trump, context.leadSuit);
+        CardValidator::getLegalCards(context.hand, context.trump, context.leadSuit);
 
     if(legal.empty())
         return std::nullopt;

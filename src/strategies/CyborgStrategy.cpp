@@ -294,7 +294,7 @@ std::optional<Card> CyborgStrategy::getBestChoice(const PlayContext& context)
     // is a replica of the position built from callbacks; the context is the
     // engine's own account of it.
     const std::vector<Card> legal =
-        cardValidator.getLegalCards(context.hand, context.trump, context.leadSuit);
+        CardValidator::getLegalCards(context.hand, context.trump, context.leadSuit);
 
     if(legal.empty())
         return std::nullopt;

@@ -15,7 +15,7 @@ unsigned int DuckingStrategy::getBestBet(const BetContext &context)
 
 std::optional<Card> DuckingStrategy::getBestChoice(const PlayContext &context)
 {
-    const std::vector<Card> legalCards = cardValidator.getLegalCards(context.hand,
+    const std::vector<Card> legalCards = CardValidator::getLegalCards(context.hand,
                                                                       context.trump,
                                                                       context.leadSuit);
 

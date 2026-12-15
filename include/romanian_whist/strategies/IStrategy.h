@@ -15,6 +15,7 @@ namespace romanian_whist
 class IStrategy
 {
 protected:
+    // Kept for strategies written outside the engine, which may use it.
     CardValidator cardValidator;
     
 public:
