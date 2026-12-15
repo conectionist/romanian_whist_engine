@@ -199,13 +199,16 @@ Install it once with pipx, as for clang-format above:
 pipx install --force "clang-tidy==$(python3 tools/tidy.py --pinned-version)"
 ```
 
-clang-tidy reads the compile commands from a build directory. The `default` preset writes them
-when it is configured, and nothing has to be built. `-DWHIST_BUILD_TESTS=OFF` leaves the tests
-out, so Catch2 is not fetched; the script never checks `tests/`:
+clang-tidy reads the compile commands from a build directory. The `tidy` preset writes them to
+`build-tidy`, and nothing has to be built. It leaves the tests out, which the script never checks,
+so Catch2 is not fetched:
 
 ```bash
-cmake --preset default -DWHIST_BUILD_TESTS=OFF
+cmake --preset tidy
 ```
+
+Run it again after adding a `.cpp`. On Windows, add `-G Ninja` and run it from a Visual Studio
+developer prompt, because CMake does not write compile commands for Visual Studio projects.
 
 Then, before opening a pull request:
 
@@ -218,7 +221,7 @@ A full run takes under a minute at two files at a time. `-j N` changes that, and
 `-p DIR` reads another build directory. If another clang-tidy comes first on your `PATH`, point the
 script at pipx's with `CLANG_TIDY=~/.local/bin/clang-tidy`.
 
-Fix a hit rather than silence it. If the code is right as it stands, put
+Fix a hit rather than silence it. Where that is not possible, put
 `// NOLINTNEXTLINE(check-name)` above the line, with the reason. `.clang-tidy` lists the checks that
 are off and why.
 

@@ -36,6 +36,15 @@
             "environment": {
                 "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
             }
+        },
+        {
+            "name": "tidy",
+            "displayName": "clang-tidy (configured only, never built)",
+            "inherits": "default",
+            "binaryDir": "${sourceDir}/build-tidy",
+            "cacheVariables": {
+                "WHIST_BUILD_TESTS": "OFF"
+            }
         }
     ],
     "buildPresets": [

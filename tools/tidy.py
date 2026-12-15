@@ -11,10 +11,12 @@ under src/. tests/ is never checked, and a diagnostic is reported only if it lie
 include/ or src/: the standard library's headers and the generated Version.h are left out. A header
 is checked with each .cpp that includes it, and reported once.
 
-The compile commands come from a build directory configured with the default preset. Configuring is
+The compile commands come from a build directory configured with the tidy preset. Configuring is
 enough, because CMake writes Version.h then and nothing has to be built:
 
-    cmake --preset default -DWHIST_BUILD_TESTS=OFF
+    cmake --preset tidy
+
+A .cpp under src/ that they do not list is an error, so that no file is skipped unnoticed.
 
 Versions of clang-tidy have different checks, so only PINNED_VERSION is accepted. Install it with
 the --pinned-version option; --force replaces a clang-tidy that pipx already holds:
@@ -44,7 +46,7 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 SRC = REPO / "src"
 INCLUDE = REPO / "include"
 
-DEFAULT_BUILD_DIR = REPO / "build"
+DEFAULT_BUILD_DIR = REPO / "build-tidy"
 
 # path:line:column: severity: message [check]. The excerpt and the notes that follow belong to it.
 # A check that is an error carries ",-warnings-as-errors" after its name.
@@ -74,18 +76,22 @@ def installed_version(binary):
     return match.group(1) if match else None
 
 
+def is_source(path, build_dir):
+    """Whether path lies under src/, but not in a build directory that is itself under src/."""
+    return SRC in path.parents and not (SRC in build_dir.parents and build_dir in path.parents)
+
+
 def source_files(build_dir):
     """The .cpp files under src/ that compile_commands.json in build_dir lists, as resolved
-    paths, and every spelling of include/ and src/ the database uses. Anything inside build_dir is
-    left out, so a build directory under src/ adds nothing. Raises OSError if the file is missing
-    and ValueError if it is not a database."""
+    paths, and every spelling of include/ and src/ the database uses. Raises OSError if the file
+    is missing and ValueError if it is not a database."""
     with open(build_dir / "compile_commands.json", encoding="utf-8") as stream:
         entries = json.load(stream)
     names, spellings = set(), {SRC, INCLUDE}
     for entry in entries:
         spelled = pathlib.Path(os.path.normpath(pathlib.Path(entry["directory"]) / entry["file"]))
         path = spelled.resolve()
-        if SRC in path.parents and build_dir not in path.parents and path.is_file():
+        if is_source(path, build_dir) and path.is_file():
             names.add(path)
             for parent in spelled.parents:
                 if parent.resolve() == SRC:
@@ -129,7 +135,7 @@ def main(argv):
                              "(default: every .cpp under src/)")
     parser.add_argument("-p", dest="build_dir", metavar="BUILD_DIR", default=str(DEFAULT_BUILD_DIR),
                         help="the build directory that holds compile_commands.json "
-                             "(default: build in the repository)")
+                             "(default: build-tidy in the repository)")
     parser.add_argument("-j", dest="jobs", metavar="N", type=int, default=2,
                         help="how many files to check at once (default: 2)")
     parser.add_argument("--pinned-version", action="store_true",
@@ -159,8 +165,9 @@ def main(argv):
         names, spellings = source_files(build_dir)
     except FileNotFoundError:
         print(f"{build_dir / 'compile_commands.json'}: not found.\n"
-              "Configure the default preset, which writes it:\n"
-              "  cmake --preset default -DWHIST_BUILD_TESTS=OFF",
+              "Configure the tidy preset, which writes it:\n"
+              "  cmake --preset tidy\n"
+              "On Windows, add -G Ninja.",
               file=sys.stderr)
         return 2
     except (OSError, ValueError, KeyError, TypeError) as error:
@@ -179,6 +186,15 @@ def main(argv):
                   + "\n  ".join(str(name) for name in unlisted), file=sys.stderr)
             return 2
         names = sorted(set(wanted))
+    else:
+        unlisted = sorted(path for path in map(pathlib.Path.resolve, SRC.rglob("*.cpp"))
+                          if is_source(path, build_dir) and path not in names)
+        if unlisted:
+            print(f"{build_dir / 'compile_commands.json'}: does not list\n  "
+                  + "\n  ".join(str(path) for path in unlisted)
+                  + "\nAdd them to CMakeLists.txt, and configure the tidy preset again:\n"
+                    "  cmake --preset tidy", file=sys.stderr)
+            return 2
 
     # clang-tidy matches a header by the path its include directory spells, which keeps a
     # symlink that SRC and INCLUDE resolve. Every spelling the build uses is accepted.
@@ -207,15 +223,17 @@ def main(argv):
 
     for _, _, _, text in sorted(hits, key=lambda hit: hit[:3]):
         print(text)
+    # Or the summary on stderr comes first when both go to one file, as in CI.
+    sys.stdout.flush()
     if failures:
         print("\n" + "\n".join(failures), file=sys.stderr)
         print("\nclang-tidy failed on something that is not a hit, see above. If a header is "
-              "missing or a compile error is new, configure the default preset again.",
+              "missing or a compile error is new, configure the tidy preset again.",
               file=sys.stderr)
         return 2
     if hits:
         print(f"\n{len(hits)} clang-tidy hit(s) in {len({hit[0] for hit in hits})} file(s). "
-              "Fix them. If the code is right as it stands, put this above the line:\n"
+              "Fix them. Where that is not possible, put this above the line:\n"
               "  // NOLINTNEXTLINE(check-name): the reason", file=sys.stderr)
         return 1
     print(f"clang-tidy: {len(names)} file(s), no hit.")

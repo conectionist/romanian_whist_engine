@@ -115,10 +115,9 @@ jobs:
       - name: Install the pinned clang-tidy
         run: pipx install "clang-tidy==$(python3 tools/tidy.py --pinned-version)"
 
-      # Configuring writes compile_commands.json and Version.h, so nothing is built. Tests are off:
-      # tests/ is not checked, and Catch2 is then not downloaded.
+      # Configuring writes compile_commands.json and Version.h, so nothing is built.
       - name: Configure
-        run: cmake --preset default -DWHIST_BUILD_TESTS=OFF
+        run: cmake --preset tidy
 
       - name: Check include/ and src/ against .clang-tidy
         run: python3 tools/tidy.py -j 4
