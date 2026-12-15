@@ -1,5 +1,6 @@
 #include <romanian_whist/strategies/LowRiskStrategy.h>
 
+#include <romanian_whist/CardValidator.h>
 #include <romanian_whist/strategies/TrickHeuristics.h>
 
 namespace romanian_whist

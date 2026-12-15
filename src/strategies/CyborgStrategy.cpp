@@ -1,6 +1,7 @@
 #include <romanian_whist/strategies/CyborgStrategy.h>
 
 #include <romanian_whist/AiMoveProvider.h>
+#include <romanian_whist/CardValidator.h>
 #include <romanian_whist/strategies/TrickHeuristics.h>
 #include <romanian_whist/strategies/cyborg/Bidding.h>
 #include <romanian_whist/strategies/cyborg/Play.h>

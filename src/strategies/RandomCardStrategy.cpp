@@ -1,5 +1,6 @@
 #include <romanian_whist/strategies/RandomCardStrategy.h>
 
+#include <romanian_whist/CardValidator.h>
 #include <romanian_whist/detail/RandomDraw.h>
 
 namespace romanian_whist

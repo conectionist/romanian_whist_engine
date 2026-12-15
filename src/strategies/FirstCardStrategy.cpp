@@ -1,4 +1,5 @@
 #include <romanian_whist/strategies/FirstCardStrategy.h>
+#include <romanian_whist/CardValidator.h>
 #include <algorithm>
 
 namespace romanian_whist

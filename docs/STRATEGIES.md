@@ -484,6 +484,7 @@ Implement `IStrategy` and add the source to the library's explicit source list i
 `CMakeLists.txt`.
 
 ```cpp
+#include <romanian_whist/CardValidator.h>
 #include <romanian_whist/strategies/IStrategy.h>
 #include <romanian_whist/strategies/TrickHeuristics.h>
 
