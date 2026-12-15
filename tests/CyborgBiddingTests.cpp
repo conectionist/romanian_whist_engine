@@ -527,10 +527,11 @@ TEST_CASE("Cyborg bidding: a two-trick leader bids 0 exactly when it holds no tr
 {
     const Suit trumpSuit = Suit::Diamonds;
 
-    for(unsigned int n = 3; n <= 6; ++n)
-    {
-        const Card turnUp{Rank::Ten, trumpSuit};
+    // A jack is in the deck at every table size.
+    const Card turnUp{Rank::Jack, trumpSuit};
 
+    for(unsigned int n = 2; n <= 6; ++n)
+    {
         const common::Mask dealt = common::getDeckProfile(n).fullDeckMask & ~common::cardBit(common::cardToId(turnUp, n));
         const std::vector<Card> deck = common::maskToCards(dealt, n);
 

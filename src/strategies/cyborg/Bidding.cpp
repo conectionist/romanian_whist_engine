@@ -251,8 +251,9 @@ BidResult bidTwoTricksAsLeader(const BidInputs& inputs)
         return res;
     }
 
-    // 8. No trump -> bid 0, lead the lower card. Whichever card is led is usually ruffed or beaten,
-    // and the other can then win only if its own suit is led.
+    // 8. No trump -> bid 0, lead the lower card. With three or more players it is usually ruffed or
+    // beaten, and the other card can then win only if its own suit is led. With two, 0 is a
+    // compromise: 2 would score more on many hands with an ace or a king.
     res.bid = 0;
     res.plannedLead = lowerCard(c1, c2);
     return res;

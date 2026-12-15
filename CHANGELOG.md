@@ -37,9 +37,11 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
   opener's 1; elsewhere it bids 1 less often. New: `cyborg::pMiddleTrumpWins()`.
 
 - **Cyborg bids 0 when it opens a two-card round without a trump.** It used to bid 1 whenever one of
-  its two cards was a jack or higher, and then rarely took exactly one trick: at four players `K♠`
-  `Q♦` made that bid 24% of the time, where a bid of 0 comes in 67% of the time. It leads the lower
-  card, as before. Worth about one point a game to each Cyborg at every table size.
+  its two cards was in the top half of its suit (a jack or higher at four players), and then rarely
+  took exactly one trick: at four players `K♠` `Q♦` made that bid 24% of the time, where a bid of 0
+  comes in 67% of the time. It leads the lower card, as before. Worth about one point a game to each
+  Cyborg at every table size. At two players two aces, and an ace and king of two suits, score less
+  than before, though the rule is still better there on average.
 
 These fixes change bids, so games with a Cyborg in them may play out differently. The pinned totals
 in `CyborgTournamentTests.cpp` move.

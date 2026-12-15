@@ -498,7 +498,7 @@ as well as the bid. The lead is half the strategy and §6 must honour it.
 | `ST` + `BN` | **1** | the `BN` | If everyone follows, it wins. If someone ruffs it, a trump that could have beaten your `ST` has just been spent — so the `ST` wins trick 2 instead. Either way, exactly one. |
 | `ST` + `ST` | **1** | the lower `ST` | The first pulls a bigger trump; the second has a real chance. |
 | `ST` + `SN` | **1** | the `SN` | Someone takes it, then the `ST` takes trick 2. |
-| no trump | **0** | the lower card | Nothing here wins on purpose. Duck twice. |
+| no trump | **0** | the lower card | Rarely good for exactly one trick. Duck twice. |
 
 The pattern behind the table, worth stating because it is what makes the table memorable: **you lead
 the card you are *not* planning to win with.** The exception is the two rows that bid 2, where you
@@ -512,8 +512,14 @@ time, 1 comes in 24% and 2 comes in 8%.
 
 Every pair of plain cards was measured at every table size, among Cyborgs and among LowRisk. From
 three to six players 0 scores best on all of them except two aces at three players, where 1 is ahead
-by 0.4 points. At two players 0 is still better on average than 1, but a bid of 2 would score more on
-the strongest hands, such as two aces or an ace and king of one suit.
+by 0.4 points.
+
+**At two players this is a compromise.** There a led ace wins about 69% of the time and a led king a
+little over half. A bid of 2 would score more than 0 on 45% of the hands without a trump: `A A`,
+`A K`, `A Q` and `K K` of two suits, and `A K`, `A Q`, `A J` and `K Q` of one suit. Two aces average
+−0.4 with a bid of 0, +0.6 with 1 and +3.4 with 2. Over all these hands 0 averages about +1.6, and
+the better of 0 and 2 would average about +2.3. One rule for every table size was kept for
+simplicity.
 
 None of these need checking against `forbiddenBet` — it binds only the final bidder, and the round
 leader is never that.
@@ -1032,6 +1038,7 @@ Written down so the test suite can aim at it.
 | Opponent hands treated as independent draws, outside one-card bidding | §3.3's duck term ignores that the beater and the low card must be in one hand | `DUCK_PROPENSITY`; or sample, as Reckoner does |
 | No opponent modelling | It never learns that a seat over-bids or always ducks | Out of scope by design; that is what Reckoner is for |
 | One-card bids assume everyone bids as Cyborg does | §4.2 reads a 1 as a trump and a 0 as no higher trump. LowRisk bids 1 on plain aces and 0 on trumps below the king, so against it Cyborg overbids low trumps after only 0s, and underbids some middling ones after a 1 | None yet; no single reading fits every opponent |
+| Leading a two-trick round without a trump bids 0 at two players too | §4.3 uses one rule for every table size, but at two players a bid of 2 scores more on 45% of these hands | Accept; a rule for two players would add about 0.7 points to the average hand without a trump |
 | Two-trick table is shape-only | It ignores the other bids entirely when leading | Consider blending with the point rule when `previousBidSum` is extreme |
 | Bid and play can disagree | §4.5 credits gap winners that §6.1 must then cash correctly | Test it directly: assert the eight-card lead order |
 | No tempo reasoning | It cannot plan to lose a trick in order to regain the lead later | The `BALANCE` alignment rule approximates it at one ply |
