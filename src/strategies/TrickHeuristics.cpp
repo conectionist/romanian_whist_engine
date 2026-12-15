@@ -8,10 +8,8 @@
 namespace romanian_whist::heuristics
 {
 // Every legal card that cannot take the trick as it currently stands.
-std::vector<Card> safeCards(const std::vector<Card>& legalCards,
-                            const Card& currentBest,
-                            Suit leadSuit,
-                            std::optional<Card> trump)
+std::vector<Card> safeCards(const std::vector<Card>& legalCards, const Card& currentBest,
+                            Suit leadSuit, std::optional<Card> trump)
 {
     std::vector<Card> safe;
 
@@ -27,10 +25,8 @@ std::vector<Card> safeCards(const std::vector<Card>& legalCards,
 }
 
 // Every legal card that would take the trick as it currently stands.
-std::vector<Card> winningCards(const std::vector<Card>& legalCards,
-                               const Card& currentBest,
-                               Suit leadSuit,
-                               std::optional<Card> trump)
+std::vector<Card> winningCards(const std::vector<Card>& legalCards, const Card& currentBest,
+                               Suit leadSuit, std::optional<Card> trump)
 {
     std::vector<Card> winners;
 
@@ -64,9 +60,8 @@ std::optional<Card> mostDangerous(const std::vector<Card>& cards, std::optional<
     // max_element returns the FIRST of a run of equivalents, which is what
     // makes this deterministic over a weak ordering. Do not swap it for
     // something that returns the last.
-    return *std::max_element(cards.begin(), cards.end(),
-                             [trump](const Card& a, const Card& b)
-                             { return isMoreDangerous(b, a, trump); });
+    return *std::max_element(cards.begin(), cards.end(), [trump](const Card& a, const Card& b)
+    { return isMoreDangerous(b, a, trump); });
 }
 
 std::optional<Card> leastDangerous(const std::vector<Card>& cards, std::optional<Card> trump)
@@ -74,12 +69,12 @@ std::optional<Card> leastDangerous(const std::vector<Card>& cards, std::optional
     if(cards.empty())
         return std::nullopt;
 
-    return *std::min_element(cards.begin(), cards.end(),
-                             [trump](const Card& a, const Card& b)
-                             { return isMoreDangerous(b, a, trump); });
+    return *std::min_element(cards.begin(), cards.end(), [trump](const Card& a, const Card& b)
+    { return isMoreDangerous(b, a, trump); });
 }
 
-std::optional<Card> chooseDuckingCard(const PlayContext& context, const std::vector<Card>& legalCards)
+std::optional<Card> chooseDuckingCard(const PlayContext& context,
+                                      const std::vector<Card>& legalCards)
 {
     if(legalCards.empty())
         return std::nullopt;
@@ -89,14 +84,14 @@ std::optional<Card> chooseDuckingCard(const PlayContext& context, const std::vec
     if(context.playedCards.empty() || !context.leadSuit)
         return leastDangerous(legalCards, context.trump);
 
-    const std::optional<Card> currentBest = CardValidator::getWinningCard(context.playedCards,
-                                                                         *context.leadSuit,
-                                                                         context.trump);
+    const std::optional<Card> currentBest =
+        CardValidator::getWinningCard(context.playedCards, *context.leadSuit, context.trump);
 
     if(!currentBest)
         return leastDangerous(legalCards, context.trump);
 
-    const std::vector<Card> safe = safeCards(legalCards, *currentBest, *context.leadSuit, context.trump);
+    const std::vector<Card> safe = safeCards(legalCards, *currentBest, *context.leadSuit,
+                                             context.trump);
 
     // The good case, and the whole point of the strategy: shed the biggest card
     // that still cannot win. A queen on the table with a jack and a nine in
@@ -111,7 +106,8 @@ std::optional<Card> chooseDuckingCard(const PlayContext& context, const std::vec
     return leastDangerous(legalCards, context.trump);
 }
 
-std::optional<Card> chooseWinningCard(const PlayContext& context, const std::vector<Card>& legalCards)
+std::optional<Card> chooseWinningCard(const PlayContext& context,
+                                      const std::vector<Card>& legalCards)
 {
     if(legalCards.empty())
         return std::nullopt;
@@ -120,14 +116,14 @@ std::optional<Card> chooseWinningCard(const PlayContext& context, const std::vec
     if(context.playedCards.empty() || !context.leadSuit)
         return mostDangerous(legalCards, context.trump);
 
-    const std::optional<Card> currentBest = CardValidator::getWinningCard(context.playedCards,
-                                                                         *context.leadSuit,
-                                                                         context.trump);
+    const std::optional<Card> currentBest =
+        CardValidator::getWinningCard(context.playedCards, *context.leadSuit, context.trump);
 
     if(!currentBest)
         return mostDangerous(legalCards, context.trump);
 
-    const std::vector<Card> winners = winningCards(legalCards, *currentBest, *context.leadSuit, context.trump);
+    const std::vector<Card> winners = winningCards(legalCards, *currentBest, *context.leadSuit,
+                                                   context.trump);
 
     // Win it, but spend as little as the trick costs.
     if(!winners.empty())

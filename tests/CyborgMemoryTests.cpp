@@ -29,7 +29,7 @@ class Digest
 public:
     void feed(std::uint64_t value)
     {
-        for(int byte = 0 ; byte < 8 ; byte++)
+        for(int byte = 0; byte < 8; byte++)
         {
             state ^= (value >> (byte * 8)) & 0xFFULL;
             state *= 0x100000001B3ULL;
@@ -67,11 +67,9 @@ public:
 
     void onRoundStarted(const GameEngine& engine) override
     {
-        memory.initRound(engine.getPlayerCount(),
-                         engine.getCurrentRoundTrickCount(),
+        memory.initRound(engine.getPlayerCount(), engine.getCurrentRoundTrickCount(),
                          0, // this watcher is not seated; nothing below reads mySeat
-                         engine.getRoundLeaderSeat().index,
-                         engine.getCurrentTrumpCard());
+                         engine.getRoundLeaderSeat().index, engine.getCurrentTrumpCard());
     }
 
     void onBetPlaced(const GameEngine&, Seat seat, unsigned int bet) override
@@ -111,9 +109,9 @@ private:
     // state rather than merely on current state.
     void checkAgainstEngine(const GameEngine& engine)
     {
-        for(unsigned int p = 0 ; p < memory.playerCount ; p++)
+        for(unsigned int p = 0; p < memory.playerCount; p++)
         {
-            const Seat seat{p};
+            const Seat seat{ p };
 
             const auto bet = engine.getBet(seat);
             if(!bet)
@@ -129,7 +127,8 @@ private:
             if(memory.won[p] != engine.getTricksWon(seat))
             {
                 note("tricks mismatch at seat " + std::to_string(p) + ": memory "
-                     + std::to_string(memory.won[p]) + " vs engine " + std::to_string(engine.getTricksWon(seat)));
+                     + std::to_string(memory.won[p]) + " vs engine "
+                     + std::to_string(engine.getTricksWon(seat)));
             }
         }
     }
@@ -147,14 +146,16 @@ private:
             note("currentTrickCards not cleared at round end");
 
         common::Mask union_ = 0;
-        for(unsigned int p = 0 ; p < n ; p++)
+        for(unsigned int p = 0; p < n; p++)
         {
             if(memory.handSize[p] != 0)
-                note("seat " + std::to_string(p) + " still holds " + std::to_string(memory.handSize[p]) + " cards");
+                note("seat " + std::to_string(p) + " still holds "
+                     + std::to_string(memory.handSize[p]) + " cards");
 
             if(std::popcount(memory.playedBy[p]) != static_cast<int>(r))
-                note("seat " + std::to_string(p) + " played " + std::to_string(std::popcount(memory.playedBy[p]))
-                     + " cards, expected " + std::to_string(r));
+                note("seat " + std::to_string(p) + " played "
+                     + std::to_string(std::popcount(memory.playedBy[p])) + " cards, expected "
+                     + std::to_string(r));
 
             if((union_ & memory.playedBy[p]) != 0)
                 note("seat " + std::to_string(p) + " played a card another seat also played");
@@ -170,7 +171,8 @@ private:
             expectedLive &= ~common::cardBit(*memory.trumpCard);
 
         if(memory.live != expectedLive)
-            note("live is wrong: " + std::to_string(memory.live) + " vs expected " + std::to_string(expectedLive));
+            note("live is wrong: " + std::to_string(memory.live) + " vs expected "
+                 + std::to_string(expectedLive));
 
         if(memory.getDeadCount() != static_cast<unsigned int>(std::popcount(expectedLive)))
             note("getDeadCount disagrees with live");
@@ -188,7 +190,9 @@ private:
         std::array<std::uint8_t, 6> expected{};
 
         const bool hasTrump = memory.trumpCard.has_value();
-        const unsigned int trumpSuit = hasTrump ? common::cardSuit(*memory.trumpCard, profile.ranksPerSuit) : 0;
+        const unsigned int trumpSuit = hasTrump
+                                         ? common::cardSuit(*memory.trumpCard, profile.ranksPerSuit)
+                                         : 0;
 
         for(const auto& trick : memory.completedTricks)
         {
@@ -198,9 +202,10 @@ private:
                 continue;
             }
 
-            const unsigned int leadSuit = common::cardSuit(trick.cards.front().card, profile.ranksPerSuit);
+            const unsigned int leadSuit = common::cardSuit(trick.cards.front().card,
+                                                           profile.ranksPerSuit);
 
-            for(std::size_t i = 1 ; i < trick.cards.size() ; i++)
+            for(std::size_t i = 1; i < trick.cards.size(); i++)
             {
                 const auto& played = trick.cards[i];
                 const unsigned int suit = common::cardSuit(played.card, profile.ranksPerSuit);
@@ -215,11 +220,12 @@ private:
             }
         }
 
-        for(unsigned int p = 0 ; p < n ; p++)
+        for(unsigned int p = 0; p < n; p++)
         {
             if(memory.voidMask[p] != expected[p])
-                note("voidMask at seat " + std::to_string(p) + " is " + std::to_string(memory.voidMask[p])
-                     + ", independently recomputed as " + std::to_string(expected[p]));
+                note("voidMask at seat " + std::to_string(p) + " is "
+                     + std::to_string(memory.voidMask[p]) + ", independently recomputed as "
+                     + std::to_string(expected[p]));
         }
     }
 
@@ -232,7 +238,7 @@ private:
         digest.feed(memory.trumpCard ? *memory.trumpCard : 0xFFULL);
         digest.feed(memory.completedTricks.size());
 
-        for(unsigned int p = 0 ; p < 6 ; p++)
+        for(unsigned int p = 0; p < 6; p++)
         {
             digest.feed(memory.playedBy[p]);
             digest.feed(memory.handSize[p]);
@@ -259,10 +265,11 @@ private:
 MemoryWatcher watch(GameStructure structure, unsigned int playerCount)
 {
     MemoryWatcher watcher;
-    const auto engine = playFullGame(structure, buildRoundRobinProviders(playerCount),
-                                     kGoldenSeed, { &watcher });
+    const auto engine = playFullGame(structure, buildRoundRobinProviders(playerCount), kGoldenSeed,
+                                     { &watcher });
 
-    INFO("problems: " << [&] {
+    INFO("problems: " << [&]
+    {
         std::string joined;
         for(const auto& problem : watcher.problems)
             joined += "\n  " + problem;
@@ -312,7 +319,7 @@ TEST_CASE("RoundMemory: an unplaced bid is not a bid of zero", "[memory]")
 {
     const common::RoundMemory fresh;
 
-    for(unsigned int p = 0 ; p < 6 ; p++)
+    for(unsigned int p = 0; p < 6; p++)
     {
         INFO("seat " << p);
         CHECK(fresh.bids[p] == common::UNBID);
@@ -347,12 +354,12 @@ TEST_CASE("RoundMemory: initRound clears the seats above playerCount", "[memory]
     common::RoundMemory memory;
 
     memory.initRound(6, 1, 0, 0, std::nullopt);
-    for(unsigned int p = 0 ; p < 6 ; p++)
+    for(unsigned int p = 0; p < 6; p++)
         memory.recordBid(p, 1);
 
     memory.initRound(2, 1, 0, 0, std::nullopt);
 
-    for(unsigned int p = 0 ; p < 6 ; p++)
+    for(unsigned int p = 0; p < 6; p++)
     {
         INFO("seat " << p);
         CHECK(memory.bids[p] == common::UNBID);
@@ -371,15 +378,14 @@ TEST_CASE("RoundMemory: initRound clears the seats above playerCount", "[memory]
 // regression there surfaces as a digest mismatch that names nothing. These two
 // name it. They are also the clearest statement of the rule the strategy leans
 // on hardest: one discard can rule out two whole suits at once.
-TEST_CASE("RoundMemory: an off-suit discard with no trump in it proves two voids",
-          "[memory]")
+TEST_CASE("RoundMemory: an off-suit discard with no trump in it proves two voids", "[memory]")
 {
     common::RoundMemory memory;
-    memory.initRound(4, 4, 0, 0, Card{Rank::Nine, Suit::Spades}); // spades are trump
+    memory.initRound(4, 4, 0, 0, Card{ Rank::Nine, Suit::Spades }); // spades are trump
 
     // Seat 0 leads hearts; seat 1 throws a club.
-    memory.recordCardPlayed(0, Card{Rank::Ten, Suit::Hearts});
-    memory.recordCardPlayed(1, Card{Rank::Eight, Suit::Clubs});
+    memory.recordCardPlayed(0, Card{ Rank::Ten, Suit::Hearts });
+    memory.recordCardPlayed(1, Card{ Rank::Eight, Suit::Clubs });
 
     const auto hearts = static_cast<std::uint8_t>(1U << static_cast<unsigned int>(Suit::Hearts));
     const auto spades = static_cast<std::uint8_t>(1U << static_cast<unsigned int>(Suit::Spades));
@@ -395,10 +401,10 @@ TEST_CASE("RoundMemory: an off-suit discard with no trump in it proves two voids
 TEST_CASE("RoundMemory: a ruff proves only the lead-suit void", "[memory]")
 {
     common::RoundMemory memory;
-    memory.initRound(4, 4, 0, 0, Card{Rank::Nine, Suit::Spades});
+    memory.initRound(4, 4, 0, 0, Card{ Rank::Nine, Suit::Spades });
 
-    memory.recordCardPlayed(0, Card{Rank::Ten, Suit::Hearts});
-    memory.recordCardPlayed(1, Card{Rank::Seven, Suit::Spades}); // ruffs
+    memory.recordCardPlayed(0, Card{ Rank::Ten, Suit::Hearts });
+    memory.recordCardPlayed(1, Card{ Rank::Seven, Suit::Spades }); // ruffs
 
     const auto hearts = static_cast<std::uint8_t>(1U << static_cast<unsigned int>(Suit::Hearts));
 

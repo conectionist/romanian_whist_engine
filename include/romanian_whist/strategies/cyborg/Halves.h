@@ -56,8 +56,7 @@ constexpr bool isSmallId(common::CardId c, const common::DeckProfile& profile)
 constexpr common::Mask bigHalfMask(const common::DeckProfile& profile)
 {
     // The top half of one suit, sitting at rank offset `playerCount`.
-    const common::Mask oneSuit =
-        ((1ULL << profile.playerCount) - 1ULL) << profile.playerCount;
+    const common::Mask oneSuit = ((1ULL << profile.playerCount) - 1ULL) << profile.playerCount;
 
     common::Mask all = 0;
     for(unsigned int s = 0; s < 4; ++s)
@@ -71,8 +70,9 @@ constexpr Category categoriseId(common::CardId c, const common::DeckProfile& pro
                                 std::optional<Suit> trumpSuit)
 {
     const bool big = isBigId(c, profile);
-    const bool trump =
-        trumpSuit && common::cardSuit(c, profile.ranksPerSuit) == static_cast<unsigned int>(*trumpSuit);
+    const bool trump = trumpSuit
+                    && common::cardSuit(c, profile.ranksPerSuit)
+                           == static_cast<unsigned int>(*trumpSuit);
 
     if(trump)
         return big ? Category::BigTrump : Category::SmallTrump;
@@ -99,7 +99,8 @@ inline bool isSmall(const Card& card, unsigned int playerCount)
     return !isBig(card, playerCount);
 }
 
-inline Category categorise(const Card& card, unsigned int playerCount, std::optional<Suit> trumpSuit)
+inline Category categorise(const Card& card, unsigned int playerCount,
+                           std::optional<Suit> trumpSuit)
 {
     return categoriseId(common::cardToId(card, playerCount), common::getDeckProfile(playerCount),
                         trumpSuit);

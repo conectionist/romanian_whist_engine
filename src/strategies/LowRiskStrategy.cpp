@@ -5,12 +5,12 @@
 
 namespace romanian_whist
 {
-unsigned int LowRiskStrategy::getBestBet(const BetContext &context)
+unsigned int LowRiskStrategy::getBestBet(const BetContext& context)
 {
     // Forehead and Hidden both mean this hand cannot be read to bid on - there
     // is nothing to count likely winners from, so bid nothing.
-    const bool blind = context.roundType == RoundType::Forehead ||
-                       context.roundType == RoundType::Hidden;
+    const bool blind = context.roundType == RoundType::Forehead
+                    || context.roundType == RoundType::Hidden;
 
     unsigned int bet = blind ? 0u : heuristics::countLikelyWinners(context.hand, context.trump);
 
@@ -27,10 +27,9 @@ unsigned int LowRiskStrategy::getBestBet(const BetContext &context)
     return bet;
 }
 
-std::optional<Card> LowRiskStrategy::getBestChoice(const PlayContext &context)
+std::optional<Card> LowRiskStrategy::getBestChoice(const PlayContext& context)
 {
-    const std::vector<Card> legalCards = CardValidator::getLegalCards(context.hand,
-                                                                      context.trump,
+    const std::vector<Card> legalCards = CardValidator::getLegalCards(context.hand, context.trump,
                                                                       context.leadSuit);
 
     const bool owesTricks = context.tricksWon < context.bet;

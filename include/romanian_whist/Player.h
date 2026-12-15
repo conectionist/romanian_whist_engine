@@ -60,19 +60,15 @@ private:
     // hand. That is the one thing an index boundary still has to check, and
     // checking it here is what makes "the returned card was in the hand" true
     // by construction for every caller.
-    std::optional<Card> playCard(std::optional<Card> trump,
-                                 std::optional<Suit> leadSuit,
-                                 const std::vector<Card>& playedCards,
-                                 unsigned int bet,
+    std::optional<Card> playCard(std::optional<Card> trump, std::optional<Suit> leadSuit,
+                                 const std::vector<Card>& playedCards, unsigned int bet,
                                  unsigned int tricksWon);
 
     // The hand is the player's own, so only the rest of the bidding context is
     // passed in. `forbiddenBet` comes from GameEngine::getForbiddenBet(),
     // `roundType` from GameEngine::getCurrentRoundType().
-    unsigned int getBet(std::optional<Card> trump,
-                        bool isFirstPlayer,
-                        std::optional<unsigned int> forbiddenBet,
-                        RoundType roundType) const;
+    unsigned int getBet(std::optional<Card> trump, bool isFirstPlayer,
+                        std::optional<unsigned int> forbiddenBet, RoundType roundType) const;
 };
 
 } // namespace romanian_whist

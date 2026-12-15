@@ -204,9 +204,9 @@ int main()
     game.addObserver(&commentator);
 
     GameSetup setup;
-    setup.seats.push_back({"Ana", bot(1)});
-    setup.seats.push_back({"Bogdan", bot(2)});
-    setup.seats.push_back({"Carmen", bot(3)});
+    setup.seats.push_back({ "Ana", bot(1) });
+    setup.seats.push_back({ "Bogdan", bot(2) });
+    setup.seats.push_back({ "Carmen", bot(3) });
     setup.structure = GameStructure::S_181;
     setup.shuffleSeed = 42;
 
@@ -260,9 +260,9 @@ Everything the engine needs arrives in one `GameSetup`, validated as a whole:
 
 ```cpp
 GameSetup setup;
-setup.seats.push_back({"You", std::make_unique<MyUiMoveProvider>()});
-setup.seats.push_back({"Bot", std::make_unique<AiMoveProvider>(
-                                  std::make_unique<LowRiskStrategy>())});
+setup.seats.push_back({ "You", std::make_unique<MyUiMoveProvider>() });
+setup.seats.push_back({ "Bot", std::make_unique<AiMoveProvider>(
+                                   std::make_unique<LowRiskStrategy>()) });
 
 setup.structure = GameStructure::S_181;   // 1-8-1; S_818 runs 8-1-8
 setup.endWithForeheadAndHidden = true;    // append one Forehead and one Hidden round

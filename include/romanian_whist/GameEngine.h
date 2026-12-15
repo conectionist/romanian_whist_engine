@@ -1,10 +1,10 @@
 #ifndef ROMANIAN_WHIST_GAME_ENGINE_H
 #define ROMANIAN_WHIST_GAME_ENGINE_H
 
+#include <romanian_whist/Deck.h>
 #include <romanian_whist/PlayerList.h>
 #include <romanian_whist/RoundSetup.h>
 #include <romanian_whist/Scoreboard.h>
-#include <romanian_whist/Deck.h>
 
 // SeatSetup holds a unique_ptr<IMoveProvider> by value, so the type has to be
 // complete here. It arrives transitively through PlayerList.h -> Player.h
@@ -191,7 +191,7 @@ private:
 
     // Read at each trick and round boundary. The only member another thread may
     // touch, and the reason GameEngine is neither copyable nor movable.
-    std::atomic<bool> stopRequested{false};
+    std::atomic<bool> stopRequested{ false };
 
 public:
     GameEngine();
@@ -278,8 +278,8 @@ public:
     // than re-enter, because a re-entrant round deals over the hands and bets
     // the outer one is midway through playing. A callback that wants the game
     // to end asks for that with requestStop().
-    void run();          // playRound() until the schedule runs out or a stop lands
-    void playRound();    // deal, bet, play every trick, score, advance
+    void run();       // playRound() until the schedule runs out or a stop lands
+    void playRound(); // deal, bet, play every trick, score, advance
 
     // Ends cleanly at the next round, bid or trick boundary; status -> Stopped,
     // and observers get onGameStopped() rather than onGameOver(). Safe to call
@@ -460,10 +460,8 @@ private:
     // Lays out the round schedule. The standard one is as long as the player
     // count makes it and a given one as long as its list; the opener rotation
     // depends on the player count either way, so every seat is in place first.
-    void initializeScoreboard(const GameStructure& structure,
-                              bool endWithForeheadAndHidden,
-                              bool all1GamesAreForehead,
-                              std::vector<RoundSetup> rounds);
+    void initializeScoreboard(const GameStructure& structure, bool endWithForeheadAndHidden,
+                              bool all1GamesAreForehead, std::vector<RoundSetup> rounds);
 
     // Builds the deck for the seats already added; it reads its own player
     // count rather than being told one that has to match.

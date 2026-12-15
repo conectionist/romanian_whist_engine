@@ -48,12 +48,11 @@ struct CountingObserver : IGameObserver
 // The setup rather than a started engine: start() is what fires
 // onGameStarted(), so most of these cases need their observers registered
 // before it and cannot be handed something already running.
-GameSetup observerSetup(unsigned int playerCount,
-                        GameStructure structure = GameStructure::S_181)
+GameSetup observerSetup(unsigned int playerCount, GameStructure structure = GameStructure::S_181)
 {
     std::vector<std::unique_ptr<IMoveProvider>> providers;
 
-    for(unsigned int i = 0 ; i < playerCount ; i++)
+    for(unsigned int i = 0; i < playerCount; i++)
         providers.push_back(dummyProvider());
 
     return test::buildSetup(structure, std::move(providers), 1u);
@@ -352,7 +351,7 @@ std::unique_ptr<GameEngine> buildScriptedGame(unsigned int playerCount, GameStru
 {
     std::vector<std::unique_ptr<IMoveProvider>> providers;
 
-    for(unsigned int i = 0 ; i < playerCount ; i++)
+    for(unsigned int i = 0; i < playerCount; i++)
         providers.push_back(std::make_unique<ScriptedMoveProvider>());
 
     auto engine = std::make_unique<GameEngine>();
@@ -370,17 +369,32 @@ TEST_CASE("The callbacks fire in the documented order", "[observer]")
     {
         std::vector<std::string> events;
 
-        void onRoundStarted(const GameEngine&) override      { events.push_back("roundStarted"); }
+        void onRoundStarted(const GameEngine&) override { events.push_back("roundStarted"); }
         void onBetRequested(const GameEngine&, Seat) override { events.push_back("betRequested"); }
-        void onBetPlaced(const GameEngine&, Seat, unsigned int) override { events.push_back("betPlaced"); }
-        void onBettingComplete(const GameEngine&) override    { events.push_back("bettingComplete"); }
-        void onTrickStarted(const GameEngine&, unsigned int, Seat) override { events.push_back("trickStarted"); }
-        void onCardRequested(const GameEngine&, Seat) override { events.push_back("cardRequested"); }
-        void onCardPlayed(const GameEngine&, Seat, const Card&) override { events.push_back("cardPlayed"); }
-        void onTrickWon(const GameEngine&, Seat, unsigned int) override { events.push_back("trickWon"); }
-        void onRoundScored(const GameEngine&) override        { events.push_back("roundScored"); }
-        void onRoundComplete(const GameEngine&) override      { events.push_back("roundComplete"); }
-        void onGameOver(const GameEngine&) override           { events.push_back("gameOver"); }
+        void onBetPlaced(const GameEngine&, Seat, unsigned int) override
+        {
+            events.push_back("betPlaced");
+        }
+        void onBettingComplete(const GameEngine&) override { events.push_back("bettingComplete"); }
+        void onTrickStarted(const GameEngine&, unsigned int, Seat) override
+        {
+            events.push_back("trickStarted");
+        }
+        void onCardRequested(const GameEngine&, Seat) override
+        {
+            events.push_back("cardRequested");
+        }
+        void onCardPlayed(const GameEngine&, Seat, const Card&) override
+        {
+            events.push_back("cardPlayed");
+        }
+        void onTrickWon(const GameEngine&, Seat, unsigned int) override
+        {
+            events.push_back("trickWon");
+        }
+        void onRoundScored(const GameEngine&) override { events.push_back("roundScored"); }
+        void onRoundComplete(const GameEngine&) override { events.push_back("roundComplete"); }
+        void onGameOver(const GameEngine&) override { events.push_back("gameOver"); }
     };
 
     Recorder recorder;
@@ -390,18 +404,10 @@ TEST_CASE("The callbacks fire in the documented order", "[observer]")
     // The first round of a 3-player S_181 schedule is a single trick, so its
     // whole event sequence is short enough to write out in full.
     const std::vector<std::string> expectedFirstRound{
-        "roundStarted",
-        "betRequested", "betPlaced",
-        "betRequested", "betPlaced",
-        "betRequested", "betPlaced",
-        "bettingComplete",
-        "trickStarted",
-        "cardRequested", "cardPlayed",
-        "cardRequested", "cardPlayed",
-        "cardRequested", "cardPlayed",
-        "trickWon",
-        "roundScored",
-        "roundComplete",
+        "roundStarted", "betRequested",  "betPlaced",       "betRequested",  "betPlaced",
+        "betRequested", "betPlaced",     "bettingComplete", "trickStarted",  "cardRequested",
+        "cardPlayed",   "cardRequested", "cardPlayed",      "cardRequested", "cardPlayed",
+        "trickWon",     "roundScored",   "roundComplete",
     };
 
     const std::vector<std::string> firstRound(recorder.events.begin(),
@@ -423,8 +429,8 @@ TEST_CASE("Each callback sees the state IGameObserver promises", "[observer]")
 
     struct Checker : IGameObserver
     {
-        Seat roundLeader{0};
-        Seat trickLeader{0};
+        Seat roundLeader{ 0 };
+        Seat trickLeader{ 0 };
         unsigned int roundIndexAtScored = 0;
         unsigned int roundsChecked = 0;
         unsigned int tricksChecked = 0;
@@ -442,8 +448,8 @@ TEST_CASE("Each callback sees the state IGameObserver promises", "[observer]")
             REQUIRE_FALSE(engine.getActiveSeat().has_value());
 
             // Nobody has bid yet.
-            for(unsigned int i = 0 ; i < engine.getPlayerCount() ; i++)
-                REQUIRE_FALSE(engine.getBet(Seat{i}).has_value());
+            for(unsigned int i = 0; i < engine.getPlayerCount(); i++)
+                REQUIRE_FALSE(engine.getBet(Seat{ i }).has_value());
         }
 
         void onBetRequested(const GameEngine& engine, Seat seat) override
@@ -465,11 +471,12 @@ TEST_CASE("Each callback sees the state IGameObserver promises", "[observer]")
             REQUIRE(engine.getPhase() == GamePhase::Playing);
             REQUIRE_FALSE(engine.getActiveSeat().has_value());
 
-            for(unsigned int i = 0 ; i < engine.getPlayerCount() ; i++)
-                REQUIRE(engine.getBet(Seat{i}).has_value());
+            for(unsigned int i = 0; i < engine.getPlayerCount(); i++)
+                REQUIRE(engine.getBet(Seat{ i }).has_value());
         }
 
-        void onTrickStarted(const GameEngine& engine, unsigned int trickNumber, Seat leader) override
+        void onTrickStarted(const GameEngine& engine, unsigned int trickNumber,
+                            Seat leader) override
         {
             trickLeader = leader;
 
@@ -542,8 +549,8 @@ TEST_CASE("Each callback sees the state IGameObserver promises", "[observer]")
             REQUIRE_FALSE(engine.getActiveSeat().has_value());
 
             unsigned int total = 0;
-            for(unsigned int i = 0 ; i < engine.getPlayerCount() ; i++)
-                total += engine.getTricksWon(Seat{i});
+            for(unsigned int i = 0; i < engine.getPlayerCount(); i++)
+                total += engine.getTricksWon(Seat{ i });
 
             REQUIRE(total == trickNumber);
 

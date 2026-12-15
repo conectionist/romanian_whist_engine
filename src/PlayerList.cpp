@@ -5,7 +5,8 @@
 
 namespace romanian_whist
 {
-void PlayerList::addPlayer(const std::string& playerName, std::unique_ptr<IMoveProvider> moveProvider)
+void PlayerList::addPlayer(const std::string& playerName,
+                           std::unique_ptr<IMoveProvider> moveProvider)
 {
     players.emplace_back(playerName, std::move(moveProvider));
 }
@@ -51,7 +52,7 @@ Seat PlayerList::nextSeat(Seat seat) const
     if(seat.index >= players.size())
         throw std::out_of_range("PlayerList::nextSeat: seat out of range");
 
-    return Seat{static_cast<unsigned int>((seat.index + 1) % players.size())};
+    return Seat{ static_cast<unsigned int>((seat.index + 1) % players.size()) };
 }
 
 PlayerList::iterator PlayerList::begin()

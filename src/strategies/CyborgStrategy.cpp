@@ -85,10 +85,10 @@ void CyborgStrategy::requireMemory(const char* decision) const
     // all: it would simply play weakly forever. This is the diagnostic that has
     // to exist BECAUSE the fallback exists.
     throw std::logic_error(
-        std::string("CyborgStrategy::") + decision +
-        " was called before the strategy saw a round start, which means it was never"
-        " registered as an observer. Build the seat with makeCyborgSeat(), or call"
-        " GameEngine::addObserver() with it before GameEngine::start().");
+        std::string("CyborgStrategy::") + decision
+        + " was called before the strategy saw a round start, which means it was never"
+          " registered as an observer. Build the seat with makeCyborgSeat(), or call"
+          " GameEngine::addObserver() with it before GameEngine::start().");
 }
 
 common::Mask CyborgStrategy::encodeHand(const std::vector<Card>& hand) const
@@ -116,11 +116,10 @@ unsigned int CyborgStrategy::heuristicBid(const BetContext& context) const
 {
     // LowRiskStrategy::getBestBet, reproduced rather than delegated to, so that
     // the parity test pins a decision this class actually makes.
-    const bool blind =
-        context.roundType == RoundType::Forehead || context.roundType == RoundType::Hidden;
+    const bool blind = context.roundType == RoundType::Forehead
+                    || context.roundType == RoundType::Hidden;
 
-    unsigned int bet =
-        blind ? 0u : heuristics::countLikelyWinners(context.hand, context.trump);
+    unsigned int bet = blind ? 0u : heuristics::countLikelyWinners(context.hand, context.trump);
 
     if(context.forbiddenBet && bet == *context.forbiddenBet)
     {
@@ -151,7 +150,8 @@ unsigned int CyborgStrategy::getBestBet(const BetContext& context)
 
     // The lowest bid that is not the barred one. Used where the hand may not be
     // read at all, and as the answer when it cannot be encoded.
-    const auto safestBid = [&context] {
+    const auto safestBid = [&context]
+    {
         return (context.forbiddenBet && *context.forbiddenBet == 0) ? 1u : 0u;
     };
 
@@ -170,7 +170,8 @@ unsigned int CyborgStrategy::getBestBet(const BetContext& context)
         // authority. A memory that believes otherwise is describing another round.
         const auto trickCount = static_cast<unsigned int>(context.hand.size());
         if(trickCount != memory.roundTrickCount)
-            throw std::logic_error("CyborgStrategy::getBestBet: the memory and the hand disagree on the trick count");
+            throw std::logic_error(
+                "CyborgStrategy::getBestBet: the memory and the hand disagree on the trick count");
 
         cyborg::BidInputs inputs;
         inputs.hand = context.hand;
@@ -189,10 +190,10 @@ unsigned int CyborgStrategy::getBestBet(const BetContext& context)
         }
 
         inputs.forbiddenBet = context.forbiddenBet;
-        inputs.odds = cyborg::makeOddsContext(
-            memory, myHand,
-            context.trump ? std::optional(context.trump->suit) : std::nullopt,
-            knobs.duckPropensity);
+        inputs.odds = cyborg::makeOddsContext(memory, myHand,
+                                              context.trump ? std::optional(context.trump->suit)
+                                                            : std::nullopt,
+                                              knobs.duckPropensity);
 
         const cyborg::BidResult result = cyborg::chooseBid(inputs, knobs);
 
@@ -225,16 +226,17 @@ CyborgStrategy::PlayDecision CyborgStrategy::cyborgPlay(const PlayContext& conte
     // makeOddsContext() when the memory and the context disagree about trump,
     // and buildPlan()/choosePlay() through cardToId() for a deck the memory
     // cannot describe. The caller's catch turns each into the heuristic.
-    const cyborg::OddsContext odds = cyborg::makeOddsContext(
-        memory, myHand, context.trump ? std::optional(context.trump->suit) : std::nullopt,
-        knobs.duckPropensity);
+    const cyborg::OddsContext odds =
+        cyborg::makeOddsContext(memory, myHand,
+                                context.trump ? std::optional(context.trump->suit) : std::nullopt,
+                                knobs.duckPropensity);
 
     // Scored once, here, and shared by the plan and the card choice: between them
     // they would otherwise ask for the same card's pLeadWins three or four times.
     const cyborg::ScoreCache scores = cyborg::makeScoreCache(myHand, odds);
 
-    const cyborg::Plan plan =
-        cyborg::buildPlan(myHand, context.bet, context.tricksWon, odds, knobs, &scores);
+    const cyborg::Plan plan = cyborg::buildPlan(myHand, context.bet, context.tricksWon, odds, knobs,
+                                                &scores);
 
     // Everything below comes from the context and the legal list the caller
     // already computed. The memory reaches this decision only through `odds`,
@@ -258,12 +260,12 @@ CyborgStrategy::PlayDecision CyborgStrategy::cyborgPlay(const PlayContext& conte
     // junk card is not one and must not leave a hint behind. TAKE always leads by
     // those rules; BALANCE does when there is no trump. Asking isSureWinner()
     // again is cheaper than threading an answer out of every rule in §6.1.
-    const bool cashingRules = plan.mode == cyborg::Mode::Take ||
-                              (plan.mode == cyborg::Mode::Balance && !context.trump);
-    const bool cashing = cashingRules && context.playedCards.empty() &&
-                         cyborg::isSureWinner(common::cardToId(*chosen, odds.playerCount), odds);
+    const bool cashingRules = plan.mode == cyborg::Mode::Take
+                           || (plan.mode == cyborg::Mode::Balance && !context.trump);
+    const bool cashing = cashingRules && context.playedCards.empty()
+                      && cyborg::isSureWinner(common::cardToId(*chosen, odds.playerCount), odds);
 
-    return PlayDecision{chosen, cashing};
+    return PlayDecision{ chosen, cashing };
 }
 
 void CyborgStrategy::noteLead(const PlayContext& context, const Card& played, bool cashing)
@@ -293,8 +295,8 @@ std::optional<Card> CyborgStrategy::getBestChoice(const PlayContext& context)
     // is why this is computed first rather than only in the fallback. The memory
     // is a replica of the position built from callbacks; the context is the
     // engine's own account of it.
-    const std::vector<Card> legal =
-        CardValidator::getLegalCards(context.hand, context.trump, context.leadSuit);
+    const std::vector<Card> legal = CardValidator::getLegalCards(context.hand, context.trump,
+                                                                 context.leadSuit);
 
     if(legal.empty())
         return std::nullopt;
@@ -309,7 +311,7 @@ std::optional<Card> CyborgStrategy::getBestChoice(const PlayContext& context)
         {
             // A heuristic lead is never a cash: the heuristics know nothing about
             // §6.1's runs, so they must not leave a hint for it to follow.
-            decision = knobs.useHeuristicPlay ? PlayDecision{heuristicPlay(context, legal), false}
+            decision = knobs.useHeuristicPlay ? PlayDecision{ heuristicPlay(context, legal), false }
                                               : cyborgPlay(context, legal, myHand);
         }
     }
@@ -329,7 +331,7 @@ std::optional<Card> CyborgStrategy::getBestChoice(const PlayContext& context)
         fallbacksTaken++;
 
         const std::optional<Card> fallback = heuristicPlay(context, legal);
-        decision = PlayDecision{fallback ? fallback : std::optional<Card>(legal.front()), false};
+        decision = PlayDecision{ fallback ? fallback : std::optional<Card>(legal.front()), false };
     }
 
     // ONE tail, so the cashing suit cannot be left stale by a path that forgot to
@@ -351,7 +353,7 @@ void CyborgStrategy::onGameStarted(const GameEngine& engine)
     {
         if(engine.getPlayers().at(i).getName() == playerName)
         {
-            setSeat(Seat{i});
+            setSeat(Seat{ i });
             return;
         }
     }
@@ -362,10 +364,10 @@ void CyborgStrategy::onGameStarted(const GameEngine& engine)
     // surfaces from the caller's start() before a card is dealt - which is the
     // earliest anything can tell that the name and the table disagree.
     throw std::logic_error(
-        "CyborgStrategy::onGameStarted: no seat at this table is named \"" + playerName +
-        "\", so this strategy cannot tell which bids and hand sizes are its own."
-        " Build the seat with makeCyborgSeat(), whose name argument is the seat name,"
-        " or call setSeat() before GameEngine::start().");
+        "CyborgStrategy::onGameStarted: no seat at this table is named \"" + playerName
+        + "\", so this strategy cannot tell which bids and hand sizes are its own."
+          " Build the seat with makeCyborgSeat(), whose name argument is the seat name,"
+          " or call setSeat() before GameEngine::start().");
 }
 
 void CyborgStrategy::onRoundStarted(const GameEngine& engine)
@@ -445,7 +447,7 @@ SeatSetup makeCyborgSeat(const std::string& name, GameEngine& engine,
     // fires onGameStarted() last, so every observer must be in place by then.
     engine.addObserver(strategy.get());
 
-    return SeatSetup{name, std::make_unique<AiMoveProvider>(std::move(strategy))};
+    return SeatSetup{ name, std::make_unique<AiMoveProvider>(std::move(strategy)) };
 }
 
 } // namespace romanian_whist

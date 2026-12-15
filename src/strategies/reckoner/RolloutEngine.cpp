@@ -1,7 +1,7 @@
-#include <romanian_whist/strategies/reckoner/RolloutEngine.h>
-#include <romanian_whist/strategies/reckoner/ReckonerKnobs.h>
 #include <romanian_whist/Scoring.h>
 #include <romanian_whist/strategies/common/OneTrickThreshold.h>
+#include <romanian_whist/strategies/reckoner/ReckonerKnobs.h>
+#include <romanian_whist/strategies/reckoner/RolloutEngine.h>
 
 #include <algorithm>
 #include <cmath>
@@ -26,8 +26,8 @@ struct RolloutState
     unsigned int currentLeader = 0;
 };
 
-CardId findEquivalentRepresentative(CardId card, const std::vector<CardId>& cand,
-                                    Mask unseen, const DeckProfile& profile)
+CardId findEquivalentRepresentative(CardId card, const std::vector<CardId>& cand, Mask unseen,
+                                    const DeckProfile& profile)
 {
     for(CardId c : cand)
     {
@@ -35,8 +35,12 @@ CardId findEquivalentRepresentative(CardId card, const std::vector<CardId>& cand
             return c;
         if(cardSuit(card, profile.ranksPerSuit) == cardSuit(c, profile.ranksPerSuit))
         {
-            const CardId low = (cardRank(card, profile.ranksPerSuit) < cardRank(c, profile.ranksPerSuit)) ? card : c;
-            const CardId high = (cardRank(card, profile.ranksPerSuit) < cardRank(c, profile.ranksPerSuit)) ? c : card;
+            const CardId low =
+                (cardRank(card, profile.ranksPerSuit) < cardRank(c, profile.ranksPerSuit)) ? card
+                                                                                           : c;
+            const CardId high =
+                (cardRank(card, profile.ranksPerSuit) < cardRank(c, profile.ranksPerSuit)) ? c
+                                                                                           : card;
             if((unseen & maskBetween(low, high, profile)) == 0)
             {
                 return c;
@@ -48,12 +52,9 @@ CardId findEquivalentRepresentative(CardId card, const std::vector<CardId>& cand
 
 } // namespace
 
-float RolloutEngine::scoreUtility(unsigned int myTricks,
-                                  const std::array<unsigned int, 6>& won,
-                                  int myBid,
-                                  const std::array<int, 6>& bids,
-                                  const ReckonerTracker& tracker,
-                                  const ReckonerKnobs& knobs)
+float RolloutEngine::scoreUtility(unsigned int myTricks, const std::array<unsigned int, 6>& won,
+                                  int myBid, const std::array<int, 6>& bids,
+                                  const ReckonerTracker& tracker, const ReckonerKnobs& knobs)
 {
     float own = static_cast<float>(scoreRound(static_cast<unsigned int>(myBid), myTricks));
 
@@ -78,8 +79,10 @@ float RolloutEngine::scoreUtility(unsigned int myTricks,
         {
             const int oppBid = bids[o];
             const unsigned int oppTricks = won[o];
-            const float oppScore = static_cast<float>(scoreRound(static_cast<unsigned int>(oppBid), oppTricks));
-            const float lam = (o == tracker.scoreLeaderSeat) ? knobs.lambdaLeader : knobs.lambdaDefault;
+            const float oppScore = static_cast<float>(scoreRound(static_cast<unsigned int>(oppBid),
+                                                                 oppTricks));
+            const float lam = (o == tracker.scoreLeaderSeat) ? knobs.lambdaLeader
+                                                             : knobs.lambdaDefault;
             sab += lam * oppScore;
         }
     }
@@ -87,12 +90,9 @@ float RolloutEngine::scoreUtility(unsigned int myTricks,
     return own - sab;
 }
 
-float RolloutEngine::rollout(const DealSample& sample,
-                            CardId myFirstCard,
-                            Mask myHand,
-                            const ReckonerTracker& tracker,
-                            const ReckonerKnobs& knobs,
-                            const std::array<int, 6>& targets)
+float RolloutEngine::rollout(const DealSample& sample, CardId myFirstCard, Mask myHand,
+                             const ReckonerTracker& tracker, const ReckonerKnobs& knobs,
+                             const std::array<int, 6>& targets)
 {
     const auto& profile = getDeckProfile(tracker.playerCount);
 
@@ -107,7 +107,8 @@ float RolloutEngine::rollout(const DealSample& sample,
     state.live = tracker.live;
     state.voidMask = tracker.voidMask;
     state.handSize = tracker.handSize;
-    state.remTricks = tracker.roundTrickCount - static_cast<unsigned int>(tracker.completedTricks.size());
+    state.remTricks = tracker.roundTrickCount
+                    - static_cast<unsigned int>(tracker.completedTricks.size());
     state.currentLeader = tracker.currentTrickLeader;
 
     // Set up current trick state
@@ -120,7 +121,8 @@ float RolloutEngine::rollout(const DealSample& sample,
 
         for(std::size_t i = 1; i < tracker.currentTrickCards.size(); ++i)
         {
-            if(tracker.cardBeats(tracker.currentTrickCards[i].card, state.trick.bestCard, *state.trick.leadSuit))
+            if(tracker.cardBeats(tracker.currentTrickCards[i].card, state.trick.bestCard,
+                                 *state.trick.leadSuit))
             {
                 state.trick.bestCard = tracker.currentTrickCards[i].card;
                 state.trick.bestHolder = tracker.currentTrickCards[i].seat;
@@ -172,7 +174,8 @@ float RolloutEngine::rollout(const DealSample& sample,
         }
     }
 
-    auto it = std::find(state.trick.playersYetToPlay.begin(), state.trick.playersYetToPlay.end(), tracker.mySeat);
+    auto it = std::find(state.trick.playersYetToPlay.begin(), state.trick.playersYetToPlay.end(),
+                        tracker.mySeat);
     if(it != state.trick.playersYetToPlay.end())
     {
         state.trick.playersYetToPlay.erase(it);
@@ -192,7 +195,7 @@ float RolloutEngine::rollout(const DealSample& sample,
         ctx.trumpSuit = tracker.trumpSuit;
 
         const CardId c = BasePolicy::chooseCard(state.hands[q], q, targets[q], state.won[q],
-                                               state.remTricks, state.trick, ctx);
+                                                state.remTricks, state.trick, ctx);
 
         state.hands[q] &= ~cardBit(c);
         state.live &= ~cardBit(c);
@@ -209,7 +212,9 @@ float RolloutEngine::rollout(const DealSample& sample,
                 state.voidMask[q] |= static_cast<std::uint8_t>(1 << lSuit);
                 if(tracker.trumpSuit && cSuit != static_cast<unsigned int>(*tracker.trumpSuit))
                 {
-                    state.voidMask[q] |= static_cast<std::uint8_t>(1 << static_cast<unsigned int>(*tracker.trumpSuit));
+                    state.voidMask[q] |=
+                        static_cast<std::uint8_t>(1
+                                                  << static_cast<unsigned int>(*tracker.trumpSuit));
                 }
             }
         }
@@ -248,7 +253,8 @@ float RolloutEngine::rollout(const DealSample& sample,
         leadCtx.trumpSuit = tracker.trumpSuit;
 
         const CardId leadC = BasePolicy::chooseCard(state.hands[leader], leader, targets[leader],
-                                                   state.won[leader], state.remTricks, state.trick, leadCtx);
+                                                    state.won[leader], state.remTricks, state.trick,
+                                                    leadCtx);
 
         state.hands[leader] &= ~cardBit(leadC);
         state.live &= ~cardBit(leadC);
@@ -273,7 +279,7 @@ float RolloutEngine::rollout(const DealSample& sample,
             ctx.trumpSuit = tracker.trumpSuit;
 
             const CardId c = BasePolicy::chooseCard(state.hands[q], q, targets[q], state.won[q],
-                                                   state.remTricks, state.trick, ctx);
+                                                    state.remTricks, state.trick, ctx);
 
             state.hands[q] &= ~cardBit(c);
             state.live &= ~cardBit(c);
@@ -287,7 +293,9 @@ float RolloutEngine::rollout(const DealSample& sample,
                 state.voidMask[q] |= static_cast<std::uint8_t>(1 << lSuit);
                 if(tracker.trumpSuit && cSuit != static_cast<unsigned int>(*tracker.trumpSuit))
                 {
-                    state.voidMask[q] |= static_cast<std::uint8_t>(1 << static_cast<unsigned int>(*tracker.trumpSuit));
+                    state.voidMask[q] |=
+                        static_cast<std::uint8_t>(1
+                                                  << static_cast<unsigned int>(*tracker.trumpSuit));
                 }
             }
 
@@ -303,13 +311,12 @@ float RolloutEngine::rollout(const DealSample& sample,
         state.currentLeader = state.trick.bestHolder;
     }
 
-    return scoreUtility(state.won[tracker.mySeat], state.won, targets[tracker.mySeat], targets, tracker, knobs);
+    return scoreUtility(state.won[tracker.mySeat], state.won, targets[tracker.mySeat], targets,
+                        tracker, knobs);
 }
 
-CardId RolloutEngine::choosePlay(Mask myHand,
-                                const ReckonerTracker& tracker,
-                                const ReckonerKnobs& knobs,
-                                std::mt19937& rng)
+CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
+                                 const ReckonerKnobs& knobs, std::mt19937& rng)
 {
     const auto& profile = getDeckProfile(tracker.playerCount);
 
@@ -355,9 +362,8 @@ CardId RolloutEngine::choosePlay(Mask myHand,
             inSuit &= inSuit - 1ULL;
         }
 
-        std::sort(suitCards.begin(), suitCards.end(), [&](CardId a, CardId b) {
-            return cardRank(a, profile.ranksPerSuit) < cardRank(b, profile.ranksPerSuit);
-        });
+        std::sort(suitCards.begin(), suitCards.end(), [&](CardId a, CardId b)
+        { return cardRank(a, profile.ranksPerSuit) < cardRank(b, profile.ranksPerSuit); });
 
         for(std::size_t i = 0; i < suitCards.size(); ++i)
         {
@@ -382,7 +388,12 @@ CardId RolloutEngine::choosePlay(Mask myHand,
     const int need = (bid != UNBID) ? (bid - static_cast<int>(tracker.won[tracker.mySeat])) : 0;
     const int rem = static_cast<int>(tracker.roundTrickCount - tracker.completedTricks.size());
 
-    enum class Mode { Duck, Take, Balance };
+    enum class Mode
+    {
+        Duck,
+        Take,
+        Balance
+    };
     Mode mode = Mode::Balance;
     if(need <= 0)
         mode = Mode::Duck;
@@ -430,7 +441,8 @@ CardId RolloutEngine::choosePlay(Mask myHand,
 
     const EvalContext ctx = tracker.makeCurrentEvalContext();
     const CardId baseMove = BasePolicy::chooseCard(myHand, tracker.mySeat, bid,
-                                                  tracker.won[tracker.mySeat], rem, trickState, ctx);
+                                                   tracker.won[tracker.mySeat], rem, trickState,
+                                                   ctx);
 
     const CardId baseRep = findEquivalentRepresentative(baseMove, candidates, unseen, profile);
 
@@ -521,12 +533,10 @@ CardId RolloutEngine::choosePlay(Mask myHand,
     return chosen;
 }
 
-unsigned int RolloutEngine::chooseBid(unsigned int R,
-                                     Mask myHand,
-                                     std::optional<unsigned int> forbiddenBet,
-                                     const ReckonerTracker& tracker,
-                                     const ReckonerKnobs& knobs,
-                                     std::mt19937& rng)
+unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
+                                      std::optional<unsigned int> forbiddenBet,
+                                      const ReckonerTracker& tracker, const ReckonerKnobs& knobs,
+                                      std::mt19937& rng)
 {
     // 1-trick rounds (§6.2)
     if(R == 1)
@@ -558,7 +568,9 @@ unsigned int RolloutEngine::chooseBid(unsigned int R,
                 unsigned int cur = tracker.opener;
                 for(unsigned int i = 0; i < tracker.playerCount; ++i)
                 {
-                    CardId card = (cur == tracker.mySeat) ? myCard : static_cast<CardId>(std::countr_zero(s.hands[cur]));
+                    CardId card = (cur == tracker.mySeat)
+                                    ? myCard
+                                    : static_cast<CardId>(std::countr_zero(s.hands[cur]));
                     if(i == 0)
                     {
                         trick.leadSuit = static_cast<Suit>(cardSuit(card, profile.ranksPerSuit));
@@ -620,7 +632,8 @@ unsigned int RolloutEngine::chooseBid(unsigned int R,
         return static_cast<unsigned int>(b);
     }
 
-    const unsigned int lastBidder = (tracker.opener + tracker.playerCount - 1) % tracker.playerCount;
+    const unsigned int lastBidder = (tracker.opener + tracker.playerCount - 1)
+                                  % tracker.playerCount;
 
     // Evaluate expected utility for each candidate b in 0..R
     int bestBid = 0;
@@ -658,7 +671,8 @@ unsigned int RolloutEngine::chooseBid(unsigned int R,
                         const Mask startHand = s.hands[cur];
                         const float eO = evalHand(startHand, cur, tracker.initialContext);
                         const float est = eO + tracker.opponentModels[cur].bias;
-                        int tgt = std::clamp(static_cast<int>(std::round(est)), 0, static_cast<int>(R));
+                        int tgt = std::clamp(static_cast<int>(std::round(est)), 0,
+                                             static_cast<int>(R));
 
                         if(cur == lastBidder)
                         {
@@ -697,12 +711,14 @@ unsigned int RolloutEngine::chooseBid(unsigned int R,
             CardId firstCard = INVALID_CARD_ID;
             if(tracker.opener == tracker.mySeat)
             {
-                firstCard = BasePolicy::chooseCard(myHand, tracker.mySeat, static_cast<int>(b), 0, R, emptyTrick, leadCtx);
+                firstCard = BasePolicy::chooseCard(myHand, tracker.mySeat, static_cast<int>(b), 0,
+                                                   R, emptyTrick, leadCtx);
             }
             else
             {
-                firstCard = BasePolicy::chooseCard(s.hands[tracker.opener], tracker.opener, targets[tracker.opener],
-                                                  0, R, emptyTrick, leadCtx);
+                firstCard = BasePolicy::chooseCard(s.hands[tracker.opener], tracker.opener,
+                                                   targets[tracker.opener], 0, R, emptyTrick,
+                                                   leadCtx);
             }
 
             const float score = rollout(s, firstCard, myHand, tracker, knobs, targets);

@@ -76,7 +76,8 @@ bool RoundMemory::cardBeats(CardId candidate, CardId currentBest, Suit leadSuit)
     const unsigned int bestRank = cardRank(currentBest, profile.ranksPerSuit);
 
     const std::optional<unsigned int> trumpSuitIdx =
-        trumpSuit ? std::optional<unsigned int>(static_cast<unsigned int>(*trumpSuit)) : std::nullopt;
+        trumpSuit ? std::optional<unsigned int>(static_cast<unsigned int>(*trumpSuit))
+                  : std::nullopt;
 
     const bool candIsTrump = trumpSuitIdx && candSuit == *trumpSuitIdx;
     const bool bestIsTrump = trumpSuitIdx && bestSuit == *trumpSuitIdx;
@@ -153,12 +154,13 @@ PrePlayState RoundMemory::recordCardPlayed(unsigned int seat, const Card& card)
 
             if(trumpSuit && cSuit != static_cast<unsigned int>(*trumpSuit))
             {
-                voidMask[seat] |= static_cast<std::uint8_t>(1 << static_cast<unsigned int>(*trumpSuit));
+                voidMask[seat] |=
+                    static_cast<std::uint8_t>(1 << static_cast<unsigned int>(*trumpSuit));
             }
         }
     }
 
-    currentTrickCards.push_back(TrickCard{seat, c});
+    currentTrickCards.push_back(TrickCard{ seat, c });
 
     return before;
 }
@@ -168,7 +170,8 @@ void RoundMemory::recordTrickWon(unsigned int winner)
     if(winner < playerCount)
     {
         won[winner]++;
-        completedTricks.push_back(CompletedTrick{currentTrickLeader, winner, std::move(currentTrickCards)});
+        completedTricks.push_back(CompletedTrick{ currentTrickLeader, winner,
+                                                  std::move(currentTrickCards) });
         currentTrickCards.clear();
         currentTrickLeader = winner;
     }

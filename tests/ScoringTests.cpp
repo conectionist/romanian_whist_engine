@@ -25,9 +25,9 @@ TEST_CASE("Scoring: scoreRound for every bid and trick count from 0 to 8", "[sco
     };
     // clang-format on
 
-    for(unsigned int bid = 0 ; bid <= 8 ; bid++)
+    for(unsigned int bid = 0; bid <= 8; bid++)
     {
-        for(unsigned int tricks = 0 ; tricks <= 8 ; tricks++)
+        for(unsigned int tricks = 0; tricks <= 8; tricks++)
         {
             INFO("bid " << bid << ", tricks won " << tricks);
             REQUIRE(scoreRound(bid, tricks) == expected[bid][tricks]);
@@ -44,11 +44,12 @@ TEST_CASE("Scoring: scoreRound can be evaluated at compile time", "[scoring]")
     SUCCEED();
 }
 
-TEST_CASE("Scoring: a one-card round does not count for streaks, every other round does", "[scoring]")
+TEST_CASE("Scoring: a one-card round does not count for streaks, every other round does",
+          "[scoring]")
 {
     REQUIRE_FALSE(countsForStreaks(1));
 
-    for(unsigned int tricks = 2 ; tricks <= 8 ; tricks++)
+    for(unsigned int tricks = 2; tricks <= 8; tricks++)
     {
         INFO("tricks " << tricks);
         REQUIRE(countsForStreaks(tricks));

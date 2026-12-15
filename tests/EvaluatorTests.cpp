@@ -45,7 +45,7 @@ TEST_CASE("Evaluator: hyper0 past its lookup table still matches the arithmetic"
 
     // The other table bound, k > 16.
     double expected = 1.0;
-    for(unsigned int i = 0 ; i < 15 ; i++)
+    for(unsigned int i = 0; i < 15; i++)
         expected *= static_cast<double>(44 - 17 - i) / static_cast<double>(44 - i);
 
     REQUIRE_THAT(hyper0(17, 44, 15), WithinAbs(expected, 1e-6));
@@ -61,7 +61,7 @@ TEST_CASE("Evaluator: evalHand in 8-trick round vs short round", "[reckoner][eva
     const auto& profile = getDeckProfile(n);
 
     // Bare Ace in 8-trick no-trump round
-    const Card aceHearts{Rank::Ace, Suit::Hearts};
+    const Card aceHearts{ Rank::Ace, Suit::Hearts };
     const Mask hand = cardBit(cardToId(aceHearts, n));
 
     EvalContext ctx8{};

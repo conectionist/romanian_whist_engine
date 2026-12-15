@@ -32,22 +32,22 @@ using Catch::Matchers::MessageMatches;
 
 namespace
 {
-const Card AceClubs{Rank::Ace, Suit::Clubs};
-const Card KingClubs{Rank::King, Suit::Clubs};
-const Card QueenClubs{Rank::Queen, Suit::Clubs};
-const Card JackClubs{Rank::Jack, Suit::Clubs};
-const Card TenClubs{Rank::Ten, Suit::Clubs};
-const Card NineClubs{Rank::Nine, Suit::Clubs};
-const Card AceSpades{Rank::Ace, Suit::Spades};
-const Card KingSpades{Rank::King, Suit::Spades};
-const Card QueenSpades{Rank::Queen, Suit::Spades};
-const Card JackSpades{Rank::Jack, Suit::Spades};
-const Card NineSpades{Rank::Nine, Suit::Spades};
-const Card SevenDiamonds{Rank::Seven, Suit::Diamonds};
-const Card EightDiamonds{Rank::Eight, Suit::Diamonds};
-const Card NineDiamonds{Rank::Nine, Suit::Diamonds};
-const Card JackHearts{Rank::Jack, Suit::Hearts};
-const Card TenHearts{Rank::Ten, Suit::Hearts};
+const Card AceClubs{ Rank::Ace, Suit::Clubs };
+const Card KingClubs{ Rank::King, Suit::Clubs };
+const Card QueenClubs{ Rank::Queen, Suit::Clubs };
+const Card JackClubs{ Rank::Jack, Suit::Clubs };
+const Card TenClubs{ Rank::Ten, Suit::Clubs };
+const Card NineClubs{ Rank::Nine, Suit::Clubs };
+const Card AceSpades{ Rank::Ace, Suit::Spades };
+const Card KingSpades{ Rank::King, Suit::Spades };
+const Card QueenSpades{ Rank::Queen, Suit::Spades };
+const Card JackSpades{ Rank::Jack, Suit::Spades };
+const Card NineSpades{ Rank::Nine, Suit::Spades };
+const Card SevenDiamonds{ Rank::Seven, Suit::Diamonds };
+const Card EightDiamonds{ Rank::Eight, Suit::Diamonds };
+const Card NineDiamonds{ Rank::Nine, Suit::Diamonds };
+const Card JackHearts{ Rank::Jack, Suit::Hearts };
+const Card TenHearts{ Rank::Ten, Suit::Hearts };
 
 std::unique_ptr<IMoveProvider> dummyProvider()
 {
@@ -58,7 +58,7 @@ std::vector<std::unique_ptr<IMoveProvider>> dummyProviders(unsigned int count)
 {
     std::vector<std::unique_ptr<IMoveProvider>> providers;
 
-    for(unsigned int i = 0 ; i < count ; i++)
+    for(unsigned int i = 0; i < count; i++)
         providers.push_back(dummyProvider());
 
     return providers;
@@ -110,8 +110,8 @@ std::vector<Card> packOf(unsigned int seatCount)
 
     std::vector<Card> pack;
 
-    for(int s = 0 ; s < 4 ; s++)
-        for(int r = first ; r <= static_cast<int>(Rank::Ace) ; r++)
+    for(int s = 0; s < 4; s++)
+        for(int r = first; r <= static_cast<int>(Rank::Ace); r++)
             pack.emplace_back(static_cast<Rank>(r), static_cast<Suit>(s));
 
     return pack;
@@ -129,7 +129,7 @@ RoundSetup fixedRound(unsigned int seatCount, unsigned int cards, std::size_t sh
     RoundSetup round;
     round.cards = cards;
 
-    for(unsigned int seat = 0 ; seat < seatCount ; seat++)
+    for(unsigned int seat = 0; seat < seatCount; seat++)
     {
         const auto first = order.begin() + static_cast<std::ptrdiff_t>(cards * seat);
         round.hands.emplace_back(first, first + static_cast<std::ptrdiff_t>(cards));
@@ -154,12 +154,10 @@ private:
 public:
     NamedMoveProvider(std::vector<unsigned int> _bids, std::vector<Card> _cards)
         : bids(std::move(_bids)), cards(std::move(_cards))
-    {}
-
-    unsigned int makeBet(const BetContext&) override
     {
-        return bids.at(betsMade++);
     }
+
+    unsigned int makeBet(const BetContext&) override { return bids.at(betsMade++); }
 
     std::optional<std::size_t> playCard(const PlayContext& context) override
     {
@@ -200,12 +198,13 @@ struct DealRecorder : IGameObserver
     }
 };
 
-void requireRejected(unsigned int seatCount, std::vector<RoundSetup> rounds, const std::string& mention)
+void requireRejected(unsigned int seatCount, std::vector<RoundSetup> rounds,
+                     const std::string& mention)
 {
     GameEngine engine;
 
-    REQUIRE_THROWS_MATCHES(engine.start(setupWith(seatCount, std::move(rounds))), std::invalid_argument,
-                           MessageMatches(ContainsSubstring(mention)));
+    REQUIRE_THROWS_MATCHES(engine.start(setupWith(seatCount, std::move(rounds))),
+                           std::invalid_argument, MessageMatches(ContainsSubstring(mention)));
 
     // A rejected start applies none of the setup.
     REQUIRE(engine.getStatus() == GameStatus::NotStarted);
@@ -255,7 +254,7 @@ TEST_CASE("A given schedule is played as given", "[given-schedule]")
 
     REQUIRE(engine.getRoundCount() == rounds.size());
 
-    for(unsigned int i = 0 ; i < rounds.size() ; i++)
+    for(unsigned int i = 0; i < rounds.size(); i++)
     {
         REQUIRE(engine.getRound(i).getTrickCount() == rounds[i].cards);
         REQUIRE(engine.getRound(i).getRoundType() == rounds[i].type);
@@ -267,20 +266,21 @@ TEST_CASE("A given schedule is played as given", "[given-schedule]")
     REQUIRE(watcher.indexes == std::vector<unsigned int>{ 0, 1, 2, 3, 4, 5 });
     REQUIRE(watcher.trickCounts == std::vector<unsigned int>{ 2, 5, 1, 8, 1, 1 });
     REQUIRE(watcher.tricksPlayed == std::vector<std::size_t>{ 2, 5, 1, 8, 1, 1 });
-    REQUIRE(watcher.types == std::vector<RoundType>{ RoundType::Normal, RoundType::Normal,
-                                                     RoundType::Forehead, RoundType::Normal,
-                                                     RoundType::Hidden, RoundType::Normal });
+    REQUIRE(watcher.types
+            == std::vector<RoundType>{ RoundType::Normal, RoundType::Normal, RoundType::Forehead,
+                                       RoundType::Normal, RoundType::Hidden, RoundType::Normal });
 
     // Seat 0 opens the first round and the opener moves on one seat a round.
     REQUIRE(watcher.openers == std::vector<unsigned int>{ 0, 1, 2, 0, 1, 2 });
 }
 
-TEST_CASE("The standard schedule written out as a given one plays the same game", "[given-schedule]")
+TEST_CASE("The standard schedule written out as a given one plays the same game",
+          "[given-schedule]")
 {
     // Same seed, same providers, and no fixed deal, so the generator is drawn
     // from identically: the only difference is where the schedule came from.
     for(const GameStructure structure : { GameStructure::S_181, GameStructure::S_818 })
-        for(unsigned int seats = 2 ; seats <= 6 ; seats++)
+        for(unsigned int seats = 2; seats <= 6; seats++)
         {
             GameEngine standard;
             RoundRecorder standardRecorder;
@@ -289,7 +289,7 @@ TEST_CASE("The standard schedule written out as a given one plays the same game"
 
             std::vector<RoundSetup> rounds;
 
-            for(unsigned int i = 0 ; i < standard.getRoundCount() ; i++)
+            for(unsigned int i = 0; i < standard.getRoundCount(); i++)
                 rounds.push_back(shuffledRound(standard.getRound(i).getTrickCount(),
                                                standard.getRound(i).getRoundType()));
 
@@ -299,7 +299,8 @@ TEST_CASE("The standard schedule written out as a given one plays the same game"
             RoundRecorder givenRecorder;
             given.addObserver(&givenRecorder);
 
-            GameSetup setup = buildSetup(structure, buildRoundRobinProviders(seats), 7u, false, false);
+            GameSetup setup = buildSetup(structure, buildRoundRobinProviders(seats), 7u, false,
+                                         false);
             setup.rounds = std::move(rounds);
             given.start(std::move(setup));
             given.run();
@@ -315,11 +316,11 @@ TEST_CASE("A fixed deal deals exactly those hands and that trump", "[given-sched
 {
     // Every table size and every round size, so the indexing that dealCards()
     // reads is checked at each: 8 rounds, one for each card count.
-    for(unsigned int seats = 2 ; seats <= 6 ; seats++)
+    for(unsigned int seats = 2; seats <= 6; seats++)
     {
         std::vector<RoundSetup> rounds;
 
-        for(unsigned int cards = 1 ; cards <= 8 ; cards++)
+        for(unsigned int cards = 1; cards <= 8; cards++)
             rounds.push_back(fixedRound(seats, cards, cards * 5 + seats));
 
         DealRecorder recorder;
@@ -331,7 +332,7 @@ TEST_CASE("A fixed deal deals exactly those hands and that trump", "[given-sched
         INFO("seats " << seats);
         REQUIRE(recorder.deals.size() == rounds.size());
 
-        for(std::size_t i = 0 ; i < rounds.size() ; i++)
+        for(std::size_t i = 0; i < rounds.size(); i++)
         {
             INFO("round " << i);
             REQUIRE(recorder.deals[i].hands == rounds[i].hands);
@@ -355,7 +356,8 @@ TEST_CASE("A shuffled round among fixed ones is still shuffled from the seed", "
     forehead.hands = { { AceSpades }, { KingSpades }, { QueenSpades }, { JackSpades } };
     forehead.trump = TenHearts;
 
-    const std::vector<RoundSetup> rounds{ lessonRound(), shuffledRound(2), forehead, shuffledRound(4) };
+    const std::vector<RoundSetup> rounds{ lessonRound(), shuffledRound(2), forehead,
+                                          shuffledRound(4) };
 
     auto play = [&rounds](std::uint32_t seed)
     {
@@ -394,7 +396,7 @@ TEST_CASE("A shuffled round among fixed ones is still shuffled from the seed", "
 
     SECTION("a shuffled round still deals a hand of the right size and no card twice")
     {
-        for(const std::size_t index : { std::size_t{1}, std::size_t{3} })
+        for(const std::size_t index : { std::size_t{ 1 }, std::size_t{ 3 } })
         {
             const DealRecord& deal = first[index];
             std::vector<Card> dealt;
@@ -410,8 +412,8 @@ TEST_CASE("A shuffled round among fixed ones is still shuffled from the seed", "
             if(deal.trump)
                 dealt.push_back(*deal.trump);
 
-            for(std::size_t i = 0 ; i < dealt.size() ; i++)
-                for(std::size_t j = i + 1 ; j < dealt.size() ; j++)
+            for(std::size_t i = 0; i < dealt.size(); i++)
+                for(std::size_t j = i + 1; j < dealt.size(); j++)
                     REQUIRE(dealt[i] != dealt[j]);
         }
     }
@@ -442,7 +444,7 @@ TEST_CASE("The lesson deal plays to the end as scripted", "[given-schedule]")
 
         void onRoundStarted(const GameEngine& engine) override
         {
-            const GameSnapshot snapshot = snapshotFrom(engine, Seat{2});
+            const GameSnapshot snapshot = snapshotFrom(engine, Seat{ 2 });
 
             snapshotRoundCount = snapshot.roundCount;
             snapshotTrickCount = snapshot.trickCount;
@@ -499,14 +501,15 @@ TEST_CASE("The lesson deal plays to the end as scripted", "[given-schedule]")
     REQUIRE(watcher.bids == std::vector<Bid>{ { 0, 2 }, { 1, 0 }, { 2, 0 }, { 3, 2 } });
 
     // Only the last bidder is held to a bid: 2 + 0 + 0 + 1 would be 3 tricks.
-    REQUIRE(watcher.forbiddenAtRequest == std::vector<std::optional<unsigned int>>{
-                                              std::nullopt, std::nullopt, std::nullopt, 1u });
+    REQUIRE(watcher.forbiddenAtRequest
+            == std::vector<std::optional<unsigned int>>{ std::nullopt, std::nullopt, std::nullopt,
+                                                         1u });
     REQUIRE_FALSE(watcher.oneBidLegalForSeat3);
 
     using Play = std::pair<unsigned int, Card>;
     const std::vector<Play> expectedPlays{
-        { 0, AceClubs }, { 1, KingClubs }, { 2, QueenClubs }, { 3, NineClubs },
-        { 0, AceSpades }, { 1, NineSpades }, { 2, JackClubs }, { 3, JackHearts },
+        { 0, AceClubs },      { 1, KingClubs },     { 2, QueenClubs },   { 3, NineClubs },
+        { 0, AceSpades },     { 1, NineSpades },    { 2, JackClubs },    { 3, JackHearts },
         { 3, EightDiamonds }, { 0, SevenDiamonds }, { 1, NineDiamonds }, { 2, TenClubs },
     };
 
@@ -517,16 +520,16 @@ TEST_CASE("The lesson deal plays to the end as scripted", "[given-schedule]")
     using Won = std::pair<unsigned int, unsigned int>;
     REQUIRE(watcher.winners == std::vector<Won>{ { 1, 0 }, { 2, 3 }, { 3, 1 } });
 
-    REQUIRE(watcher.trickLeaders[0] == Seat{0});
-    REQUIRE(watcher.trickLeaders[1] == Seat{0});
-    REQUIRE(watcher.trickLeaders[2] == Seat{3});
+    REQUIRE(watcher.trickLeaders[0] == Seat{ 0 });
+    REQUIRE(watcher.trickLeaders[1] == Seat{ 0 });
+    REQUIRE(watcher.trickLeaders[2] == Seat{ 3 });
 
     REQUIRE(finalScores(engine) == std::vector<int>{ -1, -1, 5, -1 });
 
     const std::vector<Standing> winners = engine.getWinners();
 
     REQUIRE(winners.size() == 1);
-    REQUIRE(winners[0].seat == Seat{2});
+    REQUIRE(winners[0].seat == Seat{ 2 });
 }
 
 TEST_CASE("Streaks count the rounds given, and skip a one-card round", "[given-schedule]")
@@ -549,7 +552,8 @@ TEST_CASE("Streaks count the rounds given, and skip a one-card round", "[given-s
 
     std::vector<RoundSetup> rounds;
     for(const unsigned int cards : { 2u, 2u, 1u, 2u, 2u, 2u })
-        rounds.push_back(cards == 2 ? dealOf(2, high, low) : dealOf(1, { AceSpades }, { QueenSpades }));
+        rounds.push_back(cards == 2 ? dealOf(2, high, low)
+                                    : dealOf(1, { AceSpades }, { QueenSpades }));
 
     auto scripted = [](std::vector<unsigned int> bids)
     {
@@ -569,8 +573,8 @@ TEST_CASE("Streaks count the rounds given, and skip a one-card round", "[given-s
 
         void onRoundComplete(const GameEngine& engine) override
         {
-            bySeat[0].push_back(engine.getTotalScore(Seat{0}));
-            bySeat[1].push_back(engine.getTotalScore(Seat{1}));
+            bySeat[0].push_back(engine.getTotalScore(Seat{ 0 }));
+            bySeat[1].push_back(engine.getTotalScore(Seat{ 1 }));
         }
     } totals;
 

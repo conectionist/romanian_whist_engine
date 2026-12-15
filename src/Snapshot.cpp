@@ -38,7 +38,8 @@ GameSnapshot snapshotFrom(const GameEngine& engine, std::optional<Seat> viewer)
 
     snapshot.table = trick.getPlayedCards();
     snapshot.winning = engine.getCurrentTrickLeader();
-    snapshot.ledBy = snapshot.table.empty() ? engine.getTrickLeaderSeat() : snapshot.table.front().seat;
+    snapshot.ledBy = snapshot.table.empty() ? engine.getTrickLeaderSeat()
+                                            : snapshot.table.front().seat;
 
     if(trick.hasLeadSuit())
         snapshot.leadSuit = trick.getLeadSuit();
@@ -47,9 +48,9 @@ GameSnapshot snapshotFrom(const GameEngine& engine, std::optional<Seat> viewer)
 
     snapshot.seats.reserve(playerCount);
 
-    for(unsigned int i = 0 ; i < playerCount ; i++)
+    for(unsigned int i = 0; i < playerCount; i++)
     {
-        const Seat holder{i};
+        const Seat holder{ i };
         const Player& player = players.at(i);
 
         SeatSnapshot seat;

@@ -6,14 +6,16 @@
 namespace romanian_whist
 {
 RandomCardStrategy::RandomCardStrategy() : generator(std::random_device{}())
-{}
+{
+}
 
 RandomCardStrategy::RandomCardStrategy(std::uint32_t seed) : generator(seed)
-{}
-
-unsigned int RandomCardStrategy::getBestBet(const BetContext &context)
 {
-    if (context.hand.empty())
+}
+
+unsigned int RandomCardStrategy::getBestBet(const BetContext& context)
+{
+    if(context.hand.empty())
         return 0;
 
     // Anything from bidding nothing up to bidding every trick in the round.
@@ -25,22 +27,22 @@ unsigned int RandomCardStrategy::getBestBet(const BetContext &context)
 
     unsigned int bet = detail::uniformIndex(generator, choiceCount);
 
-    if (context.forbiddenBet && bet >= *context.forbiddenBet)
+    if(context.forbiddenBet && bet >= *context.forbiddenBet)
         bet++;
 
     return bet;
 }
 
-std::optional<Card> RandomCardStrategy::getBestChoice(const PlayContext &context)
+std::optional<Card> RandomCardStrategy::getBestChoice(const PlayContext& context)
 {
-    const std::vector<Card> legalCards = CardValidator::getLegalCards(context.hand,
-                                                                      context.trump,
+    const std::vector<Card> legalCards = CardValidator::getLegalCards(context.hand, context.trump,
                                                                       context.leadSuit);
 
-    if (legalCards.empty())
+    if(legalCards.empty())
         return std::nullopt;
 
-    return legalCards[detail::uniformIndex(generator, static_cast<unsigned int>(legalCards.size()))];
+    return legalCards[detail::uniformIndex(generator,
+                                           static_cast<unsigned int>(legalCards.size()))];
 }
 
 } // namespace romanian_whist

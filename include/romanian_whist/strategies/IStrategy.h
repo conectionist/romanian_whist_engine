@@ -17,7 +17,7 @@ class IStrategy
 protected:
     // Kept for strategies written outside the engine, which may use it.
     CardValidator cardValidator;
-    
+
 public:
     virtual ~IStrategy() = default;
     virtual unsigned int getBestBet(const BetContext& context) = 0;

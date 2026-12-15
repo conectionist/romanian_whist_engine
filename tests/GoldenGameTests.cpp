@@ -12,13 +12,15 @@ constexpr std::uint32_t kGoldenSeed = 42;
 
 TEST_CASE("Golden game: 2 players, S_181", "[golden]")
 {
-    const auto engine = playFullGame(GameStructure::S_181, buildRoundRobinProviders(2), kGoldenSeed);
+    const auto engine = playFullGame(GameStructure::S_181, buildRoundRobinProviders(2),
+                                     kGoldenSeed);
     REQUIRE(finalScores(*engine) == std::vector<int>{ -36, 28 });
 }
 
 TEST_CASE("Golden game: 2 players, S_818", "[golden]")
 {
-    const auto engine = playFullGame(GameStructure::S_818, buildRoundRobinProviders(2), kGoldenSeed);
+    const auto engine = playFullGame(GameStructure::S_818, buildRoundRobinProviders(2),
+                                     kGoldenSeed);
     REQUIRE(finalScores(*engine) == std::vector<int>{ -19, 4 });
 }
 
@@ -67,23 +69,27 @@ TEST_CASE("Golden game: 4 players, S_181, with full round record", "[golden]")
 
 TEST_CASE("Golden game: 4 players, S_818", "[golden]")
 {
-    const auto engine = playFullGame(GameStructure::S_818, buildRoundRobinProviders(4), kGoldenSeed);
+    const auto engine = playFullGame(GameStructure::S_818, buildRoundRobinProviders(4),
+                                     kGoldenSeed);
     REQUIRE(finalScores(*engine) == std::vector<int>{ -6, 48, 20, -25 });
 }
 
 TEST_CASE("Golden game: 6 players, S_181", "[golden]")
 {
-    const auto engine = playFullGame(GameStructure::S_181, buildRoundRobinProviders(6), kGoldenSeed);
+    const auto engine = playFullGame(GameStructure::S_181, buildRoundRobinProviders(6),
+                                     kGoldenSeed);
     REQUIRE(finalScores(*engine) == std::vector<int>{ -8, 78, 55, 82, 75, 114 });
 }
 
 TEST_CASE("Golden game: 6 players, S_818", "[golden]")
 {
-    const auto engine = playFullGame(GameStructure::S_818, buildRoundRobinProviders(6), kGoldenSeed);
+    const auto engine = playFullGame(GameStructure::S_818, buildRoundRobinProviders(6),
+                                     kGoldenSeed);
     REQUIRE(finalScores(*engine) == std::vector<int>{ 47, 72, 46, 51, 119, 58 });
 }
 
-TEST_CASE("Golden game: 4 players, S_181, endWithForeheadAndHidden + all1GamesAreForehead", "[golden]")
+TEST_CASE("Golden game: 4 players, S_181, endWithForeheadAndHidden + all1GamesAreForehead",
+          "[golden]")
 {
     // Nothing else exercises these flags through a full playthrough: the
     // schedule-shape unit tests (ScoreboardTests.cpp) cover the round types
@@ -94,7 +100,8 @@ TEST_CASE("Golden game: 4 players, S_181, endWithForeheadAndHidden + all1GamesAr
 
     const auto engine = playFullGame(GameStructure::S_181, buildRoundRobinProviders(4), kGoldenSeed,
                                      { &recorder },
-                                     /*endWithForeheadAndHidden=*/true, /*all1GamesAreForehead=*/true);
+                                     /*endWithForeheadAndHidden=*/true,
+                                     /*all1GamesAreForehead=*/true);
     const RoundRecord& record = recorder.record;
 
     REQUIRE(engine->getRoundCount() == 3 * 4 + 12 + 2);

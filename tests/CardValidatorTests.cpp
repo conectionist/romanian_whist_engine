@@ -36,7 +36,7 @@ TEST_CASE("CardValidator::getLegalCards", "[card-validator]")
 
         const auto legal = validator.getLegalCards(hand, std::nullopt, leadSuit);
 
-        REQUIRE(legal == std::vector<Card> { heartsTwo, heartsKing });
+        REQUIRE(legal == std::vector<Card>{ heartsTwo, heartsKing });
     }
 
     SECTION("must trump when void in lead and holding trump")
@@ -47,7 +47,7 @@ TEST_CASE("CardValidator::getLegalCards", "[card-validator]")
 
         const auto legal = validator.getLegalCards(hand, trump, leadSuit);
 
-        REQUIRE(legal == std::vector<Card> { clubsFive });
+        REQUIRE(legal == std::vector<Card>{ clubsFive });
     }
 
     SECTION("free discard when void in both lead and trump")
@@ -71,7 +71,7 @@ TEST_CASE("CardValidator::getLegalCards", "[card-validator]")
 
         const auto legal = validator.getLegalCards(hand, trump, leadSuit);
 
-        REQUIRE(legal == std::vector<Card> { trumpLow, trumpHigh });
+        REQUIRE(legal == std::vector<Card>{ trumpLow, trumpHigh });
     }
 
     SECTION("empty hand yields empty legal cards")

@@ -28,12 +28,10 @@ namespace romanian_whist::test
 // is therefore neither copyable nor movable. That is the shape every holder of
 // a live engine has to take - a backend hosting several games needs
 // std::map<GameId, std::unique_ptr<GameEngine>>, never a vector of engines.
-std::unique_ptr<GameEngine> playFullGame(GameStructure structure,
-                                         std::vector<std::unique_ptr<IMoveProvider>> providers,
-                                         std::uint32_t seed,
-                                         const std::vector<IGameObserver*>& observers = {},
-                                         bool endWithForeheadAndHidden = false,
-                                         bool all1GamesAreForehead = false);
+std::unique_ptr<GameEngine>
+playFullGame(GameStructure structure, std::vector<std::unique_ptr<IMoveProvider>> providers,
+             std::uint32_t seed, const std::vector<IGameObserver*>& observers = {},
+             bool endWithForeheadAndHidden = false, bool all1GamesAreForehead = false);
 
 // The same setup playFullGame() builds, for a test that wants to start the game
 // itself - to register something between construction and start(), to drive
@@ -42,13 +40,11 @@ std::unique_ptr<GameEngine> playFullGame(GameStructure structure,
 //
 // GameSetup owns the providers and is move-only, so this returns by value and
 // every call site reads game.start(buildSetup(...)).
-GameSetup buildSetup(GameStructure structure,
-                     std::vector<std::unique_ptr<IMoveProvider>> providers,
-                     std::uint32_t seed,
-                     bool endWithForeheadAndHidden = false,
+GameSetup buildSetup(GameStructure structure, std::vector<std::unique_ptr<IMoveProvider>> providers,
+                     std::uint32_t seed, bool endWithForeheadAndHidden = false,
                      bool all1GamesAreForehead = false);
 
-std::vector<int> finalScores(const GameEngine& engine);   // seat-ordered totals
+std::vector<int> finalScores(const GameEngine& engine); // seat-ordered totals
 
 // Round-robins the three deterministic strategies across seats, so every
 // scenario exercises all three regardless of player count.

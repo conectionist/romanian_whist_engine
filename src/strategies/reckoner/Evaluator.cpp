@@ -26,7 +26,8 @@ float evalHand(Mask hand, unsigned int seat, const EvalContext& ctx)
             others += ctx.handSize[q];
     }
 
-    const float qProb = (n > 0) ? std::min(1.0f, static_cast<float>(others) / static_cast<float>(n)) : 0.0f;
+    const float qProb = (n > 0) ? std::min(1.0f, static_cast<float>(others) / static_cast<float>(n))
+                                : 0.0f;
     float E = 0.0f;
 
     // A plain index and a flag, not an optional: GCC calls an optional's
@@ -35,8 +36,8 @@ float evalHand(Mask hand, unsigned int seat, const EvalContext& ctx)
     constexpr unsigned int NoTrumpSuit = ~0u;
 
     const bool hasTrump = ctx.trumpSuit.has_value();
-    const unsigned int trumpSuitIdx =
-        hasTrump ? static_cast<unsigned int>(*ctx.trumpSuit) : NoTrumpSuit;
+    const unsigned int trumpSuitIdx = hasTrump ? static_cast<unsigned int>(*ctx.trumpSuit)
+                                               : NoTrumpSuit;
 
     const unsigned int nT = hasTrump ? popcount(U & maskSuit(trumpSuitIdx, profile)) : 0;
 
@@ -67,7 +68,9 @@ float evalHand(Mask hand, unsigned int seat, const EvalContext& ctx)
                 {
                     if(o != seat && ctx.handSize[o] > 0 && !(ctx.voidMask[o] & (1 << trumpSuitIdx)))
                     {
-                        const float pVoid = (ctx.voidMask[o] & (1 << s)) ? 1.0f : hyper0(nS, n, ctx.handSize[o]);
+                        const float pVoid = (ctx.voidMask[o] & (1 << s))
+                                              ? 1.0f
+                                              : hyper0(nS, n, ctx.handSize[o]);
                         const float pHasT = 1.0f - hyper0(nT, n, ctx.handSize[o]);
                         pRuff = 1.0f - (1.0f - pRuff) * (1.0f - pVoid * pHasT);
                     }

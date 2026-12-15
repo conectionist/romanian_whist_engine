@@ -18,7 +18,7 @@ void Deck::shuffle(std::mt19937& generator)
     if(deck.empty())
         return;
 
-    for(size_type i = deck.size() - 1 ; i > 0 ; i--)
+    for(size_type i = deck.size() - 1; i > 0; i--)
     {
         const size_type j = detail::uniformIndex(generator, static_cast<unsigned int>(i + 1));
         std::swap(deck[i], deck[j]);
@@ -33,7 +33,8 @@ void Deck::arrange(const std::vector<Card>& front)
     for(const Card& card : front)
     {
         if(!contains(card))
-            throw std::invalid_argument("Deck::arrange: " + card.toString() + " is not in the deck");
+            throw std::invalid_argument("Deck::arrange: " + card.toString()
+                                        + " is not in the deck");
 
         if(std::find(arranged.begin(), arranged.end(), card) != arranged.end())
             throw std::invalid_argument("Deck::arrange: " + card.toString() + " is listed twice");

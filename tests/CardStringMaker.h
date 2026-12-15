@@ -25,10 +25,7 @@ namespace Catch
 template<>
 struct StringMaker<romanian_whist::Card>
 {
-    static std::string convert(const romanian_whist::Card& card)
-    {
-        return card.toString();
-    }
+    static std::string convert(const romanian_whist::Card& card) { return card.toString(); }
 };
 }
 

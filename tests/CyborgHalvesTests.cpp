@@ -35,11 +35,11 @@ std::vector<Card> bigHeartsFor(unsigned int playerCount)
 {
     switch(playerCount)
     {
-        case 2: return { King, Ace };
-        case 3: return { Queen, King, Ace };
-        case 4: return { Jack, Queen, King, Ace };
-        case 5: return { Ten, Jack, Queen, King, Ace };
-        default: return { Nine, Ten, Jack, Queen, King, Ace };
+    case 2:  return { King, Ace };
+    case 3:  return { Queen, King, Ace };
+    case 4:  return { Jack, Queen, King, Ace };
+    case 5:  return { Ten, Jack, Queen, King, Ace };
+    default: return { Nine, Ten, Jack, Queen, King, Ace };
     }
 }
 
@@ -48,24 +48,25 @@ Rank lowestRankFor(unsigned int playerCount)
 {
     switch(playerCount)
     {
-        case 2: return Rank::Jack;
-        case 3: return Rank::Nine;
-        case 4: return Rank::Seven;
-        case 5: return Rank::Five;
-        default: return Rank::Three;
+    case 2:  return Rank::Jack;
+    case 3:  return Rank::Nine;
+    case 4:  return Rank::Seven;
+    case 5:  return Rank::Five;
+    default: return Rank::Three;
     }
 }
 } // namespace
 
 TEST_CASE("Cyborg halves: the big cards are exactly the section 1 table", "[cyborg]")
 {
-    for(unsigned int n = 2 ; n <= 6 ; n++)
+    for(unsigned int n = 2; n <= 6; n++)
     {
         INFO(n << " players");
 
         const auto& profile = common::getDeckProfile(n);
-        const common::Mask bigHearts =
-            bigHalfMask(profile) & common::maskSuit(static_cast<unsigned int>(Suit::Hearts), profile);
+        const common::Mask bigHearts = bigHalfMask(profile)
+                                     & common::maskSuit(static_cast<unsigned int>(Suit::Hearts),
+                                                        profile);
 
         REQUIRE(common::maskToCards(bigHearts, n) == bigHeartsFor(n));
     }
@@ -73,7 +74,7 @@ TEST_CASE("Cyborg halves: the big cards are exactly the section 1 table", "[cybo
 
 TEST_CASE("Cyborg halves: every suit has exactly N big cards", "[cyborg]")
 {
-    for(unsigned int n = 2 ; n <= 6 ; n++)
+    for(unsigned int n = 2; n <= 6; n++)
     {
         const auto& profile = common::getDeckProfile(n);
         const common::Mask big = bigHalfMask(profile);
@@ -83,7 +84,7 @@ TEST_CASE("Cyborg halves: every suit has exactly N big cards", "[cyborg]")
         // Half the deck, split evenly across the suits.
         REQUIRE(common::popcount(big) == static_cast<int>(4 * n));
 
-        for(unsigned int s = 0 ; s < 4 ; s++)
+        for(unsigned int s = 0; s < 4; s++)
         {
             INFO("suit " << s);
             REQUIRE(common::popcount(big & common::maskSuit(s, profile)) == static_cast<int>(n));
@@ -92,7 +93,7 @@ TEST_CASE("Cyborg halves: every suit has exactly N big cards", "[cyborg]")
         // And they really are the TOP half: every big card outranks every small
         // one within its suit. Asserted through the id-level predicates, since
         // that is what the rules will call.
-        for(common::CardId c = 0 ; c < profile.deckSize ; c++)
+        for(common::CardId c = 0; c < profile.deckSize; c++)
         {
             const bool inMask = (big & common::cardBit(c)) != 0;
             INFO("card id " << static_cast<unsigned int>(c));
@@ -104,16 +105,16 @@ TEST_CASE("Cyborg halves: every suit has exactly N big cards", "[cyborg]")
 
 TEST_CASE("Cyborg halves: rank index runs 0 to 2N-1 within each deck", "[cyborg]")
 {
-    for(unsigned int n = 2 ; n <= 6 ; n++)
+    for(unsigned int n = 2; n <= 6; n++)
     {
         INFO(n << " players");
 
         REQUIRE(rankIndex(Ace, n) == 2 * n - 1);
-        REQUIRE(rankIndex(Card{lowestRankFor(n), Suit::Hearts}, n) == 0);
+        REQUIRE(rankIndex(Card{ lowestRankFor(n), Suit::Hearts }, n) == 0);
 
         // The ace is big and the deck's lowest card is small, at every count.
         REQUIRE(isBig(Ace, n));
-        REQUIRE(isSmall(Card{lowestRankFor(n), Suit::Hearts}, n));
+        REQUIRE(isSmall(Card{ lowestRankFor(n), Suit::Hearts }, n));
     }
 }
 
@@ -123,7 +124,7 @@ TEST_CASE("Cyborg halves: a rank this deck does not contain is rejected", "[cybo
     // answer instead of throwing.
     REQUIRE_THROWS_AS(rankIndex(Three, 2), std::invalid_argument);
     REQUIRE_THROWS_AS(rankIndex(Three, 4), std::invalid_argument);
-    REQUIRE_THROWS_AS(isBig(Card{Rank::Two, Suit::Spades}, 6), std::invalid_argument);
+    REQUIRE_THROWS_AS(isBig(Card{ Rank::Two, Suit::Spades }, 6), std::invalid_argument);
 
     // Three IS in the six-handed deck, and it is the lowest card there.
     REQUIRE(rankIndex(Three, 6) == 0);
@@ -145,7 +146,7 @@ TEST_CASE("Cyborg halves: categorise names all four kinds, and only two without 
     {
         const auto& profile = common::getDeckProfile(n);
 
-        for(common::CardId c = 0 ; c < profile.deckSize ; c++)
+        for(common::CardId c = 0; c < profile.deckSize; c++)
         {
             const Category category = categoriseId(c, profile, std::nullopt);
 

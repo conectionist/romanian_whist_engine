@@ -13,7 +13,8 @@ inline constexpr float THRESHOLD_ONE_TRICK = []
     const int gainIfCardLoses = scoreRound(0, 0) - scoreRound(1, 0);
     const int gainIfCardWins = scoreRound(1, 1) - scoreRound(0, 1);
 
-    return static_cast<float>(gainIfCardLoses) / static_cast<float>(gainIfCardLoses + gainIfCardWins);
+    return static_cast<float>(gainIfCardLoses)
+         / static_cast<float>(gainIfCardLoses + gainIfCardWins);
 }();
 
 } // namespace romanian_whist::common

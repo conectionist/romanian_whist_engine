@@ -21,7 +21,8 @@ unsigned int uniformIndex(std::mt19937& generator, unsigned int exclusiveUpperBo
     do
     {
         value = generator();
-    } while(value >= limit);
+    }
+    while(value >= limit);
 
     return static_cast<unsigned int>(value % range);
 }

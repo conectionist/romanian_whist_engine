@@ -37,11 +37,12 @@ std::optional<unsigned int> indexOf(std::optional<Seat> seat)
     return seat->index;
 }
 
-std::vector<std::unique_ptr<IMoveProvider>> randomProviders(unsigned int playerCount, std::uint32_t seed)
+std::vector<std::unique_ptr<IMoveProvider>> randomProviders(unsigned int playerCount,
+                                                            std::uint32_t seed)
 {
     std::vector<std::unique_ptr<IMoveProvider>> providers;
 
-    for(unsigned int seat = 0 ; seat < playerCount ; seat++)
+    for(unsigned int seat = 0; seat < playerCount; seat++)
         providers.push_back(std::make_unique<AiMoveProvider>(
             std::make_unique<RandomCardStrategy>(seed * playerCount + seat)));
 
@@ -54,9 +55,9 @@ bool rulesLetSee(RoundType type, Seat viewer, Seat holder)
 {
     switch(type)
     {
-        case RoundType::Normal:   return viewer == holder;
-        case RoundType::Forehead: return viewer != holder;
-        case RoundType::Hidden:   return false;
+    case RoundType::Normal:   return viewer == holder;
+    case RoundType::Forehead: return viewer != holder;
+    case RoundType::Hidden:   return false;
     }
 
     return false;
@@ -98,7 +99,7 @@ std::string findProblem(const GameEngine& engine, std::optional<Seat> viewer)
     if(snapshot.table.size() != played.size())
         return describe("table differs from the trick", viewer);
 
-    for(std::size_t i = 0 ; i < played.size() ; i++)
+    for(std::size_t i = 0; i < played.size(); i++)
     {
         if(snapshot.table[i].seat != played[i].seat || snapshot.table[i].card != played[i].card)
             return describe("table differs from the trick", viewer);
@@ -107,9 +108,9 @@ std::string findProblem(const GameEngine& engine, std::optional<Seat> viewer)
     unsigned int betsPlaced = 0;
     unsigned int betSum = 0;
 
-    for(unsigned int i = 0 ; i < playerCount ; i++)
+    for(unsigned int i = 0; i < playerCount; i++)
     {
-        const Seat holder{i};
+        const Seat holder{ i };
         const SeatSnapshot& seat = snapshot.seats[i];
         const std::vector<Card>& hand = engine.getPlayers().at(i).getHand();
 
@@ -183,9 +184,10 @@ private:
     {
         callbacks++;
 
-        if(stopping && ((stopAfter && callbacks == *stopAfter)
-                        || (stopInForehead && engine.getCurrentRoundType() == RoundType::Forehead
-                            && engine.getPhase() == GamePhase::Betting)))
+        if(stopping
+           && ((stopAfter && callbacks == *stopAfter)
+               || (stopInForehead && engine.getCurrentRoundType() == RoundType::Forehead
+                   && engine.getPhase() == GamePhase::Betting)))
             stopping->requestStop();
 
         // Counted only while a round is dealt, so a pass means those rounds' hands were checked.
@@ -195,10 +197,11 @@ private:
             sawHidden = sawHidden || engine.getCurrentRoundType() == RoundType::Hidden;
         }
 
-        for(unsigned int i = 0 ; i <= engine.getPlayerCount() ; i++)
+        for(unsigned int i = 0; i <= engine.getPlayerCount(); i++)
         {
-            const std::optional<Seat> viewer =
-                i < engine.getPlayerCount() ? std::optional<Seat>(Seat{i}) : std::nullopt;
+            const std::optional<Seat> viewer = i < engine.getPlayerCount()
+                                                 ? std::optional<Seat>(Seat{ i })
+                                                 : std::nullopt;
 
             const std::string problem = findProblem(engine, viewer);
 
@@ -227,7 +230,10 @@ public:
     }
 
     void onCardRequested(const GameEngine& engine, Seat) override { requireSameLeader(engine); }
-    void onCardPlayed(const GameEngine& engine, Seat, const Card&) override { requireSameLeader(engine); }
+    void onCardPlayed(const GameEngine& engine, Seat, const Card&) override
+    {
+        requireSameLeader(engine);
+    }
 
     void onTrickWon(const GameEngine& engine, Seat winner, unsigned int) override
     {
@@ -261,7 +267,7 @@ struct Frame
 
 Frame take(const GameEngine& engine)
 {
-    return { snapshotFrom(engine, Seat{1}), snapshotFrom(engine, std::nullopt) };
+    return { snapshotFrom(engine, Seat{ 1 }), snapshotFrom(engine, std::nullopt) };
 }
 
 struct PinnedCapture : IGameObserver
@@ -275,10 +281,7 @@ struct PinnedCapture : IGameObserver
     std::optional<Frame> gameOver;
     std::optional<GameSnapshot> foreheadDealt;
 
-    void onGameStarted(const GameEngine& engine) override
-    {
-        atStart = take(engine);
-    }
+    void onGameStarted(const GameEngine& engine) override { atStart = take(engine); }
 
     void onRoundStarted(const GameEngine& engine) override
     {
@@ -286,7 +289,7 @@ struct PinnedCapture : IGameObserver
             firstDealt = take(engine);
 
         if(!foreheadDealt && engine.getCurrentRoundType() == RoundType::Forehead)
-            foreheadDealt = snapshotFrom(engine, Seat{1});
+            foreheadDealt = snapshotFrom(engine, Seat{ 1 });
     }
 
     void onBetPlaced(const GameEngine& engine, Seat, unsigned int) override
@@ -313,10 +316,7 @@ struct PinnedCapture : IGameObserver
             lastScored = take(engine);
     }
 
-    void onGameOver(const GameEngine& engine) override
-    {
-        gameOver = take(engine);
-    }
+    void onGameOver(const GameEngine& engine) override { gameOver = take(engine); }
 };
 
 // One seeded game, four seats, S_181, ending with a Forehead and a Hidden round, played once for
@@ -326,7 +326,8 @@ const PinnedCapture& pinnedGame()
     static const PinnedCapture capture = []
     {
         PinnedCapture played;
-        playFullGame(GameStructure::S_181, buildRoundRobinProviders(4), 42, { &played }, true, false);
+        playFullGame(GameStructure::S_181, buildRoundRobinProviders(4), 42, { &played }, true,
+                     false);
         return played;
     }();
 
@@ -337,10 +338,10 @@ const char* nameOf(GameStatus status)
 {
     switch(status)
     {
-        case GameStatus::NotStarted: return "NotStarted";
-        case GameStatus::InProgress: return "InProgress";
-        case GameStatus::Finished:   return "Finished";
-        case GameStatus::Stopped:    return "Stopped";
+    case GameStatus::NotStarted: return "NotStarted";
+    case GameStatus::InProgress: return "InProgress";
+    case GameStatus::Finished:   return "Finished";
+    case GameStatus::Stopped:    return "Stopped";
     }
 
     return "?";
@@ -350,11 +351,11 @@ const char* nameOf(GamePhase phase)
 {
     switch(phase)
     {
-        case GamePhase::NotStarted:  return "NotStarted";
-        case GamePhase::Betting:     return "Betting";
-        case GamePhase::Playing:     return "Playing";
-        case GamePhase::RoundScored: return "RoundScored";
-        case GamePhase::GameOver:    return "GameOver";
+    case GamePhase::NotStarted:  return "NotStarted";
+    case GamePhase::Betting:     return "Betting";
+    case GamePhase::Playing:     return "Playing";
+    case GamePhase::RoundScored: return "RoundScored";
+    case GamePhase::GameOver:    return "GameOver";
     }
 
     return "?";
@@ -364,9 +365,9 @@ const char* nameOf(RoundType type)
 {
     switch(type)
     {
-        case RoundType::Normal:   return "Normal";
-        case RoundType::Forehead: return "Forehead";
-        case RoundType::Hidden:   return "Hidden";
+    case RoundType::Normal:   return "Normal";
+    case RoundType::Forehead: return "Forehead";
+    case RoundType::Hidden:   return "Hidden";
     }
 
     return "?";
@@ -376,10 +377,10 @@ const char* nameOf(Suit suit)
 {
     switch(suit)
     {
-        case Suit::Hearts:   return "Hearts";
-        case Suit::Diamonds: return "Diamonds";
-        case Suit::Spades:   return "Spades";
-        case Suit::Clubs:    return "Clubs";
+    case Suit::Hearts:   return "Hearts";
+    case Suit::Diamonds: return "Diamonds";
+    case Suit::Spades:   return "Spades";
+    case Suit::Clubs:    return "Clubs";
     }
 
     return "?";
@@ -402,13 +403,14 @@ std::string render(const GameSnapshot& snapshot)
     std::ostringstream out;
 
     out << nameOf(snapshot.status) << ", " << nameOf(snapshot.phase) << ", round "
-        << snapshot.roundIndex << " of " << snapshot.roundCount << ", trick " << snapshot.trickNumber
-        << " of " << snapshot.trickCount << ", " << nameOf(snapshot.roundType) << "\n";
+        << snapshot.roundIndex << " of " << snapshot.roundCount << ", trick "
+        << snapshot.trickNumber << " of " << snapshot.trickCount << ", "
+        << nameOf(snapshot.roundType) << "\n";
 
-    out << "trump " << (snapshot.trump ? snapshot.trump->toString() : "-")
-        << ", round leader " << text(snapshot.roundLeader) << ", active " << text(snapshot.activeSeat)
-        << ", forbidden " << text(snapshot.forbiddenBet) << ", bets " << snapshot.betsPlaced
-        << " summing " << snapshot.betSum << "\n";
+    out << "trump " << (snapshot.trump ? snapshot.trump->toString() : "-") << ", round leader "
+        << text(snapshot.roundLeader) << ", active " << text(snapshot.activeSeat) << ", forbidden "
+        << text(snapshot.forbiddenBet) << ", bets " << snapshot.betsPlaced << " summing "
+        << snapshot.betSum << "\n";
 
     out << "table";
     for(const PlayedCard& played : snapshot.table)
@@ -427,7 +429,7 @@ std::string render(const GameSnapshot& snapshot)
         if(seat.hand)
         {
             out << ", hand [";
-            for(std::size_t i = 0 ; i < seat.hand->size() ; i++)
+            for(std::size_t i = 0; i < seat.hand->size(); i++)
                 out << (i == 0 ? "" : " ") << (*seat.hand)[i].toString();
             out << "]";
         }
@@ -466,14 +468,14 @@ TEST_CASE("Pinned snapshot: before the first deal", "[snapshot]")
     requireSpectatorMatches(*capture.atStart);
 
     // Seat 1 may see its own hand, and has none yet: present and empty, not absent.
-    REQUIRE(render(capture.atStart->seat1) ==
-        "InProgress, NotStarted, round 0 of 26, trick 0 of 1, Normal\n"
-        "trump -, round leader 0, active -, forbidden -, bets 0 summing 0\n"
-        "table, winning -, led by 0, lead suit -\n"
-        "P0: order 1, bet -, won 0, left 0, scores 0/0, streaks 0/0\n"
-        "P1: order 2, bet -, won 0, left 0, scores 0/0, streaks 0/0, hand []\n"
-        "P2: order 3, bet -, won 0, left 0, scores 0/0, streaks 0/0\n"
-        "P3: order 4, bet -, won 0, left 0, scores 0/0, streaks 0/0\n");
+    REQUIRE(render(capture.atStart->seat1)
+            == "InProgress, NotStarted, round 0 of 26, trick 0 of 1, Normal\n"
+               "trump -, round leader 0, active -, forbidden -, bets 0 summing 0\n"
+               "table, winning -, led by 0, lead suit -\n"
+               "P0: order 1, bet -, won 0, left 0, scores 0/0, streaks 0/0\n"
+               "P1: order 2, bet -, won 0, left 0, scores 0/0, streaks 0/0, hand []\n"
+               "P2: order 3, bet -, won 0, left 0, scores 0/0, streaks 0/0\n"
+               "P3: order 4, bet -, won 0, left 0, scores 0/0, streaks 0/0\n");
 }
 
 TEST_CASE("Pinned snapshot: the first deal", "[snapshot]")
@@ -482,14 +484,14 @@ TEST_CASE("Pinned snapshot: the first deal", "[snapshot]")
     REQUIRE(capture.firstDealt);
     requireSpectatorMatches(*capture.firstDealt);
 
-    REQUIRE(render(capture.firstDealt->seat1) ==
-        "InProgress, Betting, round 0 of 26, trick 0 of 1, Normal\n"
-        "trump JH, round leader 0, active -, forbidden -, bets 0 summing 0\n"
-        "table, winning -, led by 0, lead suit -\n"
-        "P0: order 1, bet -, won 0, left 1, scores 0/0, streaks 0/0\n"
-        "P1: order 2, bet -, won 0, left 1, scores 0/0, streaks 0/0, hand [7H]\n"
-        "P2: order 3, bet -, won 0, left 1, scores 0/0, streaks 0/0\n"
-        "P3: order 4, bet -, won 0, left 1, scores 0/0, streaks 0/0\n");
+    REQUIRE(render(capture.firstDealt->seat1)
+            == "InProgress, Betting, round 0 of 26, trick 0 of 1, Normal\n"
+               "trump JH, round leader 0, active -, forbidden -, bets 0 summing 0\n"
+               "table, winning -, led by 0, lead suit -\n"
+               "P0: order 1, bet -, won 0, left 1, scores 0/0, streaks 0/0\n"
+               "P1: order 2, bet -, won 0, left 1, scores 0/0, streaks 0/0, hand [7H]\n"
+               "P2: order 3, bet -, won 0, left 1, scores 0/0, streaks 0/0\n"
+               "P3: order 4, bet -, won 0, left 1, scores 0/0, streaks 0/0\n");
 }
 
 TEST_CASE("Pinned snapshot: mid-bidding", "[snapshot]")
@@ -499,14 +501,14 @@ TEST_CASE("Pinned snapshot: mid-bidding", "[snapshot]")
     requireSpectatorMatches(*capture.midBidding);
 
     // Inside onBetPlaced(), so the seat that just bid is still the active one.
-    REQUIRE(render(capture.midBidding->seat1) ==
-        "InProgress, Betting, round 0 of 26, trick 0 of 1, Normal\n"
-        "trump JH, round leader 0, active 1, forbidden -, bets 2 summing 0\n"
-        "table, winning -, led by 0, lead suit -\n"
-        "P0: order 1, bet 0, won 0, left 1, scores 0/0, streaks 0/0\n"
-        "P1: order 2, bet 0, won 0, left 1, scores 0/0, streaks 0/0, hand [7H]\n"
-        "P2: order 3, bet -, won 0, left 1, scores 0/0, streaks 0/0\n"
-        "P3: order 4, bet -, won 0, left 1, scores 0/0, streaks 0/0\n");
+    REQUIRE(render(capture.midBidding->seat1)
+            == "InProgress, Betting, round 0 of 26, trick 0 of 1, Normal\n"
+               "trump JH, round leader 0, active 1, forbidden -, bets 2 summing 0\n"
+               "table, winning -, led by 0, lead suit -\n"
+               "P0: order 1, bet 0, won 0, left 1, scores 0/0, streaks 0/0\n"
+               "P1: order 2, bet 0, won 0, left 1, scores 0/0, streaks 0/0, hand [7H]\n"
+               "P2: order 3, bet -, won 0, left 1, scores 0/0, streaks 0/0\n"
+               "P3: order 4, bet -, won 0, left 1, scores 0/0, streaks 0/0\n");
 }
 
 TEST_CASE("Pinned snapshot: mid-trick", "[snapshot]")
@@ -516,14 +518,14 @@ TEST_CASE("Pinned snapshot: mid-trick", "[snapshot]")
     requireSpectatorMatches(*capture.midTrick);
 
     // Clubs led; the 7 of trumps is winning.
-    REQUIRE(render(capture.midTrick->seat1) ==
-        "InProgress, Playing, round 0 of 26, trick 1 of 1, Normal\n"
-        "trump JH, round leader 0, active 1, forbidden -, bets 4 summing 0\n"
-        "table 0:9C 1:7H, winning 1, led by 0, lead suit Clubs\n"
-        "P0: order 1, bet 0, won 0, left 0, scores 0/0, streaks 0/0\n"
-        "P1: order 2, bet 0, won 0, left 0, scores 0/0, streaks 0/0, hand []\n"
-        "P2: order 3, bet 0, won 0, left 1, scores 0/0, streaks 0/0\n"
-        "P3: order 4, bet 0, won 0, left 1, scores 0/0, streaks 0/0\n");
+    REQUIRE(render(capture.midTrick->seat1)
+            == "InProgress, Playing, round 0 of 26, trick 1 of 1, Normal\n"
+               "trump JH, round leader 0, active 1, forbidden -, bets 4 summing 0\n"
+               "table 0:9C 1:7H, winning 1, led by 0, lead suit Clubs\n"
+               "P0: order 1, bet 0, won 0, left 0, scores 0/0, streaks 0/0\n"
+               "P1: order 2, bet 0, won 0, left 0, scores 0/0, streaks 0/0, hand []\n"
+               "P2: order 3, bet 0, won 0, left 1, scores 0/0, streaks 0/0\n"
+               "P3: order 4, bet 0, won 0, left 1, scores 0/0, streaks 0/0\n");
 }
 
 TEST_CASE("Pinned snapshot: inside onTrickWon", "[snapshot]")
@@ -534,14 +536,14 @@ TEST_CASE("Pinned snapshot: inside onTrickWon", "[snapshot]")
 
     // The finished trick is still on the table, already counted for seat 3, and led by seat 0
     // although getTrickLeaderSeat() has moved to the winner.
-    REQUIRE(render(capture.trickWon->seat1) ==
-        "InProgress, Playing, round 0 of 26, trick 1 of 1, Normal\n"
-        "trump JH, round leader 0, active -, forbidden -, bets 4 summing 0\n"
-        "table 0:9C 1:7H 2:10D 3:AH, winning 3, led by 0, lead suit Clubs\n"
-        "P0: order 1, bet 0, won 0, left 0, scores 0/0, streaks 0/0\n"
-        "P1: order 2, bet 0, won 0, left 0, scores 0/0, streaks 0/0, hand []\n"
-        "P2: order 3, bet 0, won 0, left 0, scores 0/0, streaks 0/0\n"
-        "P3: order 4, bet 0, won 1, left 0, scores 0/0, streaks 0/0\n");
+    REQUIRE(render(capture.trickWon->seat1)
+            == "InProgress, Playing, round 0 of 26, trick 1 of 1, Normal\n"
+               "trump JH, round leader 0, active -, forbidden -, bets 4 summing 0\n"
+               "table 0:9C 1:7H 2:10D 3:AH, winning 3, led by 0, lead suit Clubs\n"
+               "P0: order 1, bet 0, won 0, left 0, scores 0/0, streaks 0/0\n"
+               "P1: order 2, bet 0, won 0, left 0, scores 0/0, streaks 0/0, hand []\n"
+               "P2: order 3, bet 0, won 0, left 0, scores 0/0, streaks 0/0\n"
+               "P3: order 4, bet 0, won 1, left 0, scores 0/0, streaks 0/0\n");
 }
 
 TEST_CASE("Pinned snapshot: a Forehead deal", "[snapshot]")
@@ -550,14 +552,14 @@ TEST_CASE("Pinned snapshot: a Forehead deal", "[snapshot]")
     REQUIRE(capture.foreheadDealt);
 
     // Seat 1 sees every card but its own.
-    REQUIRE(render(*capture.foreheadDealt) ==
-        "InProgress, Betting, round 24 of 26, trick 0 of 1, Forehead\n"
-        "trump JH, round leader 0, active -, forbidden -, bets 0 summing 0\n"
-        "table, winning -, led by 0, lead suit -\n"
-        "P0: order 1, bet -, won 0, left 1, scores 0/39, streaks 1/0, hand [10C]\n"
-        "P1: order 2, bet -, won 0, left 1, scores 0/56, streaks 3/0\n"
-        "P2: order 3, bet -, won 0, left 1, scores 0/10, streaks 0/2, hand [QH]\n"
-        "P3: order 4, bet -, won 0, left 1, scores 0/16, streaks 2/0, hand [8H]\n");
+    REQUIRE(render(*capture.foreheadDealt)
+            == "InProgress, Betting, round 24 of 26, trick 0 of 1, Forehead\n"
+               "trump JH, round leader 0, active -, forbidden -, bets 0 summing 0\n"
+               "table, winning -, led by 0, lead suit -\n"
+               "P0: order 1, bet -, won 0, left 1, scores 0/39, streaks 1/0, hand [10C]\n"
+               "P1: order 2, bet -, won 0, left 1, scores 0/56, streaks 3/0\n"
+               "P2: order 3, bet -, won 0, left 1, scores 0/10, streaks 0/2, hand [QH]\n"
+               "P3: order 4, bet -, won 0, left 1, scores 0/16, streaks 2/0, hand [8H]\n");
 }
 
 TEST_CASE("Pinned snapshot: the last round scored", "[snapshot]")
@@ -568,14 +570,14 @@ TEST_CASE("Pinned snapshot: the last round scored", "[snapshot]")
 
     // Scored, not committed: the round scores are not in the totals yet. Hidden, so seat 1 sees
     // no hand, not even its own empty one.
-    REQUIRE(render(capture.lastScored->seat1) ==
-        "InProgress, RoundScored, round 25 of 26, trick 1 of 1, Hidden\n"
-        "trump 9H, round leader 1, active -, forbidden -, bets 4 summing 0\n"
-        "table 1:JD 2:QD 3:KH 0:9C, winning 3, led by 1, lead suit Diamonds\n"
-        "P0: order 4, bet 0, won 0, left 0, scores 5/44, streaks 1/0\n"
-        "P1: order 1, bet 0, won 0, left 0, scores 5/61, streaks 3/0\n"
-        "P2: order 2, bet 0, won 0, left 0, scores 5/9, streaks 0/2\n"
-        "P3: order 3, bet 0, won 1, left 0, scores -1/21, streaks 2/0\n");
+    REQUIRE(render(capture.lastScored->seat1)
+            == "InProgress, RoundScored, round 25 of 26, trick 1 of 1, Hidden\n"
+               "trump 9H, round leader 1, active -, forbidden -, bets 4 summing 0\n"
+               "table 1:JD 2:QD 3:KH 0:9C, winning 3, led by 1, lead suit Diamonds\n"
+               "P0: order 4, bet 0, won 0, left 0, scores 5/44, streaks 1/0\n"
+               "P1: order 1, bet 0, won 0, left 0, scores 5/61, streaks 3/0\n"
+               "P2: order 2, bet 0, won 0, left 0, scores 5/9, streaks 0/2\n"
+               "P3: order 3, bet 0, won 1, left 0, scores -1/21, streaks 2/0\n");
 }
 
 TEST_CASE("Pinned snapshot: game over", "[snapshot]")
@@ -584,35 +586,37 @@ TEST_CASE("Pinned snapshot: game over", "[snapshot]")
     REQUIRE(capture.gameOver);
     requireSpectatorMatches(*capture.gameOver);
 
-    REQUIRE(render(capture.gameOver->seat1) ==
-        "Finished, GameOver, round 25 of 26, trick 1 of 1, Hidden\n"
-        "trump 9H, round leader 1, active -, forbidden -, bets 4 summing 0\n"
-        "table 1:JD 2:QD 3:KH 0:9C, winning 3, led by 1, lead suit Diamonds\n"
-        "P0: order 4, bet 0, won 0, left 0, scores 0/49, streaks 1/0\n"
-        "P1: order 1, bet 0, won 0, left 0, scores 0/66, streaks 3/0\n"
-        "P2: order 2, bet 0, won 0, left 0, scores 0/14, streaks 0/2\n"
-        "P3: order 3, bet 0, won 1, left 0, scores 0/20, streaks 2/0\n");
+    REQUIRE(render(capture.gameOver->seat1)
+            == "Finished, GameOver, round 25 of 26, trick 1 of 1, Hidden\n"
+               "trump 9H, round leader 1, active -, forbidden -, bets 4 summing 0\n"
+               "table 1:JD 2:QD 3:KH 0:9C, winning 3, led by 1, lead suit Diamonds\n"
+               "P0: order 4, bet 0, won 0, left 0, scores 0/49, streaks 1/0\n"
+               "P1: order 1, bet 0, won 0, left 0, scores 0/66, streaks 3/0\n"
+               "P2: order 2, bet 0, won 0, left 0, scores 0/14, streaks 0/2\n"
+               "P3: order 3, bet 0, won 1, left 0, scores 0/20, streaks 2/0\n");
 }
 
 TEST_CASE("No snapshot holds a hand its viewer may not see", "[snapshot][property]")
 {
     constexpr std::uint32_t kSeedsPerShape = 4;
 
-    for(unsigned int playerCount = 2 ; playerCount <= 6 ; playerCount++)
+    for(unsigned int playerCount = 2; playerCount <= 6; playerCount++)
     {
         for(const GameStructure structure : { GameStructure::S_181, GameStructure::S_818 })
         {
             for(const bool allOneCardForehead : { false, true })
             {
-                for(std::uint32_t seed = 0 ; seed < kSeedsPerShape ; seed++)
+                for(std::uint32_t seed = 0; seed < kSeedsPerShape; seed++)
                 {
-                    INFO("players = " << playerCount << ", S_818 = " << (structure == GameStructure::S_818)
-                         << ", all one-card rounds Forehead = " << allOneCardForehead << ", seed = " << seed);
+                    INFO("players = " << playerCount
+                                      << ", S_818 = " << (structure == GameStructure::S_818)
+                                      << ", all one-card rounds Forehead = " << allOneCardForehead
+                                      << ", seed = " << seed);
 
                     LeakChecker checker;
 
-                    const auto engine = playFullGame(structure, randomProviders(playerCount, seed), seed,
-                                                     { &checker }, true, allOneCardForehead);
+                    const auto engine = playFullGame(structure, randomProviders(playerCount, seed),
+                                                     seed, { &checker }, true, allOneCardForehead);
 
                     REQUIRE(engine->getStatus() == GameStatus::Finished);
                     REQUIRE(checker.sawForehead);
@@ -626,18 +630,20 @@ TEST_CASE("No snapshot holds a hand its viewer may not see", "[snapshot][propert
 
 // A table that closes stops its game, so a stop has to leak nothing either: at a random callback,
 // and during a Forehead round's bidding, while every hand is still dealt.
-TEST_CASE("No snapshot of a stopped game holds a hand its viewer may not see", "[snapshot][property]")
+TEST_CASE("No snapshot of a stopped game holds a hand its viewer may not see",
+          "[snapshot][property]")
 {
-    for(unsigned int playerCount = 2 ; playerCount <= 6 ; playerCount++)
+    for(unsigned int playerCount = 2; playerCount <= 6; playerCount++)
     {
         for(const GameStructure structure : { GameStructure::S_181, GameStructure::S_818 })
         {
-            for(std::uint32_t seed = 0 ; seed < 5 ; seed++)
+            for(std::uint32_t seed = 0; seed < 5; seed++)
             {
                 const bool inForehead = seed == 0;
 
-                INFO("players = " << playerCount << ", S_818 = " << (structure == GameStructure::S_818)
-                     << ", seed = " << seed << ", stopped in a Forehead round = " << inForehead);
+                INFO("players = " << playerCount << ", S_818 = "
+                                  << (structure == GameStructure::S_818) << ", seed = " << seed
+                                  << ", stopped in a Forehead round = " << inForehead);
 
                 LeakChecker checker;
                 GameEngine engine;
@@ -650,7 +656,8 @@ TEST_CASE("No snapshot of a stopped game holds a hand its viewer may not see", "
                     checker.stopAfter = 1 + std::mt19937(seed * 31 + playerCount)() % 400;
 
                 engine.addObserver(&checker);
-                engine.start(buildSetup(structure, randomProviders(playerCount, seed), seed, true, false));
+                engine.start(buildSetup(structure, randomProviders(playerCount, seed), seed, true,
+                                        false));
                 engine.run();
 
                 REQUIRE(engine.getStatus() == GameStatus::Stopped);
@@ -663,13 +670,14 @@ TEST_CASE("No snapshot of a stopped game holds a hand its viewer may not see", "
 
 TEST_CASE("ledBy names who led the trick, never who won it", "[snapshot]")
 {
-    for(unsigned int playerCount = 2 ; playerCount <= 6 ; playerCount++)
+    for(unsigned int playerCount = 2; playerCount <= 6; playerCount++)
     {
         INFO("players = " << playerCount);
 
         LedByChecker checker;
 
-        playFullGame(GameStructure::S_181, randomProviders(playerCount, 7), 7, { &checker }, true, false);
+        playFullGame(GameStructure::S_181, randomProviders(playerCount, 7), 7, { &checker }, true,
+                     false);
 
         // Without such a trick, a ledBy read from getTrickLeaderSeat() would pass.
         REQUIRE(checker.tricksWonByAnotherSeat > 0);
@@ -681,7 +689,7 @@ TEST_CASE("snapshotFrom refuses a game that has not started", "[snapshot]")
     const GameEngine engine;
 
     REQUIRE_THROWS_AS(snapshotFrom(engine, std::nullopt), std::logic_error);
-    REQUIRE_THROWS_AS(snapshotFrom(engine, Seat{0}), std::logic_error);
+    REQUIRE_THROWS_AS(snapshotFrom(engine, Seat{ 0 }), std::logic_error);
 }
 
 TEST_CASE("snapshotFrom refuses a viewer who is not at the table", "[snapshot]")
@@ -689,8 +697,8 @@ TEST_CASE("snapshotFrom refuses a viewer who is not at the table", "[snapshot]")
     GameEngine engine;
     engine.start(buildSetup(GameStructure::S_181, buildRoundRobinProviders(4), 42));
 
-    REQUIRE_THROWS_AS(snapshotFrom(engine, Seat{4}), std::out_of_range);
-    REQUIRE_NOTHROW(snapshotFrom(engine, Seat{3}));
+    REQUIRE_THROWS_AS(snapshotFrom(engine, Seat{ 4 }), std::out_of_range);
+    REQUIRE_NOTHROW(snapshotFrom(engine, Seat{ 3 }));
 }
 
 TEST_CASE("A snapshot says who it was built for", "[snapshot]")
@@ -698,6 +706,6 @@ TEST_CASE("A snapshot says who it was built for", "[snapshot]")
     GameEngine engine;
     engine.start(buildSetup(GameStructure::S_181, buildRoundRobinProviders(3), 42));
 
-    REQUIRE(indexOf(snapshotFrom(engine, Seat{2}).viewer) == 2u);
+    REQUIRE(indexOf(snapshotFrom(engine, Seat{ 2 }).viewer) == 2u);
     REQUIRE_FALSE(snapshotFrom(engine, std::nullopt).viewer.has_value());
 }

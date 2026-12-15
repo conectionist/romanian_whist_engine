@@ -18,8 +18,8 @@ Deck packFor(unsigned int playerCount)
 {
     Deck pack;
 
-    for(int s = 0 ; s < 4 ; s++)
-        for(int r = 1 + (6 - static_cast<int>(playerCount)) * 2 ; r < 13 ; r++)
+    for(int s = 0; s < 4; s++)
+        for(int r = 1 + (6 - static_cast<int>(playerCount)) * 2; r < 13; r++)
             pack.addCard(Card(static_cast<Rank>(r), static_cast<Suit>(s)));
 
     return pack;
@@ -29,7 +29,7 @@ void requireValidRounds(const std::vector<RoundSetup>& rounds, unsigned int seat
 {
     const Deck pack = packFor(seatCount);
 
-    for(std::size_t i = 0 ; i < rounds.size() ; i++)
+    for(std::size_t i = 0; i < rounds.size(); i++)
     {
         const RoundSetup& round = rounds[i];
         const std::string where = "GameEngine::start: rounds[" + std::to_string(i) + "]";
@@ -46,7 +46,8 @@ void requireValidRounds(const std::vector<RoundSetup>& rounds, unsigned int seat
         if(round.hands.empty())
         {
             if(round.trump)
-                throw std::invalid_argument(where + " is shuffled, so it takes no trump of its own");
+                throw std::invalid_argument(where
+                                            + " is shuffled, so it takes no trump of its own");
 
             continue;
         }
@@ -70,11 +71,12 @@ void requireValidRounds(const std::vector<RoundSetup>& rounds, unsigned int seat
             dealt.push_back(card);
         };
 
-        for(std::size_t seat = 0 ; seat < round.hands.size() ; seat++)
+        for(std::size_t seat = 0; seat < round.hands.size(); seat++)
         {
             if(round.hands[seat].size() != round.cards)
                 throw std::invalid_argument(where + " gives seat " + std::to_string(seat)
-                                            + " a hand of " + std::to_string(round.hands[seat].size())
+                                            + " a hand of "
+                                            + std::to_string(round.hands[seat].size())
                                             + " cards, not " + std::to_string(round.cards));
 
             for(const Card& card : round.hands[seat])
@@ -84,14 +86,16 @@ void requireValidRounds(const std::vector<RoundSetup>& rounds, unsigned int seat
         if(round.cards == 8)
         {
             if(round.trump)
-                throw std::invalid_argument(where + " is a round of 8, which deals the whole "
-                                            "pack and has no trump");
+                throw std::invalid_argument(where
+                                            + " is a round of 8, which deals the whole "
+                                              "pack and has no trump");
         }
         else
         {
             if(!round.trump)
-                throw std::invalid_argument(where + " is a fixed round below 8 cards, so it "
-                                            "needs a trump");
+                throw std::invalid_argument(where
+                                            + " is a fixed round below 8 cards, so it "
+                                              "needs a trump");
 
             take(*round.trump);
         }
@@ -100,7 +104,8 @@ void requireValidRounds(const std::vector<RoundSetup>& rounds, unsigned int seat
 } // namespace
 
 GameEngine::GameEngine() : status(GameStatus::NotStarted)
-{}
+{
+}
 
 void GameEngine::start(GameSetup setup)
 {
@@ -124,19 +129,19 @@ void GameEngine::start(GameSetup setup)
             throw std::invalid_argument("GameEngine::start: a seat's name cannot be empty");
 
         if(seat.moveProvider == nullptr)
-            throw std::invalid_argument("GameEngine::start: seat '" + seat.name +
-                                        "' has no move provider");
+            throw std::invalid_argument("GameEngine::start: seat '" + seat.name
+                                        + "' has no move provider");
     }
 
     // A name is how a client labels a seat on screen and how a player finds
     // their own, so two seats with the same name cannot be told apart. Compared
     // byte for byte, with no case folding. Quadratic over at most six names.
-    for(std::size_t i = 0 ; i < setup.seats.size() ; i++)
-        for(std::size_t j = i + 1 ; j < setup.seats.size() ; j++)
+    for(std::size_t i = 0; i < setup.seats.size(); i++)
+        for(std::size_t j = i + 1; j < setup.seats.size(); j++)
         {
             if(setup.seats[i].name == setup.seats[j].name)
-                throw std::invalid_argument("GameEngine::start: duplicate seat name: " +
-                                            setup.seats[i].name);
+                throw std::invalid_argument("GameEngine::start: duplicate seat name: "
+                                            + setup.seats[i].name);
         }
 
     requireValidRounds(setup.rounds, static_cast<unsigned int>(setup.seats.size()));
@@ -148,10 +153,8 @@ void GameEngine::start(GameSetup setup)
 
     // Order matters: the schedule is sized and its opener rotation laid out for
     // the seats now in place, and the deck is built for the same count.
-    initializeScoreboard(setup.structure,
-                         setup.endWithForeheadAndHidden,
-                         setup.all1GamesAreForehead,
-                         std::move(setup.rounds));
+    initializeScoreboard(setup.structure, setup.endWithForeheadAndHidden,
+                         setup.all1GamesAreForehead, std::move(setup.rounds));
     initializeDeck();
 
     status = GameStatus::InProgress;
@@ -163,15 +166,13 @@ void GameEngine::start(GameSetup setup)
     notifyGameStarted();
 }
 
-void GameEngine::addPlayer(const std::string &name, std::unique_ptr<IMoveProvider> moveProvider)
+void GameEngine::addPlayer(const std::string& name, std::unique_ptr<IMoveProvider> moveProvider)
 {
     players.addPlayer(name, std::move(moveProvider));
 }
 
-void GameEngine::initializeScoreboard(const GameStructure &structure, 
-                                      bool endWithForeheadAndHidden, 
-                                      bool all1GamesAreForehead,
-                                      std::vector<RoundSetup> rounds)
+void GameEngine::initializeScoreboard(const GameStructure& structure, bool endWithForeheadAndHidden,
+                                      bool all1GamesAreForehead, std::vector<RoundSetup> rounds)
 {
     if(rounds.empty())
     {
@@ -275,7 +276,7 @@ void GameEngine::playRound()
 
     const unsigned int trickCount = getCurrentRoundTrickCount();
 
-    for(unsigned int trickNumber = 1 ; trickNumber <= trickCount ; trickNumber++)
+    for(unsigned int trickNumber = 1; trickNumber <= trickCount; trickNumber++)
     {
         // The boundary a stop lands on. Checked here rather than mid-turn, so a
         // trick already under way always finishes.
@@ -365,7 +366,7 @@ bool GameEngine::runBidding()
 {
     Seat seat = scoreboard.getCurrentRound().getRoundLeaderSeat();
 
-    for(unsigned int i = 0 ; i < players.size() ; i++)
+    for(unsigned int i = 0; i < players.size(); i++)
     {
         // The bid boundary. Without it, a stop raised in onRoundStarted() or in an
         // earlier seat's onBetRequested()/onBetPlaced() would still ask every
@@ -415,7 +416,7 @@ void GameEngine::playTrick()
 
     Seat seat = round.getTrickLeaderSeat();
 
-    for(unsigned int i = 0 ; i < players.size() ; i++)
+    for(unsigned int i = 0; i < players.size(); i++)
     {
         activeSeat = seat;
         notifyCardRequested(seat);
@@ -424,20 +425,21 @@ void GameEngine::playTrick()
         const std::optional<Card> trump = getCurrentTrumpCard();
 
         const Trick& trick = round.getCurrentTrick();
-        const std::optional<Suit> leadSuit =
-            trick.hasLeadSuit() ? std::optional<Suit>(trick.getLeadSuit()) : std::nullopt;
+        const std::optional<Suit> leadSuit = trick.hasLeadSuit()
+                                               ? std::optional<Suit>(trick.getLeadSuit())
+                                               : std::nullopt;
 
         // Worked out before the provider is asked, because Player::playCard
         // erases the chosen card from the hand as part of the same call - after
         // it returns there is no longer a hand to judge the choice against.
         // A copy of the cards, so it stays meaningful across that erase.
-        const std::vector<Card> legalCards = CardValidator::getLegalCards(player.getHand(), trump, leadSuit);
+        const std::vector<Card> legalCards = CardValidator::getLegalCards(player.getHand(), trump,
+                                                                          leadSuit);
 
         // The trick so far, plus what this player owes on their bid, so a
         // strategy can tell whether a card would actually win and whether it
         // wants it to.
-        const std::optional<Card> playedCard = player.playCard(trump,
-                                                               leadSuit,
+        const std::optional<Card> playedCard = player.playCard(trump, leadSuit,
                                                                trick.cardsInPlayOrder(),
                                                                round.getBet(seat).value_or(0),
                                                                round.getTricksWon(seat));
@@ -453,7 +455,8 @@ void GameEngine::playTrick()
         // does not hold cannot reach this point: Player::playCard range-checks
         // the index and reads the card out of the hand.
         if(std::find(legalCards.begin(), legalCards.end(), *playedCard) == legalCards.end())
-            throw std::logic_error(player.getName() + " played a card that is not legal in this trick");
+            throw std::logic_error(player.getName()
+                                   + " played a card that is not legal in this trick");
 
         round.addCardToCurrentTrick(seat, *playedCard);
         notifyCardPlayed(seat, *playedCard);
@@ -523,9 +526,9 @@ void GameEngine::dealCards()
     unsigned int gameCount = scoreboard.getCurrentRound().getTrickCount();
     unsigned int index = 0;
 
-    for(unsigned int i = 0 ; i < gameCount ; i++)
+    for(unsigned int i = 0; i < gameCount; i++)
     {
-        for(unsigned int j = 0 ; j < players.size() ; j++)
+        for(unsigned int j = 0; j < players.size(); j++)
         {
             index = gameCount * j + i;
             players[j].addCardToHand(deck[index]);
@@ -596,9 +599,9 @@ std::optional<unsigned int> GameEngine::getForbiddenBet() const
     unsigned int betsPlaced = 0;
     unsigned int total = 0;
 
-    for(unsigned int i = 0 ; i < players.size() ; i++)
+    for(unsigned int i = 0; i < players.size(); i++)
     {
-        if(const std::optional<unsigned int> bet = round.getBet(Seat{i}))
+        if(const std::optional<unsigned int> bet = round.getBet(Seat{ i }))
         {
             betsPlaced++;
             total += *bet;
@@ -657,7 +660,7 @@ Seat GameEngine::determineTrickWinner(const Trick& trick) const
 
     std::size_t bestIndex = 0;
 
-    for(std::size_t i = 1 ; i < playedCards.size() ; i++)
+    for(std::size_t i = 1; i < playedCards.size(); i++)
     {
         if(cardBeats(playedCards[i].card, playedCards[bestIndex].card, trick.getLeadSuit()))
             bestIndex = i;
@@ -725,8 +728,9 @@ std::vector<Standing> GameEngine::getStandings() const
     std::vector<Standing> standings;
     standings.reserve(players.size());
 
-    for(unsigned int i = 0 ; i < players.size() ; i++)
-        standings.push_back(Standing{ Seat{i}, players.at(i).getName(), players.at(i).getTotalScore(), 0u });
+    for(unsigned int i = 0; i < players.size(); i++)
+        standings.push_back(Standing{ Seat{ i }, players.at(i).getName(),
+                                      players.at(i).getTotalScore(), 0u });
 
     // Stable, so seats level on points come out in seat order rather than in
     // whatever order the sort happened to leave them. std::sort would let the
@@ -734,19 +738,17 @@ std::vector<Standing> GameEngine::getStandings() const
     // difference no test could reproduce and no reader could explain.
     std::stable_sort(standings.begin(), standings.end(),
                      [](const Standing& left, const Standing& right)
-                     {
-                         return left.score > right.score;
-                     });
+    { return left.score > right.score; });
 
     // Competition ranking: a row ties with the one above it or takes the place
     // its own index names, which is what skips the places a tie consumed. The
     // running counter that suggests itself instead - place++ per row - is the
     // dense version, and it hands the seat below a two-way tie for 1st a 2nd
     // place that nobody came second in.
-    for(unsigned int i = 0 ; i < standings.size() ; i++)
+    for(unsigned int i = 0; i < standings.size(); i++)
         standings.at(i).place = (i > 0 && standings.at(i).score == standings.at(i - 1).score)
-                                    ? standings.at(i - 1).place
-                                    : i + 1;
+                                  ? standings.at(i - 1).place
+                                  : i + 1;
 
     return standings;
 }
@@ -760,9 +762,7 @@ std::vector<Standing> GameEngine::getWinners() const
 
     const auto firstLoser = std::find_if(standings.begin(), standings.end(),
                                          [](const Standing& standing)
-                                         {
-                                             return standing.place != 1;
-                                         });
+    { return standing.place != 1; });
 
     standings.erase(firstLoser, standings.end());
 
@@ -783,20 +783,19 @@ int GameEngine::getTotalScore(Seat seat) const
     return players.at(seat.index).getTotalScore();
 }
 
-const PlayerList &GameEngine::getPlayers() const
+const PlayerList& GameEngine::getPlayers() const
 {
     return players;
 }
 
-
-const Round &GameEngine::getCurrentRound() const
+const Round& GameEngine::getCurrentRound() const
 {
     requireStarted();
 
     return scoreboard.getCurrentRound();
 }
 
-const Round &GameEngine::getRound(unsigned int index) const
+const Round& GameEngine::getRound(unsigned int index) const
 {
     requireStarted();
 
@@ -805,8 +804,8 @@ const Round &GameEngine::getRound(unsigned int index) const
     // which is what a caller who got the index wrong needs to know.
     if(index >= scoreboard.getRoundCount())
         throw std::out_of_range("GameEngine::getRound: round " + std::to_string(index)
-                                + " is past the end of a " + std::to_string(scoreboard.getRoundCount())
-                                + "-round schedule");
+                                + " is past the end of a "
+                                + std::to_string(scoreboard.getRoundCount()) + "-round schedule");
 
     return scoreboard.getRound(index);
 }
@@ -823,7 +822,7 @@ unsigned int GameEngine::getCurrentTrickNumber() const
     return currentTrickNumber;
 }
 
-const Trick &GameEngine::getCurrentTrick() const
+const Trick& GameEngine::getCurrentTrick() const
 {
     requireStarted();
 
@@ -867,7 +866,7 @@ void GameEngine::requireStarted() const
                                "there is no current round to read");
 }
 
-const Deck &GameEngine::getDeck() const
+const Deck& GameEngine::getDeck() const
 {
     return deck;
 }
@@ -905,9 +904,9 @@ bool GameEngine::canSeeHand(Seat viewer, Seat holder) const
 
     switch(getCurrentRoundType())
     {
-        case RoundType::Forehead: return viewer != holder;
-        case RoundType::Hidden:   return false;
-        case RoundType::Normal:   break;
+    case RoundType::Forehead: return viewer != holder;
+    case RoundType::Hidden:   return false;
+    case RoundType::Normal:   break;
     }
 
     return viewer == holder;
@@ -937,11 +936,12 @@ GameEngine::DrivingGuard::~DrivingGuard()
 void GameEngine::requireNotDriving(const char* caller) const
 {
     if(driving)
-        throw std::logic_error(std::string("GameEngine::") + caller + ": the game "
-                               "cannot be driven from inside a move provider or an "
-                               "observer callback - a round is already in flight, and "
-                               "a second one would deal over its hands and bets. Call "
-                               "requestStop() instead");
+        throw std::logic_error(std::string("GameEngine::") + caller
+                               + ": the game "
+                                 "cannot be driven from inside a move provider or an "
+                                 "observer callback - a round is already in flight, and "
+                                 "a second one would deal over its hands and bets. Call "
+                                 "requestStop() instead");
 }
 
 // Dispatch. Each of these iterates `observers` directly rather than through a
@@ -971,10 +971,11 @@ GameEngine::DispatchGuard::~DispatchGuard()
 void GameEngine::requireNotDispatching(const char* caller) const
 {
     if(dispatching)
-        throw std::logic_error(std::string("GameEngine::") + caller + ": an observer "
-                               "list cannot be changed from inside a callback - the "
-                               "engine is iterating it. Set a flag and let the client "
-                               "add or remove between rounds");
+        throw std::logic_error(std::string("GameEngine::") + caller
+                               + ": an observer "
+                                 "list cannot be changed from inside a callback - the "
+                                 "engine is iterating it. Set a flag and let the client "
+                                 "add or remove between rounds");
 }
 
 void GameEngine::notifyGameStarted()

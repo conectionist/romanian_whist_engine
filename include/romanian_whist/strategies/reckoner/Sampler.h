@@ -22,19 +22,14 @@ struct DealSample
 class Sampler
 {
 public:
-    static std::vector<DealSample> drawSamples(unsigned int K,
-                                              const ReckonerTracker& tracker,
-                                              common::Mask myHand,
-                                              std::mt19937& rng,
-                                              float sigmaMultiplier = 1.0f,
-                                              float confMultiplier = 1.0f);
+    static std::vector<DealSample> drawSamples(unsigned int K, const ReckonerTracker& tracker,
+                                               common::Mask myHand, std::mt19937& rng,
+                                               float sigmaMultiplier = 1.0f,
+                                               float confMultiplier = 1.0f);
 
 private:
-    static float computeBidLikelihood(const ReckonerTracker& tracker,
-                                      unsigned int opponent,
-                                      int bid,
-                                      common::Mask startHand,
-                                      float sigmaMultiplier);
+    static float computeBidLikelihood(const ReckonerTracker& tracker, unsigned int opponent,
+                                      int bid, common::Mask startHand, float sigmaMultiplier);
 };
 
 } // namespace romanian_whist::reckoner

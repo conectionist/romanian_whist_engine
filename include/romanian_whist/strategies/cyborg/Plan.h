@@ -18,10 +18,10 @@ namespace romanian_whist::cyborg
 // does not play cards at all. Play.h does the choosing, from the legal list.
 enum class Mode
 {
-    Duck,    // the bid is already met: never take another trick
-    Take,    // must win the rest, or is behind schedule: win what can be won, cheaply
-    Shed,    // the hand will take more than it bid: lose the surplus early
-    Balance  // on schedule with slack: take tricks in the order that keeps the plan feasible
+    Duck,   // the bid is already met: never take another trick
+    Take,   // must win the rest, or is behind schedule: win what can be won, cheaply
+    Shed,   // the hand will take more than it bid: lose the surplus early
+    Balance // on schedule with slack: take tricks in the order that keeps the plan feasible
 };
 
 struct Plan
@@ -55,9 +55,8 @@ struct Plan
 // `scores` is an optional per-decision ScoreCache, shared with choosePlay so that
 // a card is scored once rather than once per rule that asks. Omit it and this
 // builds its own.
-Plan buildPlan(common::Mask hand, unsigned int bet, unsigned int tricksWon,
-               const OddsContext& odds, const CyborgKnobs& knobs,
-               const ScoreCache* scores = nullptr);
+Plan buildPlan(common::Mask hand, unsigned int bet, unsigned int tricksWon, const OddsContext& odds,
+               const CyborgKnobs& knobs, const ScoreCache* scores = nullptr);
 
 // §6.3. How far a hand is from taking exactly `n` tricks: the sum of its `n`
 // best pLeadWins scores, minus `n`, as a distance. Zero is a hand whose best n
