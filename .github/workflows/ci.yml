@@ -91,11 +91,10 @@ jobs:
       - name: Test
         run: ctest --preset asan --output-on-failure --no-tests=error --parallel 4
 
-  # Versions of clang-format lay code out differently, so the one tools/format.py names is
-  # installed.
   clang-format:
     name: Formatted with clang-format
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
 

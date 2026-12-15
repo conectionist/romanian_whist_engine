@@ -173,18 +173,21 @@ Then, before committing:
 
 ```bash
 python3 tools/format.py           # format include/, src/ and tests/ in place
-python3 tools/format.py --check   # what CI runs: lists the files that would change
+python3 tools/format.py --check   # what CI runs: reports what would change, and changes nothing
 ```
 
 If `clang-format --version` shows a different version, another clang-format comes first on your
 `PATH`. Point the script at pipx's with `CLANG_FORMAT=~/.local/bin/clang-format`.
 
-The commit that reformatted the code is listed in `.git-blame-ignore-revs`. GitHub's blame view
-skips it. For `git blame` to skip it too, run this once per clone:
+The commits that only reformatted code are listed in `.git-blame-ignore-revs`. GitHub's blame view
+skips them. For `git blame` to skip them too, run this once per clone:
 
 ```bash
 git config blame.ignoreRevsFile .git-blame-ignore-revs
 ```
+
+With that setting, `git blame` fails in a checkout from before the file was added. There, use
+`git blame --no-ignore-revs-file`.
 
 ---
 
