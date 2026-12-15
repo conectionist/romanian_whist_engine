@@ -54,7 +54,7 @@ bool CardValidator::beats(const Card& candidate, const Card& currentBest, Suit l
         if(candidateIsTrump != bestIsTrump)
             return candidateIsTrump;
 
-        return static_cast<int>(candidate.rank) > static_cast<int>(currentBest.rank);
+        return candidate.rank > currentBest.rank;
     }
 
     const bool candidateIsLead = candidate.suit == leadSuit;
@@ -64,7 +64,7 @@ bool CardValidator::beats(const Card& candidate, const Card& currentBest, Suit l
         return candidateIsLead;
 
     if(candidateIsLead)
-        return static_cast<int>(candidate.rank) > static_cast<int>(currentBest.rank);
+        return candidate.rank > currentBest.rank;
 
     // Two off-suit discards: neither can take the trick, so the one already
     // there stays ahead.

@@ -152,7 +152,7 @@ std::optional<Card> continueCashing(const PlaySituation& situation, const OddsCo
         if(card.suit != *situation.cashingSuit || !isSure(card, odds))
             continue;
 
-        if(best == nullptr || static_cast<int>(card.rank) > static_cast<int>(best->rank))
+        if(best == nullptr || card.rank > best->rank)
             best = &card;
     }
 
@@ -176,8 +176,7 @@ std::optional<Card> cashLongestSuit(const PlaySituation& situation, const OddsCo
 
         const unsigned int length = lengthOf(lengths, card.suit);
         const bool better = best == nullptr || length > bestLength
-                         || (length == bestLength
-                             && static_cast<int>(card.rank) > static_cast<int>(best->rank));
+                         || (length == bestLength && card.rank > best->rank);
 
         if(better)
         {
@@ -204,8 +203,7 @@ std::optional<Card> leadLowestOfLongestSuit(const PlaySituation& situation,
     {
         const unsigned int length = lengthOf(lengths, card.suit);
         const bool better = best == nullptr || length > bestLength
-                         || (length == bestLength
-                             && static_cast<int>(card.rank) < static_cast<int>(best->rank));
+                         || (length == bestLength && card.rank < best->rank);
 
         if(better)
         {

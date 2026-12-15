@@ -385,8 +385,8 @@ float countTricksNoTrump(const std::vector<Card>& hand, unsigned int playerCount
         if(suitCards.empty())
             continue;
 
-        std::sort(suitCards.begin(), suitCards.end(), [](const Card& a, const Card& b)
-        { return static_cast<int>(a.rank) > static_cast<int>(b.rank); });
+        std::sort(suitCards.begin(), suitCards.end(),
+                  [](const Card& a, const Card& b) { return a.rank > b.rank; });
 
         unsigned int winnersSoFar = 0;
         unsigned int cardsCreditedInSuit = 0;
