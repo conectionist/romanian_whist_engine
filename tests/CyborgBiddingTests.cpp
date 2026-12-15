@@ -344,6 +344,51 @@ TEST_CASE("Cyborg bidding: a middle seat's trump is priced from the bids before 
         REQUIRE(priced(6, jackUp, three, {0}).second == 0);
         REQUIRE(priced(6, jackUp, three, {0, 0, 0, 0}).second == 1);
     }
+
+    SECTION("after two bids of 1 only the two highest live trumps are worth a bid")
+    {
+        // The estimate alone would still back the queen here: it takes each bid of 1 for
+        // any trump, when a seat that bids 1 after another 1 holds a good one.
+        const auto [p, bid] = priced(6, jackUp, Card{Rank::Queen, Suit::Hearts}, {1, 1, 0});
+        REQUIRE(p > 6.0f / 13.0f);
+        REQUIRE(bid == 0);
+
+        REQUIRE(priced(5, jackUp, Card{Rank::Queen, Suit::Hearts}, {0, 1, 1}).second == 0);
+        REQUIRE(priced(6, jackUp, Card{Rank::King, Suit::Hearts}, {1, 1, 0}).second == 1);
+    }
+
+    SECTION("after three bids of 1 only the highest live trump is worth a bid")
+    {
+        REQUIRE(priced(5, jackUp, Card{Rank::King, Suit::Hearts}, {1, 1, 1}).second == 0);
+        REQUIRE(priced(5, jackUp, Card{Rank::Ace, Suit::Hearts}, {1, 1, 1}).second == 1);
+    }
+}
+
+TEST_CASE("Cyborg bidding: a middle seat's bid survives missing inputs", "[cyborg]")
+{
+    const Card jackUp{Rank::Jack, Suit::Hearts};
+    common::RoundMemory mem;
+    mem.initRound(4, 1, 1, 0, jackUp);
+
+    BidInputs inputs;
+    inputs.hand = {Card{Rank::Seven, Suit::Hearts}};
+    inputs.playerCount = 4;
+    inputs.trickCount = 1;
+    inputs.trump = jackUp;
+    inputs.biddingPosition = 1;
+    inputs.odds = makeOddsContext(mem, common::cardsToMask(inputs.hand, 4), Suit::Hearts, 0.60f);
+
+    SECTION("no earlier bids recorded reads as nobody having bid 1")
+    {
+        REQUIRE(bidOneTrick(inputs, CyborgKnobs{}) == 1);
+    }
+
+    SECTION("odds without a trump suit")
+    {
+        inputs.bidsInBiddingOrder = {0};
+        inputs.odds.trumpSuit = std::nullopt;
+        REQUIRE(bidOneTrick(inputs, CyborgKnobs{}) == 1);
+    }
 }
 
 TEST_CASE("Cyborg bidding: last seat backs the second-highest trump by how many bid 1", "[cyborg]")

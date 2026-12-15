@@ -118,7 +118,7 @@ is deterministic: two Cyborgs dealt the same game play it identically.
 
 | Tricks in the round | How it bids |
 |---|---|
-| 1 | Bid 1 if the card wins more than 6 times in 13 — where the expected scores of bidding 1 and 0 cross. Seats in the middle bid 1 only on a trump, and price it from the bids before them; the last seat bids whatever is not barred, and when nothing is, 1 only on the highest trump still live, or on the second highest after exactly two bids of 1 |
+| 1 | Bid 1 if the card wins more than 6 times in 13 — where the expected scores of bidding 1 and 0 cross. Seats after the first bid 1 only on a trump, unless 0 is barred, and price it from the bids before them. Once two players have bid 1, only the highest trump still live is worth a 1, or the second highest after exactly two |
 | 2 | A table of hand shapes when leading; otherwise summed card values, rounded |
 | 3–7 | Each card's chance of winning, combined into the chance of each trick count, and the bid with the best expected score |
 | 8 (no trump) | Aces and unbroken runs from the top count in full; cards just below them count in part |
@@ -161,17 +161,18 @@ From the tournament tests in `tests/CyborgTournamentTests.cpp`, which pin these 
 
 | Table | Cyborg | Others |
 |---|---|---|
-| 1 Cyborg, 3 LowRisk (80 games) | **75.3** | LowRisk 60.9 |
-| 1 Cyborg, 1 Reckoner `beta()`, 2 LowRisk (15 games) | 72.7 | Reckoner **87.5**, LowRisk 60.2 |
+| 1 Cyborg, 3 LowRisk (80 games) | **75.3** | LowRisk 60.7 |
+| 1 Cyborg, 1 Reckoner `beta()`, 2 LowRisk (15 games) | 72.3 | Reckoner **87.1**, LowRisk 60.2 |
 
-Against LowRisk it is ahead at every table size — by 16.2, 10.9, 13.1 and 9.4 points a game
-at 2, 3, 5 and 6 players, and by 3.7 in the 8-1-8 structure (smaller samples). The Reckoner is
+Against LowRisk it is ahead at every table size — by 16.2, 11.3, 13.4 and 10.2 points a game
+at 2, 3, 5 and 6 players, and by 4.6 in the 8-1-8 structure (smaller samples). The Reckoner is
 stronger, and pays for it in search.
 
-Where it falls down is listed in the design document's §8. In short: it has no model of
-opponents; it treats their hands as independent draws; its odds say little in the no-trump
-rounds, where every card is dealt; and it does not solve the last few tricks exactly, which
-the design (§6.5) leaves for later.
+Where it falls down is listed in the design document's §8. In short: it never learns how its
+opponents play, and its one-card bids assume that they bid as it does; elsewhere it treats
+their hands as independent draws; its odds say little in the no-trump rounds, where every card
+is dealt; and it does not solve the last few tricks exactly, which the design (§6.5) leaves for
+later.
 
 ---
 

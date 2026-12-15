@@ -76,9 +76,9 @@ float pMiddleTrumpWins(const BidInputs& inputs)
     const common::Mask higherTrumps = beaters(myCard, odds.unseen, odds);
     const unsigned int higher = count(higherTrumps);
 
-    const bool openerBid1 = inputs.bidsInBiddingOrder.front() == 1;
-    const auto othersBid1 = static_cast<unsigned int>(
-        std::count(inputs.bidsInBiddingOrder.begin() + 1, inputs.bidsInBiddingOrder.end(), 1));
+    const bool openerBid1 = !inputs.bidsInBiddingOrder.empty() && inputs.bidsInBiddingOrder.front() == 1;
+    const auto seatsThatBid1 = static_cast<unsigned int>(std::ranges::count(inputs.bidsInBiddingOrder, 1));
+    const unsigned int othersBid1 = seatsThatBid1 - (openerBid1 ? 1u : 0u);
 
     float p = 1.0f;
 
@@ -109,8 +109,9 @@ float pMiddleTrumpWins(const BidInputs& inputs)
     }
 
     // A middle seat bids 1 only on a trump.
+    const common::DeckProfile& profile = odds.profile();
     const unsigned int trumpsUnseen =
-        count(odds.unseen & common::maskSuit(static_cast<unsigned int>(*odds.trumpSuit), odds.profile()));
+        count(odds.unseen & common::maskSuit(common::cardSuit(myCard, profile.ranksPerSuit), profile));
     p *= common::hyper0(higher, trumpsUnseen - (openerBid1 ? 1u : 0u), othersBid1);
 
     // The seats still to bid can hold anything the earlier bidders do not. A bid of 0 is
@@ -139,27 +140,23 @@ unsigned int bidOneTrick(const BidInputs& inputs, const CyborgKnobs& /*knobs*/)
     const std::optional<Suit> trumpSuit = inputs.trump ? std::optional(inputs.trump->suit) : std::nullopt;
     const bool isTrump = trumpSuit && (card.suit == *trumpSuit);
 
-    // Position N-1: Last
-    if(inputs.biddingPosition + 1 >= inputs.playerCount)
+    // Only the last seat can be barred from a bid, and that leaves it the other one.
+    if(inputs.forbiddenBet)
+        return (*inputs.forbiddenBet == 0) ? 1u : 0u;
+
+    if(!isTrump)
+        return 0u;
+
+    // A seat that bids 1 after another 1 holds a better trump than pMiddleTrumpWins()
+    // assumes, so after two of them the live trumps above mine are counted instead.
+    const auto seatsThatBid1 = std::ranges::count(inputs.bidsInBiddingOrder, 1);
+    if(seatsThatBid1 >= 2)
     {
-        if(inputs.forbiddenBet)
-            return (*inputs.forbiddenBet == 0) ? 1u : 0u;
-
-        if(!isTrump)
-            return 0u;
-
-        // Nothing is barred only when two or more seats bid 1, and those seats likely
-        // hold trumps. pLeadWins() ignores that and would back trumps that mostly lose.
         const common::CardId cid = common::cardToId(card, inputs.playerCount);
         const unsigned int higherTrumps = count(beaters(cid, inputs.odds.unseen, inputs.odds));
-        const auto seatsThatBid1 = std::ranges::count(inputs.bidsInBiddingOrder, 1);
 
         return (higherTrumps == 0 || (higherTrumps == 1 && seatsThatBid1 == 2)) ? 1u : 0u;
     }
-
-    // Middle seats
-    if(!isTrump)
-        return 0u;
 
     return (pMiddleTrumpWins(inputs) > THRESHOLD_ONE_TRICK) ? 1u : 0u;
 }

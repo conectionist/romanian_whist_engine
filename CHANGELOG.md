@@ -31,8 +31,10 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
 - **Cyborg reads the earlier bids when it bids in the middle of a one-card round.** After another
   middle seat had bid 1 it still priced its trump as if nobody had, so it bid 1 on trumps that rarely
   or never win. It now takes a middle seat's 1 to mean a trump, a 0 to mean no higher trump, and the
-  opener's 1 to mean a card the opener would have backed. Low trumps at a three-player table bid 1
-  more often after the opener's 1; elsewhere it bids 1 less often. New: `cyborg::pMiddleTrumpWins()`.
+  opener's 1 to mean a card the opener would have backed. After two or more bids of 1 it follows the
+  last seat's rule instead. The bids are read as a Cyborg's, so against players who bid differently
+  some of its bids are still wrong. Low trumps at a three-player table bid 1 more often after the
+  opener's 1; elsewhere it bids 1 less often. New: `cyborg::pMiddleTrumpWins()`.
 
 Both fixes change bids, so games with a Cyborg in them may play out differently. The pinned totals in
 `CyborgTournamentTests.cpp` move.
