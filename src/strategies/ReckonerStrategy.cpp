@@ -10,6 +10,20 @@
 
 namespace romanian_whist
 {
+namespace
+{
+reckoner::ReckonerKnobs knobsOf(reckoner::ReckonerPreset preset)
+{
+    switch(preset)
+    {
+    case reckoner::ReckonerPreset::Alpha: return reckoner::ReckonerKnobs::alpha();
+    case reckoner::ReckonerPreset::Beta:  return reckoner::ReckonerKnobs::beta();
+    case reckoner::ReckonerPreset::Delta: return reckoner::ReckonerKnobs::delta();
+    case reckoner::ReckonerPreset::Gamma:
+    default:                              return reckoner::ReckonerKnobs::gamma();
+    }
+}
+} // namespace
 
 ReckonerStrategy::ReckonerStrategy(reckoner::ReckonerKnobs _knobs,
                                    std::optional<std::uint32_t> seed)
@@ -20,17 +34,7 @@ ReckonerStrategy::ReckonerStrategy(reckoner::ReckonerKnobs _knobs,
 
 ReckonerStrategy::ReckonerStrategy(reckoner::ReckonerPreset preset,
                                    std::optional<std::uint32_t> seed)
-    : ReckonerStrategy([preset]()
-{
-    switch(preset)
-    {
-    case reckoner::ReckonerPreset::Alpha: return reckoner::ReckonerKnobs::alpha();
-    case reckoner::ReckonerPreset::Beta:  return reckoner::ReckonerKnobs::beta();
-    case reckoner::ReckonerPreset::Delta: return reckoner::ReckonerKnobs::delta();
-    case reckoner::ReckonerPreset::Gamma:
-    default:                              return reckoner::ReckonerKnobs::gamma();
-    }
-}(), seed)
+    : ReckonerStrategy(knobsOf(preset), seed)
 {
 }
 
