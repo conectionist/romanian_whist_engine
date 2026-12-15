@@ -69,7 +69,7 @@ float Sampler::computeBidLikelihood(const ReckonerTracker& tracker, unsigned int
     return std::max(1e-6f, lik);
 }
 
-// NOLINTNEXTLINE(readability-function-cognitive-complexity): follows the Reckoner doc, §3
+// NOLINTNEXTLINE(readability-function-cognitive-complexity): laid out like the Reckoner doc, §3
 std::vector<DealSample> Sampler::drawSamples(unsigned int K, const ReckonerTracker& tracker,
                                              Mask myHand, std::mt19937& rng, float sigmaMultiplier,
                                              float confMultiplier)

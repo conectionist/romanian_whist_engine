@@ -70,8 +70,9 @@ in `CyborgTournamentTests.cpp` move.
   `Scoreboard::commitRoundScores(players)`, with no object. Existing calls through an object still
   compile.
 - **`common::DeckProfile` keeps its masks in `std::array`s.** `suitMasks`, `aboveMasks` and
-  `belowMasks` were C arrays. Indexing them works as before; code that passes one to a function
-  taking a pointer must call `.data()`. No score, bid or card played changes.
+  `belowMasks` were C arrays. Code that passes one to a function taking a pointer must call
+  `.data()`. Indexing them reads the same values, but an index out of range now stops a build that
+  has the standard library's assertions on. No score, bid or card played changes.
 - **`Player::resetCurrentRoundScore()` is now `commitRoundScore()`.** It adds the round's score to
   the total and clears it, which the old name did not say. `GameEngine` hands out players only
   through `const` references, so code that gets its players from the engine is not affected. Code

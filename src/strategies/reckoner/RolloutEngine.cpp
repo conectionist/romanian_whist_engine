@@ -91,7 +91,7 @@ float RolloutEngine::scoreUtility(unsigned int myTricks, const std::array<unsign
     return own - sab;
 }
 
-// NOLINTNEXTLINE(readability-function-cognitive-complexity): follows the Reckoner doc, §5.2
+// NOLINTNEXTLINE(readability-function-cognitive-complexity): laid out like the Reckoner doc, §5.2
 float RolloutEngine::rollout(const DealSample& sample, CardId myFirstCard, Mask myHand,
                              const ReckonerTracker& tracker, const ReckonerKnobs& knobs,
                              const std::array<int, 6>& targets)
@@ -317,7 +317,7 @@ float RolloutEngine::rollout(const DealSample& sample, CardId myFirstCard, Mask 
                         tracker, knobs);
 }
 
-// NOLINTNEXTLINE(readability-function-cognitive-complexity): follows the Reckoner doc, §5
+// NOLINTNEXTLINE(readability-function-cognitive-complexity): laid out like the Reckoner doc, §5
 CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
                                  const ReckonerKnobs& knobs, std::mt19937& rng)
 {
@@ -536,7 +536,7 @@ CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
     return chosen;
 }
 
-// NOLINTNEXTLINE(readability-function-cognitive-complexity): follows the Reckoner doc, §6
+// NOLINTNEXTLINE(readability-function-cognitive-complexity): laid out like the Reckoner doc, §6
 unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
                                       std::optional<unsigned int> forbiddenBet,
                                       const ReckonerTracker& tracker, const ReckonerKnobs& knobs,

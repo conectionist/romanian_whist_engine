@@ -152,7 +152,7 @@ bool BasePolicy::safeFromLaterPlayers(CardId c, Mask unseen, const TrickState& t
     });
 }
 
-// NOLINTNEXTLINE(readability-function-cognitive-complexity): follows the Reckoner doc, §4.4
+// NOLINTNEXTLINE(readability-function-cognitive-complexity): laid out like the Reckoner doc, §4.4
 float BasePolicy::pLed(CardId c, Mask unseen, const EvalContext& ctx, const DeckProfile& profile,
                        bool onlyLaterPlayers, const std::vector<unsigned int>& targetPlayers)
 {
@@ -395,7 +395,7 @@ PlayIntent BasePolicy::balanceDecide(CardId cW, CardId cL, Mask hand, unsigned i
     return (scoreW >= scoreL) ? PlayIntent::WantWin : PlayIntent::WantLose;
 }
 
-// NOLINTNEXTLINE(readability-function-cognitive-complexity): follows the Reckoner doc, §4
+// NOLINTNEXTLINE(readability-function-cognitive-complexity): laid out like the Reckoner doc, §4
 CardId BasePolicy::chooseCard(Mask hand, unsigned int seat, int target, unsigned int won,
                               unsigned int remTricks, const TrickState& trick,
                               const EvalContext& ctx)
@@ -438,7 +438,7 @@ CardId BasePolicy::chooseCard(Mask hand, unsigned int seat, int target, unsigned
     if(!isFollowing)
     {
         // LEADING (§4.4)
-        // NOLINTNEXTLINE(readability-function-cognitive-complexity): follows the Reckoner doc, §4.4
+        // NOLINTNEXTLINE(readability-function-cognitive-complexity): laid out like the Reckoner doc, §4.4
         auto computeLeadingCard = [&](PlayIntent intent) -> CardId
         {
             if(intent == PlayIntent::WantLose)
