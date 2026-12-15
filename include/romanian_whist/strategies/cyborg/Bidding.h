@@ -56,7 +56,7 @@ float pMiddleTrumpWins(const BidInputs& inputs);
 // Complete 1-trick bidding logic (leader, middle seats, last seat).
 unsigned int bidOneTrick(const BidInputs& inputs, const CyborgKnobs& knobs);
 
-// §4.3. Two-trick rounds as round leader: 10-row lookup table.
+// §4.3. Two-trick rounds as round leader: 8-row lookup table.
 BidResult bidTwoTricksAsLeader(const BidInputs& inputs);
 
 // §4.3. Raw points for 2-trick rounds when not the leader:

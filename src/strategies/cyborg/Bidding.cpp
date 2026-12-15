@@ -251,33 +251,10 @@ BidResult bidTwoTricksAsLeader(const BidInputs& inputs)
         return res;
     }
 
-    // 8. BN + BN -> bid 1, lead lower BN
-    if(cat1IsBigNonTrump && cat2IsBigNonTrump)
-    {
-        res.bid = 1;
-        res.plannedLead = lowerCard(c1, c2);
-        return res;
-    }
-
-    // 9. BN + SN -> bid 1, lead the SN
-    if((cat1IsBigNonTrump && cat2IsSmallNonTrump) || (cat2IsBigNonTrump && cat1IsSmallNonTrump))
-    {
-        res.bid = 1;
-        res.plannedLead = cat1IsSmallNonTrump ? c1 : c2;
-        return res;
-    }
-
-    // 10. SN + SN -> bid 0, lead lower SN
-    if(cat1IsSmallNonTrump && cat2IsSmallNonTrump)
-    {
-        res.bid = 0;
-        res.plannedLead = lowerCard(c1, c2);
-        return res;
-    }
-
-    // Catch-all
+    // 8. No trump -> bid 0, lead the lower card. Whichever card is led is usually ruffed or beaten,
+    // and the other can then win only if its own suit is led.
     res.bid = 0;
-    res.plannedLead = c1;
+    res.plannedLead = lowerCard(c1, c2);
     return res;
 }
 

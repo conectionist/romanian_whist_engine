@@ -498,13 +498,22 @@ as well as the bid. The lead is half the strategy and §6 must honour it.
 | `ST` + `BN` | **1** | the `BN` | If everyone follows, it wins. If someone ruffs it, a trump that could have beaten your `ST` has just been spent — so the `ST` wins trick 2 instead. Either way, exactly one. |
 | `ST` + `ST` | **1** | the lower `ST` | The first pulls a bigger trump; the second has a real chance. |
 | `ST` + `SN` | **1** | the `SN` | Someone takes it, then the `ST` takes trick 2. |
-| `BN` + `BN` | **1** | the lower `BN` | Genuinely a coin flip — 0, 1 and 2 are all live. Bid the middle and burn the weaker card first. |
-| `BN` + `SN` | **1** | the `SN` | Someone takes it; the `BN` takes trick 2. |
-| `SN` + `SN` | **0** | the lower `SN` | Nothing here wins on purpose. Duck twice. |
+| no trump | **0** | the lower card | Nothing here wins on purpose. Duck twice. |
 
 The pattern behind the table, worth stating because it is what makes the table memorable: **you lead
 the card you are *not* planning to win with.** The exception is the two rows that bid 2, where you
 lead the big trump precisely to protect the other card.
+
+**Why big plain cards bid 0.** At four players, a given opponent has no card of the led suit about
+60% of the time and must then ruff if it can, so a led `K♠` takes the trick only about 20% of the
+time. Lead the weaker card instead and the trick is usually lost, and with it the lead: the other
+card can then win only if somebody leads its suit. With `K♠` `Q♦`, a bid of 0 comes in 67% of the
+time, 1 comes in 24% and 2 comes in 8%.
+
+Every pair of plain cards was measured at every table size, among Cyborgs and among LowRisk. From
+three to six players 0 scores best on all of them except two aces at three players, where 1 is ahead
+by 0.4 points. At two players 0 is still better on average than 1, but a bid of 2 would score more on
+the strongest hands, such as two aces or an ace and king of one suit.
 
 None of these need checking against `forbiddenBet` — it binds only the final bidder, and the round
 leader is never that.

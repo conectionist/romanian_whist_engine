@@ -161,11 +161,11 @@ From the tournament tests in `tests/CyborgTournamentTests.cpp`, which pin these 
 
 | Table | Cyborg | Others |
 |---|---|---|
-| 1 Cyborg, 3 LowRisk (80 games) | **75.3** | LowRisk 60.7 |
-| 1 Cyborg, 1 Reckoner `beta()`, 2 LowRisk (15 games) | 72.3 | Reckoner **87.1**, LowRisk 60.2 |
+| 1 Cyborg, 3 LowRisk (80 games) | **76.2** | LowRisk 61.0 |
+| 1 Cyborg, 1 Reckoner `beta()`, 2 LowRisk (15 games) | 74.1 | Reckoner **85.3**, LowRisk 59.8 |
 
-Against LowRisk it is ahead at every table size — by 16.2, 11.3, 13.4 and 10.2 points a game
-at 2, 3, 5 and 6 players, and by 4.6 in the 8-1-8 structure (smaller samples). The Reckoner is
+Against LowRisk it is ahead at every table size — by 17.2, 11.3, 15.1 and 10.9 points a game
+at 2, 3, 5 and 6 players, and by 7.2 in the 8-1-8 structure (smaller samples). The Reckoner is
 stronger, and pays for it in search.
 
 Where it falls down is listed in the design document's §8. In short: it never learns how its

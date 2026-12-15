@@ -6,7 +6,9 @@
 #include <romanian_whist/strategies/cyborg/Bidding.h>
 #include <romanian_whist/strategies/cyborg/Odds.h>
 
+#include <algorithm>
 #include <utility>
+#include <vector>
 
 using namespace romanian_whist;
 using namespace romanian_whist::cyborg;
@@ -502,19 +504,58 @@ TEST_CASE("Cyborg bidding: section 4.3 two-trick table as leader", "[cyborg]")
         testRow(Card{Rank::Nine, TS}, Card{Rank::Eight, Suit::Spades}, 1, Card{Rank::Eight, Suit::Spades});
     }
 
-    SECTION("8. BN + BN -> bid 1, lead lower BN")
+    SECTION("8. No trump -> bid 0, lead the lower card")
     {
-        testRow(Card{Rank::Ace, Suit::Spades}, Card{Rank::Queen, Suit::Spades}, 1, Card{Rank::Queen, Suit::Spades});
-    }
+        const Suit S = Suit::Spades;
+        const Suit C = Suit::Clubs;
 
-    SECTION("9. BN + SN -> bid 1, lead the SN")
-    {
-        testRow(Card{Rank::Queen, Suit::Spades}, Card{Rank::Eight, Suit::Spades}, 1, Card{Rank::Eight, Suit::Spades});
-    }
+        // BN + BN, of two suits and of one
+        testRow(Card{Rank::King, S}, Card{Rank::Queen, C}, 0, Card{Rank::Queen, C});
+        testRow(Card{Rank::Ace, S}, Card{Rank::Queen, S}, 0, Card{Rank::Queen, S});
 
-    SECTION("10. SN + SN -> bid 0, lead lower SN")
+        // BN + SN
+        testRow(Card{Rank::Jack, S}, Card{Rank::Nine, C}, 0, Card{Rank::Nine, C});
+        testRow(Card{Rank::Queen, S}, Card{Rank::Eight, S}, 0, Card{Rank::Eight, S});
+
+        // SN + SN
+        testRow(Card{Rank::Nine, S}, Card{Rank::Seven, C}, 0, Card{Rank::Seven, C});
+        testRow(Card{Rank::Nine, S}, Card{Rank::Seven, S}, 0, Card{Rank::Seven, S});
+    }
+}
+
+TEST_CASE("Cyborg bidding: a two-trick leader bids 0 exactly when it holds no trump", "[cyborg]")
+{
+    const Suit trumpSuit = Suit::Diamonds;
+
+    for(unsigned int n = 3; n <= 6; ++n)
     {
-        testRow(Card{Rank::Nine, Suit::Spades}, Card{Rank::Seven, Suit::Spades}, 0, Card{Rank::Seven, Suit::Spades});
+        const Card turnUp{Rank::Ten, trumpSuit};
+
+        const common::Mask dealt = common::getDeckProfile(n).fullDeckMask & ~common::cardBit(common::cardToId(turnUp, n));
+        const std::vector<Card> deck = common::maskToCards(dealt, n);
+
+        for(std::size_t a = 0; a < deck.size(); ++a)
+        {
+            for(std::size_t b = a + 1; b < deck.size(); ++b)
+            {
+                BidInputs inputs;
+                inputs.hand = {deck[a], deck[b]};
+                inputs.playerCount = n;
+                inputs.trickCount = 2;
+                inputs.trump = turnUp;
+
+                CAPTURE(n, inputs.hand);
+                const BidResult res = bidTwoTricksAsLeader(inputs);
+                const bool holdsTrump = deck[a].suit == trumpSuit || deck[b].suit == trumpSuit;
+                REQUIRE((res.bid == 0) == !holdsTrump);
+
+                if(!holdsTrump)
+                {
+                    REQUIRE(res.plannedLead.has_value());
+                    REQUIRE(res.plannedLead->rank == std::min(deck[a].rank, deck[b].rank));
+                }
+            }
+        }
     }
 }
 

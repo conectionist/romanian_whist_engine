@@ -36,8 +36,13 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
   some of its bids are still wrong. Low trumps at a three-player table bid 1 more often after the
   opener's 1; elsewhere it bids 1 less often. New: `cyborg::pMiddleTrumpWins()`.
 
-Both fixes change bids, so games with a Cyborg in them may play out differently. The pinned totals in
-`CyborgTournamentTests.cpp` move.
+- **Cyborg bids 0 when it opens a two-card round without a trump.** It used to bid 1 whenever one of
+  its two cards was a jack or higher, and then rarely took exactly one trick: at four players `K♠`
+  `Q♦` made that bid 24% of the time, where a bid of 0 comes in 67% of the time. It leads the lower
+  card, as before. Worth about one point a game to each Cyborg at every table size.
+
+These fixes change bids, so games with a Cyborg in them may play out differently. The pinned totals
+in `CyborgTournamentTests.cpp` move.
 
 ## 5.2.0
 
