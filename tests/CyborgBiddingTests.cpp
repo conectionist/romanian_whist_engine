@@ -561,6 +561,32 @@ TEST_CASE("Cyborg bidding: a two-trick leader bids 0 exactly when it holds no tr
     }
 }
 
+TEST_CASE("Cyborg bidding: two plain cards of one rank bid 0 and lead the first in the hand", "[cyborg]")
+{
+    // Neither card is lower, so only their order says which one is led.
+    // 4 players, trump suit Diamonds: a king is big and a nine is small.
+    for(const Rank rank : {Rank::King, Rank::Nine})
+    {
+        const Card spades{rank, Suit::Spades};
+        const Card clubs{rank, Suit::Clubs};
+
+        for(const auto& hand : {std::vector<Card>{spades, clubs}, std::vector<Card>{clubs, spades}})
+        {
+            BidInputs inputs;
+            inputs.hand = hand;
+            inputs.playerCount = 4;
+            inputs.trickCount = 2;
+            inputs.trump = Card{Rank::Seven, Suit::Diamonds};
+
+            CAPTURE(hand);
+            const BidResult res = bidTwoTricksAsLeader(inputs);
+            REQUIRE(res.bid == 0);
+            REQUIRE(res.plannedLead.has_value());
+            REQUIRE(*res.plannedLead == hand.front());
+        }
+    }
+}
+
 TEST_CASE("Cyborg bidding: section 4.3 non-leader in two-trick round", "[cyborg]")
 {
     // raw = 1.0 * bigTrumps + 0.5 * smallTrumps (non-trumps score 0)
