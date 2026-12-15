@@ -42,9 +42,9 @@ struct CyborgKnobs
     // below the bid into TAKE, above it into SHED.
     float slack = 0.75f;
 
-    // Which engine gets first refusal at each decision. In every configuration
-    // the heuristics are the fallback when the round memory disagrees with the
-    // position, so these flags change only who is asked first.
+    // Which engine gets first refusal at each decision. Whenever the round memory
+    // disagrees with the position, card play falls back to the heuristics in every
+    // configuration, and a §4 bid to 0, or to 1 if 0 is barred.
     bool useHeuristicBid = false;
     bool useHeuristicPlay = false;
 

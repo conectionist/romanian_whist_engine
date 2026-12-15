@@ -107,9 +107,9 @@ Plan buildPlan(common::Mask hand, unsigned int bet, unsigned int tricksWon,
     // of trusting `mode`.
     const float surplus = total - static_cast<float>(plan.need);
 
-    // Without trumps, judge the surplus on certainties only: a card with a higher
-    // card still out scores just the duck term, so summing every card would make
-    // SHED the commonest opening mode, though those rounds end short of the bid.
+    // Without trumps every card is dealt, so one with a higher card still out scores
+    // only its duck term. Summing those would make SHED the commonest opening mode,
+    // though such rounds end short of the bid. So only the certainties count.
     const float shedSurplus =
         odds.trumpSuit ? surplus
                        : static_cast<float>(countSureWinners(hand, odds)) - static_cast<float>(plan.need);

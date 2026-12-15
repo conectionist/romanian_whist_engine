@@ -8,15 +8,9 @@ namespace romanian_whist::common
 void RoundMemory::initRound(unsigned int n, unsigned int r, unsigned int mySeatIdx,
                             unsigned int openerSeat, std::optional<Card> trump)
 {
-    // CLAMPED TO THE ARRAY WIDTH, not to the rules. GameEngine::start() already
-    // rejects any table outside 2..6 by name, so this cannot bite through the
-    // engine today - but every per-seat array below is written by a loop bounded
-    // by playerCount, so the cost of it ever biting is a buffer overflow rather
-    // than a wrong answer. GCC sees the same thing at -O2 and says so
-    // (-Wstringop-overflow on the voidMask write further down).
-    //
-    // Seats are clamped the same way for the same reason: mySeat and opener index
-    // those arrays directly.
+    // Clamped to the array width. GameEngine::start() rejects a table outside 2..6,
+    // but this can be driven without an engine, and other loops over playerCount
+    // would overflow the per-seat arrays. mySeat and opener index them directly.
     playerCount = std::min(n, MaxPlayers);
     roundTrickCount = r;
     mySeat = std::min(mySeatIdx, MaxPlayers - 1);

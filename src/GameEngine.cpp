@@ -367,11 +367,9 @@ bool GameEngine::runBidding()
 
     for(unsigned int i = 0 ; i < players.size() ; i++)
     {
-        // The bid boundary, and the same harm the round boundary exists to
-        // avoid one step earlier: without it a stop raised in onRoundStarted(),
-        // or in an earlier seat's onBetRequested()/onBetPlaced(), still walked
-        // the rest of the table asking for bids on a hand discarded unscored a
-        // moment later - with a human provider, three needless prompts.
+        // The bid boundary. Without it, a stop raised in onRoundStarted() or in an
+        // earlier seat's onBetRequested()/onBetPlaced() would still ask every
+        // remaining seat to bid on a hand about to be abandoned.
         if(honourStopIfRequested())
             return true;
 

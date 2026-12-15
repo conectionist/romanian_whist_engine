@@ -426,9 +426,9 @@ CardId BasePolicy::chooseCard(Mask hand,
     const Mask unseen = ctx.live & ~hand;
     const bool isFollowing = trick.leadSuit.has_value();
 
-    // A plain index and a flag, not an optional, which GCC calls
-    // maybe-uninitialized in optimized builds. ~0u for no trump indexes nothing,
-    // so a read past the `hasTrump` guard fails loudly instead of meaning hearts.
+    // A plain index and a flag, not the optional the rest of this file uses: GCC
+    // calls this one maybe-uninitialized in optimized builds, and rewriting the
+    // others risks moving Reckoner's play. ~0u and not 0, which would mean hearts.
     constexpr unsigned int NoTrumpSuit = ~0u;
 
     const bool hasTrump = ctx.trumpSuit.has_value();

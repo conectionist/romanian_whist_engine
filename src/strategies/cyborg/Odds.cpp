@@ -126,7 +126,7 @@ bool isSureLoserOnLead(common::CardId c, const OddsContext& ctx)
 {
     const common::DeckProfile& profile = ctx.profile();
 
-    // First, because a card nothing can beat passes every check below. With
+    // First, because a card nothing can beat may pass every check below. With
     // beaters() instead, a memory that contradicts itself would make one card both
     // a sure winner and a sure loser. Also checks c's range, before maskBelow().
     if(reachableBeaters(c, ctx) == 0)

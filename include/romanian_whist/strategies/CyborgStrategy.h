@@ -116,10 +116,9 @@ private:
     std::optional<Card> heuristicPlay(const PlayContext& context,
                                       const std::vector<Card>& legal) const;
 
-    // A chosen card, plus whether choosing it was an act of CASHING - a lead of a
-    // sure winner by §6.1's cashing rules. Only the decision layer can tell, and it is const,
-    // so the fact has to travel back out to the non-const caller rather than be
-    // recorded in place. See cashingSuit above for why the distinction matters.
+    // A chosen card, and whether it leads a sure winner by §6.1's cashing rules.
+    // Only the const decision layer can tell, and the caller needs to know: noting
+    // a junk lead's suit as one being cashed would misdirect a later TAKE lead.
     struct PlayDecision
     {
         std::optional<Card> card;

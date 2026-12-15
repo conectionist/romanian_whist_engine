@@ -45,8 +45,8 @@ add_library(RomanianWhist::engine ALIAS romanian_whist_engine)
 target_compile_features(romanian_whist_engine PUBLIC cxx_std_20)
 
 # No floating-point contraction: ARM toolchains fuse `a + b * c` into one rounding
-# by default, and a differently rounded sum changes the card Cyborg plays when two
-# scores agree to the last bit. PRIVATE: consumers keep their flags.
+# by default (MSVC does not), and a differently rounded sum changes the card Cyborg
+# plays when two scores agree to the last bit. PRIVATE: consumers keep their flags.
 target_compile_options(romanian_whist_engine PRIVATE
     $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-ffp-contract=off>)
 
