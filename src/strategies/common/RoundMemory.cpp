@@ -47,18 +47,9 @@ void RoundMemory::initRound(unsigned int n, unsigned int r, unsigned int mySeatI
         live &= ~cardBit(*trumpCard);
     }
 
-    // EVERY SLOT, NOT ONLY THE SEATS IN PLAY. Two reasons, and the second is the
-    // one that made this a change rather than a tidy-up:
-    //
-    //   * a tail left behind is a real hazard the moment a memory outlives one
-    //     table size - reset only up to playerCount, seats 4 and 5 keep the
-    //     previous round's bids and hand sizes, and anything that ever reads them
-    //     (a sampler bug, a wrong seat) sees a plausible stale number rather than
-    //     an empty one; and
-    //   * bounded by the ARRAY rather than by a count, this is provably in range,
-    //     which the loop it replaced was not. GCC said so at -O2
-    //     (-Wstringop-overflow, "writing 1 byte into a region of size 0"), and a
-    //     warning in a per-seat write loop is not one to carry.
+    // Every slot is reset: a tail left behind would keep the previous round's bids
+    // and hand sizes if a memory outlives one table size. Bounded by the array,
+    // not playerCount, the loop is provably in range (-Wstringop-overflow).
     for(unsigned int p = 0; p < MaxPlayers; ++p)
     {
         const bool seated = p < playerCount;

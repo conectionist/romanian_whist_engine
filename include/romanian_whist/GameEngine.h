@@ -239,11 +239,9 @@ public:
     // callable at any time; everything round-scoped throws std::logic_error
     // until this is true.
     //
-    // It is the same question as getStatus() != NotStarted, now that start()
-    // does both at once. It stays as a method of its own because it is the one
-    // that says what a client actually wants to know, and because the guard it
-    // describes is a precondition on reading state rather than a fact about the
-    // game's progress - a stopped or finished game is still readable.
+    // The same as getStatus() != NotStarted. A stopped or finished game is
+    // still readable, so this is a precondition on reading state, not a fact
+    // about the game's progress.
     bool isSetUp() const;
 
     // Non-owning. Observers must outlive the engine. Registering the same
@@ -406,11 +404,8 @@ public:
     // played: no bets, no tricks, no trump. Throws std::out_of_range past the
     // end of the schedule, and std::logic_error before the game has started.
     //
-    // Until Phase 4 of ENGINE_V4_PLAN.md this could not be trusted: a finished
-    // Round held its trump and its tricks as Card* into a deck that is
-    // reshuffled every round, so from round two on it reported cards that were
-    // never played in it. Cards are held by value now, so a round means what it
-    // says for the life of the game.
+    // A finished round holds its trump and tricks by value, so it still reports
+    // the cards that were played in it after the deck has been reshuffled.
     const Round& getRound(unsigned int index) const;
 
     // Read-only access to the deck, for inspecting composition and shuffle
@@ -458,11 +453,8 @@ public:
 
 private:
     // ---- setup, once start() has validated it ----
-    // These were four public methods a client called in an order that was
-    // load-bearing and only partly enforced, each guard throwing about itself
-    // rather than about starting a game. start() is that order now, and it is
-    // the only caller, so the guards they carried are gone with the ways of
-    // reaching them out of sequence.
+    // start() is the only caller and runs these in the one order that works, so
+    // they do not check that order themselves.
     void addPlayer(const std::string& name, std::unique_ptr<IMoveProvider> moveProvider);
 
     // Lays out the round schedule. The standard one is as long as the player
@@ -482,8 +474,7 @@ private:
     std::vector<RoundSetup> givenRounds;
 
     // ---- the loop's own primitives ----
-    // Likewise the public API a client used to drive the game with. playRound()
-    // is that order now, so they are its business alone.
+    // playRound() and its stages call these, in the one order that works.
     void shuffleDeck();
 
     // For a round with a fixed deal: puts its hands and trump at the front of
@@ -491,9 +482,7 @@ private:
     void arrangeDeck(const RoundSetup& round);
 
     // Deals the current round's hands (and its trump card, below 8 tricks) out
-    // of the deck. Needs both the deck (the cards) and the schedule (the trick
-    // count), which start() builds together - so requireStarted() is the whole
-    // precondition, where this used to carry one guard for each.
+    // of the deck.
     void dealCards();
 
     void placeBet(Seat seat, unsigned int bet);
@@ -508,15 +497,9 @@ private:
     void calculateScores();
     void commitRoundScores();
 
-    // Every accessor whose answer depends on a current round routes through
-    // Scoreboard::getCurrentRound(), which is `rounds[currentRound]` on a vector
-    // that is empty until the scoreboard is laid out - so asking early is a read
-    // of arbitrary memory, not a thrown error. One guard rather than a check per
-    // accessor, so a future accessor cannot be added without one.
-    //
-    // Keyed on the status, which start() sets in the same breath as it lays the
-    // schedule out - the two conditions became the same thing once setup stopped
-    // being something a client could do half of.
+    // One guard for every round-scoped accessor: asked early, they would read
+    // `rounds[currentRound]` of an empty vector - undefined behaviour, not an
+    // exception. Keyed on the status, which start() sets with the schedule.
     void requireStarted() const;
 
     // run() and playRound() need a live game. Also what stops a second run() on

@@ -126,18 +126,9 @@ bool isSureLoserOnLead(common::CardId c, const OddsContext& ctx)
 {
     const common::DeckProfile& profile = ctx.profile();
 
-    // FIRST, and not decoration: every condition below is vacuously true for a
-    // card nothing can beat, so without this an ace with no lower cards live
-    // reports as a sure loser.
-    //
-    // And reachableBeaters(), not beaters(), so that this asks exactly the
-    // question isSureWinner() asks. In a consistent deal the two agree here -
-    // nothing is dead, so every beater is in a hand, and its holder is not void
-    // in its suit. They part company only when the memory contradicts itself
-    // (every opponent recorded void in a suit whose top card is still out), and
-    // then beaters() made the same card a sure winner AND a sure loser.
-    // reachableBeaters() also carries the CardId bounds check, which must run
-    // before the maskBelow() below.
+    // First, because a card nothing can beat passes every check below. With
+    // beaters() instead, a memory that contradicts itself would make one card both
+    // a sure winner and a sure loser. Also checks c's range, before maskBelow().
     if(reachableBeaters(c, ctx) == 0)
         return false;
 
@@ -149,12 +140,9 @@ bool isSureLoserOnLead(common::CardId c, const OddsContext& ctx)
     if((ctx.unseen & common::maskBelow(c, profile)) != 0)
         return false;
 
-    // Deliberately NO void test here. Every beater is in somebody's hand: a
-    // higher card of the suit must be followed with, since nothing lower is
-    // live, and a trump held by a player with none of the suit must ruff. A
-    // third player's void changes neither. An earlier "no opponent is void"
-    // guard returned false in exactly those healthy positions - including every
-    // one where only trumps beat c, since then nobody holds the suit at all.
+    // No void test here. Every beater is in somebody's hand and has to come out:
+    // a higher card of the suit must follow, since nothing lower is live, and a
+    // trump must ruff if its holder has none of the suit.
     return true;
 }
 

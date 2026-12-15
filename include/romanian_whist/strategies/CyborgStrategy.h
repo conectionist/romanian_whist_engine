@@ -42,15 +42,8 @@ private:
     std::string playerName;
     std::optional<Card> plannedLead;
 
-    // The suit this seat is part-way through CASHING, and empty whenever it is
-    // not cashing one. §6.1's cashing rule finishes a suit before starting
-    // another, and this is the only thing it needs to remember across tricks.
-    //
-    // Set only by a lead that was itself a cash - a lead of a sure winner chosen
-    // by §6.1's cashing rules, which TAKE always uses and BALANCE uses without
-    // trumps - and CLEARED by any other lead. Recording every lead instead would
-    // make a DUCK or BALANCE lead of a junk card send §6.1 chasing that suit on a
-    // later trick, which is the bug this comment exists to prevent recurring.
+    // The suit this seat is part-way through cashing, or empty. Only a lead of a
+    // sure winner chosen by §6.1's cashing rules sets it; any other lead clears it.
     std::optional<Suit> cashingSuit;
 
     // How many decisions fell through to the heuristic because the memory did

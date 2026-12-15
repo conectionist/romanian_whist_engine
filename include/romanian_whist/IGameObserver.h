@@ -8,9 +8,8 @@ namespace romanian_whist
 {
 class GameEngine;
 
-// How a client watches a game it no longer drives. GameEngine::run() owns the
-// loop and reports what happens here; IMoveProvider is still where a client
-// decides what to do.
+// How a client watches a game. GameEngine::run() owns the loop and reports what
+// happens here; IMoveProvider is where a client decides what to do.
 //
 // Called synchronously, on the thread running the game, in the order events
 // occur. Every method is a no-op by default, so a client implements only what

@@ -101,8 +101,6 @@ void Round::resetCurrentTrick()
 
 void Round::addCardToCurrentTrick(Seat seat, Card card)
 {
-    // A Card by value is always a card, so the null check this used to open
-    // with has nothing left to test.
     if(seat.index >= bets.size())
         throw std::out_of_range("Round::addCardToCurrentTrick: seat out of range");
 
@@ -118,9 +116,8 @@ void Round::addCardToCurrentTrick(Seat seat, Card card)
             throw std::logic_error("Round::addCardToCurrentTrick: that seat has already "
                                    "played a card in this trick");
 
-    // The first card sets the suit everyone else has to follow. Doing it here
-    // rather than leaving it to the caller is the point of the round owning the
-    // trick: there is no longer a way to add a card and forget.
+    // The first card sets the suit everyone else has to follow. Setting it here
+    // rather than in the caller means a card cannot be added without it.
     if(!currentTrick.hasLeadSuit())
         currentTrick.setLeadSuit(card.suit);
 

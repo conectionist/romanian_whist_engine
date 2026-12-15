@@ -98,31 +98,16 @@ public:
     std::vector<TrickCard> currentTrickCards;
     unsigned int currentTrickLeader = 0;
 
-    // FALSE UNTIL initRound() HAS RUN, and the whole of this memory is meaningless
-    // until it has: playerCount is still 4, trumpSuit is empty, live is 0, and
-    // every per-seat array is empty. A strategy that decides from that state is
-    // not playing badly, it is reading a table that does not exist - and because
-    // the fields all hold plausible values rather than obviously wrong ones,
-    // nothing downstream notices.
-    //
-    // The flag lives here rather than on the owning strategy because initRound()
-    // is the single funnel into this object however it is driven - an
-    // IGameObserver callback, a standalone hook, or a test calling it directly -
-    // so a memory driven any of those ways answers this honestly. What a strategy
-    // DOES about a false reading is its own business: ReckonerStrategy throws
-    // naming makeReckonerSeat(), and Cyborg is specified to do the same.
+    // False until initRound() has run, however the memory is driven. Before that
+    // every field holds a plausible default that describes no real table, so a
+    // strategy must check this and throw rather than decide from it.
     bool roundInitialised = false;
 
     RoundMemory() = default;
 
-    // Virtual because ReckonerTracker derives from this publicly and Cyborg will
-    // too. Nothing owns a RoundMemory through a base pointer today, so this is
-    // not fixing a live bug - it is making the one that a future
-    // `unique_ptr<RoundMemory>` would otherwise introduce impossible.
-    //
-    // The other five are defaulted only because declaring the destructor
-    // suppresses the implicit move operations, and this class holds two vectors.
-    // Without them every move here would silently become a copy.
+    // Virtual because ReckonerTracker derives from this, so deleting one through a
+    // RoundMemory pointer stays safe. The other five are defaulted because the
+    // destructor suppresses the implicit moves, and two vectors would be copied.
     virtual ~RoundMemory() = default;
     RoundMemory(const RoundMemory&) = default;
     RoundMemory& operator=(const RoundMemory&) = default;

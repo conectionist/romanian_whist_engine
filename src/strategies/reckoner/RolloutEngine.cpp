@@ -152,7 +152,6 @@ float RolloutEngine::rollout(const DealSample& sample,
         cur = (cur + 1) % tracker.playerCount;
     }
 
-    // Play my card
     state.hands[tracker.mySeat] &= ~cardBit(myFirstCard);
     state.live &= ~cardBit(myFirstCard);
     if(state.handSize[tracker.mySeat] > 0)
@@ -173,7 +172,6 @@ float RolloutEngine::rollout(const DealSample& sample,
         }
     }
 
-    // Remove mySeat from playersYetToPlay
     auto it = std::find(state.trick.playersYetToPlay.begin(), state.trick.playersYetToPlay.end(), tracker.mySeat);
     if(it != state.trick.playersYetToPlay.end())
     {
@@ -223,7 +221,6 @@ float RolloutEngine::rollout(const DealSample& sample,
         }
     }
 
-    // Resolve current trick
     state.won[state.trick.bestHolder]++;
     state.remTricks--;
     state.currentLeader = state.trick.bestHolder;
@@ -459,7 +456,6 @@ CardId RolloutEngine::choosePlay(Mask myHand,
         return baseRep;
     }
 
-    // Draw samples
     const auto samples = Sampler::drawSamples(knobs.K_play, tracker, myHand, rng);
     if(samples.empty())
         return baseRep;
@@ -546,23 +542,9 @@ unsigned int RolloutEngine::chooseBid(unsigned int R,
         {
             const auto samples = Sampler::drawSamples(sampleCount, tracker, myHand, rng);
 
-            // P(win), by playing the single trick out in each sampled deal. A
-            // one-card round needs no rollout: there is one card to play and one
-            // trick to win, so the trick itself IS the whole simulation.
-            //
-            // A loop that called rollout() on every sample stood here and threw
-            // each answer away - 200 discarded rollouts per bid, at any preset
-            // with K_bid > 0. Removing it changed no bid and consumed no RNG,
-            // since rollout() draws nothing. It is not a speed-up worth claiming
-            // either: a rollout of a one-card hand is a single trick, and the
-            // [reckoner] tests time the same before and after. Dead, not slow.
-            //
-            // The samples are IMPORTANCE-weighted - drawSamples() scores each
-            // deal by how well it explains the bids already made, then
-            // normalises - so they have to be averaged by weight, exactly as the
-            // R >= 2 path below does. Counting them one apiece would estimate
-            // the win rate of the PROPOSAL rather than of the posterior, which
-            // near the 6/13 threshold is the difference between bidding 1 and 0.
+            // One card and one trick need no rollout: each sampled deal is played
+            // out directly. The samples are importance-weighted, so average them by
+            // weight; counting each once estimates the proposal, not the posterior.
             float winWeight = 0.0f;
             float totalWeight = 0.0f;
             const CardId myCard = static_cast<CardId>(std::countr_zero(myHand));
@@ -638,7 +620,6 @@ unsigned int RolloutEngine::chooseBid(unsigned int R,
         return static_cast<unsigned int>(b);
     }
 
-    // Determine who is the last bidder in the round
     const unsigned int lastBidder = (tracker.opener + tracker.playerCount - 1) % tracker.playerCount;
 
     // Evaluate expected utility for each candidate b in 0..R
@@ -724,7 +705,6 @@ unsigned int RolloutEngine::chooseBid(unsigned int R,
                                                   0, R, emptyTrick, leadCtx);
             }
 
-            // Execute rollout
             const float score = rollout(s, firstCard, myHand, tracker, knobs, targets);
             sumUtility += s.weight * score;
             totalW += s.weight;

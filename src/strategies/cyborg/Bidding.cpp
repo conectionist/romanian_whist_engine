@@ -299,8 +299,6 @@ std::vector<float> cardWinOdds(const std::vector<Card>& hand, const OddsContext&
 
 float rawPointsMidRound(const std::vector<Card>& hand, const OddsContext& odds)
 {
-    // Summed in hand order, exactly as before the odds were split out, so the
-    // expected trick count is bit-for-bit what it was.
     float raw = 0.0f;
     for(const float p : cardWinOdds(hand, odds))
     {
@@ -370,7 +368,6 @@ float countTricksNoTrump(const std::vector<Card>& hand, unsigned int playerCount
 {
     const common::DeckProfile& profile = common::getDeckProfile(playerCount);
 
-    // Group cards by suit
     std::vector<Card> bySuit[4];
     for(const Card& c : hand)
     {
@@ -385,7 +382,6 @@ float countTricksNoTrump(const std::vector<Card>& hand, unsigned int playerCount
         if(suitCards.empty())
             continue;
 
-        // Sort high to low by rank
         std::sort(suitCards.begin(), suitCards.end(), [](const Card& a, const Card& b) {
             return static_cast<int>(a.rank) > static_cast<int>(b.rank);
         });

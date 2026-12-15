@@ -77,22 +77,9 @@ void ReckonerStrategy::requireTracker(const char* decision) const
     if(tracker.roundInitialised)
         return;
 
-    // NOT AN ASSERT AND NOT A SHRUG. This strategy is an IStrategy *and* an
-    // IGameObserver, and unlike the other four it is useless as the first without
-    // having been registered as the second: every fact it plays from arrives
-    // through the observer callbacks. Registered late, or not at all, it keeps the
-    // tracker's initialisers - a four-handed table, no trump, an empty deck - and
-    // then plays from them.
-    //
-    // WHAT THAT LOOKED LIKE BEFORE THIS THREW: a bot that chose a card outside the
-    // deck profile of the table it was actually sitting at, which the engine
-    // rejected with "played a card that is not legal in this trick" - a failure
-    // several layers from its cause, blamed on the engine's validation. And once
-    // getBestChoice() started filtering its answer through the card validator
-    // (which it now does), that same misconfiguration would have stopped throwing
-    // altogether and simply played weakly forever, with nothing to read.
-    //
-    // So this is the diagnostic that has to exist BECAUSE the guard exists.
+    // Unregistered, this strategy plays from the tracker's initialisers - a
+    // four-handed table, no trump, an empty deck - and the legal-card fallback in
+    // getBestChoice() would hide that behind weak play. So it throws.
     throw std::logic_error(
         std::string("ReckonerStrategy::") + decision
         + " was called before the strategy saw a round start, which means it was never"
@@ -145,25 +132,9 @@ std::optional<Card> ReckonerStrategy::getBestChoice(const PlayContext& context)
     if(context.hand.empty())
         return std::nullopt;
 
-    // THE AUTHORITY ON WHAT MAY BE PLAYED IS THE CONTEXT, NOT THE TRACKER, and
-    // that is the whole point of computing this first rather than only in the
-    // fallback below. PlayContext.h says it outright - "run it through
-    // CardValidator::getLegalCards() before choosing from it" - and until now this
-    // function was the one IStrategy in the engine that did not, on its main path.
-    //
-    // WHY IT MATTERS HERE MORE THAN ANYWHERE ELSE. RolloutEngine::choosePlay() is
-    // handed no PlayContext at all: it reconstructs the lead suit from
-    // tracker.currentTrickCards, the trump from tracker.trumpSuit and the deck
-    // profile from tracker.playerCount, and decides legality from those. So the
-    // card it returns is legal with respect to a REPLICA of the position. Any way
-    // that replica can drift from the real one - a callback that never arrived, a
-    // seat resolved wrongly, a future bug in the tracker - becomes an illegal move
-    // that no layer between here and GameEngine would catch.
-    //
-    // This does not fix that; it contains it. The rollout still decides, and its
-    // answer is still taken whenever it is playable. What changes is that a
-    // divergence now costs one weak card instead of a std::logic_error out of the
-    // engine on the game thread.
+    // The context, not the tracker, says what may be played, so `legal` comes
+    // first: choosePlay() judges legality from the tracker's replica, and a drift
+    // would otherwise reach the engine as an illegal move.
     const std::vector<Card> legal =
         CardValidator::getLegalCards(context.hand, context.trump, context.leadSuit);
 
@@ -204,8 +175,8 @@ std::optional<Card> ReckonerStrategy::getBestChoice(const PlayContext& context)
     }
 
     // Either the rollout had nothing to say, or what it said is not playable at
-    // this table. The first legal card is what this function already fell back to
-    // in the first case, and is no worse an answer in the second.
+    // this table. The first legal card answers both, and is no worse than a choice
+    // that cannot be played.
     return legal.front();
 }
 

@@ -173,7 +173,6 @@ void Scoreboard::calculateScores(PlayerList& players)
         int roundScore = scoreRound(bid, actual);
         player.addToScore(roundScore);
         
-        // Update streak counters
         if(countsForStreaks(round.getTrickCount()))
         {
             if(bid == actual)
