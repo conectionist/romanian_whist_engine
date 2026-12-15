@@ -58,7 +58,7 @@ constexpr DeckProfile makeDeckProfile(unsigned int n)
                             << (s * profile.ranksPerSuit);
     }
 
-    for(CardId c = 0; c < profile.deckSize; ++c)
+    for(unsigned int c = 0; c < profile.deckSize; ++c)
     {
         const unsigned int s = c / profile.ranksPerSuit;
         const unsigned int r = c % profile.ranksPerSuit;

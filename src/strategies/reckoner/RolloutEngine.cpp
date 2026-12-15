@@ -579,6 +579,7 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
                     }
                     else
                     {
+                        // NOLINTNEXTLINE(bugprone-unchecked-optional-access): i == 0 sets leadSuit
                         if(tracker.cardBeats(card, trick.bestCard, *trick.leadSuit))
                         {
                             trick.bestCard = card;

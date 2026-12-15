@@ -315,6 +315,7 @@ std::optional<Card> CyborgStrategy::getBestChoice(const PlayContext& context)
                                               : cyborgPlay(context, legal, myHand);
         }
     }
+    // NOLINTNEXTLINE(bugprone-empty-catch): the heuristic fallback below answers instead
     catch(const std::logic_error&)
     {
         // As above: contained, not prevented. Whatever the replica says, a legal
@@ -331,7 +332,8 @@ std::optional<Card> CyborgStrategy::getBestChoice(const PlayContext& context)
         fallbacksTaken++;
 
         const std::optional<Card> fallback = heuristicPlay(context, legal);
-        decision = PlayDecision{ fallback ? fallback : std::optional<Card>(legal.front()), false };
+        decision.card = fallback.value_or(legal.front());
+        decision.cashing = false;
     }
 
     // ONE tail, so the cashing suit cannot be left stale by a path that forgot to

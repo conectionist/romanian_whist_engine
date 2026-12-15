@@ -65,7 +65,7 @@ constexpr TwoCardRule twoCardRules[] = {
 
 // inFirst and inSecond are the cards in the rule's first and second category. Higher and Lower
 // lead inFirst when the ranks are equal.
-const Card& leadCard(Lead lead, const Card& inFirst, const Card& inSecond)
+Card leadCard(Lead lead, const Card& inFirst, const Card& inSecond)
 {
     switch(lead)
     {

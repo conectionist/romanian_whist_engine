@@ -110,6 +110,7 @@ void requireValidRounds(const std::vector<RoundSetup>& rounds, unsigned int seat
 }
 } // namespace
 
+// NOLINTNEXTLINE(bugprone-random-generator-seed): start() reseeds it before any draw
 GameEngine::GameEngine() : status(GameStatus::NotStarted)
 {
 }
