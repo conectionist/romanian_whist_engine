@@ -55,9 +55,11 @@ in `CyborgTournamentTests.cpp` move.
 
 - **The engine's headers no longer use generic include guards.** Guards such as `CARD_H` and
   `ROUND_H` are now `ROMANIAN_WHIST_CARD_H` and `ROMANIAN_WHIST_ROUND_H`, and the same for the
-  other public headers that had one. A header of yours with the same guard, such as your own
-  `Card.h` guarded by `CARD_H`, made the compiler skip one of the two without a warning. Code that
-  tests one of the old guard names, with `#ifdef CARD_H` for instance, must test the new one.
+  other public headers that had one. Two are also spelled differently: `ISTRATEGY_H` is now
+  `ROMANIAN_WHIST_I_STRATEGY_H`, and `IMOVEPROVIDER_H` is now `ROMANIAN_WHIST_I_MOVE_PROVIDER_H`. A
+  header of yours with the same guard, such as your own `Card.h` guarded by `CARD_H`, made the
+  compiler skip one of the two without a warning. Code that tests one of the old guard names, with
+  `#ifdef CARD_H` for instance, must test the new one.
 
 ### Changed
 
