@@ -33,6 +33,52 @@ unsigned int count(common::Mask mask)
 {
     return static_cast<unsigned int>(common::popcount(mask));
 }
+
+// First and Second lead the card in that category.
+enum class Lead
+{
+    Higher,
+    Lower,
+    First,
+    Second
+};
+
+struct TwoCardRule
+{
+    Category first;
+    Category second;
+    unsigned int bid;
+    Lead lead;
+};
+
+constexpr TwoCardRule twoCardRules[] = {
+    {Category::BigTrump,   Category::BigTrump,      2, Lead::Higher},
+    {Category::BigTrump,   Category::BigNonTrump,   2, Lead::First},
+    {Category::BigTrump,   Category::SmallTrump,    1, Lead::Second},
+    {Category::BigTrump,   Category::SmallNonTrump, 1, Lead::Second},
+    {Category::SmallTrump, Category::BigNonTrump,   1, Lead::Second},
+    {Category::SmallTrump, Category::SmallTrump,    1, Lead::Lower},
+    {Category::SmallTrump, Category::SmallNonTrump, 1, Lead::Second},
+};
+
+// inFirst and inSecond are the cards in the rule's first and second category. Higher and Lower
+// lead inFirst when the ranks are equal.
+const Card& leadCard(Lead lead, const Card& inFirst, const Card& inSecond)
+{
+    switch(lead)
+    {
+    case Lead::Higher:
+        return (inFirst.rank >= inSecond.rank) ? inFirst : inSecond;
+    case Lead::First:
+        return inFirst;
+    case Lead::Second:
+        return inSecond;
+    case Lead::Lower:
+        break;
+    }
+
+    return (inFirst.rank <= inSecond.rank) ? inFirst : inSecond;
+}
 } // namespace
 
 unsigned int resolveFraction(float raw, unsigned int previousBidSum, unsigned int trickCount,
@@ -174,89 +220,19 @@ BidResult bidTwoTricksAsLeader(const BidInputs& inputs)
     const Category cat1 = categorise(c1, inputs.playerCount, trumpSuit);
     const Category cat2 = categorise(c2, inputs.playerCount, trumpSuit);
 
-    // Helpers to compare ranks within the same category / suit
-    auto higherCard = [](const Card& a, const Card& b) -> Card {
-        return (static_cast<int>(a.rank) >= static_cast<int>(b.rank)) ? a : b;
-    };
-    auto lowerCard = [](const Card& a, const Card& b) -> Card {
-        return (static_cast<int>(a.rank) <= static_cast<int>(b.rank)) ? a : b;
-    };
-
-    BidResult res{};
-    res.rounding = Rounding::Exact;
-
-    // Helper to order two categories consistently
-    const bool cat1IsBigTrump = (cat1 == Category::BigTrump);
-    const bool cat2IsBigTrump = (cat2 == Category::BigTrump);
-    const bool cat1IsSmallTrump = (cat1 == Category::SmallTrump);
-    const bool cat2IsSmallTrump = (cat2 == Category::SmallTrump);
-    const bool cat1IsBigNonTrump = (cat1 == Category::BigNonTrump);
-    const bool cat2IsBigNonTrump = (cat2 == Category::BigNonTrump);
-    const bool cat1IsSmallNonTrump = (cat1 == Category::SmallNonTrump);
-    const bool cat2IsSmallNonTrump = (cat2 == Category::SmallNonTrump);
-
-    // 1. BT + BT -> bid 2, lead higher BT
-    if(cat1IsBigTrump && cat2IsBigTrump)
+    for(const TwoCardRule& rule : twoCardRules)
     {
-        res.bid = 2;
-        res.plannedLead = higherCard(c1, c2);
-        return res;
+        if(cat1 == rule.first && cat2 == rule.second)
+            return BidResult{rule.bid, Rounding::Exact, leadCard(rule.lead, c1, c2)};
+
+        if(cat1 == rule.second && cat2 == rule.first)
+            return BidResult{rule.bid, Rounding::Exact, leadCard(rule.lead, c2, c1)};
     }
 
-    // 2. BT + BN -> bid 2, lead the BT
-    if((cat1IsBigTrump && cat2IsBigNonTrump) || (cat2IsBigTrump && cat1IsBigNonTrump))
-    {
-        res.bid = 2;
-        res.plannedLead = cat1IsBigTrump ? c1 : c2;
-        return res;
-    }
-
-    // 3. BT + ST -> bid 1, lead the ST
-    if((cat1IsBigTrump && cat2IsSmallTrump) || (cat2IsBigTrump && cat1IsSmallTrump))
-    {
-        res.bid = 1;
-        res.plannedLead = cat1IsSmallTrump ? c1 : c2;
-        return res;
-    }
-
-    // 4. BT + SN -> bid 1, lead the SN
-    if((cat1IsBigTrump && cat2IsSmallNonTrump) || (cat2IsBigTrump && cat1IsSmallNonTrump))
-    {
-        res.bid = 1;
-        res.plannedLead = cat1IsSmallNonTrump ? c1 : c2;
-        return res;
-    }
-
-    // 5. ST + BN -> bid 1, lead the BN
-    if((cat1IsSmallTrump && cat2IsBigNonTrump) || (cat2IsSmallTrump && cat1IsBigNonTrump))
-    {
-        res.bid = 1;
-        res.plannedLead = cat1IsBigNonTrump ? c1 : c2;
-        return res;
-    }
-
-    // 6. ST + ST -> bid 1, lead the lower ST
-    if(cat1IsSmallTrump && cat2IsSmallTrump)
-    {
-        res.bid = 1;
-        res.plannedLead = lowerCard(c1, c2);
-        return res;
-    }
-
-    // 7. ST + SN -> bid 1, lead the SN
-    if((cat1IsSmallTrump && cat2IsSmallNonTrump) || (cat2IsSmallTrump && cat1IsSmallNonTrump))
-    {
-        res.bid = 1;
-        res.plannedLead = cat1IsSmallNonTrump ? c1 : c2;
-        return res;
-    }
-
-    // 8. No trump -> bid 0, lead the lower card. With three or more players it is usually ruffed or
+    // No trump -> bid 0, lead the lower card. With three or more players it is usually ruffed or
     // beaten, and the other card can then win only if its own suit is led. With two, 0 is a
     // compromise: 2 would score more on many hands with an ace or a king.
-    res.bid = 0;
-    res.plannedLead = lowerCard(c1, c2);
-    return res;
+    return BidResult{0u, Rounding::Exact, leadCard(Lead::Lower, c1, c2)};
 }
 
 float rawPointsTwoTricks(const std::vector<Card>& hand, std::optional<Suit> trumpSuit,
