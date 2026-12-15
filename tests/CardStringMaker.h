@@ -1,5 +1,5 @@
-#ifndef CARD_STRING_MAKER_H
-#define CARD_STRING_MAKER_H
+#ifndef ROMANIAN_WHIST_CARD_STRING_MAKER_H
+#define ROMANIAN_WHIST_CARD_STRING_MAKER_H
 
 #include <romanian_whist/Card.h>
 

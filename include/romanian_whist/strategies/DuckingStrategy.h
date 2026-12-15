@@ -1,5 +1,5 @@
-#ifndef DUCKING_STRATEGY_H
-#define DUCKING_STRATEGY_H
+#ifndef ROMANIAN_WHIST_DUCKING_STRATEGY_H
+#define ROMANIAN_WHIST_DUCKING_STRATEGY_H
 
 #include <romanian_whist/strategies/IStrategy.h>
 

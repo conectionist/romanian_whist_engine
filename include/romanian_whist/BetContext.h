@@ -1,5 +1,5 @@
-#ifndef BET_CONTEXT_H
-#define BET_CONTEXT_H
+#ifndef ROMANIAN_WHIST_BET_CONTEXT_H
+#define ROMANIAN_WHIST_BET_CONTEXT_H
 
 #include <romanian_whist/Card.h>
 #include <romanian_whist/RoundType.h>

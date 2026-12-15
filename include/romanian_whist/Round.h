@@ -1,5 +1,5 @@
-#ifndef ROUND_H
-#define ROUND_H
+#ifndef ROMANIAN_WHIST_ROUND_H
+#define ROMANIAN_WHIST_ROUND_H
 
 #include <romanian_whist/RoundType.h>
 #include <romanian_whist/Seat.h>

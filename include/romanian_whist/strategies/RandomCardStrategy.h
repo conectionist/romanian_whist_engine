@@ -1,5 +1,5 @@
-#ifndef RANDOM_CARD_STRATEGY_H
-#define RANDOM_CARD_STRATEGY_H
+#ifndef ROMANIAN_WHIST_RANDOM_CARD_STRATEGY_H
+#define ROMANIAN_WHIST_RANDOM_CARD_STRATEGY_H
 
 #include <romanian_whist/strategies/IStrategy.h>
 

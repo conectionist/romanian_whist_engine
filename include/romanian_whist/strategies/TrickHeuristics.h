@@ -1,5 +1,5 @@
-#ifndef TRICK_HEURISTICS_H
-#define TRICK_HEURISTICS_H
+#ifndef ROMANIAN_WHIST_TRICK_HEURISTICS_H
+#define ROMANIAN_WHIST_TRICK_HEURISTICS_H
 
 #include <romanian_whist/Card.h>
 #include <romanian_whist/PlayContext.h>

@@ -1,5 +1,5 @@
-#ifndef PLAYER_LIST_H
-#define PLAYER_LIST_H
+#ifndef ROMANIAN_WHIST_PLAYER_LIST_H
+#define ROMANIAN_WHIST_PLAYER_LIST_H
 
 #include <romanian_whist/Player.h>
 #include <romanian_whist/Seat.h>

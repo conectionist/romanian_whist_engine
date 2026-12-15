@@ -1,5 +1,5 @@
-#ifndef ROUND_TYPE_H
-#define ROUND_TYPE_H
+#ifndef ROMANIAN_WHIST_ROUND_TYPE_H
+#define ROMANIAN_WHIST_ROUND_TYPE_H
 
 namespace romanian_whist
 {

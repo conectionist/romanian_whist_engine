@@ -1,5 +1,5 @@
-#ifndef ISTRATEGY_H
-#define ISTRATEGY_H 
+#ifndef ROMANIAN_WHIST_I_STRATEGY_H
+#define ROMANIAN_WHIST_I_STRATEGY_H
 
 #include <romanian_whist/BetContext.h>
 #include <romanian_whist/Card.h>

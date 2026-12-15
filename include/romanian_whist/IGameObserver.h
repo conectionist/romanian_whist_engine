@@ -1,5 +1,5 @@
-#ifndef I_GAME_OBSERVER_H
-#define I_GAME_OBSERVER_H
+#ifndef ROMANIAN_WHIST_I_GAME_OBSERVER_H
+#define ROMANIAN_WHIST_I_GAME_OBSERVER_H
 
 #include <romanian_whist/Card.h>
 #include <romanian_whist/Seat.h>

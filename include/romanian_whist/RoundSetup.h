@@ -1,5 +1,5 @@
-#ifndef ROUND_SETUP_H
-#define ROUND_SETUP_H
+#ifndef ROMANIAN_WHIST_ROUND_SETUP_H
+#define ROMANIAN_WHIST_ROUND_SETUP_H
 
 #include <romanian_whist/Card.h>
 #include <romanian_whist/RoundType.h>

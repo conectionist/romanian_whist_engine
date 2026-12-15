@@ -1,5 +1,5 @@
-#ifndef PLAYER_H
-#define PLAYER_H
+#ifndef ROMANIAN_WHIST_PLAYER_H
+#define ROMANIAN_WHIST_PLAYER_H
 
 #include <romanian_whist/Card.h>
 #include <romanian_whist/IMoveProvider.h>

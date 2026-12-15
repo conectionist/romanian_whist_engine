@@ -1,5 +1,5 @@
-#ifndef SCRIPTED_MOVE_PROVIDER_H
-#define SCRIPTED_MOVE_PROVIDER_H
+#ifndef ROMANIAN_WHIST_SCRIPTED_MOVE_PROVIDER_H
+#define ROMANIAN_WHIST_SCRIPTED_MOVE_PROVIDER_H
 
 #include <romanian_whist/BetContext.h>
 #include <romanian_whist/CardValidator.h>

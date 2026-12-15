@@ -1,5 +1,5 @@
-#ifndef AI_MOVE_PROVIDER_H
-#define AI_MOVE_PROVIDER_H
+#ifndef ROMANIAN_WHIST_AI_MOVE_PROVIDER_H
+#define ROMANIAN_WHIST_AI_MOVE_PROVIDER_H
 
 #include <romanian_whist/IMoveProvider.h>
 #include <romanian_whist/strategies/IStrategy.h>

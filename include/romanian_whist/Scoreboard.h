@@ -1,5 +1,5 @@
-#ifndef SCOREBOARD_H
-#define SCOREBOARD_H
+#ifndef ROMANIAN_WHIST_SCOREBOARD_H
+#define ROMANIAN_WHIST_SCOREBOARD_H
 
 #include <romanian_whist/Round.h>
 #include <romanian_whist/RoundSetup.h>

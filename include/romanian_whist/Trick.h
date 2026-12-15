@@ -1,5 +1,5 @@
-#ifndef TRICK_H
-#define TRICK_H
+#ifndef ROMANIAN_WHIST_TRICK_H
+#define ROMANIAN_WHIST_TRICK_H
 
 #include <romanian_whist/Card.h>
 #include <romanian_whist/Seat.h>
