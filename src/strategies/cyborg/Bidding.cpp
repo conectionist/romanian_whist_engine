@@ -51,6 +51,7 @@ struct TwoCardRule
     Lead lead;
 };
 
+// clang-format off
 constexpr TwoCardRule twoCardRules[] = {
     {Category::BigTrump,   Category::BigTrump,      2, Lead::Higher},
     {Category::BigTrump,   Category::BigNonTrump,   2, Lead::First},
@@ -60,6 +61,7 @@ constexpr TwoCardRule twoCardRules[] = {
     {Category::SmallTrump, Category::SmallTrump,    1, Lead::Lower},
     {Category::SmallTrump, Category::SmallNonTrump, 1, Lead::Second},
 };
+// clang-format on
 
 // inFirst and inSecond are the cards in the rule's first and second category. Higher and Lower
 // lead inFirst when the ranks are equal.

@@ -10,6 +10,7 @@ using namespace romanian_whist;
 // far it was.
 TEST_CASE("Scoring: scoreRound for every bid and trick count from 0 to 8", "[scoring]")
 {
+    // clang-format off
     const int expected[9][9] = {
         // A row is a bid, a column is the tricks won, both 0 to 8.
         {  5,  -1,  -2,  -3,  -4,  -5,  -6,  -7,  -8},  // bid 0
@@ -22,6 +23,7 @@ TEST_CASE("Scoring: scoreRound for every bid and trick count from 0 to 8", "[sco
         { -7,  -6,  -5,  -4,  -3,  -2,  -1,  12,  -1},  // bid 7
         { -8,  -7,  -6,  -5,  -4,  -3,  -2,  -1,  13},  // bid 8
     };
+    // clang-format on
 
     for(unsigned int bid = 0 ; bid <= 8 ; bid++)
     {
