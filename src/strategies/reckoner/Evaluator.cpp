@@ -1,10 +1,14 @@
 #include <romanian_whist/strategies/reckoner/Evaluator.h>
 
+#include <romanian_whist/strategies/common/Hypergeometric.h>
+
 #include <algorithm>
 #include <cmath>
 
 namespace romanian_whist::reckoner
 {
+
+using namespace common;
 
 float evalHand(Mask hand, unsigned int seat, const EvalContext& ctx)
 {

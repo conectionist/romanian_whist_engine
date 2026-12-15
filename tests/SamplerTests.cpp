@@ -1,10 +1,11 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include <romanian_whist/strategies/reckoner/CardMask.h>
+#include <romanian_whist/strategies/common/CardMask.h>
 #include <romanian_whist/strategies/reckoner/ReckonerTracker.h>
 #include <romanian_whist/strategies/reckoner/Sampler.h>
 
 using namespace romanian_whist;
+using namespace romanian_whist::common;
 using namespace romanian_whist::reckoner;
 
 TEST_CASE("Sampler: samples respect hand sizes and void constraints", "[reckoner][sampler]")

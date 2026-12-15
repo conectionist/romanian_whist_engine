@@ -7,6 +7,8 @@
 namespace romanian_whist::reckoner
 {
 
+using namespace common;
+
 namespace
 {
 

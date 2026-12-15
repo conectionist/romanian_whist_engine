@@ -1,6 +1,7 @@
 #include <romanian_whist/strategies/ReckonerStrategy.h>
 #include <romanian_whist/AiMoveProvider.h>
 #include <romanian_whist/CardValidator.h>
+#include <romanian_whist/strategies/common/CardMask.h>
 #include <romanian_whist/strategies/reckoner/RolloutEngine.h>
 
 #include <algorithm>
@@ -123,7 +124,7 @@ unsigned int ReckonerStrategy::getBestBet(const BetContext& context)
     // so there is a safe answer to fall back to.
     try
     {
-        const reckoner::Mask myHand = reckoner::cardsToMask(context.hand, tracker.playerCount);
+        const common::Mask myHand = common::cardsToMask(context.hand, tracker.playerCount);
         return reckoner::RolloutEngine::chooseBid(static_cast<unsigned int>(context.hand.size()),
                                                  myHand,
                                                  context.forbiddenBet,
@@ -183,13 +184,13 @@ std::optional<Card> ReckonerStrategy::getBestChoice(const PlayContext& context)
     // is the whole rule: whatever the replica says, a legal card comes back.
     try
     {
-        const reckoner::Mask myHand = reckoner::cardsToMask(context.hand, tracker.playerCount);
-        const reckoner::CardId chosenId =
+        const common::Mask myHand = common::cardsToMask(context.hand, tracker.playerCount);
+        const common::CardId chosenId =
             reckoner::RolloutEngine::choosePlay(myHand, tracker, knobs, rng);
 
-        if(chosenId != reckoner::INVALID_CARD_ID)
+        if(chosenId != common::INVALID_CARD_ID)
         {
-            const Card chosen = reckoner::idToCard(chosenId, tracker.playerCount);
+            const Card chosen = common::idToCard(chosenId, tracker.playerCount);
 
             if(std::find(legal.begin(), legal.end(), chosen) != legal.end())
                 return chosen;

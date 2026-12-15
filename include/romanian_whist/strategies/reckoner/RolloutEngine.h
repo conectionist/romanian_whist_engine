@@ -1,8 +1,8 @@
 #ifndef ROMANIAN_WHIST_ROLLOUT_ENGINE_H
 #define ROMANIAN_WHIST_ROLLOUT_ENGINE_H
 
+#include <romanian_whist/strategies/common/CardMask.h>
 #include <romanian_whist/strategies/reckoner/BasePolicy.h>
-#include <romanian_whist/strategies/reckoner/CardMask.h>
 #include <romanian_whist/strategies/reckoner/ReckonerTracker.h>
 #include <romanian_whist/strategies/reckoner/Sampler.h>
 
@@ -19,13 +19,13 @@ struct ReckonerKnobs;
 class RolloutEngine
 {
 public:
-    static CardId choosePlay(Mask myHand,
-                             const ReckonerTracker& tracker,
-                             const ReckonerKnobs& knobs,
-                             std::mt19937& rng);
+    static common::CardId choosePlay(common::Mask myHand,
+                                     const ReckonerTracker& tracker,
+                                     const ReckonerKnobs& knobs,
+                                     std::mt19937& rng);
 
     static unsigned int chooseBid(unsigned int R,
-                                  Mask myHand,
+                                  common::Mask myHand,
                                   std::optional<unsigned int> forbiddenBet,
                                   const ReckonerTracker& tracker,
                                   const ReckonerKnobs& knobs,
@@ -33,8 +33,8 @@ public:
 
 private:
     static float rollout(const DealSample& sample,
-                         CardId myFirstCard,
-                         Mask myHand,
+                         common::CardId myFirstCard,
+                         common::Mask myHand,
                          const ReckonerTracker& tracker,
                          const ReckonerKnobs& knobs,
                          const std::array<int, 6>& targets);
@@ -47,10 +47,10 @@ private:
                               const ReckonerKnobs& knobs);
 
     static float endgameSearch(const DealSample& sample,
-                               Mask myHand,
+                               common::Mask myHand,
                                const ReckonerTracker& tracker,
                                const ReckonerKnobs& knobs,
-                               CardId candidate);
+                               common::CardId candidate);
 };
 
 } // namespace romanian_whist::reckoner
