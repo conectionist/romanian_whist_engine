@@ -451,6 +451,7 @@ TEST_CASE("Cyborg bidding: section 4.3 two-trick table as leader", "[cyborg]")
 
     // Every row is checked with the hand in both orders, so a rule that returns
     // "the first card" or "the second card" cannot pass by accident.
+    // Rows 2 and 7 have a second pair, with the higher card led, so "lead the lower card" cannot pass.
     auto testRow = [&](const Card& c1, const Card& c2, unsigned int expectedBid, const Card& expectedLead) {
         for(const auto& hand : {std::vector<Card>{c1, c2}, std::vector<Card>{c2, c1}})
         {
@@ -478,6 +479,7 @@ TEST_CASE("Cyborg bidding: section 4.3 two-trick table as leader", "[cyborg]")
     SECTION("2. BT + BN -> bid 2, lead the BT")
     {
         testRow(Card{Rank::King, TS}, Card{Rank::Ace, Suit::Spades}, 2, Card{Rank::King, TS});
+        testRow(Card{Rank::King, TS}, Card{Rank::Queen, Suit::Spades}, 2, Card{Rank::King, TS});
     }
 
     SECTION("3. BT + ST -> bid 1, lead the ST")
@@ -503,6 +505,7 @@ TEST_CASE("Cyborg bidding: section 4.3 two-trick table as leader", "[cyborg]")
     SECTION("7. ST + SN -> bid 1, lead the SN")
     {
         testRow(Card{Rank::Nine, TS}, Card{Rank::Eight, Suit::Spades}, 1, Card{Rank::Eight, Suit::Spades});
+        testRow(Card{Rank::Eight, TS}, Card{Rank::Ten, Suit::Spades}, 1, Card{Rank::Ten, Suit::Spades});
     }
 
     SECTION("8. No trump -> bid 0, lead the lower card")
