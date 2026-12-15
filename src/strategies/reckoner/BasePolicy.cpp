@@ -426,16 +426,9 @@ CardId BasePolicy::chooseCard(Mask hand,
     const Mask unseen = ctx.live & ~hand;
     const bool isFollowing = trick.leadSuit.has_value();
 
-    // A plain index and a flag rather than an optional, which is what the five
-    // other functions in this file still use. Not an inconsistency to tidy: GCC
-    // reports THIS one's payload as maybe-uninitialized in optimized builds even
-    // though every read is under its own guard, and the five that do not warn
-    // were left alone because rewriting them risks moving Reckoner's play for no
-    // gain. `trumpIdx` is read only where `hasTrump` is true.
-    // The no-trump value indexes nothing, deliberately. 0 would be hearts, so a
-    // read that ever escaped its `hasTrump` guard would quietly treat a real
-    // suit as trump; ~0u makes the same slip fail loudly, which is the one
-    // property the optional was still buying us here.
+    // A plain index and a flag, not the optional the rest of this file uses: GCC
+    // calls this one maybe-uninitialized in optimized builds, and rewriting the
+    // others risks moving Reckoner's play. ~0u and not 0, which would mean hearts.
     constexpr unsigned int NoTrumpSuit = ~0u;
 
     const bool hasTrump = ctx.trumpSuit.has_value();

@@ -299,16 +299,9 @@ std::optional<Card> chooseLead(const PlaySituation& situation, const Plan& plan,
 
     case Mode::Balance:
     {
-        // WITHOUT TRUMPS, CASH. Nothing can ruff, so a sure winner is lost only by
-        // losing the lead or being forced to discard it - and leading a loser to
-        // "keep" the winners gives up exactly that. So a no-trump BALANCE lead
-        // runs TAKE's cashing rules.
-        //
-        // The trump-round rules below measured badly here (Phase 3c). With every
-        // card dealt, pLeadWins is 0 for any card with a higher card still out,
-        // apart from the duck term, so "the dearest winner" meant the card an
-        // opponent was likeliest to duck under, and coasting on losers handed
-        // away the tempo the certainties needed.
+        // Without trumps nothing ruffs, so a sure winner is lost only by losing the
+        // lead or being forced to discard it, which leading a loser invites. So a
+        // no-trump BALANCE lead cashes like TAKE, which scores better there.
         if(!situation.trump)
             return leadToTake(situation, odds);
 
@@ -335,18 +328,9 @@ std::optional<Card> chooseLead(const PlaySituation& situation, const Plan& plan,
                 return highestLiability(plainWinners, odds, scores);
         }
 
-        // Otherwise lead the safest loser and keep the winners for the tricks that
-        // need them.
-        //
-        // This used to cash the dearest winner unless every winner was certain.
-        // Phase 4 measured the alternative the 3a review deferred - "ahead of plan"
-        // when expected >= need - slack - and it won at every table size. But §5
-        // only enters BALANCE when expected >= need - slack (below that is TAKE),
-        // so that test is always true here, and adopting it meant removing the
-        // cashing branch rather than keeping a condition that cannot fail.
-        //
-        // `losers` is non-empty and needs no guard: leading means the legal list
-        // IS the hand, and BALANCE means need < hand size.
+        // Lead the safest loser and keep the winners for later; that beat cashing
+        // the dearest winner at every table size. `losers` is never empty: the
+        // legal list is the hand when leading, and BALANCE means need < hand size.
         return lowestLiability(losers, odds, scores);
     }
 
@@ -354,11 +338,9 @@ std::optional<Card> chooseLead(const PlaySituation& situation, const Plan& plan,
         return leadDucking(situation.legal, odds, scores, situation.trump);
     }
 
-    // NO `default:` INSIDE THE SWITCH, in either chooser. A default fused onto a
-    // real case suppresses -Wswitch, and the two switches here had it fused onto
-    // DIFFERENT cases - so a fifth mode would have led by ducking and followed by
-    // balancing, silently. Exhaustive arms plus one fallback below means the
-    // compiler names any mode that goes unhandled, and the fallback is stated once.
+    // No `default:` in either switch: one fused onto a real case suppresses
+    // -Wswitch, so a new mode would silently take that arm. Exhaustive arms let the
+    // compiler name an unhandled mode; the fallback below is stated once.
     return leadDucking(situation.legal, odds, scores, situation.trump);
 }
 

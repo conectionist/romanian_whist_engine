@@ -29,15 +29,9 @@ float evalHand(Mask hand, unsigned int seat, const EvalContext& ctx)
     const float qProb = (n > 0) ? std::min(1.0f, static_cast<float>(others) / static_cast<float>(n)) : 0.0f;
     float E = 0.0f;
 
-    // A plain index and a flag rather than an optional, deliberately: GCC cannot
-    // follow that the optional's payload is only read under its own guard and
-    // calls it maybe-uninitialized in optimized builds. `trumpSuitIdx` is read
-    // only where `hasTrump` is true, and the no-trump value indexes nothing on
-    // purpose - see the note in BasePolicy::chooseCard.
-    //
-    // The same idiom is still written as an optional elsewhere in this file's
-    // neighbours. Only the two that warned were changed, because every rewrite
-    // here is a chance to move Reckoner's play.
+    // A plain index and a flag, not an optional: GCC calls an optional's
+    // payload maybe-uninitialized in optimized builds. `trumpSuitIdx` is read
+    // only where `hasTrump` is true, and the no-trump value indexes nothing.
     constexpr unsigned int NoTrumpSuit = ~0u;
 
     const bool hasTrump = ctx.trumpSuit.has_value();

@@ -53,9 +53,7 @@ std::optional<Card> Player::playCard(std::optional<Card> trump,
                                + " of a hand holding " + std::to_string(hand.size()));
 
     // Erased by position, not by value: one card leaves the hand, and which one
-    // is never in question. The std::remove this replaced erased every element
-    // equal to the chosen one, which was only ever correct because a hand holds
-    // no duplicates.
+    // is never in question.
     const Card played = hand[*choice];
     hand.erase(hand.begin() + static_cast<std::ptrdiff_t>(*choice));
 

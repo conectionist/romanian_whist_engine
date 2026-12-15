@@ -85,9 +85,6 @@ public:
     // Throws std::out_of_range at or past getPlayedTrickCount() - the trick in
     // flight is getCurrentTrick(), and it is not one of these until
     // finishCurrentTrick() files it.
-    //
-    // Counting the tricks was enough while nothing read them back. Rendering a
-    // finished round means reading the cards too.
     const Trick& getTrick(std::size_t index) const;
 
     // The trick in flight. Empty between the deal and the first card of trick

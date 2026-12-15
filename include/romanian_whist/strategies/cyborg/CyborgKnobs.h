@@ -42,28 +42,15 @@ struct CyborgKnobs
     // below the bid into TAKE, above it into SHED.
     float slack = 0.75f;
 
-    // Which engine gets first refusal at each decision.
-    //
-    // These are NOT a phase seam that later becomes dead code. The heuristics
-    // are the strategy's degraded answer, and stay live in every configuration:
-    // whenever the round memory disagrees with the position it was handed, both
-    // decisions fall back to them rather than to something arbitrary. What these
-    // flags change is only who is asked FIRST.
-    //
-    // Section 6 play took first refusal in Phase 3c, once the no-trump BALANCE
-    // and SHED fixes brought it level with or ahead of heuristic play - see the
-    // pinned A/Bs in tests/CyborgTournamentTests.cpp.
+    // Which engine gets first refusal at each decision. Whenever the round memory
+    // disagrees with the position, card play falls back to the heuristics in every
+    // configuration, and a §4 bid to 0, or to 1 if 0 is barred.
     bool useHeuristicBid = false;
     bool useHeuristicPlay = false;
 
     // The configuration under which CyborgStrategy is required to play a game
-    // element-wise identically to LowRiskStrategy.
-    //
-    // Every field is set EXPLICITLY rather than left to the defaults, even where
-    // the two currently agree. That is the whole point: when a later phase flips
-    // a default, the parity test must keep pinning what it pins today rather
-    // than quietly start testing the new path and failing as though behaviour
-    // had regressed.
+    // element-wise identically to LowRiskStrategy. Every field is set
+    // explicitly, so a changed default cannot move the parity test.
     static constexpr CyborgKnobs parityWithLowRisk()
     {
         CyborgKnobs knobs{};

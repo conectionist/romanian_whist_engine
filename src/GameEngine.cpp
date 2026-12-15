@@ -111,9 +111,7 @@ void GameEngine::start(GameSetup setup)
 
     // A second start() would deal over a game in progress; on a finished or
     // stopped one it would replay a schedule whose scores are already counted.
-    // Neither is recoverable, and both used to be three separate guards, each
-    // complaining about whichever of addPlayer()/initializeScoreboard()/
-    // initializeDeck() happened to run first.
+    // Neither is recoverable.
     if(status != GameStatus::NotStarted)
         throw std::logic_error("GameEngine::start: the game has already been started");
 
@@ -130,13 +128,9 @@ void GameEngine::start(GameSetup setup)
                                         "' has no move provider");
     }
 
-    // Bets and tricks are keyed by Seat, so a shared name no longer corrupts
-    // scoring. It is still rejected because a name is how a client labels a seat
-    // on screen and how a player identifies their own: two "Ana" rows that
-    // cannot be told apart is a bad game, just no longer a wrong one.
-    //
-    // Compared byte for byte - see GameSetup::seats for why there is no case
-    // folding here. Quadratic over at most six names.
+    // A name is how a client labels a seat on screen and how a player finds
+    // their own, so two seats with the same name cannot be told apart. Compared
+    // byte for byte, with no case folding. Quadratic over at most six names.
     for(std::size_t i = 0 ; i < setup.seats.size() ; i++)
         for(std::size_t j = i + 1 ; j < setup.seats.size() ; j++)
         {
@@ -152,9 +146,8 @@ void GameEngine::start(GameSetup setup)
     for(SeatSetup& seat : setup.seats)
         addPlayer(seat.name, std::move(seat.moveProvider));
 
-    // Order matters and is no longer anyone else's to remember: the schedule is
-    // sized and its opener rotation laid out for the seats now in place, and the
-    // deck is built for the same count.
+    // Order matters: the schedule is sized and its opener rotation laid out for
+    // the seats now in place, and the deck is built for the same count.
     initializeScoreboard(setup.structure,
                          setup.endWithForeheadAndHidden,
                          setup.all1GamesAreForehead,
@@ -192,9 +185,6 @@ void GameEngine::initializeScoreboard(const GameStructure &structure,
 
 void GameEngine::initializeDeck()
 {
-    // Its own count, rather than one passed in that had to match: dealCards()
-    // indexes the deck by players.size(), so that was always the number this
-    // wanted and a second copy of it was only ever a way to disagree.
     deck = packFor(static_cast<unsigned int>(players.size()));
 }
 
@@ -267,10 +257,8 @@ void GameEngine::playRound()
     DrivingGuard guard(*this);
 
     // The round boundary. Read here rather than in run()'s loop, because
-    // playRound() is a documented entry point in its own right: a client
-    // driving it directly used to deal a whole extra round after requestStop()
-    // and, with a human provider, ask three players to bid on a hand thrown
-    // away a moment later.
+    // playRound() is a documented entry point: a client driving it directly
+    // would otherwise deal an extra round after requestStop().
     if(honourStopIfRequested())
         return;
 
@@ -379,11 +367,9 @@ bool GameEngine::runBidding()
 
     for(unsigned int i = 0 ; i < players.size() ; i++)
     {
-        // The bid boundary, and the same harm the round boundary exists to
-        // avoid one step earlier: without it a stop raised in onRoundStarted(),
-        // or in an earlier seat's onBetRequested()/onBetPlaced(), still walked
-        // the rest of the table asking for bids on a hand discarded unscored a
-        // moment later - with a human provider, three needless prompts.
+        // The bid boundary. Without it, a stop raised in onRoundStarted() or in an
+        // earlier seat's onBetRequested()/onBetPlaced() would still ask every
+        // remaining seat to bid on a hand about to be abandoned.
         if(honourStopIfRequested())
             return true;
 
@@ -397,10 +383,9 @@ bool GameEngine::runBidding()
         const unsigned int bet = player.getBet(getCurrentTrumpCard(), i == 0, getForbiddenBet(),
                                                getCurrentRoundType());
 
-        // The engine is the one asking now, so it is the one that has to judge
-        // the answer. Legality used to live entirely in the providers, which is
-        // defensible only while every provider ships in this repo - a
-        // WebMoveProvider is a thin shim over an untrusted browser.
+        // The engine judges the answer itself rather than trusting the
+        // provider, which may be a thin shim over an untrusted client such as a
+        // browser.
         if(!isBetLegal(bet))
             throw std::logic_error(player.getName() + " bid " + std::to_string(bet)
                                    + ", which this round does not allow");
@@ -464,10 +449,9 @@ void GameEngine::playTrick()
         if(!playedCard)
             throw std::runtime_error(player.getName() + " had no legal card to play.");
 
-        // Only the follow-suit half is live now. The other half - a card the
-        // player does not hold - stopped being expressible when the provider
-        // boundary became an index: Player::playCard range-checks it and reads
-        // the card out of the hand, so whatever comes back was in there.
+        // Catches a card that breaks the follow-suit rule. A card the player
+        // does not hold cannot reach this point: Player::playCard range-checks
+        // the index and reads the card out of the hand.
         if(std::find(legalCards.begin(), legalCards.end(), *playedCard) == legalCards.end())
             throw std::logic_error(player.getName() + " played a card that is not legal in this trick");
 
@@ -530,9 +514,8 @@ void GameEngine::arrangeDeck(const RoundSetup& round)
 
 void GameEngine::dealCards()
 {
-    // The deck and the schedule this reads are both built by start(), which is
-    // the only way to reach a game that can be dealt at all - so the two guards
-    // that used to stand here have no way left to fire.
+    // The deck and the schedule this reads are both built by start(), so
+    // requireStarted() is the whole precondition.
     requireStarted();
 
     clearAllPlayerHands();
@@ -718,15 +701,9 @@ void GameEngine::calculateScores()
 {
     requireStarted();
 
-    // Scoreboard::calculateScores accumulates into currentRoundScore and steps
-    // the streak counters, neither with a guard - so a second call doubles the
-    // round's points and steps each streak twice, which pays a +-10 a round
-    // early. That stray +-10 reads as a scoring-rule bug rather than as a
-    // double call, and no assertion about round scores would see it. So
-    // gate the whole function on the phase, not the arithmetic.
-    //
-    // Phase 2b of ENGINE_V4_PLAN.md tightens this to `phase != Playing` once
-    // the duplicated test loop, which never sets a phase at all, is gone.
+    // Scoreboard::calculateScores has no guard of its own: a second call would
+    // double the round's points and step each streak twice, a stray +-10 that
+    // reads as a scoring-rule bug. So the phase gates the whole function.
     if(phase == GamePhase::RoundScored)
         throw std::logic_error("GameEngine::calculateScores: this round has already been scored");
 

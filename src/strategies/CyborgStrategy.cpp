@@ -276,10 +276,9 @@ void CyborgStrategy::noteLead(const PlayContext& context, const Card& played, bo
 
     ownLead = played;
 
-    // A lead that was not a cash ENDS the run: once this hand leads something
-    // else, there is no suit it is part-way through. Leaving the old suit in
-    // place is what let a junk lead redirect a later TAKE lead away from §6.1's
-    // longest suit.
+    // A lead that was not a cash ends the run: once this hand leads something
+    // else, there is no suit it is part-way through. Keeping the old suit would
+    // let a junk lead redirect a later TAKE lead away from §6.1's longest suit.
     cashingSuit = cashing ? std::optional<Suit>(played.suit) : std::nullopt;
 }
 

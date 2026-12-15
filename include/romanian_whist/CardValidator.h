@@ -14,8 +14,7 @@ class CardValidator
 public:
     // Cards by value throughout: an empty `trump` is an 8-card round, and an
     // empty `leadSuit` means this player is leading and so is the one setting
-    // it. Both used to be pointers whose null meant "none", which is what an
-    // optional says outright.
+    // it.
     static std::vector<Card> getLegalCards(const std::vector<Card>& hand,
                                            std::optional<Card> trump,
                                            std::optional<Suit> leadSuit);

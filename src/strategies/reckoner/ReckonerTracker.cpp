@@ -13,10 +13,9 @@ using namespace common;
 void ReckonerTracker::initRound(unsigned int n, unsigned int r, unsigned int mySeatIdx,
                                 unsigned int openerSeat, std::optional<Card> trump)
 {
-    // The base clamps the seat count to the array width, resets every slot rather
-    // than only the seats in play, and raises roundInitialised. All three moved
-    // there with the extraction: they are properties of the memory, not of
-    // Reckoner's reading of it.
+    // The base clamps the seat count to the array width, resets every slot
+    // rather than only the seats in play, and raises roundInitialised: these
+    // are properties of the memory, not of Reckoner's reading of it.
     common::RoundMemory::initRound(n, r, mySeatIdx, openerSeat, trump);
 
     constraints.clear();

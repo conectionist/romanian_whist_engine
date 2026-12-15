@@ -107,14 +107,9 @@ Plan buildPlan(common::Mask hand, unsigned int bet, unsigned int tricksWon,
     // of trusting `mode`.
     const float surplus = total - static_cast<float>(plan.need);
 
-    // WITHOUT TRUMPS, JUDGE THAT SURPLUS ON CERTAINTIES. Every card is dealt then,
-    // so for any card with a higher card still out pLeadWins is nothing but the
-    // duck term - the chance its beater's holder ducks under it. Summed over a
-    // hand, that made ordinary hands look over-strong: SHED was the commonest
-    // opening mode in no-trump rounds, and those rounds still ended SHORT of the
-    // bid (measured in Phase 3b). Counting only the cards nothing can beat asks
-    // the question SHED needs answered. It is also exactly the duck-free sum,
-    // since without trumps a card is either certain or scores zero without it.
+    // Without trumps every card is dealt, so one with a higher card still out scores
+    // only its duck term. Summing those would make SHED the commonest opening mode,
+    // though such rounds end short of the bid. So only the certainties count.
     const float shedSurplus =
         odds.trumpSuit ? surplus
                        : static_cast<float>(countSureWinners(hand, odds)) - static_cast<float>(plan.need);

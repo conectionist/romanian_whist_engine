@@ -176,7 +176,7 @@ large part of why it is testable.
 or `handSize[]`, so this has to be settled before the first bid. Note that `makeReckonerSeat()`
 does *not* call `setSeat()` — it cannot, because a seat index does not exist until `start()` has
 built the table. What it does is store a name, and `onGameStarted` matches that name against
-`engine.getPlayers()` to resolve the seat (`src/strategies/ReckonerStrategy.cpp:210-234`).
+`engine.getPlayers()` to resolve the seat (`ReckonerStrategy::onGameStarted` in `src/strategies/ReckonerStrategy.cpp`).
 
 Copy that, with one change: **throw if the name matches nothing.** Reckoner silently leaves its
 seat disengaged and later behaves as though it were seat 0 in a four-player game, which is a
