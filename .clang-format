@@ -73,3 +73,5 @@ SortIncludes:
   Enabled: true
   IgnoreCase: false
 IncludeBlocks: Preserve
+# A source file's own header comes first, whether it is included in quotes or angle brackets.
+MainIncludeChar: Any
