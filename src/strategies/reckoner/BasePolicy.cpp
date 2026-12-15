@@ -118,7 +118,7 @@ bool BasePolicy::safeFromLaterPlayers(CardId c, Mask unseen, const TrickState& t
 
     const bool cIsTrump = trumpIdx && cSuit == *trumpIdx;
 
-    for(unsigned int q : trick.playersYetToPlay)
+    return std::ranges::all_of(trick.playersYetToPlay, [&](unsigned int q)
     {
         if(!cIsTrump)
         {
@@ -147,9 +147,9 @@ bool BasePolicy::safeFromLaterPlayers(CardId c, Mask unseen, const TrickState& t
                 return false;
             }
         }
-    }
 
-    return true;
+        return true;
+    });
 }
 
 float BasePolicy::pLed(CardId c, Mask unseen, const EvalContext& ctx, const DeckProfile& profile,
