@@ -522,9 +522,9 @@ TEST_CASE("Cyborg odds: the guards nothing else would catch", "[cyborg]")
 
     SECTION("a card id outside the deck throws rather than reading past an array")
     {
-        // maskAbove() indexes a 48-entry table with no check of its own, and
-        // this project builds Release with no sanitizers - so unguarded this
-        // would return a plausible number rather than crash.
+        // maskAbove() indexes a 48-entry table with no check of its own, so
+        // without the guard a bad id could return a plausible number instead
+        // of crashing.
         REQUIRE_THROWS_AS(beaters(common::INVALID_CARD_ID, ctx.unseen, ctx), std::invalid_argument);
         REQUIRE_THROWS_AS(beaters(static_cast<common::CardId>(common::getDeckProfile(n).deckSize),
                                   ctx.unseen, ctx),

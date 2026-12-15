@@ -58,12 +58,9 @@ common::Mask beaters(common::CardId c, common::Mask pool, const OddsContext& ctx
 {
     const common::DeckProfile& profile = ctx.profile();
 
-    // THE bounds check for this whole header. common::maskAbove() and
-    // maskBelow() index aboveMasks[48]/belowMasks[48] with no check of their
-    // own, so maskAbove(INVALID_CARD_ID, ...) reads 207 elements past the end.
-    // There are no sanitizers configured in this project and CI builds Release
-    // only, so that would surface as a plausible-looking probability rather than
-    // as a crash.
+    // common::maskAbove() and maskBelow() index a 48-entry table with no check
+    // of their own, so without this guard a bad id could return a plausible
+    // probability instead of crashing.
     if(c >= profile.deckSize)
     {
         throw std::invalid_argument("cyborg::beaters: card id " + std::to_string(c) +
