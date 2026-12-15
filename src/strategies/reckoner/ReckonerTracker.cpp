@@ -1,6 +1,6 @@
 #include <romanian_whist/strategies/reckoner/ReckonerTracker.h>
 
-#include <romanian_whist/Scoreboard.h>
+#include <romanian_whist/Scoring.h>
 
 #include <algorithm>
 #include <cmath>
@@ -199,8 +199,8 @@ void ReckonerTracker::recordRoundEnd(const std::vector<int>& /*roundScores*/, co
         scoreLeaderSeat = bestSeat;
     }
 
-    // Streak update for my seat (1-trick rounds don't count for streaks)
-    if(roundTrickCount > 1)
+    // Streak update for my seat
+    if(countsForStreaks(roundTrickCount))
     {
         if(bids[mySeat] != UNBID && static_cast<unsigned int>(bids[mySeat]) == won[mySeat])
         {

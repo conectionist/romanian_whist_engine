@@ -1,6 +1,8 @@
 #include <romanian_whist/strategies/cyborg/Bidding.h>
 
+#include <romanian_whist/Scoring.h>
 #include <romanian_whist/strategies/common/Hypergeometric.h>
+#include <romanian_whist/strategies/common/OneTrickThreshold.h>
 #include <romanian_whist/strategies/cyborg/Halves.h>
 
 #include <algorithm>
@@ -12,8 +14,6 @@ namespace romanian_whist::cyborg
 
 namespace
 {
-constexpr float THRESHOLD_ONE_TRICK = 6.0f / 13.0f;
-
 bool isInteger(float val)
 {
     return std::fabs(val - std::round(val)) < 1e-4f;
@@ -66,7 +66,7 @@ unsigned int resolveFraction(float raw, unsigned int previousBidSum, unsigned in
 
 unsigned int bidOneTrickAsLeader(float p)
 {
-    return (p > THRESHOLD_ONE_TRICK) ? 1u : 0u;
+    return (p > common::THRESHOLD_ONE_TRICK) ? 1u : 0u;
 }
 
 float pMiddleTrumpWins(const BidInputs& inputs)
@@ -158,7 +158,7 @@ unsigned int bidOneTrick(const BidInputs& inputs, const CyborgKnobs& /*knobs*/)
         return (higherTrumps == 0 || (higherTrumps == 1 && seatsThatBid1 == 2)) ? 1u : 0u;
     }
 
-    return (pMiddleTrumpWins(inputs) > THRESHOLD_ONE_TRICK) ? 1u : 0u;
+    return (pMiddleTrumpWins(inputs) > common::THRESHOLD_ONE_TRICK) ? 1u : 0u;
 }
 
 BidResult bidTwoTricksAsLeader(const BidInputs& inputs)
@@ -394,8 +394,7 @@ unsigned int expectedScoreBid(const std::vector<double>& distribution, std::opti
         double expected = 0.0;
         for(unsigned int tricks = 0; tricks <= trickCount; ++tricks)
         {
-            const double score = (tricks == bid) ? 5.0 + bid
-                                                 : -std::fabs(static_cast<double>(bid) - static_cast<double>(tricks));
+            const double score = static_cast<double>(scoreRound(bid, tricks));
             expected += distribution[tricks] * score;
         }
 

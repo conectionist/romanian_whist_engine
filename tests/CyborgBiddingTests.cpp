@@ -3,6 +3,7 @@
 
 #include "CardStringMaker.h"
 
+#include <romanian_whist/strategies/common/OneTrickThreshold.h>
 #include <romanian_whist/strategies/cyborg/Bidding.h>
 #include <romanian_whist/strategies/cyborg/Odds.h>
 
@@ -646,6 +647,17 @@ TEST_CASE("Cyborg bidding: section 4.4 bids the most valuable count, not the rou
 
     // Barred from 0, the next best is 1.
     REQUIRE(expectedScoreBid(dist, 0u) == 1);
+}
+
+TEST_CASE("Cyborg bidding: section 4.4 one card is worth a bid of 1 from the one-trick threshold up", "[cyborg]")
+{
+    // Both come from the same scores, so a single card flips the bid from 0 to 1
+    // where the threshold sits, at 6/13 (about 0.4615).
+    REQUIRE(common::THRESHOLD_ONE_TRICK > 0.461f);
+    REQUIRE(common::THRESHOLD_ONE_TRICK < 0.462f);
+
+    REQUIRE(expectedScoreBid(trickDistribution({0.461f}, 1), std::nullopt) == 0);
+    REQUIRE(expectedScoreBid(trickDistribution({0.462f}, 1), std::nullopt) == 1);
 }
 
 TEST_CASE("Cyborg bidding: section 4.4 a card is worth less at a bigger table", "[cyborg]")

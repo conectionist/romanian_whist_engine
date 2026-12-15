@@ -1,6 +1,7 @@
 #include <romanian_whist/strategies/reckoner/RolloutEngine.h>
 #include <romanian_whist/strategies/reckoner/ReckonerKnobs.h>
-#include <romanian_whist/Scoreboard.h>
+#include <romanian_whist/Scoring.h>
+#include <romanian_whist/strategies/common/OneTrickThreshold.h>
 
 #include <algorithm>
 #include <cmath>
@@ -52,21 +53,19 @@ float RolloutEngine::scoreUtility(unsigned int myTricks,
                                   const ReckonerTracker& tracker,
                                   const ReckonerKnobs& knobs)
 {
-    float own = (myTricks == static_cast<unsigned int>(myBid))
-                    ? static_cast<float>(5 + myBid)
-                    : -static_cast<float>(std::abs(myBid - static_cast<int>(myTricks)));
+    float own = static_cast<float>(scoreRound(static_cast<unsigned int>(myBid), myTricks));
 
-    if(tracker.roundTrickCount > 1)
+    if(countsForStreaks(tracker.roundTrickCount))
     {
         if(myTricks == static_cast<unsigned int>(myBid))
         {
             if(tracker.myConsecutiveWins + 1 == StreakLength)
-                own += 10.0f;
+                own += static_cast<float>(StreakBonus);
         }
         else
         {
             if(tracker.myConsecutiveLosses + 1 == StreakLength)
-                own -= 10.0f;
+                own -= static_cast<float>(StreakBonus);
         }
     }
 
@@ -77,9 +76,7 @@ float RolloutEngine::scoreUtility(unsigned int myTricks,
         {
             const int oppBid = bids[o];
             const unsigned int oppTricks = won[o];
-            const float oppScore = (oppTricks == static_cast<unsigned int>(oppBid))
-                                       ? static_cast<float>(5 + oppBid)
-                                       : -static_cast<float>(std::abs(oppBid - static_cast<int>(oppTricks)));
+            const float oppScore = static_cast<float>(scoreRound(static_cast<unsigned int>(oppBid), oppTricks));
             const float lam = (o == tracker.scoreLeaderSeat) ? knobs.lambdaLeader : knobs.lambdaDefault;
             sab += lam * oppScore;
         }
@@ -605,8 +602,7 @@ unsigned int RolloutEngine::chooseBid(unsigned int R,
             // samples.empty() separately.
             const float p = (totalWeight > 0.0f) ? (winWeight / totalWeight) : 0.0f;
 
-            // Bid 1 iff p > 6/13 ≈ 0.4615
-            const unsigned int bid = (p > (6.0f / 13.0f)) ? 1 : 0;
+            const unsigned int bid = (p > common::THRESHOLD_ONE_TRICK) ? 1 : 0;
             return (forbiddenBet && *forbiddenBet == bid) ? (1 - bid) : bid;
         }
         else
