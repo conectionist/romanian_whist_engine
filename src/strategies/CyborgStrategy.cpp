@@ -112,7 +112,7 @@ bool CyborgStrategy::agreesWith(common::Mask myHand, std::size_t handSize,
     return trickSize == memory.currentTrickCards.size();
 }
 
-unsigned int CyborgStrategy::heuristicBid(const BetContext& context) const
+unsigned int CyborgStrategy::heuristicBid(const BetContext& context)
 {
     // LowRiskStrategy::getBestBet, reproduced rather than delegated to, so that
     // the parity test pins a decision this class actually makes.
@@ -136,7 +136,7 @@ unsigned int CyborgStrategy::heuristicBid(const BetContext& context) const
 }
 
 std::optional<Card> CyborgStrategy::heuristicPlay(const PlayContext& context,
-                                                  const std::vector<Card>& legal) const
+                                                  const std::vector<Card>& legal)
 {
     const bool owesTricks = context.tricksWon < context.bet;
 

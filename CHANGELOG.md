@@ -66,6 +66,9 @@ in `CyborgTournamentTests.cpp` move.
 - **`CardValidator::getLegalCards()` is static.** Call it as `CardValidator::getLegalCards(...)`,
   with no object. Existing calls through an object still compile. `IStrategy::cardValidator` stays
   until the next major version, for strategies written outside the engine that use it.
+- **`Scoreboard::commitRoundScores()` is static.** Call it as
+  `Scoreboard::commitRoundScores(players)`, with no object. Existing calls through an object still
+  compile.
 - **`common::DeckProfile` keeps its masks in `std::array`s.** `suitMasks`, `aboveMasks` and
   `belowMasks` were C arrays. Indexing them works as before; code that passes one to a function
   taking a pointer must call `.data()`. No score, bid or card played changes.

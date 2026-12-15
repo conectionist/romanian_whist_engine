@@ -112,9 +112,9 @@ private:
     // throws; a false answer means fall back rather than decide.
     bool agreesWith(common::Mask myHand, std::size_t handSize, std::size_t trickSize) const;
 
-    unsigned int heuristicBid(const BetContext& context) const;
-    std::optional<Card> heuristicPlay(const PlayContext& context,
-                                      const std::vector<Card>& legal) const;
+    static unsigned int heuristicBid(const BetContext& context);
+    static std::optional<Card> heuristicPlay(const PlayContext& context,
+                                             const std::vector<Card>& legal);
 
     // A chosen card, and whether it leads a sure winner by §6.1's cashing rules.
     // Only the const decision layer can tell, and the caller needs to know: noting

@@ -9,10 +9,6 @@
 
 namespace romanian_whist
 {
-Scoreboard::Scoreboard() : currentRound(0)
-{
-}
-
 namespace
 {
 // The cards of each round of the standard schedule, in the order they are played.

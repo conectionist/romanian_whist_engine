@@ -8,12 +8,7 @@
 namespace romanian_whist
 {
 Player::Player(const std::string& _name, std::unique_ptr<IMoveProvider> _moveProvider)
-    : name(std::move(_name)),
-      moveProvider(std::move(_moveProvider)),
-      totalScore(0),
-      currentRoundScore(0),
-      consecutiveWins(0),
-      consecutiveLosses(0)
+    : name(std::move(_name)), moveProvider(std::move(_moveProvider))
 {
 }
 

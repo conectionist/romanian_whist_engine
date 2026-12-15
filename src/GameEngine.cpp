@@ -111,9 +111,7 @@ void requireValidRounds(const std::vector<RoundSetup>& rounds, unsigned int seat
 } // namespace
 
 // NOLINTNEXTLINE(bugprone-random-generator-seed): start() reseeds it before any draw
-GameEngine::GameEngine() : status(GameStatus::NotStarted)
-{
-}
+GameEngine::GameEngine() = default;
 
 void GameEngine::start(GameSetup setup)
 {
@@ -726,7 +724,7 @@ void GameEngine::calculateScores()
 
 void GameEngine::commitRoundScores()
 {
-    scoreboard.commitRoundScores(players);
+    Scoreboard::commitRoundScores(players);
 }
 
 std::vector<Standing> GameEngine::getStandings() const
