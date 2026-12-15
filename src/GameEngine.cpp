@@ -25,81 +25,88 @@ Deck packFor(unsigned int playerCount)
     return pack;
 }
 
+// The hands and the trump a given round fixes, judged against the pack of this table.
+void requireValidDeal(const RoundSetup& round, const Deck& pack, unsigned int seatCount,
+                      const std::string& where)
+{
+    if(round.hands.size() != seatCount)
+        throw std::invalid_argument(where + " has " + std::to_string(round.hands.size())
+                                    + " hands for " + std::to_string(seatCount) + " seats");
+
+    std::vector<Card> dealt;
+
+    const auto take = [&](const Card& card)
+    {
+        if(!pack.contains(card))
+            throw std::invalid_argument(where + " holds " + card.toString()
+                                        + ", which is not in the pack for "
+                                        + std::to_string(seatCount) + " seats");
+
+        if(std::find(dealt.begin(), dealt.end(), card) != dealt.end())
+            throw std::invalid_argument(where + " deals " + card.toString() + " twice");
+
+        dealt.push_back(card);
+    };
+
+    for(std::size_t seat = 0; seat < round.hands.size(); seat++)
+    {
+        if(round.hands[seat].size() != round.cards)
+            throw std::invalid_argument(where + " gives seat " + std::to_string(seat)
+                                        + " a hand of " + std::to_string(round.hands[seat].size())
+                                        + " cards, not " + std::to_string(round.cards));
+
+        for(const Card& card : round.hands[seat])
+            take(card);
+    }
+
+    if(round.cards == 8)
+    {
+        if(round.trump)
+            throw std::invalid_argument(where
+                                        + " is a round of 8, which deals the whole "
+                                          "pack and has no trump");
+    }
+    else
+    {
+        if(!round.trump)
+            throw std::invalid_argument(where
+                                        + " is a fixed round below 8 cards, so it "
+                                          "needs a trump");
+
+        take(*round.trump);
+    }
+}
+
+void requireValidRound(const RoundSetup& round, const Deck& pack, unsigned int seatCount,
+                       const std::string& where)
+{
+    if(round.cards < 1 || round.cards > 8)
+        throw std::invalid_argument(where + " has " + std::to_string(round.cards)
+                                    + " cards, and a round deals 1 to 8");
+
+    if(round.type != RoundType::Normal && round.cards != 1)
+        throw std::invalid_argument(where + " is a Forehead or Hidden round of "
+                                    + std::to_string(round.cards)
+                                    + " cards, and those are one-card rounds");
+
+    if(round.hands.empty())
+    {
+        if(round.trump)
+            throw std::invalid_argument(where + " is shuffled, so it takes no trump of its own");
+
+        return;
+    }
+
+    requireValidDeal(round, pack, seatCount, where);
+}
+
 void requireValidRounds(const std::vector<RoundSetup>& rounds, unsigned int seatCount)
 {
     const Deck pack = packFor(seatCount);
 
     for(std::size_t i = 0; i < rounds.size(); i++)
-    {
-        const RoundSetup& round = rounds[i];
-        const std::string where = "GameEngine::start: rounds[" + std::to_string(i) + "]";
-
-        if(round.cards < 1 || round.cards > 8)
-            throw std::invalid_argument(where + " has " + std::to_string(round.cards)
-                                        + " cards, and a round deals 1 to 8");
-
-        if(round.type != RoundType::Normal && round.cards != 1)
-            throw std::invalid_argument(where + " is a Forehead or Hidden round of "
-                                        + std::to_string(round.cards)
-                                        + " cards, and those are one-card rounds");
-
-        if(round.hands.empty())
-        {
-            if(round.trump)
-                throw std::invalid_argument(where
-                                            + " is shuffled, so it takes no trump of its own");
-
-            continue;
-        }
-
-        if(round.hands.size() != seatCount)
-            throw std::invalid_argument(where + " has " + std::to_string(round.hands.size())
-                                        + " hands for " + std::to_string(seatCount) + " seats");
-
-        std::vector<Card> dealt;
-
-        const auto take = [&](const Card& card)
-        {
-            if(!pack.contains(card))
-                throw std::invalid_argument(where + " holds " + card.toString()
-                                            + ", which is not in the pack for "
-                                            + std::to_string(seatCount) + " seats");
-
-            if(std::find(dealt.begin(), dealt.end(), card) != dealt.end())
-                throw std::invalid_argument(where + " deals " + card.toString() + " twice");
-
-            dealt.push_back(card);
-        };
-
-        for(std::size_t seat = 0; seat < round.hands.size(); seat++)
-        {
-            if(round.hands[seat].size() != round.cards)
-                throw std::invalid_argument(where + " gives seat " + std::to_string(seat)
-                                            + " a hand of "
-                                            + std::to_string(round.hands[seat].size())
-                                            + " cards, not " + std::to_string(round.cards));
-
-            for(const Card& card : round.hands[seat])
-                take(card);
-        }
-
-        if(round.cards == 8)
-        {
-            if(round.trump)
-                throw std::invalid_argument(where
-                                            + " is a round of 8, which deals the whole "
-                                              "pack and has no trump");
-        }
-        else
-        {
-            if(!round.trump)
-                throw std::invalid_argument(where
-                                            + " is a fixed round below 8 cards, so it "
-                                              "needs a trump");
-
-            take(*round.trump);
-        }
-    }
+        requireValidRound(rounds[i], pack, seatCount,
+                          "GameEngine::start: rounds[" + std::to_string(i) + "]");
 }
 } // namespace
 
