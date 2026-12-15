@@ -1,9 +1,10 @@
 #include <catch2/catch_test_macros.hpp>
 
+#include <romanian_whist/strategies/common/CardMask.h>
 #include <romanian_whist/strategies/reckoner/BasePolicy.h>
-#include <romanian_whist/strategies/reckoner/CardMask.h>
 
 using namespace romanian_whist;
+using namespace romanian_whist::common;
 using namespace romanian_whist::reckoner;
 
 TEST_CASE("BasePolicy: safeFromLaterPlayers sure win test", "[reckoner][basepolicy]")

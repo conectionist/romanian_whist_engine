@@ -19,9 +19,7 @@
 //
 // Shared, not Reckoner's: every strategy that remembers a round wants this, and
 // the deck-relative rank index it computes is also what "big card" means to
-// Cyborg. It lived under strategies/reckoner/ until the round tracker was
-// extracted; see strategies/reckoner/CardMask.h for the alias that keeps the
-// old include path working.
+// Cyborg.
 namespace romanian_whist::common
 {
 

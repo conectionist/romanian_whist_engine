@@ -1,11 +1,12 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include <romanian_whist/strategies/reckoner/CardMask.h>
+#include <romanian_whist/strategies/common/CardMask.h>
 #include <romanian_whist/strategies/reckoner/ReckonerTracker.h>
 
 #include <vector>
 
 using namespace romanian_whist;
+using namespace romanian_whist::common;
 using namespace romanian_whist::reckoner;
 
 TEST_CASE("ReckonerTracker: must-trump rule and fail-to-follow void inference", "[reckoner][tracker]")

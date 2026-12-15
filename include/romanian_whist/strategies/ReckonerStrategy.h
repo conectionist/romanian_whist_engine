@@ -4,7 +4,6 @@
 #include <romanian_whist/GameEngine.h>
 #include <romanian_whist/IGameObserver.h>
 #include <romanian_whist/strategies/IStrategy.h>
-#include <romanian_whist/strategies/reckoner/CardMask.h>
 #include <romanian_whist/strategies/reckoner/ReckonerKnobs.h>
 #include <romanian_whist/strategies/reckoner/ReckonerTracker.h>
 

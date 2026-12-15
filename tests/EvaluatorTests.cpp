@@ -1,10 +1,12 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/matchers/catch_matchers_floating_point.hpp>
 
-#include <romanian_whist/strategies/reckoner/CardMask.h>
+#include <romanian_whist/strategies/common/CardMask.h>
+#include <romanian_whist/strategies/common/Hypergeometric.h>
 #include <romanian_whist/strategies/reckoner/Evaluator.h>
 
 using namespace romanian_whist;
+using namespace romanian_whist::common;
 using namespace romanian_whist::reckoner;
 using Catch::Matchers::WithinAbs;
 

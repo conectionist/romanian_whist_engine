@@ -62,6 +62,12 @@ in `CyborgTournamentTests.cpp` move.
   the total and clears it, which the old name did not say. `GameEngine` hands out players only
   through `const` references, so code that gets its players from the engine is not affected. Code
   that creates its own `Player` or `PlayerList` and calls the old name must rename the call.
+- **The Reckoner's old names for the shared card helpers are removed.** `reckoner::Mask`,
+  `reckoner::cardToId()`, `reckoner::hyper0()`, `reckoner::UNBID` and 18 more were aliases of the
+  `common::` names, and `strategies/reckoner/CardMask.h` is deleted. Write `common::` instead, and
+  include the header from `strategies/common/`: `CardMask.h`, `Hypergeometric.h` for `hyper0()`, or
+  `RoundMemory.h` for `UNBID`, `TrickCard`, `CompletedTrick` and `PrePlayState`. No score, bid or
+  card played changes.
 
 ## 5.2.0
 

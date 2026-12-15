@@ -8,6 +8,8 @@
 namespace romanian_whist::reckoner
 {
 
+using namespace common;
+
 void ReckonerTracker::initRound(unsigned int n, unsigned int r, unsigned int mySeatIdx,
                                 unsigned int openerSeat, std::optional<Card> trump)
 {

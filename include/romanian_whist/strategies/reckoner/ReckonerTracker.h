@@ -1,8 +1,8 @@
 #ifndef ROMANIAN_WHIST_RECKONER_TRACKER_H
 #define ROMANIAN_WHIST_RECKONER_TRACKER_H
 
+#include <romanian_whist/strategies/common/CardMask.h>
 #include <romanian_whist/strategies/common/RoundMemory.h>
-#include <romanian_whist/strategies/reckoner/CardMask.h>
 #include <romanian_whist/strategies/reckoner/Evaluator.h>
 
 #include <array>
@@ -12,18 +12,10 @@
 namespace romanian_whist::reckoner
 {
 
-// The round-memory core lives in strategies/common/ so that more than one
-// strategy can count cards without two copies of the must-trump inference
-// drifting apart. These aliases keep the names spelled `reckoner::` here.
-using common::CompletedTrick;
-using common::PrePlayState;
-using common::TrickCard;
-using common::UNBID;
-
 struct SoftConstraint
 {
     unsigned int player = 0;
-    Mask excluded = 0;
+    common::Mask excluded = 0;
     float conf = 0.8f;
 };
 
@@ -82,14 +74,14 @@ public:
     void initRound(unsigned int n, unsigned int r, unsigned int mySeatIdx,
                    unsigned int openerSeat, std::optional<Card> trump);
 
-    PrePlayState recordCardPlayed(unsigned int seat, const Card& card);
+    common::PrePlayState recordCardPlayed(unsigned int seat, const Card& card);
 
     void recordRoundEnd(const std::vector<int>& roundScores, const std::vector<int>& runningTotals);
 
     EvalContext makeCurrentEvalContext() const;
 
 private:
-    void applyRankGapInferences(unsigned int p, CardId c, CardId bestBefore,
+    void applyRankGapInferences(unsigned int p, common::CardId c, common::CardId bestBefore,
                                 unsigned int bestHolderBefore, std::optional<Suit> leadSuit);
 };
 

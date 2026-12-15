@@ -1,9 +1,9 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include <romanian_whist/strategies/reckoner/CardMask.h>
+#include <romanian_whist/strategies/common/CardMask.h>
 
 using namespace romanian_whist;
-using namespace romanian_whist::reckoner;
+using namespace romanian_whist::common;
 
 TEST_CASE("CardMask: profile and card conversion for 2 to 6 players", "[reckoner][cardmask]")
 {
