@@ -14,15 +14,15 @@ TEST_CASE("BasePolicy: safeFromLaterPlayers sure win test", "[reckoner][basepoli
 
     // Trump is Spades. Trick lead is Hearts.
     // I hold Ace of Hearts. Best card before me is Queen of Hearts.
-    const Card aceHearts{Rank::Ace, Suit::Hearts};
+    const Card aceHearts{ Rank::Ace, Suit::Hearts };
     const CardId aceHId = cardToId(aceHearts, n);
     const Mask hand = cardBit(aceHId);
 
     TrickState trick{};
     trick.leadSuit = Suit::Hearts;
-    trick.bestCard = cardToId(Card{Rank::Queen, Suit::Hearts}, n);
+    trick.bestCard = cardToId(Card{ Rank::Queen, Suit::Hearts }, n);
     trick.bestHolder = 1;
-    trick.playersYetToPlay = {3}; // Player 3 is yet to play
+    trick.playersYetToPlay = { 3 }; // Player 3 is yet to play
 
     EvalContext ctx{};
     ctx.playerCount = n;
@@ -52,15 +52,14 @@ TEST_CASE("BasePolicy: shed in DUCK mode sheds most dangerous loser", "[reckoner
 
     // In DUCK mode, following suit when unable to beat current best:
     // Sheds highest card in Lo
-    const Card nineClubs{Rank::Nine, Suit::Clubs};
-    const Card jackClubs{Rank::Jack, Suit::Clubs};
+    const Card nineClubs{ Rank::Nine, Suit::Clubs };
+    const Card jackClubs{ Rank::Jack, Suit::Clubs };
     const CardId c9 = cardToId(nineClubs, n);
     const CardId cJ = cardToId(jackClubs, n);
     const Mask Lo = cardBit(c9) | cardBit(cJ);
 
     const CardId chosen = BasePolicy::shed(Lo, Lo, profile.fullDeckMask,
-                                          /*isFollowingSuitOrUnderTrumping=*/true,
-                                          /*trumpSuit=*/std::nullopt,
-                                          profile);
+                                           /*isFollowingSuitOrUnderTrumping=*/true,
+                                           /*trumpSuit=*/std::nullopt, profile);
     REQUIRE(chosen == cJ);
 }

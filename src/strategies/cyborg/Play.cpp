@@ -175,9 +175,9 @@ std::optional<Card> cashLongestSuit(const PlaySituation& situation, const OddsCo
             continue;
 
         const unsigned int length = lengthOf(lengths, card.suit);
-        const bool better = best == nullptr || length > bestLength ||
-                            (length == bestLength &&
-                             static_cast<int>(card.rank) > static_cast<int>(best->rank));
+        const bool better = best == nullptr || length > bestLength
+                         || (length == bestLength
+                             && static_cast<int>(card.rank) > static_cast<int>(best->rank));
 
         if(better)
         {
@@ -203,9 +203,9 @@ std::optional<Card> leadLowestOfLongestSuit(const PlaySituation& situation,
     for(const Card& card : situation.legal)
     {
         const unsigned int length = lengthOf(lengths, card.suit);
-        const bool better = best == nullptr || length > bestLength ||
-                            (length == bestLength &&
-                             static_cast<int>(card.rank) < static_cast<int>(best->rank));
+        const bool better = best == nullptr || length > bestLength
+                         || (length == bestLength
+                             && static_cast<int>(card.rank) < static_cast<int>(best->rank));
 
         if(better)
         {
@@ -226,8 +226,8 @@ void splitByPlan(const PlaySituation& situation, const Plan& plan, unsigned int 
 {
     for(const Card& card : situation.legal)
     {
-        const bool counted =
-            (plan.winners & common::cardBit(common::cardToId(card, playerCount))) != 0;
+        const bool counted = (plan.winners & common::cardBit(common::cardToId(card, playerCount)))
+                          != 0;
 
         (counted ? winners : losers).push_back(card);
     }
@@ -242,7 +242,8 @@ std::optional<Card> leadPlanned(const PlaySituation& situation)
     if(!situation.plannedLead || situation.hand.size() != 2)
         return std::nullopt;
 
-    const auto found = std::find(situation.legal.begin(), situation.legal.end(), *situation.plannedLead);
+    const auto found = std::find(situation.legal.begin(), situation.legal.end(),
+                                 *situation.plannedLead);
 
     return (found != situation.legal.end()) ? std::optional<Card>(*found) : std::nullopt;
 }
@@ -274,8 +275,7 @@ std::optional<Card> chooseLead(const PlaySituation& situation, const Plan& plan,
 
     switch(plan.mode)
     {
-    case Mode::Take:
-        return leadToTake(situation, odds);
+    case Mode::Take: return leadToTake(situation, odds);
 
     case Mode::Shed:
     {
@@ -314,8 +314,10 @@ std::optional<Card> chooseLead(const PlaySituation& situation, const Plan& plan,
         if(situation.trump && !winners.empty())
         {
             const bool trumpsLive =
-                (odds.unseen & common::maskSuit(static_cast<unsigned int>(situation.trump->suit),
-                                                odds.profile())) != 0;
+                (odds.unseen
+                 & common::maskSuit(static_cast<unsigned int>(situation.trump->suit),
+                                    odds.profile()))
+                != 0;
 
             std::vector<Card> plainWinners;
             for(const Card& card : winners)
@@ -334,8 +336,7 @@ std::optional<Card> chooseLead(const PlaySituation& situation, const Plan& plan,
         return lowestLiability(losers, odds, scores);
     }
 
-    case Mode::Duck:
-        return leadDucking(situation.legal, odds, scores, situation.trump);
+    case Mode::Duck: return leadDucking(situation.legal, odds, scores, situation.trump);
     }
 
     // No `default:` in either switch: one fused onto a real case suppresses
@@ -349,8 +350,7 @@ std::optional<Card> chooseLead(const PlaySituation& situation, const Plan& plan,
 // after the switch can name it rather than repeat it.
 std::optional<Card> followBalancing(const PlaySituation& situation, const Plan& plan,
                                     const OddsContext& odds, const ScoreCache& scores,
-                                    const std::vector<Card>& canWin,
-                                    const std::vector<Card>& safe)
+                                    const std::vector<Card>& canWin, const std::vector<Card>& safe)
 {
     if(canWin.empty())
         return lowestLiability(safe, odds, scores);
@@ -365,10 +365,10 @@ std::optional<Card> followBalancing(const PlaySituation& situation, const Plan& 
 
     const unsigned int playerCount = odds.playerCount;
     const common::Mask handMask = common::cardsToMask(situation.hand, playerCount);
-    const common::Mask afterTake =
-        handMask & ~common::cardBit(common::cardToId(*takeIt, playerCount));
-    const common::Mask afterDuck =
-        handMask & ~common::cardBit(common::cardToId(*duckIt, playerCount));
+    const common::Mask afterTake = handMask
+                                 & ~common::cardBit(common::cardToId(*takeIt, playerCount));
+    const common::Mask afterDuck = handMask
+                                 & ~common::cardBit(common::cardToId(*duckIt, playerCount));
 
     // `need` is at least 1 in BALANCE - buildPlan sends need == 0 to DUCK - so the
     // subtraction below cannot wrap.
@@ -387,8 +387,8 @@ std::optional<Card> chooseFollow(const PlaySituation& situation, const Plan& pla
                                  const ScoreCache& scores)
 {
     const Suit leadSuit = *situation.leadSuit;
-    const std::optional<Card> best =
-        CardValidator::getWinningCard(situation.playedCards, leadSuit, situation.trump);
+    const std::optional<Card> best = CardValidator::getWinningCard(situation.playedCards, leadSuit,
+                                                                   situation.trump);
 
     // §3.2's exactness, borrowed rather than re-derived: a card that does not beat
     // the current best cannot take the trick however the rest of it goes, because
@@ -399,16 +399,16 @@ std::optional<Card> chooseFollow(const PlaySituation& situation, const Plan& pla
     // `best` is always set, since chooseFollow is only reached with cards already
     // on the table; an empty trick would make every card safe, which is also the
     // right answer.
-    const std::vector<Card> canWin =
-        best ? heuristics::winningCards(situation.legal, *best, leadSuit, situation.trump)
-             : std::vector<Card>{};
-    const std::vector<Card> safe =
-        best ? heuristics::safeCards(situation.legal, *best, leadSuit, situation.trump)
-             : situation.legal;
+    const std::vector<Card> canWin = best ? heuristics::winningCards(situation.legal, *best,
+                                                                     leadSuit, situation.trump)
+                                          : std::vector<Card>{};
+    const std::vector<Card> safe = best ? heuristics::safeCards(situation.legal, *best, leadSuit,
+                                                                situation.trump)
+                                        : situation.legal;
 
     const auto seatsYetToAct = static_cast<unsigned int>(
-        odds.playerCount - 1 -
-        std::min<std::size_t>(situation.playedCards.size(), odds.playerCount - 1));
+        odds.playerCount - 1
+        - std::min<std::size_t>(situation.playedCards.size(), odds.playerCount - 1));
 
     switch(plan.mode)
     {
@@ -439,8 +439,8 @@ std::optional<Card> chooseFollow(const PlaySituation& situation, const Plan& pla
         std::vector<Card> holds;
         for(const Card& card : canWin)
         {
-            const float held =
-                pHolds(common::cardToId(card, odds.playerCount), seatsYetToAct, leadSuit, odds);
+            const float held = pHolds(common::cardToId(card, odds.playerCount), seatsYetToAct,
+                                      leadSuit, odds);
 
             if(held >= knobs.holdThreshold)
                 holds.push_back(card);
@@ -452,8 +452,7 @@ std::optional<Card> chooseFollow(const PlaySituation& situation, const Plan& pla
         return lowestLiability(canWin, odds, scores);
     }
 
-    case Mode::Balance:
-        return followBalancing(situation, plan, odds, scores, canWin, safe);
+    case Mode::Balance: return followBalancing(situation, plan, odds, scores, canWin, safe);
     }
 
     // See chooseLead: no `default:` fused onto a case, so -Wswitch can speak, and

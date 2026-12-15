@@ -79,7 +79,7 @@ GameSetup scriptedSetup(GameStructure structure = GameStructure::S_818)
 {
     std::vector<std::unique_ptr<IMoveProvider>> providers;
 
-    for(unsigned int i = 0 ; i < 4 ; i++)
+    for(unsigned int i = 0; i < 4; i++)
         providers.push_back(std::make_unique<ScriptedMoveProvider>());
 
     return test::buildSetup(structure, std::move(providers), 7u);
@@ -107,7 +107,8 @@ TEST_CASE("requestStop() before run() stops the game having played nothing", "[c
     REQUIRE(engine->getPhase() == GamePhase::NotStarted);
 }
 
-TEST_CASE("requestStop() mid-round lets the trick finish and stops before the next", "[cancellation]")
+TEST_CASE("requestStop() mid-round lets the trick finish and stops before the next",
+          "[cancellation]")
 {
     const auto engine = std::make_unique<GameEngine>();
     Tally tally;
@@ -490,8 +491,7 @@ TEST_CASE("The trick number moves with the round index", "[cancellation]")
     }
 }
 
-TEST_CASE("A stop raised during bidding is honoured before the next seat bids",
-          "[cancellation]")
+TEST_CASE("A stop raised during bidding is honoured before the next seat bids", "[cancellation]")
 {
     // Bidding is a boundary in its own right: without one, a stop raised in
     // onRoundStarted() or an early onBetPlaced() would still collect bids from

@@ -41,8 +41,8 @@ std::vector<Card> CardValidator::getLegalCards(const std::vector<Card>& hand,
     return legalCards;
 }
 
-bool CardValidator::beats(const Card& candidate, const Card& currentBest,
-                          Suit leadSuit, std::optional<Card> trump)
+bool CardValidator::beats(const Card& candidate, const Card& currentBest, Suit leadSuit,
+                          std::optional<Card> trump)
 {
     const bool candidateIsTrump = trump && candidate.suit == trump->suit;
     const bool bestIsTrump = trump && currentBest.suit == trump->suit;

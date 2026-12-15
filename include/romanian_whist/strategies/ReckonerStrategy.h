@@ -26,10 +26,10 @@ private:
 
 public:
     explicit ReckonerStrategy(reckoner::ReckonerKnobs _knobs = reckoner::ReckonerKnobs::gamma(),
-                             std::optional<std::uint32_t> seed = std::nullopt);
+                              std::optional<std::uint32_t> seed = std::nullopt);
 
     explicit ReckonerStrategy(reckoner::ReckonerPreset preset,
-                             std::optional<std::uint32_t> seed = std::nullopt);
+                              std::optional<std::uint32_t> seed = std::nullopt);
 
     // Normally resolved from the player name inside onGameStarted(). Call this before
     // GameEngine::start() to set it explicitly instead - which is also the way to register a

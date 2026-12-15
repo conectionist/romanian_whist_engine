@@ -54,7 +54,8 @@ constexpr DeckProfile makeDeckProfile(unsigned int n)
 
     for(unsigned int s = 0; s < 4; ++s)
     {
-        profile.suitMasks[s] = ((1ULL << profile.ranksPerSuit) - 1ULL) << (s * profile.ranksPerSuit);
+        profile.suitMasks[s] = ((1ULL << profile.ranksPerSuit) - 1ULL)
+                            << (s * profile.ranksPerSuit);
     }
 
     for(CardId c = 0; c < profile.deckSize; ++c)
@@ -127,8 +128,10 @@ inline CardId cardToId(const Card& card, unsigned int playerCount)
     const int r = static_cast<int>(card.rank) - profile.minRankInt;
     if(r < 0 || r >= static_cast<int>(profile.ranksPerSuit))
     {
-        throw std::invalid_argument("CardMask: card rank " + std::to_string(static_cast<int>(card.rank)) +
-                                    " not in deck for " + std::to_string(playerCount) + " players");
+        throw std::invalid_argument("CardMask: card rank "
+                                    + std::to_string(static_cast<int>(card.rank))
+                                    + " not in deck for " + std::to_string(playerCount)
+                                    + " players");
     }
     const unsigned int s = static_cast<unsigned int>(card.suit);
     return static_cast<CardId>(s * profile.ranksPerSuit + static_cast<unsigned int>(r));
@@ -139,12 +142,13 @@ inline Card idToCard(CardId c, unsigned int playerCount)
     const auto& profile = getDeckProfile(playerCount);
     if(c >= profile.deckSize)
     {
-        throw std::invalid_argument("CardMask: card ID " + std::to_string(c) +
-                                    " exceeds deck size " + std::to_string(profile.deckSize));
+        throw std::invalid_argument("CardMask: card ID " + std::to_string(c) + " exceeds deck size "
+                                    + std::to_string(profile.deckSize));
     }
     const unsigned int s = c / profile.ranksPerSuit;
     const unsigned int r = c % profile.ranksPerSuit;
-    return Card{static_cast<Rank>(profile.minRankInt + static_cast<int>(r)), static_cast<Suit>(s)};
+    return Card{ static_cast<Rank>(profile.minRankInt + static_cast<int>(r)),
+                 static_cast<Suit>(s) };
 }
 
 inline constexpr unsigned int cardSuit(CardId c, unsigned int ranksPerSuit)

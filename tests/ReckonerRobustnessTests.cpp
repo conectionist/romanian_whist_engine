@@ -122,8 +122,7 @@ TEST_CASE("ReckonerStrategy: a hand its deck cannot encode still gets a legal an
     REQUIRE(bid <= hand.size());
 }
 
-TEST_CASE("ReckonerTracker: a seat count past the array width is clamped",
-          "[reckoner][robustness]")
+TEST_CASE("ReckonerTracker: a seat count past the array width is clamped", "[reckoner][robustness]")
 {
     // UNREACHABLE THROUGH THE ENGINE, which rejects any table outside 2..6 by name
     // - so this is about the cost if it ever became reachable. Every per-seat array
@@ -151,11 +150,12 @@ TEST_CASE("ReckonerStrategy: a registered strategy still plays a whole legal gam
     GameEngine engine;
     GameSetup setup;
 
-    setup.seats.push_back(makeReckonerSeat("Reckoner", engine, reckoner::ReckonerKnobs::alpha(), 42));
-    setup.seats.push_back({ "LowRisk", std::make_unique<AiMoveProvider>(
-                                           std::make_unique<LowRiskStrategy>()) });
-    setup.seats.push_back({ "LowRisk2", std::make_unique<AiMoveProvider>(
-                                            std::make_unique<LowRiskStrategy>()) });
+    setup.seats.push_back(makeReckonerSeat("Reckoner", engine, reckoner::ReckonerKnobs::alpha(),
+                                           42));
+    setup.seats.push_back(
+        { "LowRisk", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>()) });
+    setup.seats.push_back(
+        { "LowRisk2", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>()) });
     setup.shuffleSeed = 4242;
 
     engine.start(std::move(setup));

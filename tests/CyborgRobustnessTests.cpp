@@ -28,8 +28,8 @@ TEST_CASE("CyborgStrategy: an unregistered strategy refuses to decide", "[cyborg
     // Jack..Ace, because the deck a Cyborg encodes through depends on the seat
     // count, and the hand has to exist at the table it is about to be told it is
     // sitting at.
-    const std::vector<Card> hand = { Card{Rank::Ace, Suit::Hearts},
-                                     Card{Rank::King, Suit::Spades} };
+    const std::vector<Card> hand = { Card{ Rank::Ace, Suit::Hearts },
+                                     Card{ Rank::King, Suit::Spades } };
     const std::vector<Card> played;
 
     const PlayContext play{ hand, played, std::nullopt, std::nullopt, 0, 0 };
@@ -55,12 +55,12 @@ TEST_CASE("CyborgStrategy: a stale memory cannot produce an illegal card", "[cyb
     strategy.onRoundStart(4, 4, std::nullopt, 0, 0);
 
     // Seven..Ace, the four-handed deck.
-    const std::vector<Card> hand = { Card{Rank::Seven, Suit::Hearts},
-                                     Card{Rank::Ace, Suit::Spades},
-                                     Card{Rank::King, Suit::Clubs} };
+    const std::vector<Card> hand = { Card{ Rank::Seven, Suit::Hearts },
+                                     Card{ Rank::Ace, Suit::Spades },
+                                     Card{ Rank::King, Suit::Clubs } };
 
     // Hearts led by somebody the memory never heard about.
-    const std::vector<Card> played = { Card{Rank::Ten, Suit::Hearts} };
+    const std::vector<Card> played = { Card{ Rank::Ten, Suit::Hearts } };
 
     const PlayContext context{ hand, played, std::nullopt, Suit::Hearts, 1, 0 };
 
@@ -82,7 +82,8 @@ TEST_CASE("CyborgStrategy: a stale memory cannot produce an illegal card", "[cyb
     REQUIRE(strategy.getFallbacksTaken() == 1);
 }
 
-TEST_CASE("CyborgStrategy: a stale memory at the bid is counted as a fallback", "[cyborg][robustness]")
+TEST_CASE("CyborgStrategy: a stale memory at the bid is counted as a fallback",
+          "[cyborg][robustness]")
 {
     CyborgStrategy strategy; // default knobs: section 4 bidding, not the heuristic
 
@@ -91,9 +92,9 @@ TEST_CASE("CyborgStrategy: a stale memory at the bid is counted as a fallback", 
 
     // ...and is handed three cards, all of which the four-handed deck can encode,
     // so it is the trick-count check that objects rather than the encoder.
-    const std::vector<Card> hand = { Card{Rank::Ace, Suit::Hearts},
-                                     Card{Rank::King, Suit::Hearts},
-                                     Card{Rank::Queen, Suit::Hearts} };
+    const std::vector<Card> hand = { Card{ Rank::Ace, Suit::Hearts },
+                                     Card{ Rank::King, Suit::Hearts },
+                                     Card{ Rank::Queen, Suit::Hearts } };
 
     const BetContext bet{ hand, std::nullopt, true, std::nullopt, RoundType::Normal };
 
@@ -119,10 +120,10 @@ TEST_CASE("CyborgStrategy: a hand its deck cannot encode still gets a legal answ
     // ...and then handed a six-handed hand, whose low cards that deck cannot
     // even name. cardToId() throws rather than returning a wrong id, which is
     // the half of this that comparing the ANSWER could never catch.
-    const std::vector<Card> hand = { Card{Rank::Three, Suit::Hearts},
-                                     Card{Rank::Four, Suit::Hearts},
-                                     Card{Rank::Five, Suit::Clubs} };
-    const std::vector<Card> played = { Card{Rank::Six, Suit::Hearts} };
+    const std::vector<Card> hand = { Card{ Rank::Three, Suit::Hearts },
+                                     Card{ Rank::Four, Suit::Hearts },
+                                     Card{ Rank::Five, Suit::Clubs } };
+    const std::vector<Card> played = { Card{ Rank::Six, Suit::Hearts } };
 
     const PlayContext context{ hand, played, std::nullopt, Suit::Hearts, 1, 0 };
 
@@ -192,7 +193,7 @@ TEST_CASE("CyborgStrategy: a name that matches no seat is fatal at start", "[cyb
         CyborgStrategy watcher;
         REQUIRE_FALSE(watcher.isSeated());
 
-        watcher.setSeat(Seat{1});
+        watcher.setSeat(Seat{ 1 });
         REQUIRE(watcher.isSeated());
 
         GameEngine engine;
@@ -226,9 +227,12 @@ TEST_CASE("CyborgStrategy: a registered strategy still plays a whole legal game"
     strategy->setPlayerName("Cyborg");
     engine.addObserver(observer);
 
-    setup.seats.push_back(SeatSetup{"Cyborg", std::make_unique<AiMoveProvider>(std::move(strategy))});
-    setup.seats.push_back({"LowRisk1", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>())});
-    setup.seats.push_back({"LowRisk2", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>())});
+    setup.seats.push_back(SeatSetup{ "Cyborg",
+                                     std::make_unique<AiMoveProvider>(std::move(strategy)) });
+    setup.seats.push_back(
+        { "LowRisk1", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>()) });
+    setup.seats.push_back(
+        { "LowRisk2", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>()) });
     setup.shuffleSeed = 4242;
 
     engine.start(std::move(setup));

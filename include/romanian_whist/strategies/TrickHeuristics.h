@@ -52,13 +52,13 @@ std::vector<Card> winningCards(const std::vector<Card>& legalCards, const Card& 
 // guess, so it dumps the most dangerous card that is still safe, and only when
 // every legal card would win does it settle for winning as cheaply as it can.
 std::optional<Card> chooseDuckingCard(const PlayContext& context,
-                                     const std::vector<Card>& legalCards);
+                                      const std::vector<Card>& legalCards);
 
 // The mirror image, for a player that still owes tricks on its bid: the
 // cheapest card that takes the trick, or - when none of them can - the least
 // dangerous card, holding the good ones back for a trick still worth having.
 std::optional<Card> chooseWinningCard(const PlayContext& context,
-                                     const std::vector<Card>& legalCards);
+                                      const std::vector<Card>& legalCards);
 
 // A rough count of the tricks a hand will take whether its holder wants them or
 // not, which for a low-risk player is the same thing as the bid it should make.

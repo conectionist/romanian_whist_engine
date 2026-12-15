@@ -60,7 +60,8 @@ bool cardBeatsHelper(CardId candidate, CardId currentBest, Suit leadSuit,
     const unsigned int bestRank = cardRank(currentBest, profile.ranksPerSuit);
 
     const std::optional<unsigned int> trumpSuitIdx =
-        trumpSuit ? std::optional<unsigned int>(static_cast<unsigned int>(*trumpSuit)) : std::nullopt;
+        trumpSuit ? std::optional<unsigned int>(static_cast<unsigned int>(*trumpSuit))
+                  : std::nullopt;
 
     const bool candIsTrump = trumpSuitIdx && candSuit == *trumpSuitIdx;
     const bool bestIsTrump = trumpSuitIdx && bestSuit == *trumpSuitIdx;
@@ -87,8 +88,8 @@ bool cardBeatsHelper(CardId candidate, CardId currentBest, Suit leadSuit,
 
 } // namespace
 
-Mask BasePolicy::legalCards(Mask hand, std::optional<Suit> leadSuit,
-                            std::optional<Suit> trumpSuit, const DeckProfile& profile)
+Mask BasePolicy::legalCards(Mask hand, std::optional<Suit> leadSuit, std::optional<Suit> trumpSuit,
+                            const DeckProfile& profile)
 {
     if(hand == 0 || !leadSuit)
         return hand;
@@ -107,15 +108,13 @@ Mask BasePolicy::legalCards(Mask hand, std::optional<Suit> leadSuit,
     return hand;
 }
 
-bool BasePolicy::safeFromLaterPlayers(CardId c,
-                                     Mask unseen,
-                                     const TrickState& trick,
-                                     const EvalContext& ctx,
-                                     const DeckProfile& profile)
+bool BasePolicy::safeFromLaterPlayers(CardId c, Mask unseen, const TrickState& trick,
+                                      const EvalContext& ctx, const DeckProfile& profile)
 {
     const unsigned int cSuit = cardSuit(c, profile.ranksPerSuit);
     const std::optional<unsigned int> trumpIdx =
-        ctx.trumpSuit ? std::optional<unsigned int>(static_cast<unsigned int>(*ctx.trumpSuit)) : std::nullopt;
+        ctx.trumpSuit ? std::optional<unsigned int>(static_cast<unsigned int>(*ctx.trumpSuit))
+                      : std::nullopt;
 
     const bool cIsTrump = trumpIdx && cSuit == *trumpIdx;
 
@@ -125,7 +124,8 @@ bool BasePolicy::safeFromLaterPlayers(CardId c,
         {
             if(trumpIdx)
             {
-                if((unseen & maskSuit(*trumpIdx, profile)) != 0 && !(ctx.voidMask[q] & (1 << *trumpIdx)))
+                if((unseen & maskSuit(*trumpIdx, profile)) != 0
+                   && !(ctx.voidMask[q] & (1 << *trumpIdx)))
                 {
                     return false; // q might ruff
                 }
@@ -152,12 +152,8 @@ bool BasePolicy::safeFromLaterPlayers(CardId c,
     return true;
 }
 
-float BasePolicy::pLed(CardId c,
-                      Mask unseen,
-                      const EvalContext& ctx,
-                      const DeckProfile& profile,
-                      bool onlyLaterPlayers,
-                      const std::vector<unsigned int>& targetPlayers)
+float BasePolicy::pLed(CardId c, Mask unseen, const EvalContext& ctx, const DeckProfile& profile,
+                       bool onlyLaterPlayers, const std::vector<unsigned int>& targetPlayers)
 {
     const unsigned int n = popcount(unseen);
     if(n == 0)
@@ -177,11 +173,14 @@ float BasePolicy::pLed(CardId c,
 
     const float qProb = std::min(1.0f, static_cast<float>(targetHandSum) / static_cast<float>(n));
     const unsigned int hi = popcount(unseen & maskAbove(c, profile));
-    const float pTop = (hi == 0) ? 1.0f : std::pow(std::max(0.0f, 1.0f - qProb * CATCH), static_cast<float>(hi));
+    const float pTop = (hi == 0)
+                         ? 1.0f
+                         : std::pow(std::max(0.0f, 1.0f - qProb * CATCH), static_cast<float>(hi));
 
     const unsigned int cSuit = cardSuit(c, profile.ranksPerSuit);
     const std::optional<unsigned int> trumpIdx =
-        ctx.trumpSuit ? std::optional<unsigned int>(static_cast<unsigned int>(*ctx.trumpSuit)) : std::nullopt;
+        ctx.trumpSuit ? std::optional<unsigned int>(static_cast<unsigned int>(*ctx.trumpSuit))
+                      : std::nullopt;
 
     if(!trumpIdx || cSuit == *trumpIdx)
         return pTop;
@@ -192,10 +191,13 @@ float BasePolicy::pLed(CardId c,
     float pRuff = 0.0f;
     if(nT > 0)
     {
-        auto checkPlayer = [&](unsigned int o) {
+        auto checkPlayer = [&](unsigned int o)
+        {
             if(ctx.handSize[o] > 0 && !(ctx.voidMask[o] & (1 << *trumpIdx)))
             {
-                const float pVoid = (ctx.voidMask[o] & (1 << cSuit)) ? 1.0f : hyper0(nS, n, ctx.handSize[o]);
+                const float pVoid = (ctx.voidMask[o] & (1 << cSuit))
+                                      ? 1.0f
+                                      : hyper0(nS, n, ctx.handSize[o]);
                 const float pHasT = 1.0f - hyper0(nT, n, ctx.handSize[o]);
                 pRuff = 1.0f - (1.0f - pRuff) * (1.0f - pVoid * pHasT);
             }
@@ -224,10 +226,8 @@ float BasePolicy::danger(CardId c, Mask unseen, const DeckProfile& profile)
     return 1.0f - static_cast<float>(hi) / static_cast<float>(unseenInSuit + 1);
 }
 
-CardId BasePolicy::shed(Mask Lo, Mask hand, Mask unseen,
-                       bool isFollowingSuitOrUnderTrumping,
-                       std::optional<Suit> trumpSuit,
-                       const DeckProfile& profile)
+CardId BasePolicy::shed(Mask Lo, Mask hand, Mask unseen, bool isFollowingSuitOrUnderTrumping,
+                        std::optional<Suit> trumpSuit, const DeckProfile& profile)
 {
     if(isFollowingSuitOrUnderTrumping)
     {
@@ -235,7 +235,8 @@ CardId BasePolicy::shed(Mask Lo, Mask hand, Mask unseen,
     }
 
     const std::optional<unsigned int> trumpIdx =
-        trumpSuit ? std::optional<unsigned int>(static_cast<unsigned int>(*trumpSuit)) : std::nullopt;
+        trumpSuit ? std::optional<unsigned int>(static_cast<unsigned int>(*trumpSuit))
+                  : std::nullopt;
 
     const bool holdsTrumps = trumpIdx && (hand & maskSuit(*trumpIdx, profile)) != 0;
 
@@ -290,10 +291,8 @@ CardId BasePolicy::shed(Mask Lo, Mask hand, Mask unseen,
     return (bestC != INVALID_CARD_ID) ? bestC : lowestCardInMask(Lo, profile);
 }
 
-CardId BasePolicy::keep(Mask Lo, Mask hand, Mask unseen,
-                       bool isFollowingSuit,
-                       std::optional<Suit> trumpSuit,
-                       const DeckProfile& profile)
+CardId BasePolicy::keep(Mask Lo, Mask hand, Mask unseen, bool isFollowingSuit,
+                        std::optional<Suit> trumpSuit, const DeckProfile& profile)
 {
     if(isFollowingSuit)
     {
@@ -301,7 +300,8 @@ CardId BasePolicy::keep(Mask Lo, Mask hand, Mask unseen,
     }
 
     const std::optional<unsigned int> trumpIdx =
-        trumpSuit ? std::optional<unsigned int>(static_cast<unsigned int>(*trumpSuit)) : std::nullopt;
+        trumpSuit ? std::optional<unsigned int>(static_cast<unsigned int>(*trumpSuit))
+                  : std::nullopt;
 
     Mask nonTrumpsInLo = Lo;
     if(trumpIdx)
@@ -341,22 +341,18 @@ CardId BasePolicy::keep(Mask Lo, Mask hand, Mask unseen,
     return (bestC != INVALID_CARD_ID) ? bestC : lowestCardInMask(Lo, profile);
 }
 
-PlayIntent BasePolicy::balanceDecide(CardId cW, CardId cL,
-                                    Mask hand,
-                                    unsigned int seat,
-                                    int need,
-                                    bool isFollowing,
-                                    bool cWInSureW,
-                                    const TrickState& trick,
-                                    const EvalContext& ctx,
-                                    const DeckProfile& profile)
+PlayIntent BasePolicy::balanceDecide(CardId cW, CardId cL, Mask hand, unsigned int seat, int need,
+                                     bool isFollowing, bool cWInSureW, const TrickState& trick,
+                                     const EvalContext& ctx, const DeckProfile& profile)
 {
     const Mask unseen = ctx.live & ~hand;
 
     float pW = 1.0f;
     if(isFollowing)
     {
-        pW = cWInSureW ? 1.0f : pLed(cW, unseen, ctx, profile, /*onlyLaterPlayers=*/true, trick.playersYetToPlay);
+        pW = cWInSureW
+               ? 1.0f
+               : pLed(cW, unseen, ctx, profile, /*onlyLaterPlayers=*/true, trick.playersYetToPlay);
     }
     else
     {
@@ -375,15 +371,16 @@ PlayIntent BasePolicy::balanceDecide(CardId cW, CardId cL,
     const float eW = evalHand(handAfterW, seat, ctx);
     const float eL = evalHand(handAfterL, seat, ctx);
 
-    float scoreW = pW * (-std::abs(static_cast<float>(need - 1) - eW)) +
-                   (1.0f - pW) * (-std::abs(static_cast<float>(need) - eW));
+    float scoreW = pW * (-std::abs(static_cast<float>(need - 1) - eW))
+                 + (1.0f - pW) * (-std::abs(static_cast<float>(need) - eW));
 
-    float scoreL = pL * (-std::abs(static_cast<float>(need) - eL)) +
-                   (1.0f - pL) * (-std::abs(static_cast<float>(need - 1) - eL));
+    float scoreL = pL * (-std::abs(static_cast<float>(need) - eL))
+                 + (1.0f - pL) * (-std::abs(static_cast<float>(need - 1) - eL));
 
     const unsigned int cWSuit = cardSuit(cW, profile.ranksPerSuit);
     const std::optional<unsigned int> trumpIdx =
-        ctx.trumpSuit ? std::optional<unsigned int>(static_cast<unsigned int>(*ctx.trumpSuit)) : std::nullopt;
+        ctx.trumpSuit ? std::optional<unsigned int>(static_cast<unsigned int>(*ctx.trumpSuit))
+                      : std::nullopt;
 
     const bool cWIsTrump = trumpIdx && cWSuit == *trumpIdx;
     const unsigned int hi = popcount(unseen & maskAbove(cW, profile));
@@ -397,13 +394,9 @@ PlayIntent BasePolicy::balanceDecide(CardId cW, CardId cL,
     return (scoreW >= scoreL) ? PlayIntent::WantWin : PlayIntent::WantLose;
 }
 
-CardId BasePolicy::chooseCard(Mask hand,
-                             unsigned int seat,
-                             int target,
-                             unsigned int won,
-                             unsigned int remTricks,
-                             const TrickState& trick,
-                             const EvalContext& ctx)
+CardId BasePolicy::chooseCard(Mask hand, unsigned int seat, int target, unsigned int won,
+                              unsigned int remTricks, const TrickState& trick,
+                              const EvalContext& ctx)
 {
     const auto& profile = getDeckProfile(ctx.playerCount);
     const Mask legal = legalCards(hand, trick.leadSuit, ctx.trumpSuit, profile);
@@ -416,7 +409,12 @@ CardId BasePolicy::chooseCard(Mask hand,
     const int need = target - static_cast<int>(won);
     const int rem = static_cast<int>(remTricks);
 
-    enum class Mode { Duck, Take, Balance };
+    enum class Mode
+    {
+        Duck,
+        Take,
+        Balance
+    };
     Mode mode = Mode::Balance;
     if(need <= 0)
         mode = Mode::Duck;
@@ -432,13 +430,14 @@ CardId BasePolicy::chooseCard(Mask hand,
     constexpr unsigned int NoTrumpSuit = ~0u;
 
     const bool hasTrump = ctx.trumpSuit.has_value();
-    const unsigned int trumpIdx =
-        hasTrump ? static_cast<unsigned int>(*ctx.trumpSuit) : NoTrumpSuit;
+    const unsigned int trumpIdx = hasTrump ? static_cast<unsigned int>(*ctx.trumpSuit)
+                                           : NoTrumpSuit;
 
     if(!isFollowing)
     {
         // LEADING (§4.4)
-        auto computeLeadingCard = [&](PlayIntent intent) -> CardId {
+        auto computeLeadingCard = [&](PlayIntent intent) -> CardId
+        {
             if(intent == PlayIntent::WantLose)
             {
                 CardId bestC = INVALID_CARD_ID;
@@ -476,7 +475,8 @@ CardId BasePolicy::chooseCard(Mask hand,
 
                         // 2. Suit with most live cards outside
                         const unsigned int cLiveOutside = popcount(unseen & maskSuit(s, profile));
-                        const unsigned int bestLiveOutside = popcount(unseen & maskSuit(bestS, profile));
+                        const unsigned int bestLiveOutside = popcount(unseen
+                                                                      & maskSuit(bestS, profile));
                         if(cLiveOutside > bestLiveOutside)
                         {
                             bestC = c;
@@ -486,7 +486,8 @@ CardId BasePolicy::chooseCard(Mask hand,
                             continue;
 
                         // 3. Longest suit if holding trumps, else shortest
-                        const bool holdsTrumps = hasTrump && (hand & maskSuit(trumpIdx, profile)) != 0;
+                        const bool holdsTrumps = hasTrump
+                                              && (hand & maskSuit(trumpIdx, profile)) != 0;
                         const int cLen = popcount(hand & maskSuit(s, profile));
                         const int bestLen = popcount(hand & maskSuit(bestS, profile));
                         if(holdsTrumps)
@@ -511,7 +512,8 @@ CardId BasePolicy::chooseCard(Mask hand,
                         }
 
                         // 4. Lowest rank
-                        if(cardRank(c, profile.ranksPerSuit) < cardRank(bestC, profile.ranksPerSuit))
+                        if(cardRank(c, profile.ranksPerSuit)
+                           < cardRank(bestC, profile.ranksPerSuit))
                         {
                             bestC = c;
                         }
@@ -538,7 +540,8 @@ CardId BasePolicy::chooseCard(Mask hand,
                     {
                         for(unsigned int o = 0; o < ctx.playerCount; ++o)
                         {
-                            if(o != seat && ctx.handSize[o] > 0 && !(ctx.voidMask[o] & (1 << trumpIdx)))
+                            if(o != seat && ctx.handSize[o] > 0
+                               && !(ctx.voidMask[o] & (1 << trumpIdx)))
                             {
                                 allVoidTrump = false;
                                 break;
@@ -546,17 +549,18 @@ CardId BasePolicy::chooseCard(Mask hand,
                         }
                     }
 
-                    const bool certain = (hi == 0) && (!hasTrump || isTrump ||
-                                                       popcount(unseen & maskSuit(trumpIdx, profile)) == 0 ||
-                                                       allVoidTrump);
+                    const bool certain = (hi == 0)
+                                      && (!hasTrump || isTrump
+                                          || popcount(unseen & maskSuit(trumpIdx, profile)) == 0
+                                          || allVoidTrump);
                     if(certain)
                         C |= cardBit(c);
                 }
 
                 if(C != 0)
                 {
-                    if(hasTrump && (C & maskSuit(trumpIdx, profile)) != 0 &&
-                       popcount(unseen & maskSuit(trumpIdx, profile)) > 0 && need >= 2)
+                    if(hasTrump && (C & maskSuit(trumpIdx, profile)) != 0
+                       && popcount(unseen & maskSuit(trumpIdx, profile)) > 0 && need >= 2)
                     {
                         return highestCardInMask(C & maskSuit(trumpIdx, profile), profile);
                     }
@@ -589,9 +593,10 @@ CardId BasePolicy::chooseCard(Mask hand,
                     remCards &= remCards - 1ULL;
 
                     const float p = pLed(c, unseen, ctx, profile);
-                    if(p > maxPLed || (std::abs(p - maxPLed) < 1e-4f &&
-                                       bestC != INVALID_CARD_ID &&
-                                       cardRank(c, profile.ranksPerSuit) > cardRank(bestC, profile.ranksPerSuit)))
+                    if(p > maxPLed
+                       || (std::abs(p - maxPLed) < 1e-4f && bestC != INVALID_CARD_ID
+                           && cardRank(c, profile.ranksPerSuit)
+                                  > cardRank(bestC, profile.ranksPerSuit)))
                     {
                         maxPLed = p;
                         bestC = c;
@@ -609,8 +614,8 @@ CardId BasePolicy::chooseCard(Mask hand,
         const CardId cW = computeLeadingCard(PlayIntent::WantWin);
         const CardId cL = computeLeadingCard(PlayIntent::WantLose);
         const PlayIntent intent = balanceDecide(cW, cL, hand, seat, need,
-                                               /*isFollowing=*/false, /*cWInSureW=*/false,
-                                               trick, ctx, profile);
+                                                /*isFollowing=*/false, /*cWInSureW=*/false, trick,
+                                                ctx, profile);
         return (intent == PlayIntent::WantWin) ? cW : cL;
     }
     else
@@ -645,15 +650,17 @@ CardId BasePolicy::chooseCard(Mask hand,
 
         const unsigned int leadSuitIdx = static_cast<unsigned int>(*trick.leadSuit);
         const bool isFollowingSuit = (hand & maskSuit(leadSuitIdx, profile)) != 0;
-        const bool isUnderTrumping = hasTrump && (hand & maskSuit(trumpIdx, profile)) != 0 &&
-                                     cardSuit(trick.bestCard, profile.ranksPerSuit) == trumpIdx;
+        const bool isUnderTrumping = hasTrump && (hand & maskSuit(trumpIdx, profile)) != 0
+                                  && cardSuit(trick.bestCard, profile.ranksPerSuit) == trumpIdx;
 
-        auto computeFollowingCard = [&](PlayIntent intent) -> CardId {
+        auto computeFollowingCard = [&](PlayIntent intent) -> CardId
+        {
             if(intent == PlayIntent::WantLose)
             {
                 if(Lo != 0)
                 {
-                    return shed(Lo, hand, unseen, isFollowingSuit || isUnderTrumping, ctx.trumpSuit, profile);
+                    return shed(Lo, hand, unseen, isFollowingSuit || isUnderTrumping, ctx.trumpSuit,
+                                profile);
                 }
                 return highestCardInMask(W, profile);
             }
@@ -691,8 +698,8 @@ CardId BasePolicy::chooseCard(Mask hand,
         const bool cWInSureW = (sureW & cardBit(cW)) != 0;
 
         const PlayIntent intent = balanceDecide(cW, cL, hand, seat, need,
-                                               /*isFollowing=*/true, cWInSureW,
-                                               trick, ctx, profile);
+                                                /*isFollowing=*/true, cWInSureW, trick, ctx,
+                                                profile);
         return (intent == PlayIntent::WantWin) ? cW : cL;
     }
 }

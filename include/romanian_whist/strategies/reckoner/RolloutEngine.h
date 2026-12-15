@@ -19,37 +19,25 @@ struct ReckonerKnobs;
 class RolloutEngine
 {
 public:
-    static common::CardId choosePlay(common::Mask myHand,
-                                     const ReckonerTracker& tracker,
-                                     const ReckonerKnobs& knobs,
-                                     std::mt19937& rng);
+    static common::CardId choosePlay(common::Mask myHand, const ReckonerTracker& tracker,
+                                     const ReckonerKnobs& knobs, std::mt19937& rng);
 
-    static unsigned int chooseBid(unsigned int R,
-                                  common::Mask myHand,
+    static unsigned int chooseBid(unsigned int R, common::Mask myHand,
                                   std::optional<unsigned int> forbiddenBet,
-                                  const ReckonerTracker& tracker,
-                                  const ReckonerKnobs& knobs,
+                                  const ReckonerTracker& tracker, const ReckonerKnobs& knobs,
                                   std::mt19937& rng);
 
 private:
-    static float rollout(const DealSample& sample,
-                         common::CardId myFirstCard,
-                         common::Mask myHand,
-                         const ReckonerTracker& tracker,
-                         const ReckonerKnobs& knobs,
+    static float rollout(const DealSample& sample, common::CardId myFirstCard, common::Mask myHand,
+                         const ReckonerTracker& tracker, const ReckonerKnobs& knobs,
                          const std::array<int, 6>& targets);
 
-    static float scoreUtility(unsigned int myTricks,
-                              const std::array<unsigned int, 6>& won,
-                              int myBid,
-                              const std::array<int, 6>& bids,
-                              const ReckonerTracker& tracker,
-                              const ReckonerKnobs& knobs);
+    static float scoreUtility(unsigned int myTricks, const std::array<unsigned int, 6>& won,
+                              int myBid, const std::array<int, 6>& bids,
+                              const ReckonerTracker& tracker, const ReckonerKnobs& knobs);
 
-    static float endgameSearch(const DealSample& sample,
-                               common::Mask myHand,
-                               const ReckonerTracker& tracker,
-                               const ReckonerKnobs& knobs,
+    static float endgameSearch(const DealSample& sample, common::Mask myHand,
+                               const ReckonerTracker& tracker, const ReckonerKnobs& knobs,
                                common::CardId candidate);
 };
 

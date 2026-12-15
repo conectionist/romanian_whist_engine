@@ -30,19 +30,22 @@ std::vector<std::unique_ptr<IMoveProvider>> buildProviders(unsigned int playerCo
 {
     std::vector<std::unique_ptr<IMoveProvider>> providers;
 
-    for(unsigned int i = 0 ; i < playerCount ; i++)
+    for(unsigned int i = 0; i < playerCount; i++)
     {
         switch(i % 3)
         {
-            case 0:
-                providers.push_back(std::make_unique<AiMoveProvider>(std::make_unique<FirstCardStrategy>()));
-                break;
-            case 1:
-                providers.push_back(std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>()));
-                break;
-            default:
-                providers.push_back(std::make_unique<AiMoveProvider>(std::make_unique<DuckingStrategy>()));
-                break;
+        case 0:
+            providers.push_back(
+                std::make_unique<AiMoveProvider>(std::make_unique<FirstCardStrategy>()));
+            break;
+        case 1:
+            providers.push_back(
+                std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>()));
+            break;
+        default:
+            providers.push_back(
+                std::make_unique<AiMoveProvider>(std::make_unique<DuckingStrategy>()));
+            break;
         }
     }
 
@@ -78,7 +81,7 @@ RoundSnapshot snapshot(const Round& round)
 
     taken.trump = round.getTrumpCard();
 
-    for(std::size_t i = 0 ; i < round.getPlayedTrickCount() ; i++)
+    for(std::size_t i = 0; i < round.getPlayedTrickCount(); i++)
         taken.tricks.push_back(cardsOf(round.getTrick(i)));
 
     return taken;
@@ -108,7 +111,7 @@ TEST_CASE("A finished round still reports the cards it was played with", "[histo
     // Every round, not just the first: the aliasing got worse with each further
     // shuffle, so checking only round 0 would understate it - and checking only
     // the last would miss it entirely, since nothing has reshuffled since.
-    for(unsigned int i = 0 ; i < engine->getRoundCount() ; i++)
+    for(unsigned int i = 0; i < engine->getRoundCount(); i++)
     {
         const RoundSnapshot afterTheGame = snapshot(engine->getRound(i));
         const RoundSnapshot whenItWasScored = recorder.asScored[i];

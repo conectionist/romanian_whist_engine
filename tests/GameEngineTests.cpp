@@ -9,9 +9,9 @@
 #include <romanian_whist/IGameObserver.h>
 #include <romanian_whist/strategies/FirstCardStrategy.h>
 
-#include <memory>
 #include <algorithm>
 #include <cstdint>
+#include <memory>
 #include <numeric>
 #include <stdexcept>
 #include <string>
@@ -33,7 +33,7 @@ GameSetup setupFor(unsigned int count, GameStructure structure = GameStructure::
 {
     std::vector<std::unique_ptr<IMoveProvider>> providers;
 
-    for(unsigned int i = 0 ; i < count ; i++)
+    for(unsigned int i = 0; i < count; i++)
         providers.push_back(dummyProvider());
 
     return test::buildSetup(structure, std::move(providers), 1u);
@@ -63,7 +63,7 @@ std::unique_ptr<GameEngine> buildScriptedGame(std::vector<ScriptedMoveProvider*>
 {
     std::vector<std::unique_ptr<IMoveProvider>> providers;
 
-    for(unsigned int i = 0 ; i < playerCount ; i++)
+    for(unsigned int i = 0; i < playerCount; i++)
     {
         auto provider = std::make_unique<ScriptedMoveProvider>();
         seats.push_back(provider.get());
@@ -71,14 +71,15 @@ std::unique_ptr<GameEngine> buildScriptedGame(std::vector<ScriptedMoveProvider*>
     }
 
     auto engine = std::make_unique<GameEngine>();
-    engine->start(test::buildSetup(structure, std::move(providers), 1u,
-                                   endWithForeheadAndHidden, all1GamesAreForehead));
+    engine->start(test::buildSetup(structure, std::move(providers), 1u, endWithForeheadAndHidden,
+                                   all1GamesAreForehead));
 
     return engine;
 }
 }
 
-TEST_CASE("GameEngine::getForbiddenBet names the bid that would complete the round", "[game-engine]")
+TEST_CASE("GameEngine::getForbiddenBet names the bid that would complete the round",
+          "[game-engine]")
 {
     std::vector<ScriptedMoveProvider*> seats;
     const auto engine = buildScriptedGame(seats, 3);
@@ -121,17 +122,14 @@ TEST_CASE("GameEngine::getForbiddenBet names the bid that would complete the rou
             // Every bidder but the last has a completely free hand.
             if(!isFinalBidder)
             {
-                for(unsigned int bet = 0 ; bet <= trickCount ; bet++)
+                for(unsigned int bet = 0; bet <= trickCount; bet++)
                     REQUIRE(engine.isBetLegal(bet));
             }
 
             seen++;
         }
 
-        void onBetPlaced(const GameEngine&, Seat, unsigned int bet) override
-        {
-            total += bet;
-        }
+        void onBetPlaced(const GameEngine&, Seat, unsigned int bet) override { total += bet; }
 
         void onBettingComplete(const GameEngine& engine) override
         {
@@ -149,7 +147,8 @@ TEST_CASE("GameEngine::getForbiddenBet names the bid that would complete the rou
     REQUIRE(engine->getStatus() == GameStatus::Finished);
 }
 
-TEST_CASE("GameEngine::getForbiddenBet is empty once the bids already exceed the trick count", "[game-engine]")
+TEST_CASE("GameEngine::getForbiddenBet is empty once the bids already exceed the trick count",
+          "[game-engine]")
 {
     std::vector<ScriptedMoveProvider*> seats;
     const auto engine = buildScriptedGame(seats, 3);
@@ -211,15 +210,15 @@ TEST_CASE("Round-scoped accessors throw before the game is set up", "[game-engin
     REQUIRE_THROWS_AS(engine.getCurrentTrumpCard(), std::logic_error);
     REQUIRE_THROWS_AS(engine.getRoundLeaderSeat(), std::logic_error);
     REQUIRE_THROWS_AS(engine.getTrickLeaderSeat(), std::logic_error);
-    REQUIRE_THROWS_AS(engine.getBiddingOrder(Seat{0}), std::logic_error);
+    REQUIRE_THROWS_AS(engine.getBiddingOrder(Seat{ 0 }), std::logic_error);
     REQUIRE_THROWS_AS(engine.getForbiddenBet(), std::logic_error);
     REQUIRE_THROWS_AS(engine.isBetLegal(0), std::logic_error);
     REQUIRE_THROWS_AS(engine.getCurrentTrick(), std::logic_error);
     REQUIRE_THROWS_AS(engine.getCurrentTrickLeader(), std::logic_error);
     REQUIRE_THROWS_AS(engine.getCurrentTrickNumber(), std::logic_error);
-    REQUIRE_THROWS_AS(engine.getBet(Seat{0}), std::logic_error);
-    REQUIRE_THROWS_AS(engine.getTricksWon(Seat{0}), std::logic_error);
-    REQUIRE_THROWS_AS(engine.canSeeHand(Seat{0}, Seat{0}), std::logic_error);
+    REQUIRE_THROWS_AS(engine.getBet(Seat{ 0 }), std::logic_error);
+    REQUIRE_THROWS_AS(engine.getTricksWon(Seat{ 0 }), std::logic_error);
+    REQUIRE_THROWS_AS(engine.canSeeHand(Seat{ 0 }, Seat{ 0 }), std::logic_error);
 
     // These answer at any time, and isSetUp() is the one that says whether the
     // rest are safe to call yet.
@@ -283,7 +282,7 @@ TEST_CASE("GameEngine::getBiddingOrder counts round from the round leader", "[ga
 
             Seat seat = engine.getRoundLeaderSeat();
 
-            for(unsigned int position = 1 ; position <= playerCount ; position++)
+            for(unsigned int position = 1; position <= playerCount; position++)
             {
                 REQUIRE(engine.getBiddingOrder(seat) == position);
                 seat = engine.getNextSeat(seat);
@@ -304,7 +303,7 @@ TEST_CASE("GameEngine::getBiddingOrder counts round from the round leader", "[ga
     // round: a getBiddingOrder() measured from a fixed seat, or from the trick
     // leader, would still pass on round 0 alone.
     REQUIRE(checker.roundsChecked == engine->getRoundCount());
-    REQUIRE_THROWS_AS(engine->getBiddingOrder(Seat{4}), std::out_of_range);
+    REQUIRE_THROWS_AS(engine->getBiddingOrder(Seat{ 4 }), std::out_of_range);
 }
 
 TEST_CASE("GameEngine::canSeeHand follows the round type", "[game-engine]")
@@ -331,30 +330,28 @@ TEST_CASE("GameEngine::canSeeHand follows the round type", "[game-engine]")
 
             switch(type)
             {
-                case RoundType::Forehead: foreheadRounds++; break;
-                case RoundType::Hidden:   hiddenRounds++;   break;
-                case RoundType::Normal:   normalRounds++;   break;
+            case RoundType::Forehead: foreheadRounds++; break;
+            case RoundType::Hidden:   hiddenRounds++; break;
+            case RoundType::Normal:   normalRounds++; break;
             }
 
-            for(unsigned int v = 0 ; v < playerCount ; v++)
+            for(unsigned int v = 0; v < playerCount; v++)
             {
-                for(unsigned int h = 0 ; h < playerCount ; h++)
+                for(unsigned int h = 0; h < playerCount; h++)
                 {
-                    const Seat viewer{v};
-                    const Seat holder{h};
+                    const Seat viewer{ v };
+                    const Seat holder{ h };
                     const bool sameSeat = viewer == holder;
 
                     switch(type)
                     {
-                        case RoundType::Forehead:
-                            REQUIRE(engine.canSeeHand(viewer, holder) == !sameSeat);
-                            break;
-                        case RoundType::Hidden:
-                            REQUIRE_FALSE(engine.canSeeHand(viewer, holder));
-                            break;
-                        case RoundType::Normal:
-                            REQUIRE(engine.canSeeHand(viewer, holder) == sameSeat);
-                            break;
+                    case RoundType::Forehead:
+                        REQUIRE(engine.canSeeHand(viewer, holder) == !sameSeat);
+                        break;
+                    case RoundType::Hidden: REQUIRE_FALSE(engine.canSeeHand(viewer, holder)); break;
+                    case RoundType::Normal:
+                        REQUIRE(engine.canSeeHand(viewer, holder) == sameSeat);
+                        break;
                     }
                 }
             }
@@ -377,8 +374,8 @@ TEST_CASE("GameEngine::canSeeHand follows the round type", "[game-engine]")
     REQUIRE(checker.foreheadRounds > 0);
     REQUIRE(checker.hiddenRounds > 0);
 
-    REQUIRE_THROWS_AS(engine->canSeeHand(Seat{4}, Seat{0}), std::out_of_range);
-    REQUIRE_THROWS_AS(engine->canSeeHand(Seat{0}, Seat{4}), std::out_of_range);
+    REQUIRE_THROWS_AS(engine->canSeeHand(Seat{ 4 }, Seat{ 0 }), std::out_of_range);
+    REQUIRE_THROWS_AS(engine->canSeeHand(Seat{ 0 }, Seat{ 4 }), std::out_of_range);
 }
 
 TEST_CASE("GameEngine::start rejects impossible seat counts", "[game-engine]")
@@ -405,7 +402,7 @@ TEST_CASE("GameEngine::start rejects impossible seat counts", "[game-engine]")
 
     SECTION("2 through 6 seats do not throw")
     {
-        for(unsigned int n = 2 ; n <= 6 ; n++)
+        for(unsigned int n = 2; n <= 6; n++)
         {
             GameEngine engine;
             REQUIRE_NOTHROW(engine.start(setupFor(n)));
@@ -421,15 +418,13 @@ TEST_CASE("GameEngine::start rejects unusable seat names", "[game-engine]")
         // Without this check two seats could share a name, and a client that
         // labels seats by name would show rows a player cannot tell apart.
         GameEngine engine;
-        REQUIRE_THROWS_AS(engine.start(setupWithNames({ "A", "B", "A" })),
-                          std::invalid_argument);
+        REQUIRE_THROWS_AS(engine.start(setupWithNames({ "A", "B", "A" })), std::invalid_argument);
     }
 
     SECTION("an empty name throws")
     {
         GameEngine engine;
-        REQUIRE_THROWS_AS(engine.start(setupWithNames({ "A", "", "C" })),
-                          std::invalid_argument);
+        REQUIRE_THROWS_AS(engine.start(setupWithNames({ "A", "", "C" })), std::invalid_argument);
     }
 
     SECTION("names are compared byte for byte, so case tells them apart")
@@ -524,9 +519,9 @@ TEST_CASE("GameEngine::getStandings carries the seat and sorts stably", "[game-e
 
         REQUIRE(standings.size() == 4);
 
-        for(unsigned int i = 0 ; i < 4 ; i++)
+        for(unsigned int i = 0; i < 4; i++)
         {
-            REQUIRE(standings[i].seat == Seat{i});
+            REQUIRE(standings[i].seat == Seat{ i });
             REQUIRE(standings[i].score == 0);
         }
 
@@ -541,7 +536,7 @@ TEST_CASE("GameEngine::getStandings carries the seat and sorts stably", "[game-e
         const std::vector<Standing> standings = engine.getStandings();
         REQUIRE(standings.size() == 4);
 
-        for(std::size_t i = 1 ; i < standings.size() ; i++)
+        for(std::size_t i = 1; i < standings.size(); i++)
             REQUIRE(standings[i - 1].score >= standings[i].score);
 
         // Every seat appears exactly once, and each row's score is that seat's
@@ -570,7 +565,7 @@ TEST_CASE("getStandings places ties by competition ranking", "[game-engine]")
     // standings below holds for every seed.
     std::vector<std::unique_ptr<IMoveProvider>> providers;
 
-    for(unsigned int i = 0 ; i < 4 ; i++)
+    for(unsigned int i = 0; i < 4; i++)
         providers.push_back(std::make_unique<ScriptedMoveProvider>());
 
     GameEngine engine;
@@ -616,7 +611,7 @@ TEST_CASE("getWinners returns every seat on the top score", "[game-engine]")
 {
     std::vector<std::unique_ptr<IMoveProvider>> providers;
 
-    for(unsigned int i = 0 ; i < 4 ; i++)
+    for(unsigned int i = 0; i < 4; i++)
         providers.push_back(std::make_unique<ScriptedMoveProvider>());
 
     GameEngine engine;
@@ -666,7 +661,7 @@ TEST_CASE("getWinners returns every seat on the top score", "[game-engine]")
 
             // Nobody outside the returned set shares the top score, which is
             // the half a "every winner has the top score" check alone misses.
-            for(std::size_t i = winners.size() ; i < standings.size() ; i++)
+            for(std::size_t i = winners.size(); i < standings.size(); i++)
                 REQUIRE(standings[i].score < topScore);
         }
 
@@ -689,14 +684,15 @@ TEST_CASE("places stay consistent with the scores they rank", "[game-engine]")
     // would pass without exercising a single line of the tie handling.
     unsigned int tiesSeen = 0;
 
-    for(std::uint32_t seed = 1 ; seed <= 25 ; seed++)
+    for(std::uint32_t seed = 1; seed <= 25; seed++)
     {
         INFO("seed " << seed);
 
         std::vector<std::unique_ptr<IMoveProvider>> providers;
 
-        for(unsigned int i = 0 ; i < 4 ; i++)
-            providers.push_back(std::make_unique<AiMoveProvider>(std::make_unique<FirstCardStrategy>()));
+        for(unsigned int i = 0; i < 4; i++)
+            providers.push_back(
+                std::make_unique<AiMoveProvider>(std::make_unique<FirstCardStrategy>()));
 
         GameEngine engine;
         engine.start(buildSetup(GameStructure::S_181, std::move(providers), seed));
@@ -709,7 +705,7 @@ TEST_CASE("places stay consistent with the scores they rank", "[game-engine]")
 
             REQUIRE(standings.front().place == 1);
 
-            for(std::size_t i = 1 ; i < standings.size() ; i++)
+            for(std::size_t i = 1; i < standings.size(); i++)
             {
                 if(standings[i].score == standings[i - 1].score)
                 {
@@ -728,7 +724,8 @@ TEST_CASE("places stay consistent with the scores they rank", "[game-engine]")
     REQUIRE(tiesSeen > 0);
 }
 
-TEST_CASE("getRoundScore is what the round is worth, getTotalScore what is committed", "[game-engine]")
+TEST_CASE("getRoundScore is what the round is worth, getTotalScore what is committed",
+          "[game-engine]")
 {
     // addToScore() writes the round score and commitRoundScore() folds it into
     // the total and clears it, so a client rendering only one of the two shows a
@@ -742,19 +739,19 @@ TEST_CASE("getRoundScore is what the round is worth, getTotalScore what is commi
         {
             totalsAtScored.clear();
 
-            for(unsigned int i = 0 ; i < engine.getPlayerCount() ; i++)
-                totalsAtScored.push_back(engine.getTotalScore(Seat{i}) +
-                                         engine.getRoundScore(Seat{i}));
+            for(unsigned int i = 0; i < engine.getPlayerCount(); i++)
+                totalsAtScored.push_back(engine.getTotalScore(Seat{ i })
+                                         + engine.getRoundScore(Seat{ i }));
         }
 
         void onRoundComplete(const GameEngine& engine) override
         {
             // Committed: the round score has been folded in and cleared, so the
             // total alone now equals the projection made a moment ago.
-            for(unsigned int i = 0 ; i < engine.getPlayerCount() ; i++)
+            for(unsigned int i = 0; i < engine.getPlayerCount(); i++)
             {
-                REQUIRE(engine.getRoundScore(Seat{i}) == 0);
-                REQUIRE(engine.getTotalScore(Seat{i}) == totalsAtScored[i]);
+                REQUIRE(engine.getRoundScore(Seat{ i }) == 0);
+                REQUIRE(engine.getTotalScore(Seat{ i }) == totalsAtScored[i]);
             }
 
             roundsChecked++;
@@ -772,14 +769,16 @@ TEST_CASE("getRoundScore is what the round is worth, getTotalScore what is commi
 
 TEST_CASE("GameEngine deck composition", "[game-engine]")
 {
-    struct Expectation { unsigned int playerCount; std::size_t size; Rank lowest; };
+    struct Expectation
+    {
+        unsigned int playerCount;
+        std::size_t size;
+        Rank lowest;
+    };
 
     const std::vector<Expectation> expectations{
-        { 2, 16, Rank::Jack },
-        { 3, 24, Rank::Nine },
-        { 4, 32, Rank::Seven },
-        { 5, 40, Rank::Five },
-        { 6, 48, Rank::Three },
+        { 2, 16, Rank::Jack }, { 3, 24, Rank::Nine },  { 4, 32, Rank::Seven },
+        { 5, 40, Rank::Five }, { 6, 48, Rank::Three },
     };
 
     for(const auto& expectation : expectations)

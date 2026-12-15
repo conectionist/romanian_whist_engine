@@ -39,7 +39,7 @@ TEST_CASE("Deck::shuffle is a portable, seeded Fisher-Yates", "[deck]")
     constexpr std::uint32_t seed = 12345;
 
     Deck deck;
-    for(int r = static_cast<int>(Rank::Two) ; r <= static_cast<int>(Rank::Ace) ; r++)
+    for(int r = static_cast<int>(Rank::Two); r <= static_cast<int>(Rank::Ace); r++)
         deck.addCard(Card(static_cast<Rank>(r), Suit::Hearts));
 
     std::mt19937 generator(seed);
@@ -61,7 +61,7 @@ TEST_CASE("Deck::shuffle is a portable, seeded Fisher-Yates", "[deck]")
 
     std::mt19937 generatorAgain(seed);
     Deck deckAgain;
-    for(int r = static_cast<int>(Rank::Two) ; r <= static_cast<int>(Rank::Ace) ; r++)
+    for(int r = static_cast<int>(Rank::Two); r <= static_cast<int>(Rank::Ace); r++)
         deckAgain.addCard(Card(static_cast<Rank>(r), Suit::Hearts));
     deckAgain.shuffle(generatorAgain);
 
@@ -75,7 +75,7 @@ TEST_CASE("Deck::shuffle is a portable, seeded Fisher-Yates", "[deck]")
 TEST_CASE("Deck::arrange puts the given cards first and keeps the rest in order", "[deck]")
 {
     Deck deck;
-    for(int r = static_cast<int>(Rank::Ten) ; r <= static_cast<int>(Rank::Ace) ; r++)
+    for(int r = static_cast<int>(Rank::Ten); r <= static_cast<int>(Rank::Ace); r++)
         deck.addCard(Card(static_cast<Rank>(r), Suit::Spades));
 
     const Card ace(Rank::Ace, Suit::Spades);
@@ -128,7 +128,8 @@ TEST_CASE("Two engines given the same seed play an identical game", "[deck]")
     auto buildProviders = []
     {
         std::vector<std::unique_ptr<IMoveProvider>> providers;
-        providers.push_back(std::make_unique<AiMoveProvider>(std::make_unique<FirstCardStrategy>()));
+        providers.push_back(
+            std::make_unique<AiMoveProvider>(std::make_unique<FirstCardStrategy>()));
         providers.push_back(std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>()));
         providers.push_back(std::make_unique<AiMoveProvider>(std::make_unique<DuckingStrategy>()));
         return providers;

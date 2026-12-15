@@ -22,10 +22,8 @@ constexpr std::uint32_t kPropertySeedCount = 2000;
 // Reimplements "follow suit, else trump, else anything" rather than calling
 // CardValidator::getLegalCards(), which the strategy and the engine's own check
 // both use: "expected" derived from it would pass even if it were wrong.
-bool followsTheRules(const std::vector<Card>& hand,
-                     std::optional<Card> trump,
-                     std::optional<Suit> leadSuit,
-                     const Card& playedCard)
+bool followsTheRules(const std::vector<Card>& hand, std::optional<Card> trump,
+                     std::optional<Suit> leadSuit, const Card& playedCard)
 {
     // Player::playCard reads the card out of the hand, so this fails only if the
     // engine ever reports a card from anywhere else.
@@ -37,7 +35,8 @@ bool followsTheRules(const std::vector<Card>& hand,
 
     const auto holdsSuit = [&](Suit suit)
     {
-        return std::any_of(hand.begin(), hand.end(), [suit](const Card& card) { return card.suit == suit; });
+        return std::any_of(hand.begin(), hand.end(),
+                           [suit](const Card& card) { return card.suit == suit; });
     };
 
     if(holdsSuit(*leadSuit))
@@ -89,10 +88,8 @@ public:
 
     void onCardPlayed(const GameEngine&, Seat, const Card& card) override
     {
-        REQUIRE(followsTheRules(handBeforePlay,
-                                trumpBeforePlay,
-                                hasLeadSuit ? std::optional<Suit>(leadSuit) : std::nullopt,
-                                card));
+        REQUIRE(followsTheRules(handBeforePlay, trumpBeforePlay,
+                                hasLeadSuit ? std::optional<Suit>(leadSuit) : std::nullopt, card));
     }
 
     void onTrickWon(const GameEngine&, Seat winner, unsigned int) override
@@ -109,8 +106,8 @@ public:
     {
         const Round& round = engine.getCurrentRound();
 
-        for(unsigned int i = 0 ; i < engine.getPlayerCount() ; i++)
-            REQUIRE(round.getTricksWon(Seat{i}) == tricksWonBySeat[i]);
+        for(unsigned int i = 0; i < engine.getPlayerCount(); i++)
+            REQUIRE(round.getTricksWon(Seat{ i }) == tricksWonBySeat[i]);
 
         REQUIRE(round.getPlayedTrickCount() == engine.getCurrentRoundTrickCount());
 
@@ -132,15 +129,16 @@ private:
 
 TEST_CASE("Random play never violates the rules", "[property]")
 {
-    for(std::uint32_t seed = 0 ; seed < kPropertySeedCount ; seed++)
+    for(std::uint32_t seed = 0; seed < kPropertySeedCount; seed++)
     {
         INFO("seed = " << seed);
 
         const unsigned int playerCount = 2 + (seed % 5);
-        const GameStructure structure = (seed % 2 == 0) ? GameStructure::S_181 : GameStructure::S_818;
+        const GameStructure structure = (seed % 2 == 0) ? GameStructure::S_181
+                                                        : GameStructure::S_818;
 
         std::vector<std::unique_ptr<IMoveProvider>> providers;
-        for(unsigned int seat = 0 ; seat < playerCount ; seat++)
+        for(unsigned int seat = 0; seat < playerCount; seat++)
         {
             const std::uint32_t providerSeed = seed * playerCount + seat;
             providers.push_back(std::make_unique<AiMoveProvider>(

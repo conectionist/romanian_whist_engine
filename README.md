@@ -156,6 +156,39 @@ cmake --preset release -DWHIST_WARNINGS_AS_ERRORS=ON
 cmake --build --preset release
 ```
 
+### Formatting
+
+CI checks that the C++ in `include/`, `src/` and `tests/` matches `.clang-format`. Versions of
+clang-format lay code out differently, so `tools/format.py` runs only the version it pins. Install
+that version once, from the repository root, with [pipx](https://pipx.pypa.io/):
+
+```bash
+pipx install --force "clang-format==$(python3 tools/format.py --pinned-version)"
+```
+
+On Ubuntu, `sudo apt install pipx && pipx ensurepath` installs pipx itself. Open a new terminal
+afterwards.
+
+Then, before committing:
+
+```bash
+python3 tools/format.py           # format include/, src/ and tests/ in place
+python3 tools/format.py --check   # what CI runs: reports what would change, and changes nothing
+```
+
+If `clang-format --version` shows a different version, another clang-format comes first on your
+`PATH`. Point the script at pipx's with `CLANG_FORMAT=~/.local/bin/clang-format`.
+
+The commits that only reformatted code are listed in `.git-blame-ignore-revs`. GitHub's blame view
+skips them. For `git blame` to skip them too, run this once per clone:
+
+```bash
+git config blame.ignoreRevsFile .git-blame-ignore-revs
+```
+
+With that setting, `git blame` fails in a checkout from before the file was added. There, use
+`git blame --no-ignore-revs-file`.
+
 ---
 
 ## Quick start
@@ -204,9 +237,9 @@ int main()
     game.addObserver(&commentator);
 
     GameSetup setup;
-    setup.seats.push_back({"Ana", bot(1)});
-    setup.seats.push_back({"Bogdan", bot(2)});
-    setup.seats.push_back({"Carmen", bot(3)});
+    setup.seats.push_back({ "Ana", bot(1) });
+    setup.seats.push_back({ "Bogdan", bot(2) });
+    setup.seats.push_back({ "Carmen", bot(3) });
     setup.structure = GameStructure::S_181;
     setup.shuffleSeed = 42;
 
@@ -260,9 +293,9 @@ Everything the engine needs arrives in one `GameSetup`, validated as a whole:
 
 ```cpp
 GameSetup setup;
-setup.seats.push_back({"You", std::make_unique<MyUiMoveProvider>()});
-setup.seats.push_back({"Bot", std::make_unique<AiMoveProvider>(
-                                  std::make_unique<LowRiskStrategy>())});
+setup.seats.push_back({ "You", std::make_unique<MyUiMoveProvider>() });
+setup.seats.push_back({ "Bot", std::make_unique<AiMoveProvider>(
+                                   std::make_unique<LowRiskStrategy>()) });
 
 setup.structure = GameStructure::S_181;   // 1-8-1; S_818 runs 8-1-8
 setup.endWithForeheadAndHidden = true;    // append one Forehead and one Hidden round
@@ -946,6 +979,7 @@ include/romanian_whist/     public headers — this is the include root
 └── detail/                 internal; not part of the public contract
 src/                        implementation
 tests/                      Catch2 suite (see Running the tests)
+tools/                      format.py, which lays out the C++ (see Formatting)
 docs/RULES.md               the rules this engine implements
 ```
 

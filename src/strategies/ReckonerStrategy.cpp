@@ -11,7 +11,8 @@
 namespace romanian_whist
 {
 
-ReckonerStrategy::ReckonerStrategy(reckoner::ReckonerKnobs _knobs, std::optional<std::uint32_t> seed)
+ReckonerStrategy::ReckonerStrategy(reckoner::ReckonerKnobs _knobs,
+                                   std::optional<std::uint32_t> seed)
     : knobs(_knobs)
 {
     if(seed)
@@ -22,21 +23,19 @@ ReckonerStrategy::ReckonerStrategy(reckoner::ReckonerKnobs _knobs, std::optional
     tracker.rankGapConfScale = knobs.rankGapConfScale;
 }
 
-ReckonerStrategy::ReckonerStrategy(reckoner::ReckonerPreset preset, std::optional<std::uint32_t> seed)
-    : ReckonerStrategy([preset]() {
-          switch(preset)
-          {
-              case reckoner::ReckonerPreset::Alpha:
-                  return reckoner::ReckonerKnobs::alpha();
-              case reckoner::ReckonerPreset::Beta:
-                  return reckoner::ReckonerKnobs::beta();
-              case reckoner::ReckonerPreset::Delta:
-                  return reckoner::ReckonerKnobs::delta();
-              case reckoner::ReckonerPreset::Gamma:
-              default:
-                  return reckoner::ReckonerKnobs::gamma();
-          }
-      }(), seed)
+ReckonerStrategy::ReckonerStrategy(reckoner::ReckonerPreset preset,
+                                   std::optional<std::uint32_t> seed)
+    : ReckonerStrategy([preset]()
+{
+    switch(preset)
+    {
+    case reckoner::ReckonerPreset::Alpha: return reckoner::ReckonerKnobs::alpha();
+    case reckoner::ReckonerPreset::Beta:  return reckoner::ReckonerKnobs::beta();
+    case reckoner::ReckonerPreset::Delta: return reckoner::ReckonerKnobs::delta();
+    case reckoner::ReckonerPreset::Gamma:
+    default:                              return reckoner::ReckonerKnobs::gamma();
+    }
+}(), seed)
 {
 }
 
@@ -113,11 +112,8 @@ unsigned int ReckonerStrategy::getBestBet(const BetContext& context)
     {
         const common::Mask myHand = common::cardsToMask(context.hand, tracker.playerCount);
         return reckoner::RolloutEngine::chooseBid(static_cast<unsigned int>(context.hand.size()),
-                                                 myHand,
-                                                 context.forbiddenBet,
-                                                 tracker,
-                                                 knobs,
-                                                 rng);
+                                                  myHand, context.forbiddenBet, tracker, knobs,
+                                                  rng);
     }
     catch(const std::logic_error&)
     {
@@ -135,8 +131,8 @@ std::optional<Card> ReckonerStrategy::getBestChoice(const PlayContext& context)
     // The context, not the tracker, says what may be played, so `legal` comes
     // first: choosePlay() judges legality from the tracker's replica, and a drift
     // would otherwise reach the engine as an illegal move.
-    const std::vector<Card> legal =
-        CardValidator::getLegalCards(context.hand, context.trump, context.leadSuit);
+    const std::vector<Card> legal = CardValidator::getLegalCards(context.hand, context.trump,
+                                                                 context.leadSuit);
 
     if(legal.empty())
         return std::nullopt;
@@ -156,8 +152,8 @@ std::optional<Card> ReckonerStrategy::getBestChoice(const PlayContext& context)
     try
     {
         const common::Mask myHand = common::cardsToMask(context.hand, tracker.playerCount);
-        const common::CardId chosenId =
-            reckoner::RolloutEngine::choosePlay(myHand, tracker, knobs, rng);
+        const common::CardId chosenId = reckoner::RolloutEngine::choosePlay(myHand, tracker, knobs,
+                                                                            rng);
 
         if(chosenId != common::INVALID_CARD_ID)
         {
@@ -189,7 +185,7 @@ void ReckonerStrategy::onGameStarted(const GameEngine& engine)
         {
             if(engine.getPlayers().at(i).getName() == playerName)
             {
-                setSeat(Seat{i});
+                setSeat(Seat{ i });
                 break;
             }
         }
@@ -227,7 +223,8 @@ void ReckonerStrategy::onCardPlayed(const GameEngine& /*engine*/, Seat seat, con
     tracker.recordCardPlayed(seat.index, card);
 }
 
-void ReckonerStrategy::onTrickWon(const GameEngine& /*engine*/, Seat winner, unsigned int /*trickNumber*/)
+void ReckonerStrategy::onTrickWon(const GameEngine& /*engine*/, Seat winner,
+                                  unsigned int /*trickNumber*/)
 {
     tracker.recordTrickWon(winner.index);
 }
@@ -240,7 +237,7 @@ void ReckonerStrategy::onRoundScored(const GameEngine& engine)
 
     for(unsigned int i = 0; i < n; ++i)
     {
-        const Seat s{i};
+        const Seat s{ i };
         roundScores[i] = engine.getRoundScore(s);
         runningTotals[i] = engine.getTotalScore(s) + roundScores[i];
     }
@@ -249,7 +246,7 @@ void ReckonerStrategy::onRoundScored(const GameEngine& engine)
 }
 
 void ReckonerStrategy::onRoundStart(unsigned int n, unsigned int r, std::optional<Card> trump,
-                                   unsigned int openerSeat, unsigned int mySeatIdx)
+                                    unsigned int openerSeat, unsigned int mySeatIdx)
 {
     tracker.initRound(n, r, mySeatIdx, openerSeat, trump);
 }
@@ -269,19 +266,19 @@ void ReckonerStrategy::onTrickWon(unsigned int winner)
     tracker.recordTrickWon(winner);
 }
 
-void ReckonerStrategy::onRoundEnd(const std::vector<int>& roundScores, const std::vector<int>& runningTotals)
+void ReckonerStrategy::onRoundEnd(const std::vector<int>& roundScores,
+                                  const std::vector<int>& runningTotals)
 {
     tracker.recordRoundEnd(roundScores, runningTotals);
 }
 
 SeatSetup makeReckonerSeat(const std::string& name, GameEngine& engine,
-                           const reckoner::ReckonerKnobs& knobs,
-                           std::optional<std::uint32_t> seed)
+                           const reckoner::ReckonerKnobs& knobs, std::optional<std::uint32_t> seed)
 {
     auto strategy = std::make_unique<ReckonerStrategy>(knobs, seed);
     strategy->setPlayerName(name);
     engine.addObserver(strategy.get());
-    return SeatSetup{name, std::make_unique<AiMoveProvider>(std::move(strategy))};
+    return SeatSetup{ name, std::make_unique<AiMoveProvider>(std::move(strategy)) };
 }
 
 } // namespace romanian_whist

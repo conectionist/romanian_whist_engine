@@ -63,9 +63,9 @@ common::Mask beaters(common::CardId c, common::Mask pool, const OddsContext& ctx
     // probability instead of crashing.
     if(c >= profile.deckSize)
     {
-        throw std::invalid_argument("cyborg::beaters: card id " + std::to_string(c) +
-                                    " is not in the " + std::to_string(ctx.playerCount) +
-                                    "-player deck");
+        throw std::invalid_argument("cyborg::beaters: card id " + std::to_string(c)
+                                    + " is not in the " + std::to_string(ctx.playerCount)
+                                    + "-player deck");
     }
 
     common::Mask m = common::maskAbove(c, profile) & pool;
@@ -74,8 +74,8 @@ common::Mask beaters(common::CardId c, common::Mask pool, const OddsContext& ctx
     // ruff if they hold one - so leading a plain card is not safe until both the
     // higher cards of its suit and every trump are gone. This clause is the one
     // people forget.
-    if(ctx.trumpSuit && common::cardSuit(c, profile.ranksPerSuit) !=
-                            static_cast<unsigned int>(*ctx.trumpSuit))
+    if(ctx.trumpSuit
+       && common::cardSuit(c, profile.ranksPerSuit) != static_cast<unsigned int>(*ctx.trumpSuit))
     {
         m |= pool & common::maskSuit(static_cast<unsigned int>(*ctx.trumpSuit), profile);
     }
@@ -107,8 +107,8 @@ common::Mask reachableBeaters(common::CardId c, const OddsContext& ctx)
         if(!isVoidIn(ctx, seat, suit))
             reachable |= suitHalf;
 
-        if(trumpHalf != 0 && ctx.trumpSuit &&
-           !isVoidIn(ctx, seat, static_cast<unsigned int>(*ctx.trumpSuit)))
+        if(trumpHalf != 0 && ctx.trumpSuit
+           && !isVoidIn(ctx, seat, static_cast<unsigned int>(*ctx.trumpSuit)))
         {
             reachable |= trumpHalf;
         }
@@ -188,8 +188,9 @@ float pLeadWins(common::CardId c, const OddsContext& ctx)
     // its MAXIMUM at exactly the moment its inputs are least trustworthy.
     const unsigned int hbar = std::max(1u, ctx.handsOutstanding / (ctx.playerCount - 1));
 
-    const float pCanDuck =
-        (lowerCount == 0) ? 0.0f : 1.0f - common::hyper0(lowerCount, unseenCount - 1, hbar - 1);
+    const float pCanDuck = (lowerCount == 0)
+                             ? 0.0f
+                             : 1.0f - common::hyper0(lowerCount, unseenCount - 1, hbar - 1);
 
     return pNoneOut + (1.0f - pNoneOut) * ctx.duckPropensity * pCanDuck;
 }
@@ -228,7 +229,8 @@ float pHolds(common::CardId c, unsigned int seatsYetToAct, Suit leadSuit, const 
             pool |= ctx.unseen & common::maskSuit(leadSuitIdx, profile);
 
         if(ctx.trumpSuit && !isVoidIn(ctx, seat, static_cast<unsigned int>(*ctx.trumpSuit)))
-            pool |= ctx.unseen & common::maskSuit(static_cast<unsigned int>(*ctx.trumpSuit), profile);
+            pool |= ctx.unseen
+                  & common::maskSuit(static_cast<unsigned int>(*ctx.trumpSuit), profile);
 
         // Void in both: whatever they play is an off-suit discard, which cannot
         // win. They contribute nothing, and that is exact.

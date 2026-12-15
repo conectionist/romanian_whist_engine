@@ -87,7 +87,8 @@ GameTrace playWithCyborg(GameStructure structure, unsigned int playerCount, std:
     strategy->setPlayerName(name);
     engine.addObserver(observer);
 
-    setup.seats[seatIndex] = SeatSetup{name, std::make_unique<AiMoveProvider>(std::move(strategy))};
+    setup.seats[seatIndex] = SeatSetup{ name,
+                                        std::make_unique<AiMoveProvider>(std::move(strategy)) };
 
     engine.start(std::move(setup));
     engine.run();
@@ -103,11 +104,12 @@ TEST_CASE("CyborgStrategy: plays LowRisk's game exactly, at every table size", "
 {
     constexpr std::uint32_t seed = 42;
 
-    for(unsigned int n = 2 ; n <= 6 ; n++)
+    for(unsigned int n = 2; n <= 6; n++)
     {
         for(const GameStructure structure : { GameStructure::S_181, GameStructure::S_818 })
         {
-            INFO(n << " players, structure " << (structure == GameStructure::S_181 ? "1-8-1" : "8-1-8"));
+            INFO(n << " players, structure "
+                   << (structure == GameStructure::S_181 ? "1-8-1" : "8-1-8"));
 
             // Seat 1 is the round-robin's LowRisk seat at every player count.
             REQUIRE(playWithCyborg(structure, n, seed, 1) == playWithLowRisk(structure, n, seed));
@@ -150,14 +152,14 @@ TEST_CASE("CyborgStrategy: parity holds through the blind rounds too", "[cyborg]
 
     SECTION("a game ending with one Forehead and one Hidden round")
     {
-        REQUIRE(playWithCyborg(GameStructure::S_181, n, seed, 1, true, false) ==
-                playWithLowRisk(GameStructure::S_181, n, seed, true, false));
+        REQUIRE(playWithCyborg(GameStructure::S_181, n, seed, 1, true, false)
+                == playWithLowRisk(GameStructure::S_181, n, seed, true, false));
     }
 
     SECTION("every one-card round played Forehead")
     {
-        REQUIRE(playWithCyborg(GameStructure::S_181, n, seed, 1, false, true) ==
-                playWithLowRisk(GameStructure::S_181, n, seed, false, true));
+        REQUIRE(playWithCyborg(GameStructure::S_181, n, seed, 1, false, true)
+                == playWithLowRisk(GameStructure::S_181, n, seed, false, true));
     }
 }
 
@@ -169,7 +171,7 @@ TEST_CASE("CyborgStrategy: the memory agrees with the table on every decision", 
     // disagreeing memory quietly delegating each decision to the heuristics.
     constexpr std::uint32_t seed = 42;
 
-    for(unsigned int n = 2 ; n <= 6 ; n++)
+    for(unsigned int n = 2; n <= 6; n++)
     {
         INFO(n << " players");
 
@@ -184,8 +186,8 @@ TEST_CASE("CyborgStrategy: the same seed plays the same game twice", "[cyborg]")
 {
     // Exact, not statistical: Cyborg holds no RNG at all, which is why its seat
     // factory takes no seed argument where makeReckonerSeat does.
-    REQUIRE(playWithCyborg(GameStructure::S_818, 4, 31337, 1) ==
-            playWithCyborg(GameStructure::S_818, 4, 31337, 1));
+    REQUIRE(playWithCyborg(GameStructure::S_818, 4, 31337, 1)
+            == playWithCyborg(GameStructure::S_818, 4, 31337, 1));
 }
 
 TEST_CASE("CyborgStrategy: two Cyborgs at one table each find their own seat", "[cyborg]")
@@ -195,7 +197,8 @@ TEST_CASE("CyborgStrategy: two Cyborgs at one table each find their own seat", "
 
     setup.seats.push_back(makeCyborgSeat("CyborgA", engine));
     setup.seats.push_back(makeCyborgSeat("CyborgB", engine));
-    setup.seats.push_back({"LowRisk", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>())});
+    setup.seats.push_back(
+        { "LowRisk", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>()) });
     setup.shuffleSeed = 5150;
 
     engine.start(std::move(setup));
@@ -204,22 +207,24 @@ TEST_CASE("CyborgStrategy: two Cyborgs at one table each find their own seat", "
     REQUIRE(engine.getStatus() == GameStatus::Finished);
 }
 
-TEST_CASE("CyborgStrategy: a two-trick lead planned while bidding lasts until the next round", "[cyborg]")
+TEST_CASE("CyborgStrategy: a two-trick lead planned while bidding lasts until the next round",
+          "[cyborg]")
 {
     // Section 4.3: leading a two-trick round, the bid and the opening lead are one
     // decision, so the lead has to be kept for card play - and must not leak into
     // a round it was not made for.
     CyborgStrategy strategy; // default knobs: section 4 bidding gets first refusal
 
-    const Card turnUp{Rank::Seven, Suit::Diamonds};
+    const Card turnUp{ Rank::Seven, Suit::Diamonds };
     strategy.onRoundStart(4, 2, turnUp, 0, 0);
 
-    const std::vector<Card> hand{Card{Rank::Queen, Suit::Diamonds}, Card{Rank::King, Suit::Diamonds}};
-    const BetContext context{hand, turnUp, true, std::nullopt, RoundType::Normal};
+    const std::vector<Card> hand{ Card{ Rank::Queen, Suit::Diamonds },
+                                  Card{ Rank::King, Suit::Diamonds } };
+    const BetContext context{ hand, turnUp, true, std::nullopt, RoundType::Normal };
 
     // Two big trumps: bid 2, lead the higher.
     REQUIRE(strategy.getBestBet(context) == 2);
-    REQUIRE(strategy.getPlannedLead() == std::optional<Card>{Card{Rank::King, Suit::Diamonds}});
+    REQUIRE(strategy.getPlannedLead() == std::optional<Card>{ Card{ Rank::King, Suit::Diamonds } });
     REQUIRE(strategy.getFallbacksTaken() == 0);
 
     strategy.onRoundStart(4, 3, turnUp, 1, 0);

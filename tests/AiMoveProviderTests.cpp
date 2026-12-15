@@ -57,17 +57,17 @@ TEST_CASE("AiMoveProvider returns the position of the card the strategy chose", 
     // card, so a failure elsewhere would not point at the bridge.
     SECTION("first card")
     {
-        REQUIRE(providerChoosing(SpadesQueen)->playCard(context) == std::size_t{0});
+        REQUIRE(providerChoosing(SpadesQueen)->playCard(context) == std::size_t{ 0 });
     }
 
     SECTION("a card in the middle")
     {
-        REQUIRE(providerChoosing(HeartsKing)->playCard(context) == std::size_t{1});
+        REQUIRE(providerChoosing(HeartsKing)->playCard(context) == std::size_t{ 1 });
     }
 
     SECTION("the last card")
     {
-        REQUIRE(providerChoosing(ClubsSeven)->playCard(context) == std::size_t{2});
+        REQUIRE(providerChoosing(ClubsSeven)->playCard(context) == std::size_t{ 2 });
     }
 }
 

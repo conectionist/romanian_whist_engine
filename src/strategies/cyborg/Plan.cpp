@@ -38,10 +38,11 @@ std::vector<ScoredCard> scoreHand(common::Mask hand, const OddsContext& odds,
         // ScoreCache::of() falls through to pLeadWins() for a card it does not
         // hold, and pLeadWins() validates the id through beaters() - the only
         // CardId bounds check in the odds kit.
-        scored.push_back(ScoredCard{id, scores.of(id, odds)});
+        scored.push_back(ScoredCard{ id, scores.of(id, odds) });
     }
 
-    std::sort(scored.begin(), scored.end(), [](const ScoredCard& a, const ScoredCard& b) {
+    std::sort(scored.begin(), scored.end(), [](const ScoredCard& a, const ScoredCard& b)
+    {
         if(a.score != b.score)
             return a.score > b.score;
         return a.id < b.id;
@@ -69,8 +70,8 @@ unsigned int countSureWinners(common::Mask hand, const OddsContext& odds)
 }
 } // namespace
 
-Plan buildPlan(common::Mask hand, unsigned int bet, unsigned int tricksWon,
-               const OddsContext& odds, const CyborgKnobs& knobs, const ScoreCache* scores)
+Plan buildPlan(common::Mask hand, unsigned int bet, unsigned int tricksWon, const OddsContext& odds,
+               const CyborgKnobs& knobs, const ScoreCache* scores)
 {
     ScoreCache owned;
     if(scores == nullptr)
@@ -110,9 +111,9 @@ Plan buildPlan(common::Mask hand, unsigned int bet, unsigned int tricksWon,
     // Without trumps every card is dealt, so one with a higher card still out scores
     // only its duck term. Summing those would make SHED the commonest opening mode,
     // though such rounds end short of the bid. So only the certainties count.
-    const float shedSurplus =
-        odds.trumpSuit ? surplus
-                       : static_cast<float>(countSureWinners(hand, odds)) - static_cast<float>(plan.need);
+    const float shedSurplus = odds.trumpSuit ? surplus
+                                             : static_cast<float>(countSureWinners(hand, odds))
+                                                   - static_cast<float>(plan.need);
 
     if(plan.need == 0)
     {

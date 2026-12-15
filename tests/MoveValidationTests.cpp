@@ -30,7 +30,7 @@ std::unique_ptr<GameEngine> buildGame(std::vector<ScriptedMoveProvider*>& seats,
 {
     std::vector<std::unique_ptr<IMoveProvider>> providers;
 
-    for(unsigned int i = 0 ; i < playerCount ; i++)
+    for(unsigned int i = 0; i < playerCount; i++)
     {
         auto provider = std::make_unique<ScriptedMoveProvider>();
         seats.push_back(provider.get());
@@ -102,7 +102,7 @@ TEST_CASE("A card that fails to follow suit is rejected", "[validation]")
     // Every seat but the leader tries the first card the rules left out - a
     // card it genuinely holds, which is the half a bounds check would miss.
     // With eight-card hands at four seats, somebody is holding one.
-    for(std::size_t i = 1 ; i < seats.size() ; i++)
+    for(std::size_t i = 1; i < seats.size(); i++)
         seats[i]->playFirstIllegalCard = true;
 
     REQUIRE_THROWS_AS(engine->run(), std::logic_error);
@@ -119,7 +119,7 @@ TEST_CASE("Playing a card removes exactly that card, and nothing else moves", "[
     struct HandWatcher : IGameObserver
     {
         std::vector<Card> before;
-        Seat watched{0};
+        Seat watched{ 0 };
         const std::vector<ScriptedMoveProvider*>* providers = nullptr;
 
         void onCardRequested(const GameEngine& engine, Seat seat) override

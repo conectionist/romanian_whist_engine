@@ -1,13 +1,13 @@
 #ifndef ROMANIAN_WHIST_SCOREBOARD_H
 #define ROMANIAN_WHIST_SCOREBOARD_H
 
+#include <romanian_whist/PlayerList.h>
 #include <romanian_whist/Round.h>
 #include <romanian_whist/RoundSetup.h>
-#include <romanian_whist/PlayerList.h>
 #include <romanian_whist/Scoring.h>
 
-#include <vector>
 #include <utility>
+#include <vector>
 
 namespace romanian_whist
 {
@@ -25,10 +25,8 @@ private:
 
 public:
     Scoreboard();
-    void initialize(const GameStructure& structure, 
-                    bool endWithForeheadAndHidden, 
-                    bool all1GamesAreForehead,
-                    PlayerList& players);
+    void initialize(const GameStructure& structure, bool endWithForeheadAndHidden,
+                    bool all1GamesAreForehead, PlayerList& players);
 
     // A schedule given outright. It must already be valid: this checks
     // nothing, and GameEngine::start() rejects a bad one. Seat 0 opens round 1,
@@ -48,7 +46,7 @@ public:
 
     unsigned int getRoundCount() const;
     unsigned int getCurrentRoundIndex() const;
-    
+
     void calculateScores(PlayerList& players);
     void commitRoundScores(PlayerList& players);
 

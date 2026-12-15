@@ -51,6 +51,7 @@ struct TwoCardRule
     Lead lead;
 };
 
+// clang-format off
 constexpr TwoCardRule twoCardRules[] = {
     {Category::BigTrump,   Category::BigTrump,      2, Lead::Higher},
     {Category::BigTrump,   Category::BigNonTrump,   2, Lead::First},
@@ -60,6 +61,7 @@ constexpr TwoCardRule twoCardRules[] = {
     {Category::SmallTrump, Category::SmallTrump,    1, Lead::Lower},
     {Category::SmallTrump, Category::SmallNonTrump, 1, Lead::Second},
 };
+// clang-format on
 
 // inFirst and inSecond are the cards in the rule's first and second category. Higher and Lower
 // lead inFirst when the ranks are equal.
@@ -67,14 +69,10 @@ const Card& leadCard(Lead lead, const Card& inFirst, const Card& inSecond)
 {
     switch(lead)
     {
-    case Lead::Higher:
-        return (inFirst.rank >= inSecond.rank) ? inFirst : inSecond;
-    case Lead::First:
-        return inFirst;
-    case Lead::Second:
-        return inSecond;
-    case Lead::Lower:
-        break;
+    case Lead::Higher: return (inFirst.rank >= inSecond.rank) ? inFirst : inSecond;
+    case Lead::First:  return inFirst;
+    case Lead::Second: return inSecond;
+    case Lead::Lower:  break;
     }
 
     return (inFirst.rank <= inSecond.rank) ? inFirst : inSecond;
@@ -94,8 +92,8 @@ unsigned int resolveFraction(float raw, unsigned int previousBidSum, unsigned in
     float leftSide = static_cast<float>(previousBidSum) + raw;
     if(knobs.useExpectedRemaining && playerCount > 0)
     {
-        leftSide += (static_cast<float>(seatsStillToBid) * static_cast<float>(trickCount)) /
-                    static_cast<float>(playerCount);
+        leftSide += (static_cast<float>(seatsStillToBid) * static_cast<float>(trickCount))
+                  / static_cast<float>(playerCount);
     }
 
     if(leftSide > static_cast<float>(trickCount))
@@ -122,8 +120,10 @@ float pMiddleTrumpWins(const BidInputs& inputs)
     const common::Mask higherTrumps = beaters(myCard, odds.unseen, odds);
     const unsigned int higher = count(higherTrumps);
 
-    const bool openerBid1 = !inputs.bidsInBiddingOrder.empty() && inputs.bidsInBiddingOrder.front() == 1;
-    const auto seatsThatBid1 = static_cast<unsigned int>(std::ranges::count(inputs.bidsInBiddingOrder, 1));
+    const bool openerBid1 = !inputs.bidsInBiddingOrder.empty()
+                         && inputs.bidsInBiddingOrder.front() == 1;
+    const auto seatsThatBid1 =
+        static_cast<unsigned int>(std::ranges::count(inputs.bidsInBiddingOrder, 1));
     const unsigned int othersBid1 = seatsThatBid1 - (openerBid1 ? 1u : 0u);
 
     float p = 1.0f;
@@ -157,7 +157,8 @@ float pMiddleTrumpWins(const BidInputs& inputs)
     // A middle seat bids 1 only on a trump.
     const common::DeckProfile& profile = odds.profile();
     const unsigned int trumpsUnseen =
-        count(odds.unseen & common::maskSuit(common::cardSuit(myCard, profile.ranksPerSuit), profile));
+        count(odds.unseen
+              & common::maskSuit(common::cardSuit(myCard, profile.ranksPerSuit), profile));
     p *= common::hyper0(higher, trumpsUnseen - (openerBid1 ? 1u : 0u), othersBid1);
 
     // The seats still to bid can hold anything the earlier bidders do not. A bid of 0 is
@@ -183,7 +184,8 @@ unsigned int bidOneTrick(const BidInputs& inputs, const CyborgKnobs& /*knobs*/)
         return bidOneTrickAsLeader(p);
     }
 
-    const std::optional<Suit> trumpSuit = inputs.trump ? std::optional(inputs.trump->suit) : std::nullopt;
+    const std::optional<Suit> trumpSuit = inputs.trump ? std::optional(inputs.trump->suit)
+                                                       : std::nullopt;
     const bool isTrump = trumpSuit && (card.suit == *trumpSuit);
 
     // Only the last seat can be barred from a bid, and that leaves it the other one.
@@ -210,9 +212,10 @@ unsigned int bidOneTrick(const BidInputs& inputs, const CyborgKnobs& /*knobs*/)
 BidResult bidTwoTricksAsLeader(const BidInputs& inputs)
 {
     if(inputs.hand.size() < 2)
-        return BidResult{0u, Rounding::Exact, std::nullopt};
+        return BidResult{ 0u, Rounding::Exact, std::nullopt };
 
-    const std::optional<Suit> trumpSuit = inputs.trump ? std::optional(inputs.trump->suit) : std::nullopt;
+    const std::optional<Suit> trumpSuit = inputs.trump ? std::optional(inputs.trump->suit)
+                                                       : std::nullopt;
 
     const Card& c1 = inputs.hand[0];
     const Card& c2 = inputs.hand[1];
@@ -223,16 +226,16 @@ BidResult bidTwoTricksAsLeader(const BidInputs& inputs)
     for(const TwoCardRule& rule : twoCardRules)
     {
         if(cat1 == rule.first && cat2 == rule.second)
-            return BidResult{rule.bid, Rounding::Exact, leadCard(rule.lead, c1, c2)};
+            return BidResult{ rule.bid, Rounding::Exact, leadCard(rule.lead, c1, c2) };
 
         if(cat1 == rule.second && cat2 == rule.first)
-            return BidResult{rule.bid, Rounding::Exact, leadCard(rule.lead, c2, c1)};
+            return BidResult{ rule.bid, Rounding::Exact, leadCard(rule.lead, c2, c1) };
     }
 
     // No trump -> bid 0, lead the lower card. With three or more players it is usually ruffed or
     // beaten, and the other card can then win only if its own suit is led. With two, 0 is a
     // compromise: 2 would score more on many hands with an ace or a king.
-    return BidResult{0u, Rounding::Exact, leadCard(Lead::Lower, c1, c2)};
+    return BidResult{ 0u, Rounding::Exact, leadCard(Lead::Lower, c1, c2) };
 }
 
 float rawPointsTwoTricks(const std::vector<Card>& hand, std::optional<Suit> trumpSuit,
@@ -328,7 +331,8 @@ std::vector<double> trickDistribution(const std::vector<float>& cardOdds, unsign
     return dist;
 }
 
-unsigned int expectedScoreBid(const std::vector<double>& distribution, std::optional<unsigned int> forbidden)
+unsigned int expectedScoreBid(const std::vector<double>& distribution,
+                              std::optional<unsigned int> forbidden)
 {
     if(distribution.empty())
         return 0u;
@@ -363,8 +367,8 @@ unsigned int expectedScoreBid(const std::vector<double>& distribution, std::opti
     return best.value_or(0u);
 }
 
-float countTricksNoTrump(const std::vector<Card>& hand, unsigned int playerCount,
-                        float gapCredit, bool useLengthCredit)
+float countTricksNoTrump(const std::vector<Card>& hand, unsigned int playerCount, float gapCredit,
+                         bool useLengthCredit)
 {
     const common::DeckProfile& profile = common::getDeckProfile(playerCount);
 
@@ -382,9 +386,8 @@ float countTricksNoTrump(const std::vector<Card>& hand, unsigned int playerCount
         if(suitCards.empty())
             continue;
 
-        std::sort(suitCards.begin(), suitCards.end(), [](const Card& a, const Card& b) {
-            return static_cast<int>(a.rank) > static_cast<int>(b.rank);
-        });
+        std::sort(suitCards.begin(), suitCards.end(), [](const Card& a, const Card& b)
+        { return static_cast<int>(a.rank) > static_cast<int>(b.rank); });
 
         unsigned int winnersSoFar = 0;
         unsigned int cardsCreditedInSuit = 0;
@@ -396,7 +399,8 @@ float countTricksNoTrump(const std::vector<Card>& hand, unsigned int playerCount
             // g = number of cards of this suit ranked above c that are NOT mine.
             // (ranksPerSuit - 1 - rankIndex) ranks sit above c, and because the
             // suit is sorted high to low, exactly i of them are in my hand.
-            const unsigned int totalRanksAbove = (profile.ranksPerSuit - 1) - rankIndex(c, playerCount);
+            const unsigned int totalRanksAbove = (profile.ranksPerSuit - 1)
+                                               - rankIndex(c, playerCount);
             const unsigned int g = totalRanksAbove - static_cast<unsigned int>(i);
 
             if(g == 0)
@@ -483,7 +487,9 @@ BidResult chooseBid(const BidInputs& inputs, const CyborgKnobs& knobs)
 
     const unsigned int R = inputs.trickCount;
     const unsigned int N = inputs.playerCount;
-    const unsigned int seatsStillToBid = (inputs.biddingPosition < N) ? (N - 1 - inputs.biddingPosition) : 0u;
+    const unsigned int seatsStillToBid = (inputs.biddingPosition < N)
+                                           ? (N - 1 - inputs.biddingPosition)
+                                           : 0u;
 
     if(R == 1)
     {
@@ -499,9 +505,11 @@ BidResult chooseBid(const BidInputs& inputs, const CyborgKnobs& knobs)
         }
         else
         {
-            const std::optional<Suit> trumpSuit = inputs.trump ? std::optional(inputs.trump->suit) : std::nullopt;
+            const std::optional<Suit> trumpSuit = inputs.trump ? std::optional(inputs.trump->suit)
+                                                               : std::nullopt;
             const float raw = rawPointsTwoTricks(inputs.hand, trumpSuit, N);
-            result.bid = resolveFraction(raw, inputs.previousBidSum, R, seatsStillToBid, N, knobs, result.rounding);
+            result.bid = resolveFraction(raw, inputs.previousBidSum, R, seatsStillToBid, N, knobs,
+                                         result.rounding);
             result.plannedLead = std::nullopt;
         }
     }
@@ -510,7 +518,8 @@ BidResult chooseBid(const BidInputs& inputs, const CyborgKnobs& knobs)
         // §4.4: bid the trick count with the highest expected score over the
         // distribution the per-card odds imply, rather than rounding their sum.
         // It never lands on the barred bid, so the step-off below leaves it be.
-        const std::vector<double> distribution = trickDistribution(cardWinOdds(inputs.hand, inputs.odds), R);
+        const std::vector<double> distribution =
+            trickDistribution(cardWinOdds(inputs.hand, inputs.odds), R);
         result.bid = expectedScoreBid(distribution, inputs.forbiddenBet);
         result.rounding = Rounding::Exact;
         result.plannedLead = std::nullopt;
@@ -519,7 +528,8 @@ BidResult chooseBid(const BidInputs& inputs, const CyborgKnobs& knobs)
     {
         const float gap = (inputs.biddingPosition == 0) ? knobs.gapCredit : knobs.gapCreditFollower;
         const float raw = countTricksNoTrump(inputs.hand, N, gap, knobs.useLengthCredit);
-        result.bid = resolveFraction(raw, inputs.previousBidSum, R, seatsStillToBid, N, knobs, result.rounding);
+        result.bid = resolveFraction(raw, inputs.previousBidSum, R, seatsStillToBid, N, knobs,
+                                     result.rounding);
         result.plannedLead = std::nullopt;
     }
 

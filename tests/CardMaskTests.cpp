@@ -25,7 +25,8 @@ TEST_CASE("CardMask: profile and card conversion for 2 to 6 players", "[reckoner
             const unsigned int s = cardSuit(c, profile.ranksPerSuit);
             const unsigned int r = cardRank(c, profile.ranksPerSuit);
             REQUIRE(s == static_cast<unsigned int>(card.suit));
-            REQUIRE(r == static_cast<unsigned int>(static_cast<int>(card.rank) - profile.minRankInt));
+            REQUIRE(r
+                    == static_cast<unsigned int>(static_cast<int>(card.rank) - profile.minRankInt));
         }
     }
 }
@@ -64,16 +65,16 @@ TEST_CASE("CardMask: SUIT, ABOVE, BELOW, and BETWEEN masks", "[reckoner][cardmas
     }
 
     // BETWEEN masks
-    const CardId sevenHearts = cardToId(Card{Rank::Seven, Suit::Hearts}, n);
-    const CardId jackHearts = cardToId(Card{Rank::Jack, Suit::Hearts}, n);
+    const CardId sevenHearts = cardToId(Card{ Rank::Seven, Suit::Hearts }, n);
+    const CardId jackHearts = cardToId(Card{ Rank::Jack, Suit::Hearts }, n);
     const Mask between = maskBetween(sevenHearts, jackHearts, profile);
 
     // Between 7 and J are 8, 9, 10 -> 3 cards
     REQUIRE(popcount(between) == 3);
 
-    const CardId eightHearts = cardToId(Card{Rank::Eight, Suit::Hearts}, n);
-    const CardId nineHearts = cardToId(Card{Rank::Nine, Suit::Hearts}, n);
-    const CardId tenHearts = cardToId(Card{Rank::Ten, Suit::Hearts}, n);
+    const CardId eightHearts = cardToId(Card{ Rank::Eight, Suit::Hearts }, n);
+    const CardId nineHearts = cardToId(Card{ Rank::Nine, Suit::Hearts }, n);
+    const CardId tenHearts = cardToId(Card{ Rank::Ten, Suit::Hearts }, n);
 
     REQUIRE((between & cardBit(eightHearts)) != 0);
     REQUIRE((between & cardBit(nineHearts)) != 0);

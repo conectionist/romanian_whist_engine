@@ -46,14 +46,16 @@ PrePlayState ReckonerTracker::recordCardPlayed(unsigned int seat, const Card& ca
     // so it does not matter that the base has already appended to it.
     if(seat != mySeat && before.leadSuit && before.bestBefore != INVALID_CARD_ID)
     {
-        applyRankGapInferences(seat, c, before.bestBefore, before.bestHolderBefore, before.leadSuit);
+        applyRankGapInferences(seat, c, before.bestBefore, before.bestHolderBefore,
+                               before.leadSuit);
     }
 
     return before;
 }
 
 void ReckonerTracker::applyRankGapInferences(unsigned int p, CardId c, CardId bestBefore,
-                                            unsigned int /*bestHolderBefore*/, std::optional<Suit> leadSuit)
+                                             unsigned int /*bestHolderBefore*/,
+                                             std::optional<Suit> leadSuit)
 {
     if(!leadSuit || rankGapConfScale <= 0.0f)
         return;
@@ -66,7 +68,12 @@ void ReckonerTracker::applyRankGapInferences(unsigned int p, CardId c, CardId be
     const int need = bid - static_cast<int>(won[p]);
     const int rem = static_cast<int>(roundTrickCount - completedTricks.size());
 
-    enum class Mode { Duck, Take, Balance };
+    enum class Mode
+    {
+        Duck,
+        Take,
+        Balance
+    };
     Mode mode = Mode::Balance;
     if(need <= 0)
         mode = Mode::Duck;
@@ -79,16 +86,18 @@ void ReckonerTracker::applyRankGapInferences(unsigned int p, CardId c, CardId be
     const bool beatsBest = cardBeats(c, bestBefore, *leadSuit);
 
     const std::optional<unsigned int> trumpSuitIdx =
-        trumpSuit ? std::optional<unsigned int>(static_cast<unsigned int>(*trumpSuit)) : std::nullopt;
+        trumpSuit ? std::optional<unsigned int>(static_cast<unsigned int>(*trumpSuit))
+                  : std::nullopt;
 
     const bool isDeterministic = opponentModels[p].isDeterministic;
     const float baseConfScale = isDeterministic ? 1.25f : rankGapConfScale;
 
-    auto addConstraint = [&](Mask excluded, float conf) {
+    auto addConstraint = [&](Mask excluded, float conf)
+    {
         if(excluded != 0)
         {
             float finalConf = std::min(0.98f, conf * baseConfScale);
-            constraints.push_back(SoftConstraint{p, excluded, finalConf});
+            constraints.push_back(SoftConstraint{ p, excluded, finalConf });
         }
     };
 
@@ -181,7 +190,8 @@ void ReckonerTracker::applyRankGapInferences(unsigned int p, CardId c, CardId be
     }
 }
 
-void ReckonerTracker::recordRoundEnd(const std::vector<int>& /*roundScores*/, const std::vector<int>& runningTotals)
+void ReckonerTracker::recordRoundEnd(const std::vector<int>& /*roundScores*/,
+                                     const std::vector<int>& runningTotals)
 {
     // Standings & score leader
     if(runningTotals.size() >= playerCount)

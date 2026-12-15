@@ -79,13 +79,12 @@ public:
             return context.hand.size();
 
         const CardValidator validator;
-        const std::vector<Card> legal = validator.getLegalCards(context.hand,
-                                                                context.trump,
+        const std::vector<Card> legal = validator.getLegalCards(context.hand, context.trump,
                                                                 context.leadSuit);
 
         if(playFirstIllegalCard)
         {
-            for(std::size_t i = 0 ; i < context.hand.size() ; i++)
+            for(std::size_t i = 0; i < context.hand.size(); i++)
             {
                 if(std::find(legal.begin(), legal.end(), context.hand[i]) == legal.end())
                     return i;

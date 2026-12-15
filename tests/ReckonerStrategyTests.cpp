@@ -18,8 +18,10 @@ TEST_CASE("ReckonerStrategy: full game integration across player counts and pres
     {
         GameEngine engine;
         GameSetup setup;
-        setup.seats.push_back(makeReckonerSeat("ReckonerAlpha", engine, reckoner::ReckonerKnobs::alpha(), 42));
-        setup.seats.push_back({"LowRisk", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>())});
+        setup.seats.push_back(makeReckonerSeat("ReckonerAlpha", engine,
+                                               reckoner::ReckonerKnobs::alpha(), 42));
+        setup.seats.push_back(
+            { "LowRisk", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>()) });
         setup.shuffleSeed = 100;
 
         engine.start(std::move(setup));
@@ -31,10 +33,14 @@ TEST_CASE("ReckonerStrategy: full game integration across player counts and pres
     {
         GameEngine engine;
         GameSetup setup;
-        setup.seats.push_back(makeReckonerSeat("ReckonerGamma", engine, reckoner::ReckonerKnobs::gamma(), 42));
-        setup.seats.push_back({"LowRisk1", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>())});
-        setup.seats.push_back({"LowRisk2", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>())});
-        setup.seats.push_back({"Ducking", std::make_unique<AiMoveProvider>(std::make_unique<DuckingStrategy>())});
+        setup.seats.push_back(makeReckonerSeat("ReckonerGamma", engine,
+                                               reckoner::ReckonerKnobs::gamma(), 42));
+        setup.seats.push_back(
+            { "LowRisk1", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>()) });
+        setup.seats.push_back(
+            { "LowRisk2", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>()) });
+        setup.seats.push_back(
+            { "Ducking", std::make_unique<AiMoveProvider>(std::make_unique<DuckingStrategy>()) });
         setup.shuffleSeed = 200;
 
         engine.start(std::move(setup));
@@ -46,10 +52,14 @@ TEST_CASE("ReckonerStrategy: full game integration across player counts and pres
     {
         GameEngine engine;
         GameSetup setup;
-        setup.seats.push_back(makeReckonerSeat("ReckonerDelta", engine, reckoner::ReckonerKnobs::delta(), 42));
-        setup.seats.push_back({"LowRisk1", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>())});
-        setup.seats.push_back({"LowRisk2", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>())});
-        setup.seats.push_back({"FirstCard", std::make_unique<AiMoveProvider>(std::make_unique<FirstCardStrategy>())});
+        setup.seats.push_back(makeReckonerSeat("ReckonerDelta", engine,
+                                               reckoner::ReckonerKnobs::delta(), 42));
+        setup.seats.push_back(
+            { "LowRisk1", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>()) });
+        setup.seats.push_back(
+            { "LowRisk2", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>()) });
+        setup.seats.push_back({ "FirstCard", std::make_unique<AiMoveProvider>(
+                                                 std::make_unique<FirstCardStrategy>()) });
         setup.shuffleSeed = 300;
 
         engine.start(std::move(setup));
@@ -81,19 +91,23 @@ TEST_CASE("ReckonerStrategy: full game integration across player counts and pres
 // same commit, and say in the message what moved and why - on a Linux/GCC build,
 // because that is the only place these numbers mean anything.
 #if defined(WHIST_PIN_FLOAT_GOLDENS)
-TEST_CASE("ReckonerStrategy: pinned scores across every deck profile", "[reckoner][golden][fp-pinned]")
+TEST_CASE("ReckonerStrategy: pinned scores across every deck profile",
+          "[reckoner][golden][fp-pinned]")
 {
-    auto run = [](unsigned int playerCount, GameStructure structure, std::uint32_t shuffleSeed) {
+    auto run = [](unsigned int playerCount, GameStructure structure, std::uint32_t shuffleSeed)
+    {
         GameEngine engine;
         GameSetup setup;
         setup.structure = structure;
         setup.shuffleSeed = shuffleSeed;
 
-        setup.seats.push_back(makeReckonerSeat("Reckoner", engine, reckoner::ReckonerKnobs::beta(), 999));
-        for(unsigned int i = 1 ; i < playerCount ; i++)
+        setup.seats.push_back(makeReckonerSeat("Reckoner", engine, reckoner::ReckonerKnobs::beta(),
+                                               999));
+        for(unsigned int i = 1; i < playerCount; i++)
         {
             const std::string name = "LowRisk" + std::to_string(i);
-            setup.seats.push_back({name, std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>())});
+            setup.seats.push_back(
+                { name, std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>()) });
         }
 
         engine.start(std::move(setup));
@@ -112,13 +126,18 @@ TEST_CASE("ReckonerStrategy: pinned scores across every deck profile", "[reckone
 
 TEST_CASE("ReckonerStrategy: deterministic replay given same seed", "[reckoner]")
 {
-    auto runGame = [](std::uint32_t seed) {
+    auto runGame = [](std::uint32_t seed)
+    {
         GameEngine engine;
         GameSetup setup;
-        setup.seats.push_back(makeReckonerSeat("Reckoner", engine, reckoner::ReckonerKnobs::beta(), 999));
-        setup.seats.push_back({"LowRisk1", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>())});
-        setup.seats.push_back({"LowRisk2", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>())});
-        setup.seats.push_back({"Ducking", std::make_unique<AiMoveProvider>(std::make_unique<DuckingStrategy>())});
+        setup.seats.push_back(makeReckonerSeat("Reckoner", engine, reckoner::ReckonerKnobs::beta(),
+                                               999));
+        setup.seats.push_back(
+            { "LowRisk1", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>()) });
+        setup.seats.push_back(
+            { "LowRisk2", std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>()) });
+        setup.seats.push_back(
+            { "Ducking", std::make_unique<AiMoveProvider>(std::make_unique<DuckingStrategy>()) });
         setup.shuffleSeed = seed;
 
         engine.start(std::move(setup));

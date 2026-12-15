@@ -20,7 +20,7 @@ unsigned int simulateLowRiskBid(Mask startHand, std::optional<Suit> trumpSuit,
     if(trumpSuit)
     {
         // LowRisk only inspects trump.suit, so any rank in trumpSuit works
-        trumpPlaceholder = Card{Rank::Ace, *trumpSuit};
+        trumpPlaceholder = Card{ Rank::Ace, *trumpSuit };
     }
 
     unsigned int winners = 0;
@@ -50,17 +50,14 @@ unsigned int simulateLowRiskBid(Mask startHand, std::optional<Suit> trumpSuit,
 
 } // namespace
 
-float Sampler::computeBidLikelihood(const ReckonerTracker& tracker,
-                                    unsigned int opponent,
-                                    int bid,
-                                    Mask startHand,
-                                    float sigmaMultiplier)
+float Sampler::computeBidLikelihood(const ReckonerTracker& tracker, unsigned int opponent, int bid,
+                                    Mask startHand, float sigmaMultiplier)
 {
     const auto& model = tracker.opponentModels[opponent];
     if(model.isDeterministic)
     {
-        const unsigned int simulated =
-            simulateLowRiskBid(startHand, tracker.trumpSuit, tracker.playerCount);
+        const unsigned int simulated = simulateLowRiskBid(startHand, tracker.trumpSuit,
+                                                          tracker.playerCount);
         return (static_cast<int>(simulated) == bid) ? 1.0f : 0.02f;
     }
 
@@ -71,11 +68,8 @@ float Sampler::computeBidLikelihood(const ReckonerTracker& tracker,
     return std::max(1e-6f, lik);
 }
 
-std::vector<DealSample> Sampler::drawSamples(unsigned int K,
-                                             const ReckonerTracker& tracker,
-                                             Mask myHand,
-                                             std::mt19937& rng,
-                                             float sigmaMultiplier,
+std::vector<DealSample> Sampler::drawSamples(unsigned int K, const ReckonerTracker& tracker,
+                                             Mask myHand, std::mt19937& rng, float sigmaMultiplier,
                                              float confMultiplier)
 {
     if(K == 0)
@@ -105,7 +99,9 @@ std::vector<DealSample> Sampler::drawSamples(unsigned int K,
             totalCap += initialCap[o];
         }
     }
-    const unsigned int initialDead = (U.size() >= totalCap) ? static_cast<unsigned int>(U.size() - totalCap) : 0;
+    const unsigned int initialDead = (U.size() >= totalCap)
+                                       ? static_cast<unsigned int>(U.size() - totalCap)
+                                       : 0;
 
     // Order U: most-constrained suits first (suits that more opponents are void in)
     std::array<unsigned int, 4> voidCount{};
@@ -128,10 +124,9 @@ std::vector<DealSample> Sampler::drawSamples(unsigned int K,
         suitCards[s].push_back(c);
     }
 
-    std::array<unsigned int, 4> suitOrder = {0, 1, 2, 3};
-    std::sort(suitOrder.begin(), suitOrder.end(), [&](unsigned int a, unsigned int b) {
-        return voidCount[a] > voidCount[b];
-    });
+    std::array<unsigned int, 4> suitOrder = { 0, 1, 2, 3 };
+    std::sort(suitOrder.begin(), suitOrder.end(),
+              [&](unsigned int a, unsigned int b) { return voidCount[a] > voidCount[b]; });
 
     std::vector<CardId> orderedU;
     orderedU.reserve(U.size());
@@ -297,7 +292,8 @@ std::vector<DealSample> Sampler::drawSamples(unsigned int K,
                 const Mask startHand = sample.hands[o] | tracker.playedBy[o];
                 if(tracker.bids[o] != UNBID)
                 {
-                    w *= computeBidLikelihood(tracker, o, tracker.bids[o], startHand, sigmaMultiplier);
+                    w *= computeBidLikelihood(tracker, o, tracker.bids[o], startHand,
+                                              sigmaMultiplier);
                 }
 
                 for(const auto& constraint : tracker.constraints)
@@ -306,7 +302,8 @@ std::vector<DealSample> Sampler::drawSamples(unsigned int K,
                     {
                         if((sample.hands[o] & constraint.excluded) != 0)
                         {
-                            const float scaledConf = std::min(0.99f, constraint.conf * confMultiplier);
+                            const float scaledConf = std::min(0.99f,
+                                                              constraint.conf * confMultiplier);
                             w *= (1.0f - scaledConf);
                         }
                     }
@@ -347,7 +344,8 @@ std::vector<DealSample> Sampler::drawSamples(unsigned int K,
     if(ess < ESS_MIN * static_cast<float>(K) && sigmaMultiplier == 1.0f)
     {
         // Relax (sigma x2, conf x0.5) and redraw once
-        return drawSamples(K, tracker, myHand, rng, /*sigmaMultiplier=*/2.0f, /*confMultiplier=*/0.5f);
+        return drawSamples(K, tracker, myHand, rng, /*sigmaMultiplier=*/2.0f,
+                           /*confMultiplier=*/0.5f);
     }
     else if(ess < ESS_MIN * static_cast<float>(K))
     {

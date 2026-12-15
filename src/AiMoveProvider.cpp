@@ -6,15 +6,17 @@
 
 namespace romanian_whist
 {
-AiMoveProvider::AiMoveProvider(std::unique_ptr<IStrategy> _strategy) : strategy(std::move(_strategy))
-{}
+AiMoveProvider::AiMoveProvider(std::unique_ptr<IStrategy> _strategy)
+    : strategy(std::move(_strategy))
+{
+}
 
-unsigned int AiMoveProvider::makeBet(const BetContext &context)
+unsigned int AiMoveProvider::makeBet(const BetContext& context)
 {
     return strategy->getBestBet(context);
 }
 
-std::optional<std::size_t> AiMoveProvider::playCard(const PlayContext &context)
+std::optional<std::size_t> AiMoveProvider::playCard(const PlayContext& context)
 {
     const std::optional<Card> chosen = strategy->getBestChoice(context);
 

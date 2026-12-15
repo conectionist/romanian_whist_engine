@@ -60,7 +60,7 @@ MatchResult playAbMatch(const cyborg::CyborgKnobs& knobsA, const cyborg::CyborgK
     {
         for(unsigned int shift = 0; shift < playerCount; ++shift)
         {
-            for(const bool swapped : {false, true})
+            for(const bool swapped : { false, true })
             {
                 const unsigned int left = shift;
                 const unsigned int right = (shift + 1) % playerCount;
@@ -81,8 +81,8 @@ MatchResult playAbMatch(const cyborg::CyborgKnobs& knobsA, const cyborg::CyborgK
 
                     if(i != seatA && i != seatB)
                     {
-                        setup.seats.push_back(
-                            {name, std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>())});
+                        setup.seats.push_back({ name, std::make_unique<AiMoveProvider>(
+                                                          std::make_unique<LowRiskStrategy>()) });
                         continue;
                     }
 
@@ -90,7 +90,8 @@ MatchResult playAbMatch(const cyborg::CyborgKnobs& knobsA, const cyborg::CyborgK
                     (i == seatA ? cyborgA : cyborgB) = strategy.get();
                     strategy->setPlayerName(name);
                     engine.addObserver(strategy.get());
-                    setup.seats.push_back(SeatSetup{name, std::make_unique<AiMoveProvider>(std::move(strategy))});
+                    setup.seats.push_back(SeatSetup{
+                        name, std::make_unique<AiMoveProvider>(std::move(strategy)) });
                 }
 
                 setup.shuffleSeed = firstSeed + seed;
@@ -167,13 +168,13 @@ TEST_CASE("Cyborg tournament: section 4 bidding against heuristic bidding, pinne
     //        4      73.7     67.1     +6.6
     //        5      92.0     85.5     +6.5
     //        6     109.0    103.0     +6.1
-    constexpr std::array<Expected, 5> expected{{
-        {2, 4776, 3028},
-        {3, 13284, 11115},
-        {4, 23578, 21475},
-        {5, 36816, 34210},
-        {6, 52336, 49425},
-    }};
+    constexpr std::array<Expected, 5> expected{ {
+        { 2, 4776, 3028 },
+        { 3, 13284, 11115 },
+        { 4, 23578, 21475 },
+        { 5, 36816, 34210 },
+        { 6, 52336, 49425 },
+    } };
 
     checkPins(knobsFor(false, true), knobsFor(true, true), expected);
 }
@@ -195,13 +196,13 @@ TEST_CASE("Cyborg tournament: section 6 play against heuristic play, pinned per 
     //        4      77.3     73.5     +3.8
     //        5      90.9     91.3     -0.4
     //        6     110.1    109.9     +0.2
-    constexpr std::array<Expected, 5> expected{{
-        {2, 5302, 3532},
-        {3, 13687, 12737},
-        {4, 24737, 23521},
-        {5, 36343, 36517},
-        {6, 52852, 52737},
-    }};
+    constexpr std::array<Expected, 5> expected{ {
+        { 2, 5302, 3532 },
+        { 3, 13687, 12737 },
+        { 4, 24737, 23521 },
+        { 5, 36343, 36517 },
+        { 6, 52852, 52737 },
+    } };
 
     checkPins(knobsFor(false, false), knobsFor(false, true), expected);
 }
@@ -223,13 +224,13 @@ TEST_CASE("Cyborg tournament: section 4 bidding against heuristic bidding under 
     //        4      76.5     68.0     +8.5
     //        5      91.7     83.4     +8.3
     //        6     109.7    103.7     +6.0
-    constexpr std::array<Expected, 5> expected{{
-        {2, 5236, 1814},
-        {3, 13556, 10859},
-        {4, 24479, 21762},
-        {5, 36664, 33360},
-        {6, 52655, 49767},
-    }};
+    constexpr std::array<Expected, 5> expected{ {
+        { 2, 5236, 1814 },
+        { 3, 13556, 10859 },
+        { 4, 24479, 21762 },
+        { 5, 36664, 33360 },
+        { 6, 52655, 49767 },
+    } };
 
     checkPins(knobsFor(false, false), knobsFor(true, false), expected);
 }
@@ -248,7 +249,7 @@ struct TimedCyborg : CyborgStrategy
 {
     using CyborgStrategy::CyborgStrategy;
 
-    std::chrono::nanoseconds spent{0};
+    std::chrono::nanoseconds spent{ 0 };
     std::size_t decisions = 0;
 
     unsigned int getBestBet(const BetContext& context) override
@@ -275,12 +276,13 @@ struct TableResult
     double cyborgAvg = 0.0;
     double lowRiskAvg = 0.0;
     std::size_t fallbacks = 0;
-    std::chrono::nanoseconds spent{0};
+    std::chrono::nanoseconds spent{ 0 };
     std::size_t decisions = 0;
 };
 
 // One Cyborg with today's defaults among LowRisk players, in every seat in turn.
-TableResult playCyborgAmongLowRisk(unsigned int playerCount, unsigned int seeds, std::uint32_t firstSeed,
+TableResult playCyborgAmongLowRisk(unsigned int playerCount, unsigned int seeds,
+                                   std::uint32_t firstSeed,
                                    GameStructure structure = GameStructure::S_181)
 {
     long cyborgTotal = 0;
@@ -304,8 +306,8 @@ TableResult playCyborgAmongLowRisk(unsigned int playerCount, unsigned int seeds,
 
                 if(i != cyborgSeat)
                 {
-                    setup.seats.push_back(
-                        {name, std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>())});
+                    setup.seats.push_back({ name, std::make_unique<AiMoveProvider>(
+                                                      std::make_unique<LowRiskStrategy>()) });
                     continue;
                 }
 
@@ -313,7 +315,8 @@ TableResult playCyborgAmongLowRisk(unsigned int playerCount, unsigned int seeds,
                 cyborg = strategy.get();
                 strategy->setPlayerName(name);
                 engine.addObserver(strategy.get());
-                setup.seats.push_back(SeatSetup{name, std::make_unique<AiMoveProvider>(std::move(strategy))});
+                setup.seats.push_back(SeatSetup{
+                    name, std::make_unique<AiMoveProvider>(std::move(strategy)) });
             }
 
             setup.shuffleSeed = firstSeed + seed;
@@ -345,8 +348,9 @@ TableResult playCyborgAmongLowRisk(unsigned int playerCount, unsigned int seeds,
 }
 } // namespace
 
-TEST_CASE("Cyborg tournament: one Cyborg beats three LowRisk by a clear margin, within its time budget",
-          "[cyborg][tournament]")
+TEST_CASE(
+    "Cyborg tournament: one Cyborg beats three LowRisk by a clear margin, within its time budget",
+    "[cyborg][tournament]")
 {
     // Seeds 1000..1019, Cyborg in every seat: 80 games. Cyborg leads by about 15
     // points a game. The margin is about half of that: a real slide fails, which a
@@ -366,8 +370,8 @@ TEST_CASE("Cyborg tournament: one Cyborg beats three LowRisk by a clear margin, 
     // Debug; this bound is far above both, so it cannot flake on a slow runner,
     // yet an accidental enumeration (design section 6.5 is thousands of deals a
     // decision) would blow straight through it.
-    const double microsPerDecision =
-        std::chrono::duration<double, std::micro>(result.spent).count() / static_cast<double>(result.decisions);
+    const double microsPerDecision = std::chrono::duration<double, std::micro>(result.spent).count()
+                                   / static_cast<double>(result.decisions);
     CAPTURE(microsPerDecision);
     REQUIRE(microsPerDecision < kMicrosPerDecisionBound);
 }
@@ -394,10 +398,11 @@ TEST_CASE("Cyborg tournament: Reckoner ahead of Cyborg ahead of LowRisk", "[cybo
             if(i == cyborgSeat)
                 setup.seats.push_back(makeCyborgSeat(name, engine));
             else if(i == reckonerSeat)
-                setup.seats.push_back(makeReckonerSeat(name, engine, reckoner::ReckonerKnobs::beta(), 2000 + g));
+                setup.seats.push_back(makeReckonerSeat(name, engine,
+                                                       reckoner::ReckonerKnobs::beta(), 2000 + g));
             else
-                setup.seats.push_back(
-                    {name, std::make_unique<AiMoveProvider>(std::make_unique<LowRiskStrategy>())});
+                setup.seats.push_back({ name, std::make_unique<AiMoveProvider>(
+                                                  std::make_unique<LowRiskStrategy>()) });
         }
 
         setup.shuffleSeed = 2000 + g;
@@ -426,11 +431,12 @@ TEST_CASE("Cyborg tournament: Reckoner ahead of Cyborg ahead of LowRisk", "[cybo
     REQUIRE(cyborgAvg > lowRiskAvg);
 }
 
-TEST_CASE("Cyborg tournament: Cyborg beats LowRisk at every table size and in S_818", "[cyborg][tournament]")
+TEST_CASE("Cyborg tournament: Cyborg beats LowRisk at every table size and in S_818",
+          "[cyborg][tournament]")
 {
     // The weaker bar at the other table sizes: five seeds each, Cyborg in every
     // seat, plus one run in the S_818 structure at four players.
-    for(const unsigned int playerCount : {2u, 3u, 5u, 6u})
+    for(const unsigned int playerCount : { 2u, 3u, 5u, 6u })
     {
         const TableResult result = playCyborgAmongLowRisk(playerCount, 5, 3000);
 

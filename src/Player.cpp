@@ -7,14 +7,15 @@
 
 namespace romanian_whist
 {
-Player::Player(const std::string &_name, 
-               std::unique_ptr<IMoveProvider> _moveProvider) : name(std::move(_name)), 
-                                                          moveProvider(std::move(_moveProvider)),
-                                                          totalScore(0), 
-                                                          currentRoundScore(0), 
-                                                          consecutiveWins(0), 
-                                                          consecutiveLosses(0)
-{}
+Player::Player(const std::string& _name, std::unique_ptr<IMoveProvider> _moveProvider)
+    : name(std::move(_name)),
+      moveProvider(std::move(_moveProvider)),
+      totalScore(0),
+      currentRoundScore(0),
+      consecutiveWins(0),
+      consecutiveLosses(0)
+{
+}
 
 std::string Player::getName() const
 {
@@ -36,14 +37,12 @@ const std::vector<Card>& Player::getHand() const
     return hand;
 }
 
-std::optional<Card> Player::playCard(std::optional<Card> trump,
-                                     std::optional<Suit> leadSuit,
-                                     const std::vector<Card>& playedCards,
-                                     unsigned int bet,
+std::optional<Card> Player::playCard(std::optional<Card> trump, std::optional<Suit> leadSuit,
+                                     const std::vector<Card>& playedCards, unsigned int bet,
                                      unsigned int tricksWon)
 {
     const std::optional<std::size_t> choice =
-        moveProvider->playCard(PlayContext{hand, playedCards, trump, leadSuit, bet, tricksWon});
+        moveProvider->playCard(PlayContext{ hand, playedCards, trump, leadSuit, bet, tricksWon });
 
     if(!choice)
         return std::nullopt;
@@ -60,16 +59,14 @@ std::optional<Card> Player::playCard(std::optional<Card> trump,
     return played;
 }
 
-unsigned int Player::getBet(std::optional<Card> trump,
-                            bool isFirstPlayer,
-                            std::optional<unsigned int> forbiddenBet,
-                            RoundType roundType) const
+unsigned int Player::getBet(std::optional<Card> trump, bool isFirstPlayer,
+                            std::optional<unsigned int> forbiddenBet, RoundType roundType) const
 {
-    return moveProvider->makeBet(BetContext{.hand = hand,
-                                            .trump = trump,
-                                            .isFirstPlayer = isFirstPlayer,
-                                            .forbiddenBet = forbiddenBet,
-                                            .roundType = roundType});
+    return moveProvider->makeBet(BetContext{ .hand = hand,
+                                             .trump = trump,
+                                             .isFirstPlayer = isFirstPlayer,
+                                             .forbiddenBet = forbiddenBet,
+                                             .roundType = roundType });
 }
 
 int Player::getTotalScore() const

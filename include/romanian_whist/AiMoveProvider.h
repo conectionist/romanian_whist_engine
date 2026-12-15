@@ -1,9 +1,9 @@
 #ifndef ROMANIAN_WHIST_AI_MOVE_PROVIDER_H
 #define ROMANIAN_WHIST_AI_MOVE_PROVIDER_H
 
+#include <memory>
 #include <romanian_whist/IMoveProvider.h>
 #include <romanian_whist/strategies/IStrategy.h>
-#include <memory>
 
 namespace romanian_whist
 {

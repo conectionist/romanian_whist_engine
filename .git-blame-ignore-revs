@@ -1,0 +1,5 @@
+# Reformat of include/, src/ and tests/ with clang-format 22.1.8
+29b32c18c46550289e6b27a557c3995bd2d0b54d
+
+# Own headers of three source files first again, with clang-format 22.1.8
+e81da76fc6b221c23355125fa115db262abf436b

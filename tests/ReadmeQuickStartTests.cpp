@@ -62,8 +62,7 @@ std::unique_ptr<IMoveProvider> bot(std::uint32_t seed)
 // ---- end part 1 ----
 } // namespace
 
-TEST_CASE("the README quick start compiles and plays a game to the end",
-          "[readme][quickstart]")
+TEST_CASE("the README quick start compiles and plays a game to the end", "[readme][quickstart]")
 {
     const CapturedOutput output;
 
@@ -76,9 +75,9 @@ TEST_CASE("the README quick start compiles and plays a game to the end",
     game.addObserver(&commentator);
 
     GameSetup setup;
-    setup.seats.push_back({"Ana", bot(1)});
-    setup.seats.push_back({"Bogdan", bot(2)});
-    setup.seats.push_back({"Carmen", bot(3)});
+    setup.seats.push_back({ "Ana", bot(1) });
+    setup.seats.push_back({ "Bogdan", bot(2) });
+    setup.seats.push_back({ "Carmen", bot(3) });
     setup.structure = GameStructure::S_181;
     setup.shuffleSeed = 42;
 
@@ -132,7 +131,8 @@ std::string trimmed(const std::string& line)
     return line.substr(first, last - first + 1);
 }
 
-std::size_t lineIndex(const std::vector<std::string>& lines, const std::string& wanted, std::size_t from = 0)
+std::size_t lineIndex(const std::vector<std::string>& lines, const std::string& wanted,
+                      std::size_t from = 0)
 {
     for(std::size_t index = from; index < lines.size(); ++index)
         if(trimmed(lines[index]) == wanted)
@@ -164,7 +164,8 @@ std::string join(const std::vector<std::string>& lines, std::size_t from, std::s
 }
 
 // The first ```cpp block under a heading, fences excluded.
-std::vector<std::string> fencedBlockUnder(const std::vector<std::string>& lines, const std::string& heading)
+std::vector<std::string> fencedBlockUnder(const std::vector<std::string>& lines,
+                                          const std::string& heading)
 {
     std::size_t index = lineIndex(lines, "```cpp", lineIndex(lines, heading)) + 1;
     std::vector<std::string> block;
@@ -180,7 +181,8 @@ std::vector<std::string> fencedBlockUnder(const std::vector<std::string>& lines,
 // looks for do not also appear in this function.
 std::string markedRegion(const std::vector<std::string>& lines, const std::string& part)
 {
-    const std::size_t begin = lineIndex(lines, "// ---- README snippet, part " + part + " ----") + 1;
+    const std::size_t begin = lineIndex(lines, "// ---- README snippet, part " + part + " ----")
+                            + 1;
     const std::size_t end = lineIndex(lines, "// ---- end part " + part + " ----", begin);
     return join(lines, begin, end);
 }

@@ -71,8 +71,8 @@ public:
 
     ReckonerTracker() = default;
 
-    void initRound(unsigned int n, unsigned int r, unsigned int mySeatIdx,
-                   unsigned int openerSeat, std::optional<Card> trump);
+    void initRound(unsigned int n, unsigned int r, unsigned int mySeatIdx, unsigned int openerSeat,
+                   std::optional<Card> trump);
 
     common::PrePlayState recordCardPlayed(unsigned int seat, const Card& card);
 

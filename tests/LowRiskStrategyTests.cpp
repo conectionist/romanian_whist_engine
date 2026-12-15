@@ -28,11 +28,11 @@ TEST_CASE("LowRiskStrategy bids blind in the round types that hide the hand", "[
 
     // Two aces and no trump: a hand countLikelyWinners() reads as two tricks,
     // so a bid of 0 can only come from the round type, never from the cards.
-    const std::vector<Card> hand{HeartsAce, SpadesAce, ClubsTwo};
+    const std::vector<Card> hand{ HeartsAce, SpadesAce, ClubsTwo };
 
     SECTION("Normal reads the hand")
     {
-        BetContext context{hand};
+        BetContext context{ hand };
         context.roundType = RoundType::Normal;
 
         REQUIRE(strategy.getBestBet(context) == 2);
@@ -40,7 +40,7 @@ TEST_CASE("LowRiskStrategy bids blind in the round types that hide the hand", "[
 
     SECTION("Forehead bids 0")
     {
-        BetContext context{hand};
+        BetContext context{ hand };
         context.roundType = RoundType::Forehead;
 
         REQUIRE(strategy.getBestBet(context) == 0);
@@ -48,7 +48,7 @@ TEST_CASE("LowRiskStrategy bids blind in the round types that hide the hand", "[
 
     SECTION("Hidden bids 0")
     {
-        BetContext context{hand};
+        BetContext context{ hand };
         context.roundType = RoundType::Hidden;
 
         REQUIRE(strategy.getBestBet(context) == 0);
@@ -62,11 +62,11 @@ TEST_CASE("LowRiskStrategy steps a barred blind bid up, not down", "[strategy]")
     // Forehead and Hidden rounds are always one trick, so the blind bidder that
     // is barred from 0 has exactly one other bid available. Stepping DOWN from
     // zero is what the general rule would do, and it does not exist.
-    const std::vector<Card> hand{ClubsTwo};
+    const std::vector<Card> hand{ ClubsTwo };
 
     SECTION("Forehead")
     {
-        BetContext context{hand};
+        BetContext context{ hand };
         context.roundType = RoundType::Forehead;
         context.forbiddenBet = 0u;
 
@@ -75,7 +75,7 @@ TEST_CASE("LowRiskStrategy steps a barred blind bid up, not down", "[strategy]")
 
     SECTION("Hidden")
     {
-        BetContext context{hand};
+        BetContext context{ hand };
         context.roundType = RoundType::Hidden;
         context.forbiddenBet = 0u;
 

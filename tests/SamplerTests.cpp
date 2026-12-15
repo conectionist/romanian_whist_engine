@@ -13,19 +13,17 @@ TEST_CASE("Sampler: samples respect hand sizes and void constraints", "[reckoner
     ReckonerTracker tracker;
     const unsigned int n = 4;
     const unsigned int r = 4;
-    const Card trumpCard{Rank::Seven, Suit::Spades};
+    const Card trumpCard{ Rank::Seven, Suit::Spades };
 
     tracker.initRound(n, r, 0, 1, trumpCard);
 
     // Give player 1 a void in Hearts
     tracker.voidMask[1] |= static_cast<std::uint8_t>(1 << static_cast<unsigned int>(Suit::Hearts));
 
-    std::vector<Card> myHandCards = {
-        Card{Rank::Ace, Suit::Hearts},
-        Card{Rank::King, Suit::Clubs},
-        Card{Rank::Eight, Suit::Diamonds},
-        Card{Rank::Nine, Suit::Spades}
-    };
+    std::vector<Card> myHandCards = { Card{ Rank::Ace, Suit::Hearts },
+                                      Card{ Rank::King, Suit::Clubs },
+                                      Card{ Rank::Eight, Suit::Diamonds },
+                                      Card{ Rank::Nine, Suit::Spades } };
     const Mask myHand = cardsToMask(myHandCards, n);
 
     std::mt19937 rng(12345);

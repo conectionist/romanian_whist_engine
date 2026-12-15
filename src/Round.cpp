@@ -5,14 +5,12 @@
 
 namespace romanian_whist
 {
-Round::Round(unsigned int _trickCount,
-             Seat _roundLeader,
-             unsigned int seatCount,
-             RoundType _type) : bets(seatCount),
-                                trickCount(_trickCount),
-                                type(_type),
-                                trickLeaderSeat(_roundLeader),
-                                roundLeaderSeat(_roundLeader)
+Round::Round(unsigned int _trickCount, Seat _roundLeader, unsigned int seatCount, RoundType _type)
+    : bets(seatCount),
+      trickCount(_trickCount),
+      type(_type),
+      trickLeaderSeat(_roundLeader),
+      roundLeaderSeat(_roundLeader)
 {
     if(_roundLeader.index >= seatCount)
         throw std::out_of_range("Round::Round: round leader seat out of range");
@@ -25,7 +23,7 @@ Round::Round(unsigned int _trickCount,
     tricks.reserve(trickCount);
 }
 
-void Round::addTrick(const Trick &trick)
+void Round::addTrick(const Trick& trick)
 {
     // Tricks won are counted off the winners stored here, so a trick with no
     // winner - or one naming a seat that is not at this table - would not be
@@ -109,7 +107,8 @@ void Round::addCardToCurrentTrick(Seat seat, Card card)
     // twice does the same thing while leaving another seat short - which the
     // size check alone never sees.
     if(currentTrick.getPlayedCards().size() >= bets.size())
-        throw std::logic_error("Round::addCardToCurrentTrick: trick already has a card from every seat");
+        throw std::logic_error(
+            "Round::addCardToCurrentTrick: trick already has a card from every seat");
 
     for(const PlayedCard& played : currentTrick.getPlayedCards())
         if(played.seat.index == seat.index)
@@ -151,7 +150,7 @@ std::size_t Round::getPlayedTrickCount() const
     return tricks.size();
 }
 
-const Trick &Round::getTrick(std::size_t index) const
+const Trick& Round::getTrick(std::size_t index) const
 {
     if(index >= tricks.size())
         throw std::out_of_range("Round::getTrick: trick " + std::to_string(index)

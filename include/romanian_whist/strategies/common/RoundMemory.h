@@ -92,7 +92,7 @@ public:
     // default-constructed object - the worst possible wrong answer for a seat
     // about to bid. The neighbours above are safe because zero is their correct
     // empty value (no cards played, no voids proved, no tricks won).
-    std::array<int, MaxPlayers> bids{UNBID, UNBID, UNBID, UNBID, UNBID, UNBID}; // UNBID, or 0..R
+    std::array<int, MaxPlayers> bids{ UNBID, UNBID, UNBID, UNBID, UNBID, UNBID }; // UNBID, or 0..R
 
     std::vector<CompletedTrick> completedTricks;
     std::vector<TrickCard> currentTrickCards;
@@ -117,8 +117,8 @@ public:
     // Resets everything round-scoped. The turned-up trump is removed from
     // `live` - it is dead, nobody holds it, and its rank is exactly what makes
     // a king the top trump for the rest of the round.
-    void initRound(unsigned int n, unsigned int r, unsigned int mySeatIdx,
-                   unsigned int openerSeat, std::optional<Card> trump);
+    void initRound(unsigned int n, unsigned int r, unsigned int mySeatIdx, unsigned int openerSeat,
+                   std::optional<Card> trump);
 
     void recordBid(unsigned int seat, unsigned int value);
 

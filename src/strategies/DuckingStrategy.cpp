@@ -5,7 +5,7 @@
 
 namespace romanian_whist
 {
-unsigned int DuckingStrategy::getBestBet(const BetContext &context)
+unsigned int DuckingStrategy::getBestBet(const BetContext& context)
 {
     // Always nothing. When the final-bidder rule bars zero it bids one and
     // takes the resulting minus one on the chin, rather than spend the round
@@ -14,10 +14,9 @@ unsigned int DuckingStrategy::getBestBet(const BetContext &context)
     return context.forbiddenBet == 0u ? 1u : 0u;
 }
 
-std::optional<Card> DuckingStrategy::getBestChoice(const PlayContext &context)
+std::optional<Card> DuckingStrategy::getBestChoice(const PlayContext& context)
 {
-    const std::vector<Card> legalCards = CardValidator::getLegalCards(context.hand,
-                                                                      context.trump,
+    const std::vector<Card> legalCards = CardValidator::getLegalCards(context.hand, context.trump,
                                                                       context.leadSuit);
 
     return heuristics::chooseDuckingCard(context, legalCards);

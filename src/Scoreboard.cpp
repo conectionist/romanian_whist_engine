@@ -1,9 +1,9 @@
 #include <romanian_whist/Scoreboard.h>
 
-#include <utility>
 #include <algorithm>
 #include <optional>
 #include <stdexcept>
+#include <utility>
 #include <vector>
 
 namespace romanian_whist
@@ -12,45 +12,43 @@ Scoreboard::Scoreboard() : currentRound(0)
 {
 }
 
-void Scoreboard::initialize(const GameStructure &structure, 
-                            bool endWithForeheadAndHidden, 
-                            bool all1GamesAreForehead, 
-                            PlayerList &players)
+void Scoreboard::initialize(const GameStructure& structure, bool endWithForeheadAndHidden,
+                            bool all1GamesAreForehead, PlayerList& players)
 {
     std::vector<unsigned int> gameNumbers;
 
     if(structure == GameStructure::S_181)
     {
-        for(unsigned int i = 0 ; i < players.size() ; i++)
+        for(unsigned int i = 0; i < players.size(); i++)
             gameNumbers.push_back(1);
 
-        for(unsigned int i = 2 ; i <= 7 ; i++)
+        for(unsigned int i = 2; i <= 7; i++)
             gameNumbers.push_back(i);
 
-        for(unsigned int i = 0 ; i < players.size() ; i++)
+        for(unsigned int i = 0; i < players.size(); i++)
             gameNumbers.push_back(8);
 
-        for(unsigned int i = 7 ; i >= 2 ; i--)
+        for(unsigned int i = 7; i >= 2; i--)
             gameNumbers.push_back(i);
 
-        for(unsigned int i = 0 ; i < players.size() ; i++)
+        for(unsigned int i = 0; i < players.size(); i++)
             gameNumbers.push_back(1);
     }
-    else    // 8-1-8
+    else // 8-1-8
     {
-        for(unsigned int i = 0 ; i < players.size() ; i++)
+        for(unsigned int i = 0; i < players.size(); i++)
             gameNumbers.push_back(8);
 
-        for(unsigned int i = 7 ; i >= 2 ; i--)
+        for(unsigned int i = 7; i >= 2; i--)
             gameNumbers.push_back(i);
 
-        for(unsigned int i = 0 ; i < players.size() ; i++)
+        for(unsigned int i = 0; i < players.size(); i++)
             gameNumbers.push_back(1);
 
-        for(unsigned int i = 2 ; i <= 7 ; i++)
+        for(unsigned int i = 2; i <= 7; i++)
             gameNumbers.push_back(i);
 
-        for(unsigned int i = 0 ; i < players.size() ; i++)
+        for(unsigned int i = 0; i < players.size(); i++)
             gameNumbers.push_back(8);
     }
 
@@ -85,7 +83,7 @@ void Scoreboard::initialize(const GameStructure &structure,
 void Scoreboard::initialize(const std::vector<RoundSetup>& schedule, PlayerList& players)
 {
     const unsigned int seatCount = static_cast<unsigned int>(players.size());
-    Seat opener{0};
+    Seat opener{ 0 };
 
     for(const RoundSetup& setup : schedule)
     {
@@ -95,7 +93,7 @@ void Scoreboard::initialize(const std::vector<RoundSetup>& schedule, PlayerList&
     }
 }
 
-void Scoreboard::addRound(Round &&round)
+void Scoreboard::addRound(Round&& round)
 {
     rounds.push_back(std::move(round));
 }
@@ -105,17 +103,17 @@ void Scoreboard::incrementCurrentRound()
     currentRound++;
 }
 
-Round &Scoreboard::getCurrentRound()
+Round& Scoreboard::getCurrentRound()
 {
     return rounds[currentRound];
 }
 
-const Round &Scoreboard::getCurrentRound() const
+const Round& Scoreboard::getCurrentRound() const
 {
     return rounds[currentRound];
 }
 
-const Round &Scoreboard::getRound(unsigned int index) const
+const Round& Scoreboard::getRound(unsigned int index) const
 {
     // The index comes from a caller rather than from our own state, so the
     // bound is ours to enforce - .at() rather than [], even though
@@ -152,9 +150,9 @@ void Scoreboard::calculateScores(PlayerList& players)
     std::vector<unsigned int> bids;
     bids.reserve(players.size());
 
-    for(unsigned int i = 0 ; i < players.size() ; i++)
+    for(unsigned int i = 0; i < players.size(); i++)
     {
-        const std::optional<unsigned int> bid = round.getBet(Seat{i});
+        const std::optional<unsigned int> bid = round.getBet(Seat{ i });
 
         if(!bid)
             throw std::logic_error("Scoreboard::calculateScores: seat has not bid");
@@ -162,9 +160,9 @@ void Scoreboard::calculateScores(PlayerList& players)
         bids.push_back(*bid);
     }
 
-    for(unsigned int i = 0 ; i < players.size() ; i++)
+    for(unsigned int i = 0; i < players.size(); i++)
     {
-        const Seat seat{i};
+        const Seat seat{ i };
         Player& player = players.at(seat.index);
 
         const unsigned int bid = bids[i];
@@ -172,14 +170,14 @@ void Scoreboard::calculateScores(PlayerList& players)
 
         int roundScore = scoreRound(bid, actual);
         player.addToScore(roundScore);
-        
+
         if(countsForStreaks(round.getTrickCount()))
         {
             if(bid == actual)
             {
                 player.incrementConsecutiveWins();
                 player.resetConsecutiveLosses();
-                
+
                 if(player.getConsecutiveWins() == StreakLength)
                 {
                     player.addToScore(StreakBonus);
@@ -190,7 +188,7 @@ void Scoreboard::calculateScores(PlayerList& players)
             {
                 player.incrementConsecutiveLosses();
                 player.resetConsecutiveWins();
-                
+
                 if(player.getConsecutiveLosses() == StreakLength)
                 {
                     player.addToScore(-StreakBonus);

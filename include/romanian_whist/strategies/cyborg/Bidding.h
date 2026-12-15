@@ -83,12 +83,13 @@ std::vector<double> trickDistribution(const std::vector<float>& cardOdds, unsign
 // scoreRound() (RULES §8). common::THRESHOLD_ONE_TRICK, §4.2's threshold, is
 // this same rule for a single card. Never returns `forbidden`; ties go to the
 // lower bid.
-unsigned int expectedScoreBid(const std::vector<double>& distribution, std::optional<unsigned int> forbidden);
+unsigned int expectedScoreBid(const std::vector<double>& distribution,
+                              std::optional<unsigned int> forbidden);
 
 // §4.5. Raw points for 8-trick rounds (no trump). A card that is not credited as
 // a winner scores 0.5 only when exactly one card it does not hold ranks above it.
-float countTricksNoTrump(const std::vector<Card>& hand, unsigned int playerCount,
-                        float gapCredit, bool useLengthCredit);
+float countTricksNoTrump(const std::vector<Card>& hand, unsigned int playerCount, float gapCredit,
+                         bool useLengthCredit);
 
 // §4.6. Step against the rounding direction if bid hits forbiddenBet. Never
 // returns `forbidden`: where the clamp to [0, R] would land back on it, the step

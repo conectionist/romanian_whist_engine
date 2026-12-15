@@ -6,8 +6,8 @@
 #include <romanian_whist/PlayerList.h>
 #include <romanian_whist/RoundSetup.h>
 #include <romanian_whist/RoundType.h>
-#include <romanian_whist/Seat.h>
 #include <romanian_whist/Scoreboard.h>
+#include <romanian_whist/Seat.h>
 #include <romanian_whist/strategies/FirstCardStrategy.h>
 
 #include <stdexcept>
@@ -25,7 +25,7 @@ std::unique_ptr<IMoveProvider> dummyProvider()
 PlayerList buildPlayers(unsigned int count)
 {
     PlayerList players;
-    for(unsigned int i = 0 ; i < count ; i++)
+    for(unsigned int i = 0; i < count; i++)
         players.addPlayer("P" + std::to_string(i), dummyProvider());
     return players;
 }
@@ -35,7 +35,7 @@ PlayerList buildPlayers(unsigned int count)
 // in them.
 void awardTricks(Round& round, Seat winner, unsigned int count)
 {
-    for(unsigned int i = 0 ; i < count ; i++)
+    for(unsigned int i = 0; i < count; i++)
     {
         Trick trick;
         trick.setWinner(winner);
@@ -50,8 +50,8 @@ TEST_CASE("Scoreboard round scoring", "[scoreboard]")
     Scoreboard scoreboard;
     scoreboard.initialize(GameStructure::S_181, false, false, players);
 
-    const Seat a{0};
-    const Seat b{1};
+    const Seat a{ 0 };
+    const Seat b{ 1 };
 
     // Skip the two 1-trick rounds the 2-player schedule opens with: both seats
     // take a trick here, which only a round of at least two can hold.
@@ -61,9 +61,9 @@ TEST_CASE("Scoreboard round scoring", "[scoreboard]")
 
     Round& round = scoreboard.getCurrentRound();
     round.setBet(a, 1);
-    awardTricks(round, a, 1);   // exact hit
+    awardTricks(round, a, 1); // exact hit
     round.setBet(b, 0);
-    awardTricks(round, b, 1);   // miss by 1
+    awardTricks(round, b, 1); // miss by 1
 
     scoreboard.calculateScores(players);
 
@@ -77,8 +77,8 @@ TEST_CASE("Scoreboard streaks", "[scoreboard]")
     Scoreboard scoreboard;
     scoreboard.initialize(GameStructure::S_181, false, false, players);
 
-    const Seat a{0};
-    const Seat b{1};
+    const Seat a{ 0 };
+    const Seat b{ 1 };
 
     SECTION("a 1-trick round neither breaks nor extends a streak")
     {
@@ -87,7 +87,7 @@ TEST_CASE("Scoreboard streaks", "[scoreboard]")
         Round& round = scoreboard.getCurrentRound();
         round.setBet(a, 0);
         round.setBet(b, 1);
-        awardTricks(round, b, 1);   // a takes nothing: an exact hit on 0
+        awardTricks(round, b, 1); // a takes nothing: an exact hit on 0
 
         scoreboard.calculateScores(players);
 
@@ -107,12 +107,12 @@ TEST_CASE("Scoreboard streaks", "[scoreboard]")
 
         int previousTotal = players.at(0).getTotalScore();
 
-        for(int i = 0 ; i < 5 ; i++)
+        for(int i = 0; i < 5; i++)
         {
             Round& round = scoreboard.getCurrentRound();
             round.setBet(a, 0);
             round.setBet(b, 2);
-            awardTricks(round, b, 2);   // a takes nothing: an exact hit every round
+            awardTricks(round, b, 2); // a takes nothing: an exact hit every round
 
             scoreboard.calculateScores(players);
             scoreboard.commitRoundScores(players);
@@ -120,7 +120,7 @@ TEST_CASE("Scoreboard streaks", "[scoreboard]")
             const int total = players.at(0).getTotalScore();
             const int delta = total - previousTotal;
 
-            REQUIRE(delta == (i < 4 ? 5 : 15));   // 5 + bid(0), +10 bonus on the 5th
+            REQUIRE(delta == (i < 4 ? 5 : 15)); // 5 + bid(0), +10 bonus on the 5th
 
             previousTotal = total;
             scoreboard.incrementCurrentRound();
@@ -137,12 +137,12 @@ TEST_CASE("Scoreboard streaks", "[scoreboard]")
 
         int previousTotal = players.at(0).getTotalScore();
 
-        for(int i = 0 ; i < 5 ; i++)
+        for(int i = 0; i < 5; i++)
         {
             Round& round = scoreboard.getCurrentRound();
             round.setBet(a, 0);
             round.setBet(b, 1);
-            awardTricks(round, a, 1);   // a bid 0 and took 1: a miss, every round
+            awardTricks(round, a, 1); // a bid 0 and took 1: a miss, every round
             awardTricks(round, b, 1);
 
             scoreboard.calculateScores(players);
@@ -151,7 +151,7 @@ TEST_CASE("Scoreboard streaks", "[scoreboard]")
             const int total = players.at(0).getTotalScore();
             const int delta = total - previousTotal;
 
-            REQUIRE(delta == (i < 4 ? -1 : -11));   // -1, -10 penalty on the 5th
+            REQUIRE(delta == (i < 4 ? -1 : -11)); // -1, -10 penalty on the 5th
 
             previousTotal = total;
             scoreboard.incrementCurrentRound();
@@ -184,7 +184,8 @@ TEST_CASE("Scoreboard streaks", "[scoreboard]")
             {
                 counted++;
                 REQUIRE(delta == (counted % 5 == 0 ? 15 : 5));
-                REQUIRE(players.at(0).getConsecutiveWins() == static_cast<unsigned int>(counted % 5));
+                REQUIRE(players.at(0).getConsecutiveWins()
+                        == static_cast<unsigned int>(counted % 5));
             }
 
             scoreboard.incrementCurrentRound();
@@ -203,7 +204,7 @@ TEST_CASE("Scoreboard streaks", "[scoreboard]")
             const unsigned int tricks = round.getTrickCount();
             round.setBet(a, 0);
             round.setBet(b, tricks - 1);
-            awardTricks(round, a, 1);   // a bid 0 and took 1: a miss, every round
+            awardTricks(round, a, 1); // a bid 0 and took 1: a miss, every round
             awardTricks(round, b, tricks - 1);
 
             scoreboard.calculateScores(players);
@@ -216,7 +217,8 @@ TEST_CASE("Scoreboard streaks", "[scoreboard]")
             {
                 counted++;
                 REQUIRE(delta == (counted % 5 == 0 ? -11 : -1));
-                REQUIRE(players.at(0).getConsecutiveLosses() == static_cast<unsigned int>(counted % 5));
+                REQUIRE(players.at(0).getConsecutiveLosses()
+                        == static_cast<unsigned int>(counted % 5));
             }
 
             scoreboard.incrementCurrentRound();
@@ -235,7 +237,7 @@ std::vector<unsigned int> trickCountSchedule(GameStructure structure, unsigned i
 
     std::vector<unsigned int> counts;
     const unsigned int roundCount = scoreboard.getRoundCount();
-    for(unsigned int i = 0 ; i < roundCount ; i++)
+    for(unsigned int i = 0; i < roundCount; i++)
     {
         counts.push_back(scoreboard.getCurrentRound().getTrickCount());
         if(i + 1 < roundCount)
@@ -255,10 +257,10 @@ TEST_CASE("Scoreboard schedule shape", "[scoreboard]")
             REQUIRE(counts.size() == 3 * n + 12);
 
             std::vector<unsigned int> expected(n, 1);
-            for(unsigned int t = 2 ; t <= 7 ; t++)
+            for(unsigned int t = 2; t <= 7; t++)
                 expected.push_back(t);
             expected.insert(expected.end(), n, 8);
-            for(unsigned int t = 7 ; t >= 2 ; t--)
+            for(unsigned int t = 7; t >= 2; t--)
                 expected.push_back(t);
             expected.insert(expected.end(), n, 1);
 
@@ -274,10 +276,10 @@ TEST_CASE("Scoreboard schedule shape", "[scoreboard]")
             REQUIRE(counts.size() == 3 * n + 12);
 
             std::vector<unsigned int> expected(n, 8);
-            for(unsigned int t = 7 ; t >= 2 ; t--)
+            for(unsigned int t = 7; t >= 2; t--)
                 expected.push_back(t);
             expected.insert(expected.end(), n, 1);
-            for(unsigned int t = 2 ; t <= 7 ; t++)
+            for(unsigned int t = 2; t <= 7; t++)
                 expected.push_back(t);
             expected.insert(expected.end(), n, 8);
 
@@ -306,9 +308,9 @@ TEST_CASE("Scoreboard opening seat advances by one seat per round", "[scoreboard
 
     unsigned int expectedSeat = 0;
     const unsigned int roundCount = scoreboard.getRoundCount();
-    for(unsigned int i = 0 ; i < roundCount ; i++)
+    for(unsigned int i = 0; i < roundCount; i++)
     {
-        REQUIRE(scoreboard.getCurrentRound().getRoundLeaderSeat() == Seat{expectedSeat});
+        REQUIRE(scoreboard.getCurrentRound().getRoundLeaderSeat() == Seat{ expectedSeat });
         expectedSeat = (expectedSeat + 1) % n;
         if(i + 1 < roundCount)
             scoreboard.incrementCurrentRound();
@@ -323,7 +325,7 @@ TEST_CASE("Scoreboard all1GamesAreForehead", "[scoreboard]")
     scoreboard.initialize(GameStructure::S_181, true, true, players);
 
     const unsigned int roundCount = scoreboard.getRoundCount();
-    for(unsigned int i = 0 ; i < roundCount ; i++)
+    for(unsigned int i = 0; i < roundCount; i++)
     {
         const Round& round = scoreboard.getCurrentRound();
 
@@ -333,8 +335,8 @@ TEST_CASE("Scoreboard all1GamesAreForehead", "[scoreboard]")
             {
                 // The two appended rounds keep their own explicit type
                 // regardless of all1GamesAreForehead.
-                REQUIRE((round.getRoundType() == RoundType::Forehead ||
-                         round.getRoundType() == RoundType::Hidden));
+                REQUIRE((round.getRoundType() == RoundType::Forehead
+                         || round.getRoundType() == RoundType::Hidden));
             }
             else
             {
@@ -367,19 +369,19 @@ TEST_CASE("Scoreboard lays out a schedule given outright", "[scoreboard]")
     // The opener moves on one seat a round from seat 0, and wraps.
     const std::vector<unsigned int> openers{ 0, 1, 2, 0 };
 
-    for(unsigned int i = 0 ; i < 4 ; i++)
+    for(unsigned int i = 0; i < 4; i++)
     {
         const Round& round = scoreboard.getRound(i);
 
         REQUIRE(round.getTrickCount() == schedule[i].cards);
         REQUIRE(round.getRoundType() == schedule[i].type);
-        REQUIRE(round.getRoundLeaderSeat() == Seat{openers[i]});
+        REQUIRE(round.getRoundLeaderSeat() == Seat{ openers[i] });
     }
 }
 
 TEST_CASE("Round::addTrick requires a winner that is at the table", "[round]")
 {
-    Round round(1, Seat{0}, 3);
+    Round round(1, Seat{ 0 }, 3);
 
     Trick unwon;
 
@@ -388,61 +390,61 @@ TEST_CASE("Round::addTrick requires a winner that is at the table", "[round]")
     REQUIRE_THROWS_AS(round.addTrick(unwon), std::logic_error);
 
     Trick offTable;
-    offTable.setWinner(Seat{3});
+    offTable.setWinner(Seat{ 3 });
     REQUIRE_THROWS_AS(round.addTrick(offTable), std::out_of_range);
 
     REQUIRE(round.getPlayedTrickCount() == 0);
 
     Trick won;
-    won.setWinner(Seat{2});
+    won.setWinner(Seat{ 2 });
     round.addTrick(won);
 
     REQUIRE(round.getPlayedTrickCount() == 1);
-    REQUIRE(round.getTricksWon(Seat{2}) == 1);
+    REQUIRE(round.getTricksWon(Seat{ 2 }) == 1);
 }
 
 TEST_CASE("Round::addTrick stops at the trick count", "[round]")
 {
-    Round round(2, Seat{0}, 3);
+    Round round(2, Seat{ 0 }, 3);
 
     Trick first;
-    first.setWinner(Seat{0});
+    first.setWinner(Seat{ 0 });
     round.addTrick(first);
 
     Trick second;
-    second.setWinner(Seat{1});
+    second.setWinner(Seat{ 1 });
     round.addTrick(second);
 
     // A third would make the tricks won add up to more than the round was ever
     // dealt for, and nothing downstream is placed to notice: calculateScores()
     // would score the inflated total as a real result.
     Trick third;
-    third.setWinner(Seat{2});
+    third.setWinner(Seat{ 2 });
     REQUIRE_THROWS_AS(round.addTrick(third), std::logic_error);
 
     REQUIRE(round.getPlayedTrickCount() == 2);
-    REQUIRE(round.getTricksWon(Seat{2}) == 0);
+    REQUIRE(round.getTricksWon(Seat{ 2 }) == 0);
 }
 
 TEST_CASE("Round rejects a trick leader that is not at the table", "[round]")
 {
-    Round round(1, Seat{0}, 3);
+    Round round(1, Seat{ 0 }, 3);
 
     // Stored unchecked, this would only surface once the turn order it drives
     // reached a seat that does not exist.
-    REQUIRE_THROWS_AS(round.setTrickLeaderSeat(Seat{3}), std::out_of_range);
-    REQUIRE(round.getTrickLeaderSeat() == Seat{0});
+    REQUIRE_THROWS_AS(round.setTrickLeaderSeat(Seat{ 3 }), std::out_of_range);
+    REQUIRE(round.getTrickLeaderSeat() == Seat{ 0 });
 
-    round.setTrickLeaderSeat(Seat{2});
-    REQUIRE(round.getTrickLeaderSeat() == Seat{2});
+    round.setTrickLeaderSeat(Seat{ 2 });
+    REQUIRE(round.getTrickLeaderSeat() == Seat{ 2 });
 
     // The round leader is fixed, and the trick leader moves off it - so this
     // one stays put while the other one walks.
-    REQUIRE(round.getRoundLeaderSeat() == Seat{0});
+    REQUIRE(round.getRoundLeaderSeat() == Seat{ 0 });
 
     // The round leader seeds the trick leader, so it is the same mistake one
     // step earlier.
-    REQUIRE_THROWS_AS(Round(1, Seat{3}, 3), std::out_of_range);
+    REQUIRE_THROWS_AS(Round(1, Seat{ 3 }, 3), std::out_of_range);
 }
 
 TEST_CASE("Round::calculateScores leaves scores untouched when a seat has not bid", "[scoreboard]")
@@ -463,14 +465,14 @@ TEST_CASE("Round::calculateScores leaves scores untouched when a seat has not bi
     REQUIRE(scoreboard.getCurrentRound().getTrickCount() == 2);
 
     // Seat 2 never bids.
-    scoreboard.getCurrentRound().setBet(Seat{0}, 0);
-    scoreboard.getCurrentRound().setBet(Seat{1}, 0);
+    scoreboard.getCurrentRound().setBet(Seat{ 0 }, 0);
+    scoreboard.getCurrentRound().setBet(Seat{ 1 }, 0);
 
     REQUIRE_THROWS_AS(scoreboard.calculateScores(players), std::logic_error);
 
     // Scoring is all or nothing: the earlier seats must not have been credited,
     // or a caller that caught this and retried would credit them twice.
-    for(unsigned int i = 0 ; i < players.size() ; i++)
+    for(unsigned int i = 0; i < players.size(); i++)
     {
         REQUIRE(players.at(i).getTotalScore() == 0);
         REQUIRE(players.at(i).getConsecutiveWins() == 0);
@@ -484,12 +486,12 @@ TEST_CASE("PlayerList::nextSeat rejects a seat that is not at the table", "[play
 
     // Wrapping a bad seat into range would hand back a plausible neighbour and
     // lose the mistake - including on an empty table, where there is none.
-    REQUIRE_THROWS_AS(players.nextSeat(Seat{0}), std::out_of_range);
+    REQUIRE_THROWS_AS(players.nextSeat(Seat{ 0 }), std::out_of_range);
 
     players.addPlayer("A", dummyProvider());
     players.addPlayer("B", dummyProvider());
 
-    REQUIRE(players.nextSeat(Seat{0}) == Seat{1});
-    REQUIRE(players.nextSeat(Seat{1}) == Seat{0});
-    REQUIRE_THROWS_AS(players.nextSeat(Seat{2}), std::out_of_range);
+    REQUIRE(players.nextSeat(Seat{ 0 }) == Seat{ 1 });
+    REQUIRE(players.nextSeat(Seat{ 1 }) == Seat{ 0 });
+    REQUIRE_THROWS_AS(players.nextSeat(Seat{ 2 }), std::out_of_range);
 }

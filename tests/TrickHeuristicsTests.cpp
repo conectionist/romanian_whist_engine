@@ -24,7 +24,8 @@ const Card HeartsTwo(Rank::Two, Suit::Hearts);
 const Card DiamondsThree(Rank::Three, Suit::Diamonds);
 }
 
-TEST_CASE("Equally dangerous cards are separated by position, not by the comparator", "[heuristics]")
+TEST_CASE("Equally dangerous cards are separated by position, not by the comparator",
+          "[heuristics]")
 {
     // Same rank, different plain suits: neither is more dangerous than the
     // other, so the comparator cannot choose between them.
@@ -62,7 +63,8 @@ TEST_CASE("Equally dangerous cards are separated by position, not by the compara
     }
 }
 
-TEST_CASE("Trump outranks every plain card, and ties among trumps go by position too", "[heuristics]")
+TEST_CASE("Trump outranks every plain card, and ties among trumps go by position too",
+          "[heuristics]")
 {
     const Card trump(Rank::Two, Suit::Clubs);
 

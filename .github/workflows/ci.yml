@@ -90,3 +90,16 @@ jobs:
 
       - name: Test
         run: ctest --preset asan --output-on-failure --no-tests=error --parallel 4
+
+  clang-format:
+    name: Formatted with clang-format
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install the pinned clang-format
+        run: pipx install "clang-format==$(python3 tools/format.py --pinned-version)"
+
+      - name: Check include/, src/ and tests/ against .clang-format
+        run: python3 tools/format.py --check
