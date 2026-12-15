@@ -123,6 +123,15 @@ One test — Reckoner's exact final scores — is compiled only on Linux/GCC, th
 pinned against. Reckoner decides by argmax over floats, so a different libm plays a different
 game; `tests/CMakeLists.txt` has the measurements. Nothing else in the suite is float-dependent.
 
+The `asan` preset runs the same tests under AddressSanitizer and UndefinedBehaviorSanitizer, as
+CI does, and fails on any report. It needs GCC or Clang:
+
+```bash
+cmake --preset asan
+cmake --build --preset asan
+ctest --preset asan --output-on-failure
+```
+
 `WHIST_BUILD_TESTS` defaults to `PROJECT_IS_TOP_LEVEL`, so a project that consumes the engine
 through `add_subdirectory` builds **neither** the tests nor Catch2. You pay for them only when
 you are working on the engine itself.

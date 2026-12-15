@@ -69,3 +69,24 @@ jobs:
 
       - name: Test
         run: ctest --preset ${{ matrix.preset }} --output-on-failure --no-tests=error
+
+  asan-linux:
+    name: ASan/UBSan tests (Linux)
+    runs-on: ubuntu-latest
+    # Without a limit, a hang holds the runner for 6 hours.
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # Warnings are not errors here: GCC's manual advises against -Werror with
+      # sanitizers, which cause false warnings, and the build jobs already check
+      # warnings.
+      - name: Configure
+        run: cmake --preset asan
+
+      - name: Build
+        run: cmake --build --preset asan --parallel 4
+
+      - name: Test
+        run: ctest --preset asan --output-on-failure --no-tests=error --parallel 4
