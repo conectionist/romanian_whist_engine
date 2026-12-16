@@ -277,7 +277,7 @@ int main()
     setup.seats.push_back({ "Bogdan", bot(2) });
     setup.seats.push_back({ "Carmen", bot(3) });
     setup.structure = GameStructure::S_181;
-    setup.shuffleSeed = 42;
+    setup.shuffleSeed = 43;
 
     game.start(std::move(setup));
     game.run();

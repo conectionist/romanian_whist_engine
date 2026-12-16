@@ -1,4 +1,4 @@
-# Changelog 
+# Changelog
 
 This project follows [Semantic Versioning](https://semver.org/). The version lives in
 `CMakeLists.txt` and reaches consumers as `romanian_whist::VersionString`.
