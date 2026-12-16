@@ -69,6 +69,12 @@ in `CyborgTournamentTests.cpp` move.
 - **`Scoreboard::commitRoundScores()` is static.** Call it as
   `Scoreboard::commitRoundScores(players)`, with no object. Existing calls through an object still
   compile.
+- **Getters and queries are `[[nodiscard]]`.** That is `GameEngine::getPhase()`, `Deck::size()`,
+  `Card::toString()` and the other `const` member functions that return a value, operators aside,
+  and the static `CardValidator::getLegalCards()`, `beats()` and `getWinningCard()`. A call that
+  ignores the result now gives a compiler warning, which is an error in a build with warnings as
+  errors. Use the result or drop the call; where the call is made only to see whether it throws,
+  write `static_cast<void>(...)`. No score, bid or card played changes.
 - **`common::DeckProfile` keeps its masks in `std::array`s.** `suitMasks`, `aboveMasks` and
   `belowMasks` were C arrays. Code that passes one to a function taking a pointer must call
   `.data()`. Indexing them reads the same values, but an index out of range now stops a build that

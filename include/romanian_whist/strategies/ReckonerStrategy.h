@@ -36,9 +36,9 @@ public:
     // Reckoner that is watching a seat it does not occupy.
     void setSeat(Seat seat);
     void setPlayerName(const std::string& name);
-    const reckoner::ReckonerTracker& getTracker() const;
+    [[nodiscard]] const reckoner::ReckonerTracker& getTracker() const;
     reckoner::ReckonerTracker& getTracker();
-    const reckoner::ReckonerKnobs& getKnobs() const;
+    [[nodiscard]] const reckoner::ReckonerKnobs& getKnobs() const;
     void setKnobs(const reckoner::ReckonerKnobs& _knobs);
 
     // IStrategy

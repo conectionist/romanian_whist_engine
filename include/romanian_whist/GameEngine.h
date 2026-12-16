@@ -221,8 +221,8 @@ public:
     // see IGameObserver.h for exactly what is readable there.
     void start(GameSetup setup);
 
-    GameStatus getStatus() const;
-    bool isInProgress() const;
+    [[nodiscard]] GameStatus getStatus() const;
+    [[nodiscard]] bool isInProgress() const;
 
     // Where in the round the game is. Callable at any time, including before
     // setup.
@@ -230,7 +230,7 @@ public:
     // It does NOT answer whether the round-scoped accessors are safe to call:
     // the phase is still NotStarted right through onGameStarted(), where every
     // one of them already answers. isSetUp() is that question.
-    GamePhase getPhase() const;
+    [[nodiscard]] GamePhase getPhase() const;
 
     // Whether the game has been set up far enough for the round-scoped
     // accessors to answer - true once start() has laid out the schedule.
@@ -242,7 +242,7 @@ public:
     // The same as getStatus() != NotStarted. A stopped or finished game is
     // still readable, so this is a precondition on reading state, not a fact
     // about the game's progress.
-    bool isSetUp() const;
+    [[nodiscard]] bool isSetUp() const;
 
     // Non-owning. Observers must outlive the engine. Registering the same
     // observer twice is a no-op.
@@ -315,11 +315,11 @@ public:
     // Empty in 8-card rounds, which have no trump. By value: the deck it was
     // dealt from is reshuffled at the top of every round, so a pointer would
     // stop meaning this card the moment the round ended.
-    std::optional<Card> getCurrentTrumpCard() const;
+    [[nodiscard]] std::optional<Card> getCurrentTrumpCard() const;
 
     // Who leads the next trick: the round leader until the first trick is won,
     // then each trick's winner.
-    Seat getTrickLeaderSeat() const;
+    [[nodiscard]] Seat getTrickLeaderSeat() const;
 
     // Who opened this round, fixed for its lifetime. Bidding runs from here,
     // wrapping round the table - which is what getBiddingOrder() below answers.
@@ -327,15 +327,15 @@ public:
     // Read the two apart carefully: until the first trick is won they name the
     // same seat, and from then on they do not. Bidding, and anything measured
     // from where the round began, wants this one.
-    Seat getRoundLeaderSeat() const;
+    [[nodiscard]] Seat getRoundLeaderSeat() const;
 
     // Where `seat` sits in this round's bidding order: 1 for the round leader,
     // then round the table. Saves every client reimplementing the modular
     // arithmetic, and getting it wrong once per client.
-    unsigned int getBiddingOrder(Seat seat) const;
+    [[nodiscard]] unsigned int getBiddingOrder(Seat seat) const;
 
-    Seat getNextSeat(Seat seat) const;
-    unsigned int getPlayerCount() const;
+    [[nodiscard]] Seat getNextSeat(Seat seat) const;
+    [[nodiscard]] unsigned int getPlayerCount() const;
     // The bidding restriction: the final bidder may not make the round's bids
     // add up to exactly the trick count. getForbiddenBet() names the single bid
     // that would, and is empty for everyone but the final bidder - and empty
@@ -345,10 +345,10 @@ public:
     // These are for prompting: the engine validates every bid it is given and
     // throws on an illegal one, so a client asks first in order to re-prompt a
     // human, rather than to keep the game alive.
-    std::optional<unsigned int> getForbiddenBet() const;
-    bool isBetLegal(unsigned int bet) const;
+    [[nodiscard]] std::optional<unsigned int> getForbiddenBet() const;
+    [[nodiscard]] bool isBetLegal(unsigned int bet) const;
 
-    unsigned int getCurrentRoundTrickCount() const;
+    [[nodiscard]] unsigned int getCurrentRoundTrickCount() const;
 
     // ---- scores ----
     // The final (or running) standings, best first, one row per seat and each
@@ -360,7 +360,7 @@ public:
     // Readable from the moment the game starts, like every other accessor here,
     // so a live scoreboard is the same call as a final one. What separates them
     // is getStatus(): only a Finished game's standings are final.
-    std::vector<Standing> getStandings() const;
+    [[nodiscard]] std::vector<Standing> getStandings() const;
 
     // Every seat sharing the top score - the game's winners, in seat order.
     //
@@ -372,7 +372,7 @@ public:
     // Like getStandings() it answers during a game too, where it means "who is
     // currently leading" - a client announcing a *winner* checks that
     // getStatus() is Finished first.
-    std::vector<Standing> getWinners() const;
+    [[nodiscard]] std::vector<Standing> getWinners() const;
 
     // getRoundScore() is what the current round is worth so far.
     // getTotalScore() is the *committed* total and does not include it until
@@ -384,8 +384,8 @@ public:
     // projected total adds them. By onRoundComplete() the round score is 0 and
     // the total includes it. Render one without the other and the scoreboard
     // reads differently either side of the commit.
-    int getRoundScore(Seat seat) const;
-    int getTotalScore(Seat seat) const;
+    [[nodiscard]] int getRoundScore(Seat seat) const;
+    [[nodiscard]] int getTotalScore(Seat seat) const;
 
     // Live game state, for clients that render more than a score table. Through
     // these a UI can read each seat's hand, streaks and scores, and the current
@@ -395,8 +395,8 @@ public:
     // Both hand out const access only. A Round names players by Seat, which
     // carries no access, so a const Round really does seal off the players
     // behind it.
-    const PlayerList& getPlayers() const;
-    const Round& getCurrentRound() const;
+    [[nodiscard]] const PlayerList& getPlayers() const;
+    [[nodiscard]] const Round& getCurrentRound() const;
 
     // Any round in the schedule, played or not - this is how a client renders
     // "the previous round". start() lays the schedule out in full, so an index
@@ -406,50 +406,50 @@ public:
     //
     // A finished round holds its trump and tricks by value, so it still reports
     // the cards that were played in it after the deck has been reshuffled.
-    const Round& getRound(unsigned int index) const;
+    [[nodiscard]] const Round& getRound(unsigned int index) const;
 
     // Read-only access to the deck, for inspecting composition and shuffle
     // order (tests) without a test-only friend declaration.
-    const Deck& getDeck() const;
+    [[nodiscard]] const Deck& getDeck() const;
 
-    unsigned int getCurrentRoundIndex() const;
-    unsigned int getRoundCount() const;
-    RoundType getCurrentRoundType() const;
+    [[nodiscard]] unsigned int getCurrentRoundIndex() const;
+    [[nodiscard]] unsigned int getRoundCount() const;
+    [[nodiscard]] RoundType getCurrentRoundType() const;
 
     // May `viewer` see `holder`'s hand in the current round? Normal: only your
     // own. Forehead: everyone's but your own. Hidden: nobody's. This is not
     // enforcement - getPlayers() and Player::getHand() stay public because the
     // renderer needs them - it is the one place both clients ask, so they
     // cannot disagree about the rule.
-    bool canSeeHand(Seat viewer, Seat holder) const;
+    [[nodiscard]] bool canSeeHand(Seat viewer, Seat holder) const;
 
     // ---- live round state ----
     // Whose turn it is; empty between turns. Engaged from just before a
     // provider is asked until just after its answer is recorded, so it is still
     // that seat inside onBetPlaced() and onCardPlayed() - which is what lets a
     // renderer keep the highlight on whoever just moved.
-    std::optional<Seat> getActiveSeat() const;
+    [[nodiscard]] std::optional<Seat> getActiveSeat() const;
 
     // 1-based; 0 after the deal and before the first trick.
-    unsigned int getCurrentTrickNumber() const;
+    [[nodiscard]] unsigned int getCurrentTrickNumber() const;
 
     // The trick in flight - see Round::getCurrentTrick() for exactly what it
     // holds when. Every entry carries the seat that played it, so a client
     // never has to reconstruct turn order arithmetically.
-    const Trick& getCurrentTrick() const;
+    [[nodiscard]] const Trick& getCurrentTrick() const;
 
     // Who is winning the trick in flight, ranking whatever has been played so
     // far; empty before the first card. This is the engine's own ranking, so a
     // "currently winning" highlight can never disagree with the winner the
     // engine eventually declares.
-    std::optional<Seat> getCurrentTrickLeader() const;
+    [[nodiscard]] std::optional<Seat> getCurrentTrickLeader() const;
 
     // Empty until that seat has bid.
-    std::optional<unsigned int> getBet(Seat seat) const;
+    [[nodiscard]] std::optional<unsigned int> getBet(Seat seat) const;
 
     // Derived from the round's stored tricks, so it counts a trick from the
     // moment that trick is complete.
-    unsigned int getTricksWon(Seat seat) const;
+    [[nodiscard]] unsigned int getTricksWon(Seat seat) const;
 
 private:
     // ---- setup, once start() has validated it ----
@@ -489,7 +489,7 @@ private:
     // winning?" partway through a trick - which is what getCurrentTrickLeader()
     // exposes. Throws std::logic_error on a trick with no cards in it at all,
     // which has no answer to give.
-    Seat determineTrickWinner(const Trick& trick) const;
+    [[nodiscard]] Seat determineTrickWinner(const Trick& trick) const;
 
     void completeCurrentRound();
     void calculateScores();
@@ -530,7 +530,8 @@ private:
     bool honourStopIfRequested();
 
     void clearAllPlayerHands();
-    bool cardBeats(const Card& candidate, const Card& currentBest, Suit leadSuit) const;
+    [[nodiscard]] bool cardBeats(const Card& candidate, const Card& currentBest,
+                                 Suit leadSuit) const;
 
     // One helper per callback, so the loop over `observers` lives in one place
     // and a dispatch site is a single line.

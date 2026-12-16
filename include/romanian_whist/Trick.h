@@ -35,28 +35,28 @@ public:
     void addPlayedCard(Seat seat, Card card);
 
     // In the order the cards were played, so the first entry is the leader's.
-    const std::vector<PlayedCard>& getPlayedCards() const;
+    [[nodiscard]] const std::vector<PlayedCard>& getPlayedCards() const;
 
     // The cards alone, in play order. PlayContext::playedCards is a flat list
     // of cards - no strategy asks who played what - so this is what gets handed
     // to a move provider. Built fresh each call, against a hand of at most
     // eight cards.
-    std::vector<Card> cardsInPlayOrder() const;
+    [[nodiscard]] std::vector<Card> cardsInPlayOrder() const;
 
     void setLeadSuit(Suit suit);
 
     // Only meaningful once hasLeadSuit() is true: a trick with no cards played
     // yet has no lead suit, and the value returned then is the placeholder.
-    const Suit& getLeadSuit() const;
-    bool hasLeadSuit() const;
+    [[nodiscard]] const Suit& getLeadSuit() const;
+    [[nodiscard]] bool hasLeadSuit() const;
 
     void setWinner(Seat seat);
 
     // Likewise, only meaningful once hasWinner() is true. Before setWinner()
     // the value returned is the placeholder, which names seat 0 without
     // meaning it.
-    Seat getWinner() const;
-    bool hasWinner() const;
+    [[nodiscard]] Seat getWinner() const;
+    [[nodiscard]] bool hasWinner() const;
 };
 
 } // namespace romanian_whist

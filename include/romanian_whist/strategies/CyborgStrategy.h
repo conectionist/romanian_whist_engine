@@ -65,14 +65,14 @@ public:
     void setSeat(Seat seat);
     void setPlayerName(const std::string& name);
 
-    bool isSeated() const;
-    std::size_t getFallbacksTaken() const;
-    const std::optional<Card>& getPlannedLead() const;
-    const std::optional<Suit>& getCashingSuit() const;
+    [[nodiscard]] bool isSeated() const;
+    [[nodiscard]] std::size_t getFallbacksTaken() const;
+    [[nodiscard]] const std::optional<Card>& getPlannedLead() const;
+    [[nodiscard]] const std::optional<Suit>& getCashingSuit() const;
 
-    const common::RoundMemory& getMemory() const;
+    [[nodiscard]] const common::RoundMemory& getMemory() const;
     common::RoundMemory& getMemory();
-    const cyborg::CyborgKnobs& getKnobs() const;
+    [[nodiscard]] const cyborg::CyborgKnobs& getKnobs() const;
     void setKnobs(const cyborg::CyborgKnobs& newKnobs);
 
     // IStrategy
@@ -106,11 +106,12 @@ private:
     // The single place a Card becomes a bit. Every conversion goes through here
     // so there is one site to point at when a stale player count makes the
     // deck profile disagree with the cards being handed over.
-    common::Mask encodeHand(const std::vector<Card>& hand) const;
+    [[nodiscard]] common::Mask encodeHand(const std::vector<Card>& hand) const;
 
     // Does the memory still describe the game the engine is showing me? Never
     // throws; a false answer means fall back rather than decide.
-    bool agreesWith(common::Mask myHand, std::size_t handSize, std::size_t trickSize) const;
+    [[nodiscard]] bool agreesWith(common::Mask myHand, std::size_t handSize,
+                                  std::size_t trickSize) const;
 
     static unsigned int heuristicBid(const BetContext& context);
     static std::optional<Card> heuristicPlay(const PlayContext& context,
@@ -128,8 +129,9 @@ private:
     // The section 5 plan and the section 6 card choice, over the legal list the
     // caller already computed from the context. Throws through the odds kit for
     // a hand the memory cannot describe, which the caller contains.
-    PlayDecision cyborgPlay(const PlayContext& context, const std::vector<Card>& legal,
-                            common::Mask myHand) const;
+    [[nodiscard]] PlayDecision cyborgPlay(const PlayContext& context,
+                                          const std::vector<Card>& legal,
+                                          common::Mask myHand) const;
 
     // Takes every card this seat is about to play. A lead is kept as ownLead, and a lead that
     // was not a cash ends the run, so the suit cannot mislead §6.1. Every lead must come through,

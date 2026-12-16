@@ -30,21 +30,21 @@ private:
 
 public:
     Player(const std::string& _name, std::unique_ptr<IMoveProvider> _moveProvider);
-    std::string getName() const;
+    [[nodiscard]] std::string getName() const;
     void addCardToHand(Card card);
     void clearHand();
-    const std::vector<Card>& getHand() const;
+    [[nodiscard]] const std::vector<Card>& getHand() const;
 
-    int getTotalScore() const;
-    int getCurrentRoundScore() const;
+    [[nodiscard]] int getTotalScore() const;
+    [[nodiscard]] int getCurrentRoundScore() const;
     void addToScore(int points);
     void commitRoundScore();
     void incrementConsecutiveWins();
     void incrementConsecutiveLosses();
     void resetConsecutiveWins();
     void resetConsecutiveLosses();
-    unsigned int getConsecutiveWins() const;
-    unsigned int getConsecutiveLosses() const;
+    [[nodiscard]] unsigned int getConsecutiveWins() const;
+    [[nodiscard]] unsigned int getConsecutiveLosses() const;
 
 private:
     // As with getBet(), the hand is the player's own, so only the rest of the
@@ -67,8 +67,9 @@ private:
     // The hand is the player's own, so only the rest of the bidding context is
     // passed in. `forbiddenBet` comes from GameEngine::getForbiddenBet(),
     // `roundType` from GameEngine::getCurrentRoundType().
-    unsigned int getBet(std::optional<Card> trump, bool isFirstPlayer,
-                        std::optional<unsigned int> forbiddenBet, RoundType roundType) const;
+    [[nodiscard]] unsigned int getBet(std::optional<Card> trump, bool isFirstPlayer,
+                                      std::optional<unsigned int> forbiddenBet,
+                                      RoundType roundType) const;
 };
 
 } // namespace romanian_whist

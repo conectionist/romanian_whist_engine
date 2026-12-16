@@ -80,7 +80,7 @@ public:
 
     void recordRoundEnd(const std::vector<int>& roundScores, const std::vector<int>& runningTotals);
 
-    EvalContext makeCurrentEvalContext() const;
+    [[nodiscard]] EvalContext makeCurrentEvalContext() const;
 
 private:
     void applyRankGapInferences(unsigned int p, common::CardId c, common::CardId bestBefore,

@@ -38,7 +38,7 @@ struct Card
 
     Card();
     Card(Rank _rank, Suit _suit);
-    std::string toString() const;
+    [[nodiscard]] std::string toString() const;
 
     // Two cards are the same card when they are the same rank of the same suit.
     // A deck holds no duplicates, so within one game this is identity as well as

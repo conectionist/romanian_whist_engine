@@ -26,14 +26,14 @@ public:
     // does not hold or one listed twice.
     void arrange(const std::vector<Card>& front);
 
-    bool contains(const Card& card) const;
+    [[nodiscard]] bool contains(const Card& card) const;
 
     Card& operator[](size_type index);
     const Card& operator[](size_type index) const;
 
-    size_type size() const;
-    const_iterator begin() const;
-    const_iterator end() const;
+    [[nodiscard]] size_type size() const;
+    [[nodiscard]] const_iterator begin() const;
+    [[nodiscard]] const_iterator end() const;
 };
 
 } // namespace romanian_whist

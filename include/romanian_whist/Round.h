@@ -62,36 +62,36 @@ public:
     // Empty in 8-card rounds, which have no trump. By value, so it still names
     // the card that was actually turned up after later rounds have reshuffled
     // the deck it came from.
-    std::optional<Card> getTrumpCard() const;
-    unsigned int getTrickCount() const;
+    [[nodiscard]] std::optional<Card> getTrumpCard() const;
+    [[nodiscard]] unsigned int getTrickCount() const;
 
     // Who leads the next trick: moves to each trick's winner. Throws
     // std::out_of_range for a seat that is not at this table, which would
     // otherwise silently rotate the turn order at the next trick.
     void setTrickLeaderSeat(Seat seat);
-    Seat getTrickLeaderSeat() const;
+    [[nodiscard]] Seat getTrickLeaderSeat() const;
 
     // Who opened the round, fixed for its lifetime. This is what bidding order
     // is measured from, and it is NOT the same question as getTrickLeaderSeat()
     // from the first won trick onwards.
-    Seat getRoundLeaderSeat() const;
+    [[nodiscard]] Seat getRoundLeaderSeat() const;
 
     void setRoundType(RoundType _type);
-    RoundType getRoundType() const;
+    [[nodiscard]] RoundType getRoundType() const;
 
-    std::size_t getPlayedTrickCount() const;
+    [[nodiscard]] std::size_t getPlayedTrickCount() const;
 
     // A completed trick, with its winner set; index 0 is the round's first.
     // Throws std::out_of_range at or past getPlayedTrickCount() - the trick in
     // flight is getCurrentTrick(), and it is not one of these until
     // finishCurrentTrick() files it.
-    const Trick& getTrick(std::size_t index) const;
+    [[nodiscard]] const Trick& getTrick(std::size_t index) const;
 
     // The trick in flight. Empty between the deal and the first card of trick
     // one; from then on it holds whatever has been played so far - and, once
     // finishCurrentTrick() has run, the completed trick, until the next
     // resetCurrentTrick() clears it.
-    const Trick& getCurrentTrick() const;
+    [[nodiscard]] const Trick& getCurrentTrick() const;
 
     // Starts a fresh trick. Called at the deal as well as at each trick, so a
     // round never opens holding the previous one's cards.
@@ -112,13 +112,13 @@ public:
 
     // Disengaged until that seat has bid, which is what tells a genuine bid of
     // zero apart from no bid at all.
-    std::optional<unsigned int> getBet(Seat seat) const;
+    [[nodiscard]] std::optional<unsigned int> getBet(Seat seat) const;
 
     // Counted from the tricks stored so far, rather than tracked alongside
     // them: every completed trick is added with its winner, so this is already
     // recorded and a second copy could only disagree with it. A trick in
     // progress has not been added yet, so it is not counted until it is won.
-    unsigned int getTricksWon(Seat seat) const;
+    [[nodiscard]] unsigned int getTricksWon(Seat seat) const;
 };
 
 } // namespace romanian_whist
