@@ -3,7 +3,6 @@
 
 #include <romanian_whist/BetContext.h>
 #include <romanian_whist/Card.h>
-#include <romanian_whist/CardValidator.h>
 #include <romanian_whist/PlayContext.h>
 
 #include <optional>
@@ -14,10 +13,6 @@ namespace romanian_whist
 {
 class IStrategy
 {
-protected:
-    // Kept for strategies written outside the engine, which may use it.
-    CardValidator cardValidator;
-
 public:
     virtual ~IStrategy() = default;
     virtual unsigned int getBestBet(const BetContext& context) = 0;

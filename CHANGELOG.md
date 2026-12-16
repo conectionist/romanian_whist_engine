@@ -64,8 +64,11 @@ in `CyborgTournamentTests.cpp` move.
 ### Changed
 
 - **`CardValidator::getLegalCards()` is static.** Call it as `CardValidator::getLegalCards(...)`,
-  with no object. Existing calls through an object still compile. `IStrategy::cardValidator` stays
-  until the next major version, for strategies written outside the engine that use it.
+  with no object. Existing calls through an object still compile.
+- **`IStrategy::cardValidator` is removed.** A strategy of yours that calls
+  `cardValidator.getLegalCards(...)` must call `CardValidator::getLegalCards(...)` and include
+  `<romanian_whist/CardValidator.h>`, which `IStrategy.h` no longer does. This breaks source
+  compatibility for such a strategy.
 - **`Scoreboard::commitRoundScores()` is static.** Call it as
   `Scoreboard::commitRoundScores(players)`, with no object. Existing calls through an object still
   compile.
