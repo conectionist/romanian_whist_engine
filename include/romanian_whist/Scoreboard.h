@@ -34,7 +34,7 @@ public:
     void initialize(const std::vector<RoundSetup>& schedule, PlayerList& players);
 
     void incrementCurrentRound();
-    Round& getCurrentRound();
+    [[nodiscard]] Round& getCurrentRound();
     [[nodiscard]] const Round& getCurrentRound() const;
 
     // Any round in the schedule. initialize() lays the whole schedule out up

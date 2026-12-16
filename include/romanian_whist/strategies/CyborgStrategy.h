@@ -71,7 +71,7 @@ public:
     [[nodiscard]] const std::optional<Suit>& getCashingSuit() const;
 
     [[nodiscard]] const common::RoundMemory& getMemory() const;
-    common::RoundMemory& getMemory();
+    [[nodiscard]] common::RoundMemory& getMemory();
     [[nodiscard]] const cyborg::CyborgKnobs& getKnobs() const;
     void setKnobs(const cyborg::CyborgKnobs& newKnobs);
 

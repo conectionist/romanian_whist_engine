@@ -37,7 +37,7 @@ public:
     void setSeat(Seat seat);
     void setPlayerName(const std::string& name);
     [[nodiscard]] const reckoner::ReckonerTracker& getTracker() const;
-    reckoner::ReckonerTracker& getTracker();
+    [[nodiscard]] reckoner::ReckonerTracker& getTracker();
     [[nodiscard]] const reckoner::ReckonerKnobs& getKnobs() const;
     void setKnobs(const reckoner::ReckonerKnobs& _knobs);
 

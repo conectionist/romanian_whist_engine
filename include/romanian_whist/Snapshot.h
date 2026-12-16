@@ -97,7 +97,7 @@ struct GameSnapshot
 // The viewer has no default, so a snapshot built without deciding who will see it cannot be
 // written. Call it on the thread running the game. Throws std::logic_error before start(), and
 // std::out_of_range for a viewer not at the table.
-GameSnapshot snapshotFrom(const GameEngine& engine, std::optional<Seat> viewer);
+[[nodiscard]] GameSnapshot snapshotFrom(const GameEngine& engine, std::optional<Seat> viewer);
 
 } // namespace romanian_whist
 

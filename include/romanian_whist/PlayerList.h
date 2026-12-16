@@ -39,7 +39,7 @@ public:
     [[nodiscard]] bool empty() const;
     [[nodiscard]] size_type size() const;
 
-    Player& at(size_type index);
+    [[nodiscard]] Player& at(size_type index);
     [[nodiscard]] const Player& at(size_type index) const;
 
     Player& operator[](size_type index);
@@ -51,11 +51,11 @@ public:
     // hand back a valid-looking neighbour and lose the mistake.
     [[nodiscard]] Seat nextSeat(Seat seat) const;
 
-    iterator begin();
+    [[nodiscard]] iterator begin();
     [[nodiscard]] const_iterator begin() const;
     [[nodiscard]] const_iterator cbegin() const;
 
-    iterator end();
+    [[nodiscard]] iterator end();
     [[nodiscard]] const_iterator end() const;
     [[nodiscard]] const_iterator cend() const;
 };

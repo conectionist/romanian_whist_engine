@@ -14,7 +14,7 @@ inline constexpr int StreakBonus = 10;
 
 // One seat's score for a round: ExactBidBonus + bid for an exact bid, minus the
 // miss otherwise. Compares rather than calling std::abs, which is not constexpr.
-constexpr int scoreRound(unsigned int bid, unsigned int tricksWon)
+[[nodiscard]] constexpr int scoreRound(unsigned int bid, unsigned int tricksWon)
 {
     if(bid == tricksWon)
         return ExactBidBonus + static_cast<int>(bid);
@@ -24,7 +24,7 @@ constexpr int scoreRound(unsigned int bid, unsigned int tricksWon)
 }
 
 // One-card rounds neither advance a streak nor break one.
-constexpr bool countsForStreaks(unsigned int trickCount)
+[[nodiscard]] constexpr bool countsForStreaks(unsigned int trickCount)
 {
     return trickCount > 1;
 }
