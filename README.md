@@ -238,7 +238,7 @@ A complete program: three AI players, a seeded game, one observer that narrates 
 #include <romanian_whist/strategies/RandomCardStrategy.h>
 
 #include <iostream>
-#include <memory> // a deliberate difference
+#include <memory>
 
 using namespace romanian_whist;
 
