@@ -686,7 +686,7 @@ Most rounds are `RoundType::Normal`. A schedule can also contain:
 ### `canSeeHand()` is a rule, not a guard
 
 ```cpp
-bool canSeeHand(Seat viewer, Seat holder) const;
+[[nodiscard]] bool canSeeHand(Seat viewer, Seat holder) const;
 ```
 
 Normal: only your own. Forehead: everyone's but your own. Hidden: nobody's. It exists so that two
@@ -785,7 +785,7 @@ HTTP request in place of the click, at the cost of one parked thread per game in
 `<romanian_whist/Snapshot.h>` provides that snapshot:
 
 ```cpp
-GameSnapshot snapshotFrom(const GameEngine& engine, std::optional<Seat> viewer);
+[[nodiscard]] GameSnapshot snapshotFrom(const GameEngine& engine, std::optional<Seat> viewer);
 ```
 
 A `GameSnapshot` holds:

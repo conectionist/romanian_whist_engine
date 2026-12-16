@@ -36,11 +36,11 @@ public:
 
     void addPlayer(const std::string& playerName, std::unique_ptr<IMoveProvider> moveProvider);
 
-    bool empty() const;
-    size_type size() const;
+    [[nodiscard]] bool empty() const;
+    [[nodiscard]] size_type size() const;
 
-    Player& at(size_type index);
-    const Player& at(size_type index) const;
+    [[nodiscard]] Player& at(size_type index);
+    [[nodiscard]] const Player& at(size_type index) const;
 
     Player& operator[](size_type index);
     const Player& operator[](size_type index) const;
@@ -49,15 +49,15 @@ public:
     // std::out_of_range for a seat that is not at this table, and for any seat
     // at all while the table is empty: wrapping such a seat into range would
     // hand back a valid-looking neighbour and lose the mistake.
-    Seat nextSeat(Seat seat) const;
+    [[nodiscard]] Seat nextSeat(Seat seat) const;
 
-    iterator begin();
-    const_iterator begin() const;
-    const_iterator cbegin() const;
+    [[nodiscard]] iterator begin();
+    [[nodiscard]] const_iterator begin() const;
+    [[nodiscard]] const_iterator cbegin() const;
 
-    iterator end();
-    const_iterator end() const;
-    const_iterator cend() const;
+    [[nodiscard]] iterator end();
+    [[nodiscard]] const_iterator end() const;
+    [[nodiscard]] const_iterator cend() const;
 };
 
 } // namespace romanian_whist

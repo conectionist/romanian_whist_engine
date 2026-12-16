@@ -47,7 +47,10 @@ struct OddsContext
     // Every deck-shaped question goes through here rather than through a cached
     // profile, because this is also the range check: getDeckProfile() throws
     // outside 2..6, and that is what makes (playerCount - 1) safe to divide by.
-    const common::DeckProfile& profile() const { return common::getDeckProfile(playerCount); }
+    [[nodiscard]] const common::DeckProfile& profile() const
+    {
+        return common::getDeckProfile(playerCount);
+    }
 };
 
 // The one place round memory becomes odds.
@@ -125,7 +128,7 @@ struct ScoreCache
     common::Mask known = 0;
     std::array<float, MaxDeckSize> score{};
 
-    float of(common::CardId c, const OddsContext& ctx) const
+    [[nodiscard]] float of(common::CardId c, const OddsContext& ctx) const
     {
         if(c < MaxDeckSize && (known & common::cardBit(c)) != 0)
             return score[c];

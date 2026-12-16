@@ -137,29 +137,29 @@ public:
     void recordTrickWon(unsigned int winner);
 
     // Live cards that are not mine: in an opponent's hand, or in the dead pile.
-    Mask getUnseenCards(Mask myHand) const;
+    [[nodiscard]] Mask getUnseenCards(Mask myHand) const;
 
     // Live cards in nobody's hand - the undealt remainder. Zero in 8-trick
     // rounds, where the whole deck is dealt, which is what lets a probability
     // over unseen cards collapse into a certainty there.
-    unsigned int getDeadCount() const;
+    [[nodiscard]] unsigned int getDeadCount() const;
 
     // The ranking rule: highest trump, else highest card of the lead suit, else
     // the incumbent stays. Agrees with CardValidator::beats() by construction -
     // both encode rule 7 - but works on ids and the tracked trump suit, so it
     // can be asked about cards nobody has played.
-    bool cardBeats(CardId candidate, CardId currentBest, Suit leadSuit) const;
+    [[nodiscard]] bool cardBeats(CardId candidate, CardId currentBest, Suit leadSuit) const;
 
     // How many seats have bid so far. For a seat that is about to bid, this is
     // also its own 0-based position in the bidding order, which is what the
     // bidding rules key off - there is no need to ask the engine.
-    unsigned int bidsPlaced() const;
+    [[nodiscard]] unsigned int bidsPlaced() const;
 
-    unsigned int previousBidSum() const;
+    [[nodiscard]] unsigned int previousBidSum() const;
 
     // Cards held by everyone except me. The exact draw size for "is a card that
     // beats mine in somebody's hand?".
-    unsigned int handsOutstanding() const;
+    [[nodiscard]] unsigned int handsOutstanding() const;
 };
 
 } // namespace romanian_whist::common
