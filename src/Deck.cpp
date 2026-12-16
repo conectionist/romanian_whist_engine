@@ -36,7 +36,7 @@ void Deck::arrange(const std::vector<Card>& front)
             throw std::invalid_argument("Deck::arrange: " + card.toString()
                                         + " is not in the deck");
 
-        if(std::find(arranged.begin(), arranged.end(), card) != arranged.end())
+        if(std::ranges::find(arranged, card) != arranged.end())
             throw std::invalid_argument("Deck::arrange: " + card.toString() + " is listed twice");
 
         arranged.push_back(card);
@@ -44,7 +44,7 @@ void Deck::arrange(const std::vector<Card>& front)
 
     for(const Card& card : deck)
     {
-        if(std::find(front.begin(), front.end(), card) == front.end())
+        if(std::ranges::find(front, card) == front.end())
             arranged.push_back(card);
     }
 
@@ -53,7 +53,7 @@ void Deck::arrange(const std::vector<Card>& front)
 
 bool Deck::contains(const Card& card) const
 {
-    return std::find(deck.begin(), deck.end(), card) != deck.end();
+    return std::ranges::find(deck, card) != deck.end();
 }
 
 Card& Deck::operator[](size_type index)

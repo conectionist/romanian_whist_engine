@@ -60,7 +60,7 @@ std::optional<Card> mostDangerous(const std::vector<Card>& cards, std::optional<
     // max_element returns the FIRST of a run of equivalents, which is what
     // makes this deterministic over a weak ordering. Do not swap it for
     // something that returns the last.
-    return *std::max_element(cards.begin(), cards.end(), [trump](const Card& a, const Card& b)
+    return *std::ranges::max_element(cards, [trump](const Card& a, const Card& b)
     { return isMoreDangerous(b, a, trump); });
 }
 
@@ -69,7 +69,7 @@ std::optional<Card> leastDangerous(const std::vector<Card>& cards, std::optional
     if(cards.empty())
         return std::nullopt;
 
-    return *std::min_element(cards.begin(), cards.end(), [trump](const Card& a, const Card& b)
+    return *std::ranges::min_element(cards, [trump](const Card& a, const Card& b)
     { return isMoreDangerous(b, a, trump); });
 }
 

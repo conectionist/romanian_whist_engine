@@ -322,7 +322,7 @@ std::optional<Card> CyborgStrategy::getBestChoice(const PlayContext& context)
         // card comes back.
     }
 
-    if(!decision.card || std::find(legal.begin(), legal.end(), *decision.card) == legal.end())
+    if(!decision.card || std::ranges::find(legal, *decision.card) == legal.end())
     {
         // Either the memory disagreed with the position or it could not describe
         // it. ReckonerStrategy settles for legal.front() here because it has no

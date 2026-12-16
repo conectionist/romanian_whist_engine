@@ -127,8 +127,9 @@ std::vector<DealSample> Sampler::drawSamples(unsigned int K, const ReckonerTrack
     }
 
     std::array<unsigned int, 4> suitOrder = { 0, 1, 2, 3 };
-    std::sort(suitOrder.begin(), suitOrder.end(),
-              [&](unsigned int a, unsigned int b) { return voidCount[a] > voidCount[b]; });
+    // Stable, because the order of ties decides which random numbers each suit is shuffled with.
+    std::ranges::stable_sort(suitOrder, [&](unsigned int a, unsigned int b)
+    { return voidCount[a] > voidCount[b]; });
 
     std::vector<CardId> orderedU;
     orderedU.reserve(U.size());

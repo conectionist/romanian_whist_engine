@@ -16,8 +16,7 @@
 #   modernize-use-auto                      the type is written on the left, even where a cast repeats it
 #   readability-redundant-member-init       `{}` keeps `T{ a }` free of -Wmissing-field-initializers
 #
-# Off until the code has been changed for them:
-#   modernize-use-ranges
+# Off until the code has been changed for it:
 #   modernize-use-nodiscard
 Checks: >
   -*,
@@ -36,6 +35,5 @@ Checks: >
   -modernize-use-designated-initializers,
   -modernize-use-auto,
   -readability-redundant-member-init,
-  -modernize-use-ranges,
   -modernize-use-nodiscard
 WarningsAsErrors: '*'
