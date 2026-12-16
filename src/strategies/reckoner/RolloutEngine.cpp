@@ -176,8 +176,7 @@ float RolloutEngine::rollout(const DealSample& sample, CardId myFirstCard, Mask 
         }
     }
 
-    auto it = std::find(state.trick.playersYetToPlay.begin(), state.trick.playersYetToPlay.end(),
-                        tracker.mySeat);
+    auto it = std::ranges::find(state.trick.playersYetToPlay, tracker.mySeat);
     if(it != state.trick.playersYetToPlay.end())
     {
         state.trick.playersYetToPlay.erase(it);
@@ -365,7 +364,7 @@ CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
             inSuit &= inSuit - 1ULL;
         }
 
-        std::sort(suitCards.begin(), suitCards.end(), [&](CardId a, CardId b)
+        std::ranges::sort(suitCards, [&](CardId a, CardId b)
         { return cardRank(a, profile.ranksPerSuit) < cardRank(b, profile.ranksPerSuit); });
 
         for(std::size_t i = 0; i < suitCards.size(); ++i)

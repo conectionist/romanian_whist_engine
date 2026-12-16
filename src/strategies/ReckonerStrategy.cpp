@@ -158,7 +158,7 @@ std::optional<Card> ReckonerStrategy::getBestChoice(const PlayContext& context)
         {
             const Card chosen = common::idToCard(chosenId, tracker.playerCount);
 
-            if(std::find(legal.begin(), legal.end(), chosen) != legal.end())
+            if(std::ranges::find(legal, chosen) != legal.end())
                 return chosen;
         }
     }

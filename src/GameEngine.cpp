@@ -42,7 +42,7 @@ void requireValidDeal(const RoundSetup& round, const Deck& pack, unsigned int se
                                         + ", which is not in the pack for "
                                         + std::to_string(seatCount) + " seats");
 
-        if(std::find(dealt.begin(), dealt.end(), card) != dealt.end())
+        if(std::ranges::find(dealt, card) != dealt.end())
             throw std::invalid_argument(where + " deals " + card.toString() + " twice");
 
         dealt.push_back(card);
@@ -224,7 +224,7 @@ void GameEngine::addObserver(IGameObserver* observer)
 
     requireNotDispatching("addObserver");
 
-    if(std::find(observers.begin(), observers.end(), observer) != observers.end())
+    if(std::ranges::find(observers, observer) != observers.end())
         return;
 
     observers.push_back(observer);
@@ -234,7 +234,7 @@ void GameEngine::removeObserver(IGameObserver* observer)
 {
     requireNotDispatching("removeObserver");
 
-    observers.erase(std::remove(observers.begin(), observers.end(), observer), observers.end());
+    std::erase(observers, observer);
 }
 
 void GameEngine::run()
@@ -460,7 +460,7 @@ void GameEngine::playTrick()
         // Catches a card that breaks the follow-suit rule. A card the player
         // does not hold cannot reach this point: Player::playCard range-checks
         // the index and reads the card out of the hand.
-        if(std::find(legalCards.begin(), legalCards.end(), *playedCard) == legalCards.end())
+        if(std::ranges::find(legalCards, *playedCard) == legalCards.end())
             throw std::logic_error(player.getName()
                                    + " played a card that is not legal in this trick");
 
@@ -738,12 +738,9 @@ std::vector<Standing> GameEngine::getStandings() const
         standings.push_back(Standing{ Seat{ i }, players.at(i).getName(),
                                       players.at(i).getTotalScore(), 0u });
 
-    // Stable, so seats level on points come out in seat order rather than in
-    // whatever order the sort happened to leave them. std::sort would let the
-    // same tie in the same game render differently between two runs, which is a
-    // difference no test could reproduce and no reader could explain.
-    std::stable_sort(standings.begin(), standings.end(),
-                     [](const Standing& left, const Standing& right)
+    // Stable, so that players level on points come out in seat order.
+    // std::ranges::sort promises no order for them.
+    std::ranges::stable_sort(standings, [](const Standing& left, const Standing& right)
     { return left.score > right.score; });
 
     // Competition ranking: a row ties with the one above it or takes the place
@@ -766,8 +763,7 @@ std::vector<Standing> GameEngine::getWinners() const
     // rows the same client is about to render.
     std::vector<Standing> standings = getStandings();
 
-    const auto firstLoser = std::find_if(standings.begin(), standings.end(),
-                                         [](const Standing& standing)
+    const auto firstLoser = std::ranges::find_if(standings, [](const Standing& standing)
     { return standing.place != 1; });
 
     standings.erase(firstLoser, standings.end());

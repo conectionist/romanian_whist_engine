@@ -41,7 +41,7 @@ std::vector<ScoredCard> scoreHand(common::Mask hand, const OddsContext& odds,
         scored.push_back(ScoredCard{ id, scores.of(id, odds) });
     }
 
-    std::sort(scored.begin(), scored.end(), [](const ScoredCard& a, const ScoredCard& b)
+    std::ranges::sort(scored, [](const ScoredCard& a, const ScoredCard& b)
     {
         if(a.score != b.score)
             return a.score > b.score;

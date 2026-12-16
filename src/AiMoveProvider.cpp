@@ -28,7 +28,7 @@ std::optional<std::size_t> AiMoveProvider::playCard(const PlayContext& context)
     // that was never in the hand, which is a bug in the strategy rather than an
     // illegal move - so it says so, rather than surfacing as a mysterious
     // out-of-range index one frame later.
-    const auto it = std::find(context.hand.begin(), context.hand.end(), *chosen);
+    const auto it = std::ranges::find(context.hand, *chosen);
 
     if(it == context.hand.end())
         throw std::logic_error("AiMoveProvider: the strategy chose " + chosen->toString()

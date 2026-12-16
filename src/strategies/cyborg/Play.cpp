@@ -240,8 +240,7 @@ std::optional<Card> leadPlanned(const PlaySituation& situation)
     if(!situation.plannedLead || situation.hand.size() != 2)
         return std::nullopt;
 
-    const auto found = std::find(situation.legal.begin(), situation.legal.end(),
-                                 *situation.plannedLead);
+    const auto found = std::ranges::find(situation.legal, *situation.plannedLead);
 
     return (found != situation.legal.end()) ? std::optional<Card>(*found) : std::nullopt;
 }
