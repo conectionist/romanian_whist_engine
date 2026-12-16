@@ -4,14 +4,21 @@ name: CI
 # Building every pushed branch as well ran each PR's builds twice, and a pushed
 # tag rebuilt a commit master had already built. A branch with no PR can still
 # be built by hand with "Run workflow".
+#
+# Markdown alone starts no run, except README.md: ReadmeQuickStartTests reads it.
+# The order matters, as the last pattern a file matches decides.
 on:
   push:
     branches: [master]
-    paths-ignore:
-      - '**/*.md'
+    paths:
+      - '**'
+      - '!**/*.md'
+      - 'README.md'
   pull_request:
-    paths-ignore:
-      - '**/*.md'
+    paths:
+      - '**'
+      - '!**/*.md'
+      - 'README.md'
   workflow_dispatch:
 
 # A new push to a PR cancels that PR's older run. Runs on master are never
@@ -40,6 +47,8 @@ jobs:
     # time, and cancelling the rest throws that answer away.
     name: Build (${{ matrix.label }})
     runs-on: ${{ matrix.os }}
+    # Without a limit, a hang holds the runner for 6 hours.
+    timeout-minutes: 20
 
     strategy:
       fail-fast: false
