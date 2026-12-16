@@ -1,8 +1,7 @@
 # The checks tools/tidy.py runs on src/, reporting hits in include/ and src/. The bugprone, modernize
-# and readability families are on, except the checks below. A comment cannot sit between the entries
-# of Checks, so each one is explained here, in the order Checks lists them.
-#
-# Off for good. They flag the house style, not defects:
+# and readability families are on, except the checks below, which flag the house style, not defects.
+# A comment cannot sit between the entries of Checks, so each one is explained here, in the order
+# Checks lists them:
 #   readability-magic-numbers               ranks, counts and tuning values are numbers, named where a name helps
 #   readability-identifier-length           i, j and r are clear in a short scope
 #   modernize-use-trailing-return-type      the return type comes first
@@ -15,9 +14,6 @@
 #   modernize-use-designated-initializers   small aggregates are written in field order
 #   modernize-use-auto                      the type is written on the left, even where a cast repeats it
 #   readability-redundant-member-init       `{}` keeps `T{ a }` free of -Wmissing-field-initializers
-#
-# Off until the code has been changed for it:
-#   modernize-use-nodiscard
 Checks: >
   -*,
   bugprone-*,
@@ -34,6 +30,5 @@ Checks: >
   -readability-named-parameter,
   -modernize-use-designated-initializers,
   -modernize-use-auto,
-  -readability-redundant-member-init,
-  -modernize-use-nodiscard
+  -readability-redundant-member-init
 WarningsAsErrors: '*'
