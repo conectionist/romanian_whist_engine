@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(RomanianWhistEngine
-    VERSION 5.2.0
+    VERSION 6.0.0
     DESCRIPTION "Reusable Romanian Whist game engine"
     LANGUAGES CXX)
 

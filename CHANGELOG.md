@@ -3,7 +3,16 @@
 This project follows [Semantic Versioning](https://semver.org/). The version lives in
 `CMakeLists.txt` and reaches consumers as `romanian_whist::VersionString`.
 
-## Unreleased
+## 6.0.0
+
+**A few old names are gone, which breaks source compatibility for code that uses them.** They are
+the Reckoner's `reckoner::` names for the shared card helpers, `Player::resetCurrentRoundScore()`
+and `IStrategy::cardValidator`. Code that ignores the result of a getter now gets a compiler
+warning. See Changed, below, for what to write instead.
+
+A game can now be given its whole schedule, with fixed hands if you like, and the scoring rule has a
+header of its own. The Cyborg bids better in one-card rounds and when it opens a two-card round
+without a trump; the other strategies play as before.
 
 ### Added
 
@@ -31,6 +40,13 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
 
 ### Fixed
 
+- **The engine's headers no longer use generic include guards.** Guards such as `CARD_H` and
+  `ROUND_H` are now `ROMANIAN_WHIST_CARD_H` and `ROMANIAN_WHIST_ROUND_H`, and the same for the
+  other public headers that had one. Two are also spelled differently: `ISTRATEGY_H` is now
+  `ROMANIAN_WHIST_I_STRATEGY_H`, and `IMOVEPROVIDER_H` is now `ROMANIAN_WHIST_I_MOVE_PROVIDER_H`. A
+  header of yours with the same guard, such as your own `Card.h` guarded by `CARD_H`, made the
+  compiler skip one of the two without a warning. Code that tests one of the old guard names, with
+  `#ifdef CARD_H` for instance, must test the new one.
 - **Cyborg reads its card when it bids last in a one-card round and both bids are legal.** It used to
   bid 0 whatever it held, the ace of trumps included, for a certain -1 in place of a certain +6. That
   seat is free to choose when the earlier bids add up to 2 or more. It now bids 1 on the highest
@@ -42,7 +58,6 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
   last seat's rule instead. The bids are read as a Cyborg's, so against players who bid differently
   some of its bids are still wrong. Low trumps at a three-player table bid 1 more often after the
   opener's 1; elsewhere it bids 1 less often. New: `cyborg::pMiddleTrumpWins()`.
-
 - **Cyborg bids 0 when it opens a two-card round without a trump.** It used to bid 1 whenever one of
   its two cards was in the top half of its suit (a jack or higher at four players), and then rarely
   took exactly one trick: at four players `K♠` `Q♦` made that bid 24% of the time, where a bid of 0
@@ -50,22 +65,17 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
   Cyborg at every table size. At two players two aces, and an ace and king of two suits, score less
   than before, though the rule is still better there on average.
 
-These fixes change bids, so games with a Cyborg in them may play out differently. The pinned totals
-in `CyborgTournamentTests.cpp` move.
-
-- **The engine's headers no longer use generic include guards.** Guards such as `CARD_H` and
-  `ROUND_H` are now `ROMANIAN_WHIST_CARD_H` and `ROMANIAN_WHIST_ROUND_H`, and the same for the
-  other public headers that had one. Two are also spelled differently: `ISTRATEGY_H` is now
-  `ROMANIAN_WHIST_I_STRATEGY_H`, and `IMOVEPROVIDER_H` is now `ROMANIAN_WHIST_I_MOVE_PROVIDER_H`. A
-  header of yours with the same guard, such as your own `Card.h` guarded by `CARD_H`, made the
-  compiler skip one of the two without a warning. Code that tests one of the old guard names, with
-  `#ifdef CARD_H` for instance, must test the new one.
+The Cyborg fixes change bids, so games with a Cyborg in them may play out differently. The pinned
+totals in `CyborgTournamentTests.cpp` move.
 
 ### Changed
 
 - **`CardValidator::getLegalCards()` is static.** Call it as `CardValidator::getLegalCards(...)`,
-  with no object. Existing calls through an object still compile. `IStrategy::cardValidator` stays
-  until the next major version, for strategies written outside the engine that use it.
+  with no object. Existing calls through an object still compile.
+- **`IStrategy::cardValidator` is removed.** A strategy of yours that calls
+  `cardValidator.getLegalCards(...)` must call `CardValidator::getLegalCards(...)` and include
+  `<romanian_whist/CardValidator.h>`, which `IStrategy.h` no longer does. This breaks source
+  compatibility for such a strategy.
 - **`Scoreboard::commitRoundScores()` is static.** Call it as
   `Scoreboard::commitRoundScores(players)`, with no object. Existing calls through an object still
   compile.
