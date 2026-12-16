@@ -103,3 +103,21 @@ jobs:
 
       - name: Check include/, src/ and tests/ against .clang-format
         run: python3 tools/format.py --check
+
+  # Versions of clang-tidy have different checks, so the one tools/tidy.py names is installed.
+  clang-tidy:
+    name: Static analysis with clang-tidy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install the pinned clang-tidy
+        run: pipx install "clang-tidy==$(python3 tools/tidy.py --pinned-version)"
+
+      # Configuring writes compile_commands.json and Version.h, so nothing is built.
+      - name: Configure
+        run: cmake --preset tidy
+
+      - name: Check include/ and src/ against .clang-tidy
+        run: python3 tools/tidy.py -j 4

@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 namespace romanian_whist::reckoner
 {
@@ -60,7 +61,7 @@ float RolloutEngine::scoreUtility(unsigned int myTricks, const std::array<unsign
 
     if(countsForStreaks(tracker.roundTrickCount))
     {
-        if(myTricks == static_cast<unsigned int>(myBid))
+        if(std::cmp_equal(myTricks, myBid))
         {
             if(tracker.myConsecutiveWins + 1 == StreakLength)
                 own += static_cast<float>(StreakBonus);
@@ -90,6 +91,7 @@ float RolloutEngine::scoreUtility(unsigned int myTricks, const std::array<unsign
     return own - sab;
 }
 
+// NOLINTNEXTLINE(readability-function-cognitive-complexity): laid out like the Reckoner doc, §5.2
 float RolloutEngine::rollout(const DealSample& sample, CardId myFirstCard, Mask myHand,
                              const ReckonerTracker& tracker, const ReckonerKnobs& knobs,
                              const std::array<int, 6>& targets)
@@ -315,6 +317,7 @@ float RolloutEngine::rollout(const DealSample& sample, CardId myFirstCard, Mask 
                         tracker, knobs);
 }
 
+// NOLINTNEXTLINE(readability-function-cognitive-complexity): laid out like the Reckoner doc, §5
 CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
                                  const ReckonerKnobs& knobs, std::mt19937& rng)
 {
@@ -533,6 +536,7 @@ CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
     return chosen;
 }
 
+// NOLINTNEXTLINE(readability-function-cognitive-complexity): laid out like the Reckoner doc, §6
 unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
                                       std::optional<unsigned int> forbiddenBet,
                                       const ReckonerTracker& tracker, const ReckonerKnobs& knobs,
@@ -579,6 +583,7 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
                     }
                     else
                     {
+                        // NOLINTNEXTLINE(bugprone-unchecked-optional-access): i == 0 sets leadSuit
                         if(tracker.cardBeats(card, trick.bestCard, *trick.leadSuit))
                         {
                             trick.bestCard = card;
@@ -601,13 +606,11 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
             const unsigned int bid = (p > common::THRESHOLD_ONE_TRICK) ? 1 : 0;
             return (forbiddenBet && *forbiddenBet == bid) ? (1 - bid) : bid;
         }
-        else
-        {
-            // Base evaluation
-            const float e = evalHand(myHand, tracker.mySeat, tracker.initialContext);
-            const unsigned int bid = (e > common::THRESHOLD_ONE_TRICK) ? 1 : 0;
-            return (forbiddenBet && *forbiddenBet == bid) ? (1 - bid) : bid;
-        }
+
+        // Base evaluation
+        const float e = evalHand(myHand, tracker.mySeat, tracker.initialContext);
+        const unsigned int bid = (e > common::THRESHOLD_ONE_TRICK) ? 1 : 0;
+        return (forbiddenBet && *forbiddenBet == bid) ? (1 - bid) : bid;
     }
 
     // General rounds (R >= 2, §6.1)
@@ -615,7 +618,7 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
     {
         const float e = evalHand(myHand, tracker.mySeat, tracker.initialContext);
         int b = std::clamp(static_cast<int>(std::round(e)), 0, static_cast<int>(R));
-        if(forbiddenBet && static_cast<unsigned int>(b) == *forbiddenBet)
+        if(forbiddenBet && std::cmp_equal(b, *forbiddenBet))
         {
             b = (b == 0) ? 1 : b - 1;
         }
@@ -627,7 +630,7 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
     {
         const float e = evalHand(myHand, tracker.mySeat, tracker.initialContext);
         int b = std::clamp(static_cast<int>(std::round(e)), 0, static_cast<int>(R));
-        if(forbiddenBet && static_cast<unsigned int>(b) == *forbiddenBet)
+        if(forbiddenBet && std::cmp_equal(b, *forbiddenBet))
             b = (b == 0) ? 1 : b - 1;
         return static_cast<unsigned int>(b);
     }
@@ -680,7 +683,7 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
                             {
                                 const float frac = est - std::floor(est);
                                 if(frac >= 0.5f)
-                                    tgt = (tgt < static_cast<int>(R)) ? (tgt + 1) : (tgt - 1);
+                                    tgt = std::cmp_less(tgt, R) ? (tgt + 1) : (tgt - 1);
                                 else
                                     tgt = (tgt > 0) ? (tgt - 1) : (tgt + 1);
                                 tgt = std::clamp(tgt, 0, static_cast<int>(R));
@@ -758,7 +761,7 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
             std::uniform_int_distribution<int> deltaDist(-1, 1);
             int noisy = bestBid + deltaDist(rng);
             noisy = std::clamp(noisy, 0, static_cast<int>(R));
-            if(!forbiddenBet || static_cast<unsigned int>(noisy) != *forbiddenBet)
+            if(!forbiddenBet || std::cmp_not_equal(noisy, *forbiddenBet))
             {
                 bestBid = noisy;
             }

@@ -23,10 +23,10 @@ private:
     std::string name;
     std::unique_ptr<IMoveProvider> moveProvider;
     std::vector<Card> hand;
-    int totalScore;
-    int currentRoundScore;
-    unsigned int consecutiveWins;
-    unsigned int consecutiveLosses;
+    int totalScore = 0;
+    int currentRoundScore = 0;
+    unsigned int consecutiveWins = 0;
+    unsigned int consecutiveLosses = 0;
 
 public:
     Player(const std::string& _name, std::unique_ptr<IMoveProvider> _moveProvider);

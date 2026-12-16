@@ -71,9 +71,11 @@ public:
 
     ReckonerTracker() = default;
 
+    // NOLINTNEXTLINE(bugprone-derived-method-shadowing-base-method): extends the base's version
     void initRound(unsigned int n, unsigned int r, unsigned int mySeatIdx, unsigned int openerSeat,
                    std::optional<Card> trump);
 
+    // NOLINTNEXTLINE(bugprone-derived-method-shadowing-base-method): extends the base's version
     common::PrePlayState recordCardPlayed(unsigned int seat, const Card& card);
 
     void recordRoundEnd(const std::vector<int>& roundScores, const std::vector<int>& runningTotals);

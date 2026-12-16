@@ -21,13 +21,16 @@ class Trick
 {
 private:
     std::vector<PlayedCard> playedCards;
-    Suit leadSuit;
-    bool leadSuitSet;
-    Seat winner;
-    bool winnerSet;
+
+    // leadSuit and winner hold a placeholder until they are set, since reading an uninitialised
+    // enum is undefined. leadSuitSet and winnerSet tell a real value from the placeholder.
+    Suit leadSuit = Suit::Hearts;
+    bool leadSuitSet = false;
+    Seat winner{ 0 };
+    bool winnerSet = false;
 
 public:
-    Trick();
+    Trick() = default;
 
     void addPlayedCard(Seat seat, Card card);
 
@@ -43,16 +46,15 @@ public:
     void setLeadSuit(Suit suit);
 
     // Only meaningful once hasLeadSuit() is true: a trick with no cards played
-    // yet has no lead suit, and the value returned then is the placeholder the
-    // constructor installed.
+    // yet has no lead suit, and the value returned then is the placeholder.
     const Suit& getLeadSuit() const;
     bool hasLeadSuit() const;
 
     void setWinner(Seat seat);
 
     // Likewise, only meaningful once hasWinner() is true. Before setWinner()
-    // the value returned is the placeholder the constructor installed, which
-    // names seat 0 without meaning it.
+    // the value returned is the placeholder, which names seat 0 without
+    // meaning it.
     Seat getWinner() const;
     bool hasWinner() const;
 };

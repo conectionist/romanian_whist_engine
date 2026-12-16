@@ -1,6 +1,7 @@
 #include <romanian_whist/Scoreboard.h>
 
 #include <algorithm>
+#include <cstddef>
 #include <optional>
 #include <stdexcept>
 #include <utility>
@@ -8,58 +9,62 @@
 
 namespace romanian_whist
 {
-Scoreboard::Scoreboard() : currentRound(0)
+namespace
 {
+// The cards of each round of the standard schedule, in the order they are played.
+std::vector<unsigned int> cardsPerRound(GameStructure structure, std::size_t seatCount)
+{
+    std::vector<unsigned int> cards;
+
+    const auto onePerSeat = [&](unsigned int count)
+    {
+        cards.insert(cards.end(), seatCount, count);
+    };
+
+    const auto climb = [&]()
+    {
+        for(unsigned int count = 2; count <= 7; count++)
+            cards.push_back(count);
+    };
+
+    const auto descend = [&]()
+    {
+        for(unsigned int count = 7; count >= 2; count--)
+            cards.push_back(count);
+    };
+
+    if(structure == GameStructure::S_181)
+    {
+        onePerSeat(1);
+        climb();
+        onePerSeat(8);
+        descend();
+        onePerSeat(1);
+    }
+    else // 8-1-8
+    {
+        onePerSeat(8);
+        descend();
+        onePerSeat(1);
+        climb();
+        onePerSeat(8);
+    }
+
+    return cards;
 }
+} // namespace
 
 void Scoreboard::initialize(const GameStructure& structure, bool endWithForeheadAndHidden,
                             bool all1GamesAreForehead, PlayerList& players)
 {
-    std::vector<unsigned int> gameNumbers;
-
-    if(structure == GameStructure::S_181)
-    {
-        for(unsigned int i = 0; i < players.size(); i++)
-            gameNumbers.push_back(1);
-
-        for(unsigned int i = 2; i <= 7; i++)
-            gameNumbers.push_back(i);
-
-        for(unsigned int i = 0; i < players.size(); i++)
-            gameNumbers.push_back(8);
-
-        for(unsigned int i = 7; i >= 2; i--)
-            gameNumbers.push_back(i);
-
-        for(unsigned int i = 0; i < players.size(); i++)
-            gameNumbers.push_back(1);
-    }
-    else // 8-1-8
-    {
-        for(unsigned int i = 0; i < players.size(); i++)
-            gameNumbers.push_back(8);
-
-        for(unsigned int i = 7; i >= 2; i--)
-            gameNumbers.push_back(i);
-
-        for(unsigned int i = 0; i < players.size(); i++)
-            gameNumbers.push_back(1);
-
-        for(unsigned int i = 2; i <= 7; i++)
-            gameNumbers.push_back(i);
-
-        for(unsigned int i = 0; i < players.size(); i++)
-            gameNumbers.push_back(8);
-    }
-
     std::vector<RoundSetup> schedule;
 
-    for(unsigned int i : gameNumbers)
+    for(unsigned int cards : cardsPerRound(structure, players.size()))
     {
         RoundSetup round;
-        round.cards = i;
+        round.cards = cards;
 
-        if(i == 1 && all1GamesAreForehead)
+        if(cards == 1 && all1GamesAreForehead)
             round.type = RoundType::Forehead;
 
         schedule.push_back(round);

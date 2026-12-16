@@ -20,3 +20,11 @@ change there, run `python3 tools/format.py`. It accepts only the clang-format ve
 install that one with
 `pipx install --force clang-format==$(python3 tools/format.py --pinned-version)`.
 A table whose columns must stay aligned goes between `// clang-format off` and `// clang-format on`.
+
+## Static analysis
+
+CI runs clang-tidy on `include/` and `src/` and fails the PR on a hit. After changing code there,
+run `nice -n 19 python3 tools/tidy.py -j 2`. It reads `build-tidy`, which `cmake --preset tidy`
+writes; nothing has to be built. After adding a `.cpp`, run that preset again. The README's "Static
+analysis" section says how to install the pinned clang-tidy. Fix a hit rather than silence it, and
+give every `NOLINTNEXTLINE` its reason.

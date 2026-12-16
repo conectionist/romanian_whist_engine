@@ -21,10 +21,10 @@ class Scoreboard
 {
 private:
     std::vector<Round> rounds;
-    unsigned int currentRound;
+    unsigned int currentRound = 0;
 
 public:
-    Scoreboard();
+    Scoreboard() = default;
     void initialize(const GameStructure& structure, bool endWithForeheadAndHidden,
                     bool all1GamesAreForehead, PlayerList& players);
 
@@ -48,7 +48,7 @@ public:
     unsigned int getCurrentRoundIndex() const;
 
     void calculateScores(PlayerList& players);
-    void commitRoundScores(PlayerList& players);
+    static void commitRoundScores(PlayerList& players);
 
 private:
     void addRound(Round&& round);

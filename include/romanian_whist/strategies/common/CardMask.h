@@ -3,10 +3,12 @@
 
 #include <romanian_whist/Card.h>
 
+#include <array>
 #include <bit>
 #include <cstdint>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
 // Cards as bits, so that "which of these can beat mine?" is an AND and a
@@ -35,9 +37,9 @@ struct DeckProfile
     unsigned int deckSize = 32;
     int minRankInt = 5;
     Mask fullDeckMask = 0xFFFFFFFFULL;
-    Mask suitMasks[4]{};
-    Mask aboveMasks[48]{};
-    Mask belowMasks[48]{};
+    std::array<Mask, 4> suitMasks{};
+    std::array<Mask, 48> aboveMasks{};
+    std::array<Mask, 48> belowMasks{};
 };
 
 namespace detail
@@ -58,7 +60,7 @@ constexpr DeckProfile makeDeckProfile(unsigned int n)
                             << (s * profile.ranksPerSuit);
     }
 
-    for(CardId c = 0; c < profile.deckSize; ++c)
+    for(unsigned int c = 0; c < profile.deckSize; ++c)
     {
         const unsigned int s = c / profile.ranksPerSuit;
         const unsigned int r = c % profile.ranksPerSuit;
@@ -88,7 +90,7 @@ constexpr DeckProfile makeDeckProfile(unsigned int n)
 
 struct ProfileTable
 {
-    DeckProfile profiles[7]{};
+    std::array<DeckProfile, 7> profiles{};
 
     constexpr ProfileTable()
     {
@@ -112,12 +114,12 @@ inline const DeckProfile& getDeckProfile(unsigned int playerCount)
     return detail::PROFILES.profiles[playerCount];
 }
 
-inline constexpr Mask cardBit(CardId c)
+constexpr Mask cardBit(CardId c)
 {
     return 1ULL << c;
 }
 
-inline constexpr int popcount(Mask m)
+constexpr int popcount(Mask m)
 {
     return std::popcount(m);
 }
@@ -126,7 +128,7 @@ inline CardId cardToId(const Card& card, unsigned int playerCount)
 {
     const auto& profile = getDeckProfile(playerCount);
     const int r = static_cast<int>(card.rank) - profile.minRankInt;
-    if(r < 0 || r >= static_cast<int>(profile.ranksPerSuit))
+    if(r < 0 || std::cmp_greater_equal(r, profile.ranksPerSuit))
     {
         throw std::invalid_argument("CardMask: card rank "
                                     + std::to_string(static_cast<int>(card.rank))
@@ -151,32 +153,32 @@ inline Card idToCard(CardId c, unsigned int playerCount)
                  static_cast<Suit>(s) };
 }
 
-inline constexpr unsigned int cardSuit(CardId c, unsigned int ranksPerSuit)
+constexpr unsigned int cardSuit(CardId c, unsigned int ranksPerSuit)
 {
     return c / ranksPerSuit;
 }
 
-inline constexpr unsigned int cardRank(CardId c, unsigned int ranksPerSuit)
+constexpr unsigned int cardRank(CardId c, unsigned int ranksPerSuit)
 {
     return c % ranksPerSuit;
 }
 
-inline constexpr Mask maskSuit(unsigned int suit, const DeckProfile& profile)
+constexpr Mask maskSuit(unsigned int suit, const DeckProfile& profile)
 {
     return profile.suitMasks[suit];
 }
 
-inline constexpr Mask maskAbove(CardId c, const DeckProfile& profile)
+constexpr Mask maskAbove(CardId c, const DeckProfile& profile)
 {
     return profile.aboveMasks[c];
 }
 
-inline constexpr Mask maskBelow(CardId c, const DeckProfile& profile)
+constexpr Mask maskBelow(CardId c, const DeckProfile& profile)
 {
     return profile.belowMasks[c];
 }
 
-inline constexpr Mask maskBetween(CardId a, CardId b, const DeckProfile& profile)
+constexpr Mask maskBetween(CardId a, CardId b, const DeckProfile& profile)
 {
     if(cardSuit(a, profile.ranksPerSuit) != cardSuit(b, profile.ranksPerSuit))
         return 0ULL;

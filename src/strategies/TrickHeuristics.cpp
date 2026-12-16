@@ -49,7 +49,7 @@ bool isMoreDangerous(const Card& a, const Card& b, std::optional<Card> trump)
     if(aIsTrump != bIsTrump)
         return aIsTrump;
 
-    return static_cast<int>(a.rank) > static_cast<int>(b.rank);
+    return a.rank > b.rank;
 }
 
 std::optional<Card> mostDangerous(const std::vector<Card>& cards, std::optional<Card> trump)

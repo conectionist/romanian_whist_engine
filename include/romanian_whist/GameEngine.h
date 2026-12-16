@@ -123,7 +123,7 @@ private:
     PlayerList players;
     Scoreboard scoreboard;
     Deck deck;
-    GameStatus status;
+    GameStatus status = GameStatus::NotStarted;
 
     // Seeded by start(), from GameSetup::shuffleSeed or std::random_device.
     std::mt19937 generator;

@@ -1,0 +1,41 @@
+# The checks tools/tidy.py runs on src/, reporting hits in include/ and src/. The bugprone, modernize
+# and readability families are on, except the checks below. A comment cannot sit between the entries
+# of Checks, so each one is explained here, in the order Checks lists them.
+#
+# Off for good. They flag the house style, not defects:
+#   readability-magic-numbers               ranks, counts and tuning values are numbers, named where a name helps
+#   readability-identifier-length           i, j and r are clear in a short scope
+#   modernize-use-trailing-return-type      the return type comes first
+#   bugprone-easily-swappable-parameters    adjacent unsigned int or mask parameters are normal in card counts and positions
+#   readability-braces-around-statements    a single statement after if or for takes no braces
+#   readability-uppercase-literal-suffix    the u and f suffixes are lowercase: 0.5f, 4u
+#   readability-math-missing-parentheses    a + b * c is read by precedence
+#   readability-implicit-bool-conversion    a pointer, or a bit test like a & b, in a condition is the idiom
+#   readability-named-parameter             an override that ignores a parameter leaves it unnamed
+#   modernize-use-designated-initializers   small aggregates are written in field order
+#   modernize-use-auto                      the type is written on the left, even where a cast repeats it
+#   readability-redundant-member-init       `{}` keeps `T{ a }` free of -Wmissing-field-initializers
+#
+# Off until the code has been changed for them:
+#   modernize-use-ranges
+#   modernize-use-nodiscard
+Checks: >
+  -*,
+  bugprone-*,
+  modernize-*,
+  readability-*,
+  -readability-magic-numbers,
+  -readability-identifier-length,
+  -modernize-use-trailing-return-type,
+  -bugprone-easily-swappable-parameters,
+  -readability-braces-around-statements,
+  -readability-uppercase-literal-suffix,
+  -readability-math-missing-parentheses,
+  -readability-implicit-bool-conversion,
+  -readability-named-parameter,
+  -modernize-use-designated-initializers,
+  -modernize-use-auto,
+  -readability-redundant-member-init,
+  -modernize-use-ranges,
+  -modernize-use-nodiscard
+WarningsAsErrors: '*'

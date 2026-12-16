@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 namespace romanian_whist::reckoner
 {
@@ -53,6 +54,7 @@ PrePlayState ReckonerTracker::recordCardPlayed(unsigned int seat, const Card& ca
     return before;
 }
 
+// NOLINTNEXTLINE(readability-function-cognitive-complexity): laid out like the Reckoner doc, §1.4
 void ReckonerTracker::applyRankGapInferences(unsigned int p, CardId c, CardId bestBefore,
                                              unsigned int /*bestHolderBefore*/,
                                              std::optional<Suit> leadSuit)
@@ -213,7 +215,7 @@ void ReckonerTracker::recordRoundEnd(const std::vector<int>& /*roundScores*/,
     // Streak update for my seat
     if(countsForStreaks(roundTrickCount))
     {
-        if(bids[mySeat] != UNBID && static_cast<unsigned int>(bids[mySeat]) == won[mySeat])
+        if(bids[mySeat] != UNBID && std::cmp_equal(bids[mySeat], won[mySeat]))
         {
             myConsecutiveWins++;
             myConsecutiveLosses = 0;

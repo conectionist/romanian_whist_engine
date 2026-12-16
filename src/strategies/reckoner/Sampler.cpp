@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <numeric>
+#include <utility>
 
 namespace romanian_whist::reckoner
 {
@@ -58,7 +59,7 @@ float Sampler::computeBidLikelihood(const ReckonerTracker& tracker, unsigned int
     {
         const unsigned int simulated = simulateLowRiskBid(startHand, tracker.trumpSuit,
                                                           tracker.playerCount);
-        return (static_cast<int>(simulated) == bid) ? 1.0f : 0.02f;
+        return std::cmp_equal(simulated, bid) ? 1.0f : 0.02f;
     }
 
     const float eO = evalHand(startHand, opponent, tracker.initialContext);
@@ -68,6 +69,7 @@ float Sampler::computeBidLikelihood(const ReckonerTracker& tracker, unsigned int
     return std::max(1e-6f, lik);
 }
 
+// NOLINTNEXTLINE(readability-function-cognitive-complexity): laid out like the Reckoner doc, §3
 std::vector<DealSample> Sampler::drawSamples(unsigned int K, const ReckonerTracker& tracker,
                                              Mask myHand, std::mt19937& rng, float sigmaMultiplier,
                                              float confMultiplier)
@@ -347,7 +349,8 @@ std::vector<DealSample> Sampler::drawSamples(unsigned int K, const ReckonerTrack
         return drawSamples(K, tracker, myHand, rng, /*sigmaMultiplier=*/2.0f,
                            /*confMultiplier=*/0.5f);
     }
-    else if(ess < ESS_MIN * static_cast<float>(K))
+
+    if(ess < ESS_MIN * static_cast<float>(K))
     {
         // Still low after relaxation -> use uniform weights
         const float uniform = 1.0f / static_cast<float>(K);

@@ -152,7 +152,7 @@ std::optional<Card> continueCashing(const PlaySituation& situation, const OddsCo
         if(card.suit != *situation.cashingSuit || !isSure(card, odds))
             continue;
 
-        if(best == nullptr || static_cast<int>(card.rank) > static_cast<int>(best->rank))
+        if(best == nullptr || card.rank > best->rank)
             best = &card;
     }
 
@@ -176,8 +176,7 @@ std::optional<Card> cashLongestSuit(const PlaySituation& situation, const OddsCo
 
         const unsigned int length = lengthOf(lengths, card.suit);
         const bool better = best == nullptr || length > bestLength
-                         || (length == bestLength
-                             && static_cast<int>(card.rank) > static_cast<int>(best->rank));
+                         || (length == bestLength && card.rank > best->rank);
 
         if(better)
         {
@@ -204,8 +203,7 @@ std::optional<Card> leadLowestOfLongestSuit(const PlaySituation& situation,
     {
         const unsigned int length = lengthOf(lengths, card.suit);
         const bool better = best == nullptr || length > bestLength
-                         || (length == bestLength
-                             && static_cast<int>(card.rank) < static_cast<int>(best->rank));
+                         || (length == bestLength && card.rank < best->rank);
 
         if(better)
         {
@@ -352,17 +350,16 @@ std::optional<Card> followBalancing(const PlaySituation& situation, const Plan& 
                                     const OddsContext& odds, const ScoreCache& scores,
                                     const std::vector<Card>& canWin, const std::vector<Card>& safe)
 {
-    if(canWin.empty())
+    const std::optional<Card> takeIt = lowestLiability(canWin, odds, scores);
+    if(!takeIt)
         return lowestLiability(safe, odds, scores);
 
-    if(safe.empty())
-        return lowestLiability(canWin, odds, scores);
+    const std::optional<Card> duckIt = highestLiability(safe, odds, scores);
+    if(!duckIt)
+        return takeIt;
 
     // Compare the two hands this decision leaves behind rather than the trick in
     // front of me: one ply, no rollouts.
-    const std::optional<Card> takeIt = lowestLiability(canWin, odds, scores);
-    const std::optional<Card> duckIt = highestLiability(safe, odds, scores);
-
     const unsigned int playerCount = odds.playerCount;
     const common::Mask handMask = common::cardsToMask(situation.hand, playerCount);
     const common::Mask afterTake = handMask
@@ -382,11 +379,10 @@ std::optional<Card> followBalancing(const PlaySituation& situation, const Plan& 
     return (taking < ducking) ? takeIt : duckIt;
 }
 
-std::optional<Card> chooseFollow(const PlaySituation& situation, const Plan& plan,
+std::optional<Card> chooseFollow(const PlaySituation& situation, Suit leadSuit, const Plan& plan,
                                  const OddsContext& odds, const CyborgKnobs& knobs,
                                  const ScoreCache& scores)
 {
-    const Suit leadSuit = *situation.leadSuit;
     const std::optional<Card> best = CardValidator::getWinningCard(situation.playedCards, leadSuit,
                                                                    situation.trump);
 
@@ -484,7 +480,7 @@ std::optional<Card> choosePlay(const PlaySituation& situation, const Plan& plan,
     if(!situation.leadSuit || situation.playedCards.empty())
         return chooseLead(situation, plan, odds, knobs, *scores);
 
-    return chooseFollow(situation, plan, odds, knobs, *scores);
+    return chooseFollow(situation, *situation.leadSuit, plan, odds, knobs, *scores);
 }
 
 } // namespace romanian_whist::cyborg

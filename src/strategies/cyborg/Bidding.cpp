@@ -6,8 +6,10 @@
 #include <romanian_whist/strategies/cyborg/Halves.h>
 
 #include <algorithm>
+#include <array>
 #include <bit>
 #include <cmath>
+#include <utility>
 
 namespace romanian_whist::cyborg
 {
@@ -23,7 +25,7 @@ unsigned int clampBid(int bid, unsigned int trickCount)
 {
     if(bid < 0)
         return 0;
-    if(static_cast<unsigned int>(bid) > trickCount)
+    if(std::cmp_greater(bid, trickCount))
         return trickCount;
     return static_cast<unsigned int>(bid);
 }
@@ -52,7 +54,7 @@ struct TwoCardRule
 };
 
 // clang-format off
-constexpr TwoCardRule twoCardRules[] = {
+constexpr auto twoCardRules = std::to_array<TwoCardRule>({
     {Category::BigTrump,   Category::BigTrump,      2, Lead::Higher},
     {Category::BigTrump,   Category::BigNonTrump,   2, Lead::First},
     {Category::BigTrump,   Category::SmallTrump,    1, Lead::Second},
@@ -60,12 +62,12 @@ constexpr TwoCardRule twoCardRules[] = {
     {Category::SmallTrump, Category::BigNonTrump,   1, Lead::Second},
     {Category::SmallTrump, Category::SmallTrump,    1, Lead::Lower},
     {Category::SmallTrump, Category::SmallNonTrump, 1, Lead::Second},
-};
+});
 // clang-format on
 
 // inFirst and inSecond are the cards in the rule's first and second category. Higher and Lower
 // lead inFirst when the ranks are equal.
-const Card& leadCard(Lead lead, const Card& inFirst, const Card& inSecond)
+Card leadCard(Lead lead, const Card& inFirst, const Card& inSecond)
 {
     switch(lead)
     {
@@ -101,11 +103,9 @@ unsigned int resolveFraction(float raw, unsigned int previousBidSum, unsigned in
         out = Rounding::Floored;
         return clampBid(static_cast<int>(std::floor(raw)), trickCount);
     }
-    else
-    {
-        out = Rounding::Ceiled;
-        return clampBid(static_cast<int>(std::ceil(raw)), trickCount);
-    }
+
+    out = Rounding::Ceiled;
+    return clampBid(static_cast<int>(std::ceil(raw)), trickCount);
 }
 
 unsigned int bidOneTrickAsLeader(float p)
@@ -372,7 +372,7 @@ float countTricksNoTrump(const std::vector<Card>& hand, unsigned int playerCount
 {
     const common::DeckProfile& profile = common::getDeckProfile(playerCount);
 
-    std::vector<Card> bySuit[4];
+    std::array<std::vector<Card>, 4> bySuit;
     for(const Card& c : hand)
     {
         bySuit[static_cast<unsigned int>(c.suit)].push_back(c);
@@ -380,14 +380,13 @@ float countTricksNoTrump(const std::vector<Card>& hand, unsigned int playerCount
 
     float raw = 0.0f;
 
-    for(unsigned int s = 0; s < 4; ++s)
+    for(std::vector<Card>& suitCards : bySuit)
     {
-        auto& suitCards = bySuit[s];
         if(suitCards.empty())
             continue;
 
-        std::sort(suitCards.begin(), suitCards.end(), [](const Card& a, const Card& b)
-        { return static_cast<int>(a.rank) > static_cast<int>(b.rank); });
+        std::sort(suitCards.begin(), suitCards.end(),
+                  [](const Card& a, const Card& b) { return a.rank > b.rank; });
 
         unsigned int winnersSoFar = 0;
         unsigned int cardsCreditedInSuit = 0;

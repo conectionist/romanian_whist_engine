@@ -10,6 +10,7 @@ namespace romanian_whist::reckoner
 
 using namespace common;
 
+// NOLINTNEXTLINE(readability-function-cognitive-complexity): laid out like the Reckoner doc, §2
 float evalHand(Mask hand, unsigned int seat, const EvalContext& ctx)
 {
     if(hand == 0)

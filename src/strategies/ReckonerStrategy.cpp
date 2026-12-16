@@ -10,22 +10,9 @@
 
 namespace romanian_whist
 {
-
-ReckonerStrategy::ReckonerStrategy(reckoner::ReckonerKnobs _knobs,
-                                   std::optional<std::uint32_t> seed)
-    : knobs(_knobs)
+namespace
 {
-    if(seed)
-        rng.seed(*seed);
-    else
-        rng.seed(std::random_device{}());
-
-    tracker.rankGapConfScale = knobs.rankGapConfScale;
-}
-
-ReckonerStrategy::ReckonerStrategy(reckoner::ReckonerPreset preset,
-                                   std::optional<std::uint32_t> seed)
-    : ReckonerStrategy([preset]()
+reckoner::ReckonerKnobs knobsOf(reckoner::ReckonerPreset preset)
 {
     switch(preset)
     {
@@ -35,7 +22,19 @@ ReckonerStrategy::ReckonerStrategy(reckoner::ReckonerPreset preset,
     case reckoner::ReckonerPreset::Gamma:
     default:                              return reckoner::ReckonerKnobs::gamma();
     }
-}(), seed)
+}
+} // namespace
+
+ReckonerStrategy::ReckonerStrategy(reckoner::ReckonerKnobs _knobs,
+                                   std::optional<std::uint32_t> seed)
+    : knobs(_knobs), rng(seed ? *seed : std::random_device{}())
+{
+    tracker.rankGapConfScale = knobs.rankGapConfScale;
+}
+
+ReckonerStrategy::ReckonerStrategy(reckoner::ReckonerPreset preset,
+                                   std::optional<std::uint32_t> seed)
+    : ReckonerStrategy(knobsOf(preset), seed)
 {
 }
 
@@ -163,6 +162,7 @@ std::optional<Card> ReckonerStrategy::getBestChoice(const PlayContext& context)
                 return chosen;
         }
     }
+    // NOLINTNEXTLINE(bugprone-empty-catch): the legal-card fallback below answers instead
     catch(const std::logic_error&)
     {
         // std::invalid_argument is one of these. Deliberately NOT a catch-all: a

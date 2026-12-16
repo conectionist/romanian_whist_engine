@@ -2,14 +2,6 @@
 
 namespace romanian_whist
 {
-// leadSuit and winner both need *some* value: reading an uninitialised enum is
-// undefined even when callers are disciplined about checking hasLeadSuit()
-// first, and a seat that named nobody would be a lie either way. leadSuitSet
-// and winnerSet are what tell a real value from these placeholders.
-Trick::Trick() : leadSuit(Suit::Hearts), leadSuitSet(false), winner(0), winnerSet(false)
-{
-}
-
 void Trick::addPlayedCard(Seat seat, Card card)
 {
     playedCards.push_back({ seat, card });

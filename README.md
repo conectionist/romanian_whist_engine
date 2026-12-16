@@ -189,6 +189,42 @@ git config blame.ignoreRevsFile .git-blame-ignore-revs
 With that setting, `git blame` fails in a checkout from before the file was added. There, use
 `git blame --no-ignore-revs-file`.
 
+### Static analysis
+
+CI runs clang-tidy on `include/` and `src/` with the checks in `.clang-tidy`, and fails on a hit.
+Versions of clang-tidy have different checks, so `tools/tidy.py` runs only the version it pins.
+Install it once with pipx, as for clang-format above:
+
+```bash
+pipx install --force "clang-tidy==$(python3 tools/tidy.py --pinned-version)"
+```
+
+clang-tidy reads the compile commands from a build directory. The `tidy` preset writes them to
+`build-tidy`, and nothing has to be built. It leaves the tests out, which the script never checks,
+so Catch2 is not fetched:
+
+```bash
+cmake --preset tidy
+```
+
+Run it again after adding a `.cpp`. On Windows, add `-G Ninja` and run it from a Visual Studio
+developer prompt, because CMake does not write compile commands for Visual Studio projects.
+
+Then, before opening a pull request:
+
+```bash
+python3 tools/tidy.py                     # every .cpp under src/, and the headers they include
+python3 tools/tidy.py src/Scoreboard.cpp  # only this file, and the headers it includes
+```
+
+A full run takes under a minute at two files at a time. `-j N` changes that, and
+`-p DIR` reads another build directory. If another clang-tidy comes first on your `PATH`, point the
+script at pipx's with `CLANG_TIDY=~/.local/bin/clang-tidy`.
+
+Fix a hit rather than silence it. Where that is not possible, put
+`// NOLINTNEXTLINE(check-name)` above the line, with the reason. `.clang-tidy` lists the checks that
+are off and why.
+
 ---
 
 ## Quick start
@@ -979,7 +1015,7 @@ include/romanian_whist/     public headers — this is the include root
 └── detail/                 internal; not part of the public contract
 src/                        implementation
 tests/                      Catch2 suite (see Running the tests)
-tools/                      format.py, which lays out the C++ (see Formatting)
+tools/                      format.py and tidy.py (see Formatting and Static analysis)
 docs/RULES.md               the rules this engine implements
 ```
 

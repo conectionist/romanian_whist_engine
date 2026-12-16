@@ -112,7 +112,7 @@ bool CyborgStrategy::agreesWith(common::Mask myHand, std::size_t handSize,
     return trickSize == memory.currentTrickCards.size();
 }
 
-unsigned int CyborgStrategy::heuristicBid(const BetContext& context) const
+unsigned int CyborgStrategy::heuristicBid(const BetContext& context)
 {
     // LowRiskStrategy::getBestBet, reproduced rather than delegated to, so that
     // the parity test pins a decision this class actually makes.
@@ -136,7 +136,7 @@ unsigned int CyborgStrategy::heuristicBid(const BetContext& context) const
 }
 
 std::optional<Card> CyborgStrategy::heuristicPlay(const PlayContext& context,
-                                                  const std::vector<Card>& legal) const
+                                                  const std::vector<Card>& legal)
 {
     const bool owesTricks = context.tricksWon < context.bet;
 
@@ -315,6 +315,7 @@ std::optional<Card> CyborgStrategy::getBestChoice(const PlayContext& context)
                                               : cyborgPlay(context, legal, myHand);
         }
     }
+    // NOLINTNEXTLINE(bugprone-empty-catch): the heuristic fallback below answers instead
     catch(const std::logic_error&)
     {
         // As above: contained, not prevented. Whatever the replica says, a legal
@@ -331,7 +332,8 @@ std::optional<Card> CyborgStrategy::getBestChoice(const PlayContext& context)
         fallbacksTaken++;
 
         const std::optional<Card> fallback = heuristicPlay(context, legal);
-        decision = PlayDecision{ fallback ? fallback : std::optional<Card>(legal.front()), false };
+        decision.card = fallback.value_or(legal.front());
+        decision.cashing = false;
     }
 
     // ONE tail, so the cashing suit cannot be left stale by a path that forgot to
