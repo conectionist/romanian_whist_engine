@@ -437,7 +437,7 @@ TEST_CASE("Reckoner check: asking gives a legal choice, the same one for the sam
 
         for(const Level level : { Level::Alpha, Level::Beta })
         {
-            CAPTURE(situation.number, levelName(level));
+            CAPTURE(situation.number, std::string(levelName(level)));
             const std::size_t first = chooseOnce(situation, level, 5);
             CHECK(first < situation.choices.size());
             CHECK(chooseOnce(situation, level, 5) == first);
@@ -742,9 +742,17 @@ TEST_CASE("Reckoner check: the comparison in words", "[reckoner][check]")
 
     SECTION("what differs besides the measurements")
     {
-        CHECK_THAT(report, ContainsSubstring("seed: 1 in the before, 2 now"));
-        CHECK_THAT(report,
-                   ContainsSubstring("commit: aaaaaaaaaaaa in the before, bbbbbbbbbbbb now"));
+        CHECK_THAT(report, ContainsSubstring("seed: 1 before, 2 now"));
+        CHECK_THAT(report, ContainsSubstring("commit: aaaaaaaaaaaa before, bbbbbbbbbbbb now"));
+    }
+
+    SECTION("a share that one decimal would print as 0.0 still shows")
+    {
+        Result rare = after;
+        rare.random.situations[1].counts[0] = { 1, 4999 };
+
+        CHECK_THAT(reportOne(rare, "new.txt"),
+                   ContainsSubstring("probably bad         <0.1  max 5 OK"));
     }
 
     SECTION("no table is wider than 109 columns")
@@ -801,7 +809,7 @@ TEST_CASE("Reckoner check: results that cannot be compared are refused, with the
     other.build.engineVersion = "6.1.0";
     CHECK(incompatibilities(base, other).empty());
     CHECK_THAT(reportCompare({ base, other }, { "a.txt", "b.txt" }),
-               ContainsSubstring("engine version: 6.0.0 in the before, 6.1.0 now"));
+               ContainsSubstring("engine version: 6.0.0 before, 6.1.0 now"));
 }
 
 TEST_CASE("Reckoner check: three results are compared with the last one", "[reckoner][check]")
@@ -907,7 +915,8 @@ TEST_CASE("Reckoner check: a small run gives the same text on one thread and on 
 
     for(const ComboResult& combo : first.games)
     {
-        CAPTURE(tableKey(combo.table), combo.players, levelName(combo.level));
+        CAPTURE(std::string(tableKey(combo.table)), combo.players,
+                std::string(levelName(combo.level)));
         CHECK(combo.scores.size() == 1);
         CHECK(combo.bidsTotal > 0);
         CHECK(combo.bidsMade <= combo.bidsTotal);
@@ -926,7 +935,7 @@ TEST_CASE("Reckoner check: every kind of table plays every size, in any seat", "
         {
             for(const unsigned int game : { 1u, players - 1 })
             {
-                CAPTURE(tableKey(table), players, game);
+                CAPTURE(std::string(tableKey(table)), players, game);
                 const GameResult result = playGame(table, players, Level::Alpha, game, 5);
 
                 CHECK(result.bidsTotal == 3 * players + 14);

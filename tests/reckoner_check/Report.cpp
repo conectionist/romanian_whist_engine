@@ -24,7 +24,9 @@ constexpr const char* kFormatVersion = "1";
 constexpr double kMarginZ = 2.5758293035489;
 
 // A change counts as one when its most frequent choice differs and this share of the tries moved.
-constexpr double kChangedDistance = 0.25;
+// The random situations are asked far fewer times, so luck alone moves more of their tries.
+constexpr double kChangedReviewed = 0.25;
+constexpr double kChangedRandom = 0.5;
 
 constexpr std::size_t kLabelWidth = 20;
 
@@ -294,6 +296,12 @@ std::string left(const std::string& text, std::size_t width)
 std::string right(const std::string& text, std::size_t width)
 {
     return text.size() >= width ? text : std::string(width - text.size(), ' ') + text;
+}
+
+// A share too small for one decimal is still more than none, which is what a limit of 0 is about.
+std::string shareText(double share)
+{
+    return share > 0 && share < 0.05 ? "<0.1" : fixed(share, 1);
 }
 
 bool overLimit(double share, double limit)
@@ -935,7 +943,7 @@ std::string situationTable(const Result& result, const ListResult& list)
         for(std::size_t l = 0; l < settings.levels.size(); ++l)
         {
             const Level level = settings.levels[l];
-            out += " " + right(fixed(shares[l][row], 1), 5) + " "
+            out += " " + right(shareText(shares[l][row]), 5) + " "
                  + right(targetText(row, level, targets[l]), 6) + " "
                  + left(verdictText(row, level, shares[l][row]), 8);
         }
@@ -1030,7 +1038,7 @@ struct SituationChange
 };
 
 std::vector<SituationChange> changedSituations(const ListResult& before, const ListResult& after,
-                                               std::size_t levelIndex)
+                                               std::size_t levelIndex, double needed)
 {
     std::vector<SituationChange> changes;
 
@@ -1041,7 +1049,7 @@ std::vector<SituationChange> changedSituations(const ListResult& before, const L
         const std::size_t from = mostFrequent(was);
         const std::size_t to = mostFrequent(now);
 
-        if(from != to && distance(was, now) >= kChangedDistance)
+        if(from != to && distance(was, now) >= needed)
             changes.push_back({ i, from, to });
     }
 
@@ -1049,7 +1057,7 @@ std::vector<SituationChange> changedSituations(const ListResult& before, const L
 }
 
 std::string changeSummary(const Settings& settings, const ListResult& was, const ListResult& now,
-                          bool listThem)
+                          bool reviewed)
 {
     std::string out;
     std::string details;
@@ -1062,7 +1070,8 @@ std::string changeSummary(const Settings& settings, const ListResult& was, const
         unsigned int better = 0;
         unsigned int worse = 0;
         unsigned int same = 0;
-        const std::vector<SituationChange> changes = changedSituations(was, now, l);
+        const std::vector<SituationChange> changes =
+            changedSituations(was, now, l, reviewed ? kChangedReviewed : kChangedRandom);
 
         for(const SituationChange& change : changes)
         {
@@ -1089,7 +1098,7 @@ std::string changeSummary(const Settings& settings, const ListResult& was, const
              + right(std::to_string(worse), 9) + right(std::to_string(same), 12) + "\n";
     }
 
-    if(listThem)
+    if(reviewed)
         out += details.empty() ? "No situation changed.\n" : "\n" + details;
 
     return out;
@@ -1130,7 +1139,7 @@ std::string situationCompareTable(const std::vector<Result>& results,
         out += left(std::string(labelName(kLabelRows[row])), kLabelWidth);
 
         for(const auto& share : shares)
-            out += " " + right(fixed(share[row], 1), 8);
+            out += " " + right(shareText(share[row]), 8);
 
         out += " " + right(targetText(row, level, target), 6) + " "
              + left(verdictText(row, level, shares.back()[row]), 8) + "\n";
@@ -1266,25 +1275,24 @@ std::string reportCompare(const std::vector<Result>& results, const std::vector<
     {
         const BuildInfo& a = results[i].build;
         const BuildInfo& b = last.build;
+        const std::string then = roles[i] == "before" ? " before, " : " in the " + roles[i] + ", ";
 
         if(results[i].settings.seed != last.settings.seed)
-            differences += "  seed: " + std::to_string(results[i].settings.seed) + " in the "
-                         + roles[i] + ", " + std::to_string(last.settings.seed) + " now\n";
+            differences += "  seed: " + std::to_string(results[i].settings.seed) + then
+                         + std::to_string(last.settings.seed) + " now\n";
 
         if(a.commit != b.commit)
-            differences += "  commit: " + a.commit + " in the " + roles[i] + ", " + b.commit
-                         + " now\n";
+            differences += "  commit: " + a.commit + then + b.commit + " now\n";
 
         if(a.engineVersion != b.engineVersion)
-            differences += "  engine version: " + a.engineVersion + " in the " + roles[i] + ", "
-                         + b.engineVersion + " now\n";
+            differences += "  engine version: " + a.engineVersion + then + b.engineVersion
+                         + " now\n";
 
         if(a.buildType != b.buildType)
-            differences += "  build type: " + a.buildType + " in the " + roles[i] + ", "
-                         + b.buildType + " now\n";
+            differences += "  build type: " + a.buildType + then + b.buildType + " now\n";
     }
 
-    out += differences.empty() ? "\nThe results differ in nothing that is not a measurement.\n"
+    out += differences.empty() ? "\nSame seed, commit, engine version and build type.\n"
                                : "\nWhat differs, besides the measurements:\n" + differences;
 
     for(const ListResult Result::* list : { &Result::reviewed, &Result::random })
@@ -1297,13 +1305,15 @@ std::string reportCompare(const std::vector<Result>& results, const std::vector<
         for(std::size_t l = 0; l < last.settings.levels.size(); ++l)
             out += "\n" + situationCompareTable(results, list, l, roles);
 
+        const bool reviewed = list == &Result::reviewed;
+
         for(std::size_t i = 0; i + 1 < results.size(); ++i)
         {
             out +=
                 "\nChoices that changed in the " + now.name + " situations, now against " + roles[i]
-                + ". A choice counts as\nchanged when the one made most often is another one, and at least a quarter of the\n"
-                  "tries moved.\n";
-            out += changeSummary(last.settings, results[i].*list, now, list == &Result::reviewed);
+                + ". A choice counts as\nchanged when the one made most often is another one, and at least "
+                + (reviewed ? "a quarter" : "half") + " of the\ntries moved.\n";
+            out += changeSummary(last.settings, results[i].*list, now, reviewed);
         }
     }
 
