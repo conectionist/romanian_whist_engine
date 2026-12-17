@@ -4,9 +4,9 @@
 > does, except §6.5 (endgame enumeration), which is not implemented. Where building it proved a
 > section wrong, the section was rewritten and says what changed; the phases and the measurements
 > behind each change are in [cyborg-implementation-plan.md](archive/cyborg-implementation-plan.md).
-> Measured at four players, one Cyborg scores 14.5 points a game more than three LowRisk and 14.7
-> fewer than a Reckoner `beta()`, at about half a microsecond a decision.
-> `tests/CyborgTournamentTests.cpp` pins both results.
+> At four players it scores clearly more than LowRisk and clearly less than a Reckoner `beta()`, at
+> about half a microsecond a decision. The numbers are in [STRATEGIES.md](STRATEGIES.md), and
+> `tests/CyborgTournamentTests.cpp` checks the order.
 
 A rule-based strategy built on one idea: **split every suit down the middle**. The top half of the
 ranks are *big cards*, the bottom half are *small cards*, and almost every judgement the bot makes

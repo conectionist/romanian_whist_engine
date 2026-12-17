@@ -531,7 +531,7 @@ chooseBid(R, hand, trumpCard, bidsSoFar, forbidden):
     for b in 0..R with b != forbidden:
         U[b] = Σ_s w_s · ( score(t_s[b], b) + streakTerm(t_s[b] == b) − sab_s[b] ) / Σ_s w_s
                where score(t, b) = (t == b) ? 5 + b : −|b − t|
-               and sab_s[b] is the opponents' share of §5.3: their scores in rollout(s), against
+               and sab_s[b] is the opponents' share of §5.3: their scores in rollout(s, none), against
                their declared bids or tgt[], scaled by lambda
         P[b] = Σ_s w_s · [t_s[b] == b] / Σ_s w_s        // the share of samples where I make my bid
         if hitSharpening != 1 and U[b] > 0:
