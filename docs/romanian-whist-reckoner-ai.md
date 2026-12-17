@@ -337,6 +337,11 @@ WANT_WIN:
     return argmax pLed(c); tie → higher rank
 ```
 
+When leading, the code counts every player's hand in `q` and in `pRuff`, the leader's own included,
+and not the opponents' alone: the formula overrates low cards, and the extra hand offsets most of
+that. With 2 players a led card wins 48% of the time; the estimate says 42% with the own hand and
+59% without it, and the Reckoner plays worse with the opponents alone.
+
 Leading your *lowest* card of a suit in DUCK mode is not arbitrary: nobody can duck under it, so it
 wins only if every opponent is void in the suit and out of trumps — which the Tracker can see
 coming (`popcount(unseen & SUIT[s]) == 0`) and the tie-breaks avoid.
@@ -418,13 +423,18 @@ policy's card is found with the same `sep`.
 ### 5.2 Rollouts
 
 ```
-rollout(sample s, first card c):
+rollout(sample s, my card c, or none):
     state = copy of: my hand, hands from s, current trick so far, won[], live, void[]
-    play c for me; finish the trick: each remaining player q plays basePolicy(q, hand_q, target = bid[q])
-                                     using public info of `state` plus hand_q only
+    if c is given: play c for me
+    finish the trick: each remaining player q plays basePolicy(q, hand_q, target = bid[q])
+                      using public info of `state` plus hand_q only
     resolve winner; winner leads; repeat until the round ends
     return utility(myTricks, tricks[])
 ```
+
+When choosing a card, c is the candidate. When bidding there is no c: nothing has been played, so
+every seat plays in turn from the first card of the round, the opener first and I at my place with
+the bid I am trying as my target, and the first card played sets the suit led.
 
 Use the same K samples for every candidate (common random numbers): the difference between two
 candidates is then a paired comparison, which cuts the variance by an order of magnitude compared
@@ -516,8 +526,8 @@ chooseBid(R, hand, trumpCard, bidsSoFar, forbidden):
                 fractional part of the estimate was >= 0.5, else down; clamp to [0, R]).
                 This depends on my own candidate b, so evaluate the last bidder's target per b.
         for b in 0..R:
-            t_s[b] = tricks I take in rollout(s) from trick 1, opener leading, me playing the base
-                     policy with target b, opponents with targets tgt[]
+            t_s[b] = tricks I take in rollout(s, none) from trick 1, opener leading, me playing the
+                     base policy with target b, opponents with targets tgt[]
     for b in 0..R with b != forbidden:
         U[b] = Σ_s w_s · ( score(t_s[b], b) + streakTerm(t_s[b] == b) − sab_s[b] ) / Σ_s w_s
                where score(t, b) = (t == b) ? 5 + b : −|b − t|

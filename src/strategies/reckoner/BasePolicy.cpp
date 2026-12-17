@@ -168,6 +168,8 @@ float BasePolicy::pLed(CardId c, Mask unseen, const EvalContext& ctx, const Deck
     }
     else
     {
+        // The leader's own hand counts too, here and in the ruffs below: the formula overrates
+        // low cards, and the extra hand offsets most of that.
         for(unsigned int q = 0; q < ctx.playerCount; ++q)
             targetHandSum += ctx.handSize[q];
     }
