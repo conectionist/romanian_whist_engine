@@ -1,6 +1,6 @@
-# Random situations: decisions from random games, labelled by the formula alone. No
-# rounds of 8 cards with 2 players: every card is known there, so the labels would rest on
-# too few different games.
+# Random situations: decisions from random games. A program labelled them, and nobody checked
+# the labels by hand. No rounds of 8 cards with 2 players: every card is known there, so the labels
+# would rest on too few different games.
 #
 # A situation is one decision the Reckoner has to make. It always sits in seat 0.
 #
@@ -116,7 +116,7 @@ bids: 1:0 2:1 3:1 0:3
 played: 1:7S 2:7D 3:7H 0:AS | 0:10H 1:9H 2:QH 3:JH | 2:9D 3:QD 0:10D 1:KH | 3:8D 0:8H 1:KS 2:JD | 2:8C 3:9C
 hand: AH 9S KC 7C
 decision: card
-realistically best: KC
+clearly correct: KC
 probably bad: 7C
 
 situation 9
@@ -341,8 +341,8 @@ opener: 4
 bids: 4:0
 hand: 5S
 decision: bid
-realistically best: 0
-realistically wrong: 1
+clearly correct: 0
+clearly wrong: 1
 
 situation 27
 players: 3
@@ -674,8 +674,7 @@ bids: 1:1 2:3 0:1
 played: 1:AD 2:9D 0:QD | 1:9H 2:AH 0:10H | 2:AS 0:9S 1:JS | 2:AC 0:9C 1:QC | 2:JD 0:KD 1:10D
 hand: QH JH 10S
 decision: card
-realistically best: JH
-reasonably good: QH 10S
+clearly correct: QH JH 10S
 
 situation 54
 players: 4
@@ -827,7 +826,7 @@ hand: AH KH JH
 decision: card
 realistically best: KH
 reasonably good: AH
-realistically wrong: JH
+clearly wrong: JH
 
 situation 66
 players: 4
@@ -1463,9 +1462,8 @@ bids: 0:3 1:1
 played: 0:AD 1:QD | 0:QC 1:JS
 hand: KH JD AC
 decision: card
-realistically best: KH
-realistically wrong: JD
-clearly wrong: AC
+clearly correct: KH
+clearly wrong: JD AC
 
 situation 118
 players: 6
@@ -1489,7 +1487,7 @@ hand: KD 10C 8C
 decision: card
 realistically best: 8C
 reasonably good: 10C
-probably bad: KD
+clearly wrong: KD
 
 situation 120
 players: 3
@@ -1524,7 +1522,7 @@ hand: KD QD JD AS QS
 decision: card
 realistically best: QS
 reasonably good: KD QD JD
-probably bad: AS
+clearly wrong: AS
 
 situation 123
 players: 5
@@ -1666,7 +1664,7 @@ bids: 2:2 3:1 0:2 1:4
 played: 2:8D 3:10D 0:9D 1:7D | 3:7C 0:QC 1:KC 2:7H | 1:AH 2:JD 3:9H 0:8H | 1:AS 2:7S 3:10S 0:QS | 1:10H 2:QD 3:AC 0:KH
 hand: JH AD 8C
 decision: card
-realistically best: AD
+clearly correct: AD
 probably bad: JH 8C
 
 situation 134
@@ -2022,7 +2020,7 @@ hand: KD 7D KC
 decision: card
 realistically best: 7D
 probably bad: KC
-realistically wrong: KD
+clearly wrong: KD
 
 situation 162
 players: 6
@@ -2808,7 +2806,7 @@ bids: 2:4 0:2 1:1
 played: 2:AD 0:JD 1:9D | 2:KD 0:QD 1:10D | 2:AS 0:QS 1:9S | 2:JH 0:AH 1:9H
 hand: 10S AC 10C 9C
 decision: card
-realistically best: AC
+clearly correct: AC
 reasonably good: 10S
 probably bad: 10C 9C
 
@@ -2834,8 +2832,7 @@ bids: 1:0 2:2 0:5
 played: 1:9D 2:10D 0:KD | 0:KS 1:QS 2:10S | 0:AD 1:QD 2:9C | 0:KC 1:QC 2:10C | 0:AC 1:JC 2:10H
 hand: QH JH 9H
 decision: card
-realistically best: 9H
-reasonably good: QH JH
+clearly correct: QH JH 9H
 
 situation 227
 players: 6
@@ -3020,7 +3017,8 @@ decision: bid
 realistically best: 3
 arguable: 2 5
 probably bad: 1 4 6
-realistically wrong: 0 7
+realistically wrong: 0
+clearly wrong: 7
 
 situation 242
 players: 2
@@ -3542,9 +3540,8 @@ bids: 0:2 1:0 2:0
 played: 0:10H 1:AS 2:QS
 hand: AH AD 9C
 decision: card
-realistically best: AH
-realistically wrong: 9C
-clearly wrong: AD
+clearly correct: AH
+clearly wrong: AD 9C
 
 situation 284
 players: 4
@@ -3795,7 +3792,8 @@ realistically best: 4
 reasonably good: 3
 arguable: 2 5
 probably bad: 1 6
-realistically wrong: 0 7
+realistically wrong: 0
+clearly wrong: 7
 
 situation 304
 players: 3
@@ -3806,8 +3804,7 @@ bids: 1:3 2:3 0:3
 played: 1:AS 2:KS 0:9S | 1:QS 2:10S 0:KH | 1:JS 2:10D 0:10C | 1:9D 2:JD 0:QD | 0:AH 1:QH 2:JH | 0:AD 1:KD 2:QC
 hand: 9H JC
 decision: card
-realistically best: 9H
-reasonably good: JC
+clearly correct: 9H JC
 
 situation 305
 players: 4
@@ -4180,8 +4177,7 @@ bids: 0:3 1:0 2:4
 played: 0:10D 1:9D 2:QD | 2:AD 0:JD 1:KD | 2:9C 0:AC 1:10C | 0:JS 1:QS 2:10S | 1:9H 2:JC 0:JH | 0:QH 1:10H 2:KS
 hand: KH 9S
 decision: card
-realistically best: KH
-reasonably good: 9S
+clearly correct: KH 9S
 
 situation 335
 players: 6
@@ -4464,7 +4460,7 @@ bids: 0:4 1:0
 played: 0:KH 1:AH | 1:JS 0:QS | 0:JC 1:QC | 1:KC 0:KD
 hand: AD AS
 decision: card
-realistically best: AD
+clearly correct: AD
 arguable: AS
 
 situation 359
@@ -4500,8 +4496,7 @@ bids: 0:3 1:0 2:1 3:0 4:0 5:0
 played: 0:6D 1:7D 2:3H 3:5D 4:4D 5:QC | 1:4C 2:JC 3:9C 4:7C 5:10C 0:8C | 2:4H 3:KH 4:KS 5:9H 0:AH 1:JH | 0:AD 1:AS 2:QH 3:KD 4:9D 5:QS | 0:JD 1:KC 2:AC 3:10D 4:8D 5:10S | 0:6H 1:5H 2:7H 3:9S 4:5C 5:6S | 2:8H 3:6C 4:3D 5:7S
 hand: QD 4S
 decision: card
-clearly correct: 4S
-reasonably good: QD
+clearly correct: QD 4S
 
 situation 362
 players: 5

@@ -13,15 +13,15 @@ still makes them worse, it is taken back.
 
 Compare two steps only if both were measured on the same machine with the same compiler. The Reckoner decides by
 comparing decimals, and those differ slightly between platforms. If the machine or the compiler changes, measure the
-last step again first.
+last step again first. The same goes for a change to the Cyborg, LowRisk or Ducking, because they are the opponents.
 
 ## The situations
 
 - `reviewed.txt`: 66 situations picked to cover what matters (bidding and card play, 2 to 6 players, early and late in
   a round). Their labels were checked one by one by a person.
-- `random.txt`: 400 decisions from random games, labelled by the formula alone. They show whether a change helps in
-  general, or only on the reviewed list. Rounds of 8 cards with 2 players are left out: every card is known there, so
-  the referee below would play the same game over and over.
+- `random.txt`: 400 decisions from random games, labelled by the program described below, and not checked by hand.
+  They show whether a change helps in general, or only on the reviewed list. Rounds of 8 cards with 2 players are left
+  out: every card is known there, so the referee below would play the same game over and over.
 
 Both are in [`tests/reckoner_check/`](../../tests/reckoner_check).
 
@@ -37,11 +37,15 @@ Every legal choice in a situation has one of seven labels:
 | **Arguable** | 15% to 40% behind the best choice. |
 | **Reasonably good** | At most 15% behind the best choice. |
 | **Realistically best** | The most points on average. |
-| **Clearly correct** | Certain to make the bid, or the only choice that isn't clearly wrong. |
+| **Clearly correct** | Certain to make the bid if the rest is played well, or the only choice that isn't clearly wrong. |
 
 The scale is *points behind the best choice ÷ (6 + bid)*. 6 + bid is what a player loses by missing a bid by one trick:
 the 5 + bid points for making it, and 1 more. For a bidding decision, the bid is the best choice. If the bid is lost
 whatever the player does, only the points count.
+
+"Certain" means proven. A program tries every deal and every play the rules allow. Where too many cards are left for
+that, only simple proofs are used, such as holding the highest trumps. So a few choices labelled "realistically wrong"
+may in fact be certain to miss the bid. Both labels have the same target: never.
 
 The points come from a separate program, the referee. It deals the unseen cards in thousands of ways that fit the bids
 and the cards played so far, and plays every choice to the end of the round, 4,500 times each, against three kinds of

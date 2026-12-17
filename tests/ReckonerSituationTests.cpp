@@ -575,8 +575,8 @@ ListResult exampleList(const std::string& name, bool moved)
     return list;
 }
 
-// Alpha and Beta, at two tables and two sizes, four games each. `before` scores 10 everywhere;
-// `after` adds the differences below to it, game by game.
+// Alpha and Beta, at three tables and two sizes, four games each. `before` scores 10 everywhere;
+// `after` adds the differences below to it, game by game, and 50 at the Reckoner table.
 Result exampleResult(bool after)
 {
     Result result;
@@ -588,7 +588,7 @@ Result exampleResult(bool after)
     result.settings.reckonerGames = 4;
     result.settings.seed = after ? 2 : 1;
     result.settings.levels = { Level::Alpha, Level::Beta };
-    result.settings.tables = { Table::Cyborgs, Table::Reckoners };
+    result.settings.tables = { Table::Cyborgs, Table::LowRisk, Table::Reckoners };
     result.settings.players = { 2, 3 };
     result.reviewed = exampleList("reviewed", after);
     result.random = exampleList("random", after);
@@ -616,8 +616,9 @@ Result exampleResult(bool after)
 
                 for(std::size_t g = 0; g < 4; ++g)
                 {
-                    const int difference = level == Level::Alpha ? alpha[combination / 2][g]
-                                                                 : beta[g];
+                    const int difference = table == Table::Reckoners ? 50
+                                         : level == Level::Alpha     ? alpha[combination / 2][g]
+                                                                     : beta[g];
                     combo.scores.push_back(10 + (after ? difference : 0));
                 }
 
@@ -681,6 +682,11 @@ TEST_CASE("Reckoner check: the change in points, by hand", "[reckoner][check]")
     CHECK(beta.margin == Catch::Approx(2.5758293 * std::sqrt(4.0 * 49.0 / 12.0) / 4.0));
     CHECK_FALSE(beta.real);
 
+    // The Reckoner table is left out of both, and has a change of its own.
+    const PointsChange reckoners = pointsChange(before, after, Level::Beta, true);
+    CHECK(reckoners.mean == Catch::Approx(50.0));
+    CHECK(reckoners.margin == Catch::Approx(0.0));
+
     // Nothing changed: no change is real.
     const PointsChange none = pointsChange(before, before, Level::Alpha);
     CHECK(none.mean == 0.0);
@@ -738,6 +744,13 @@ TEST_CASE("Reckoner check: the comparison in words", "[reckoner][check]")
 
         CHECK(alphaReal);
         CHECK(betaLuck);
+    }
+
+    SECTION("the same points in every game are no change")
+    {
+        const std::string same = reportCompare({ before, before }, { "old.txt", "old.txt" });
+        CHECK_THAT(same, ContainsSubstring("0.00  no change"));
+        CHECK_THAT(same, !ContainsSubstring("0.00  could be luck"));
     }
 
     SECTION("what differs besides the measurements")

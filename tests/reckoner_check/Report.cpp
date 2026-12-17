@@ -311,13 +311,25 @@ bool overLimit(double share, double limit)
 
 // ---- the games -------------------------------------------------------------------------------
 
-std::vector<const ComboResult*> combosOf(const Result& result, Level level)
+// Which tables a figure is about. The opponents at the Reckoner table are the other levels, which
+// change when the Reckoner does, so it is kept apart from the tables whose opponents stay the same.
+enum class Tables
+{
+    SameOpponents,
+    Reckoners,
+    All
+};
+
+std::vector<const ComboResult*> combosOf(const Result& result, Level level, Tables tables)
 {
     std::vector<const ComboResult*> combos;
 
     for(const ComboResult& combo : result.games)
     {
-        if(combo.level == level)
+        const bool reckoners = combo.table == Table::Reckoners;
+
+        if(combo.level == level
+           && (tables == Tables::All || reckoners == (tables == Tables::Reckoners)))
             combos.push_back(&combo);
     }
 
@@ -397,11 +409,11 @@ PairedChange pairedChange(const ComboResult& before, const ComboResult& after)
 }
 
 // The change in a per-combination measure, averaged over the combinations that `keep` selects.
-double changeOf(const Result& before, const Result& after, Level level, ComboMeasure measure,
-                const std::function<bool(const ComboResult&)>& keep = {})
+double changeOf(const Result& before, const Result& after, Level level, Tables tables,
+                ComboMeasure measure, const std::function<bool(const ComboResult&)>& keep = {})
 {
-    return average(combosOf(after, level), measure, keep)
-         - average(combosOf(before, level), measure, keep);
+    return average(combosOf(after, level, tables), measure, keep)
+         - average(combosOf(before, level, tables), measure, keep);
 }
 
 } // namespace
@@ -818,10 +830,12 @@ std::vector<std::string> incompatibilities(const Result& before, const Result& a
     return reasons;
 }
 
-PointsChange pointsChange(const Result& before, const Result& after, Level level)
+PointsChange pointsChange(const Result& before, const Result& after, Level level,
+                          bool reckonerTable)
 {
-    const std::vector<const ComboResult*> was = combosOf(before, level);
-    const std::vector<const ComboResult*> now = combosOf(after, level);
+    const Tables tables = reckonerTable ? Tables::Reckoners : Tables::SameOpponents;
+    const std::vector<const ComboResult*> was = combosOf(before, level, tables);
+    const std::vector<const ComboResult*> now = combosOf(after, level, tables);
     PointsChange change;
 
     if(was.empty() || was.size() != now.size())
@@ -973,7 +987,7 @@ std::string pointsTables(const Result& result)
         out += left(std::string(levelName(level)), 8);
 
         for(const Table table : settings.tables)
-            out += right(fixed(average(combosOf(result, level), meanPoints,
+            out += right(fixed(average(combosOf(result, level, Tables::All), meanPoints,
                                        [&](const ComboResult& c) { return c.table == table; }),
                                2),
                          11);
@@ -981,7 +995,8 @@ std::string pointsTables(const Result& result)
         out += "\n";
     }
 
-    out += "\nAverage points per game, by number of players.\n" + left("level", 8);
+    out += "\nAverage points per game, by number of players, without the Reckoner table.\n"
+         + left("level", 8);
 
     for(const unsigned int players : settings.players)
         out += right(std::to_string(players) + " players", 11);
@@ -993,7 +1008,7 @@ std::string pointsTables(const Result& result)
         out += left(std::string(levelName(level)), 8);
 
         for(const unsigned int players : settings.players)
-            out += right(fixed(average(combosOf(result, level), meanPoints,
+            out += right(fixed(average(combosOf(result, level, Tables::SameOpponents), meanPoints,
                                        [&](const ComboResult& c) { return c.players == players; }),
                                2),
                          11);
@@ -1001,12 +1016,14 @@ std::string pointsTables(const Result& result)
         out += "\n";
     }
 
-    out += "\nAll games together.\n" + left("level", 8) + right("points", 10)
-         + right("games won %", 14) + right("bids made %", 14) + "\n";
+    out += "\nAll games except the Reckoner table, whose opponents change when the Reckoner does.\n"
+         + left("level", 8) + right("points", 10) + right("games won %", 14)
+         + right("bids made %", 14) + "\n";
 
     for(const Level level : settings.levels)
     {
-        const std::vector<const ComboResult*> combos = combosOf(result, level);
+        const std::vector<const ComboResult*> combos = combosOf(result, level,
+                                                                Tables::SameOpponents);
         out += left(std::string(levelName(level)), 8)
              + right(fixed(average(combos, meanPoints), 2), 10)
              + right(fixed(average(combos, wonPercent), 1), 14)
@@ -1153,22 +1170,47 @@ std::string gamesCompare(const Result& before, const Result& after, const std::s
     const Settings& settings = after.settings;
     std::string out;
 
+    const auto row = [&](Level level, bool reckonerTable)
+    {
+        const Tables tables = reckonerTable ? Tables::Reckoners : Tables::SameOpponents;
+        const PointsChange change = pointsChange(before, after, level, reckonerTable);
+
+        std::string verdict;
+
+        if(!reckonerTable && change.mean == 0.0 && change.margin == 0.0)
+            verdict = "  no change";
+        else if(!reckonerTable)
+            verdict = change.real ? "  real" : "  could be luck";
+
+        return left(std::string(levelName(level)), 8)
+             + right(fixed(average(combosOf(before, level, tables), meanPoints), 2), 9)
+             + right(fixed(average(combosOf(after, level, tables), meanPoints), 2), 9)
+             + right(withSign(change.mean, 2), 9)
+             + right(std::isfinite(change.margin) ? fixed(change.margin, 2) : "n/a", 9) + verdict
+             + "\n";
+    };
+
+    const std::string head = left("level", 8) + right("before", 9) + right("now", 9)
+                           + right("change", 9) + right("margin", 9);
+
     out += "Games, now against " + role
-         + ". The same games were played in both, so each game is\n"
-           "compared with itself. 'real' means the change is larger than its margin: luck alone\n"
-           "does that less than once in 100 comparisons.\n";
-    out += left("level", 8) + right("before", 9) + right("now", 9) + right("change", 9)
-         + right("margin", 9) + "  verdict\n";
+         + ", without the Reckoner table. Both played the same games, so each\n"
+           "game is compared with itself. 'real' means the change is larger than its margin: luck\n"
+           "alone does that less than once in 100 comparisons.\n"
+         + head + "  verdict\n";
 
     for(const Level level : settings.levels)
+        out += row(level, false);
+
+    if(std::ranges::find(settings.tables, Table::Reckoners) != settings.tables.end())
     {
-        const PointsChange change = pointsChange(before, after, level);
-        out += left(std::string(levelName(level)), 8)
-             + right(fixed(average(combosOf(before, level), meanPoints), 2), 9)
-             + right(fixed(average(combosOf(after, level), meanPoints), 2), 9)
-             + right(withSign(change.mean, 2), 9)
-             + right(std::isfinite(change.margin) ? fixed(change.margin, 2) : "n/a", 9) + "  "
-             + (change.real ? "real" : "could be luck") + "\n";
+        out +=
+            "\nThe Reckoner table. The opponents are the other levels, and they change when the\n"
+            "Reckoner does, so a change here may be theirs. It has no verdict.\n"
+            + head + "\n";
+
+        for(const Level level : settings.levels)
+            out += row(level, true);
     }
 
     out += "\nChange in average points, by kind of table (no verdict).\n" + left("level", 8);
@@ -1183,7 +1225,7 @@ std::string gamesCompare(const Result& before, const Result& after, const std::s
         out += left(std::string(levelName(level)), 8);
 
         for(const Table table : settings.tables)
-            out += right(withSign(changeOf(before, after, level, meanPoints,
+            out += right(withSign(changeOf(before, after, level, Tables::All, meanPoints,
                                            [&](const ComboResult& c) { return c.table == table; }),
                                   2),
                          11);
@@ -1191,7 +1233,9 @@ std::string gamesCompare(const Result& before, const Result& after, const std::s
         out += "\n";
     }
 
-    out += "\nChange in average points, by number of players (no verdict).\n" + left("level", 8);
+    out +=
+        "\nChange in average points, by number of players, without the Reckoner table (no verdict).\n"
+        + left("level", 8);
 
     for(const unsigned int players : settings.players)
         out += right(std::to_string(players) + " players", 11);
@@ -1203,7 +1247,7 @@ std::string gamesCompare(const Result& before, const Result& after, const std::s
         out += left(std::string(levelName(level)), 8);
 
         for(const unsigned int players : settings.players)
-            out += right(withSign(changeOf(before, after, level, meanPoints,
+            out += right(withSign(changeOf(before, after, level, Tables::SameOpponents, meanPoints,
                                            [&](const ComboResult& c)
             { return c.players == players; }),
                                   2),
@@ -1212,14 +1256,14 @@ std::string gamesCompare(const Result& before, const Result& after, const std::s
         out += "\n";
     }
 
-    out += "\nGames won and bids made, in percent (no verdict).\n" + left("level", 8)
-         + right("won before", 12) + right("now", 8) + right("change", 9) + right("bids before", 13)
-         + right("now", 8) + right("change", 9) + "\n";
+    out += "\nGames won and bids made, in percent, without the Reckoner table (no verdict).\n"
+         + left("level", 8) + right("won before", 12) + right("now", 8) + right("change", 9)
+         + right("bids before", 13) + right("now", 8) + right("change", 9) + "\n";
 
     for(const Level level : settings.levels)
     {
-        const std::vector<const ComboResult*> was = combosOf(before, level);
-        const std::vector<const ComboResult*> now = combosOf(after, level);
+        const std::vector<const ComboResult*> was = combosOf(before, level, Tables::SameOpponents);
+        const std::vector<const ComboResult*> now = combosOf(after, level, Tables::SameOpponents);
         out += left(std::string(levelName(level)), 8)
              + right(fixed(average(was, wonPercent), 1), 12)
              + right(fixed(average(now, wonPercent), 1), 8)

@@ -105,6 +105,16 @@ RunOptions runOptions(const std::vector<std::string>& args)
     return options;
 }
 
+// False when any of it could not be written. Closed before asking, because the last of the text
+// may only reach the disk then.
+bool writeFile(const std::string& path, const std::string& text)
+{
+    std::ofstream out(path, std::ios::binary | std::ios::trunc);
+    out << text;
+    out.close();
+    return !out.fail();
+}
+
 int run(const std::vector<std::string>& args)
 {
     if(args.size() < 2 || args[1].rfind("--", 0) == 0)
@@ -117,12 +127,11 @@ int run(const std::vector<std::string>& args)
     // after an hour.
     const std::string partial = path + ".partial";
 
-    {
-        std::ofstream probe(partial, std::ios::binary | std::ios::trunc);
+    if(std::filesystem::is_directory(path))
+        throw std::runtime_error(path + " is a folder");
 
-        if(!probe)
-            throw std::runtime_error("cannot write " + path);
-    }
+    if(!writeFile(partial, ""))
+        throw std::runtime_error("cannot write " + path);
 
     const auto start = std::chrono::steady_clock::now();
 
@@ -131,16 +140,11 @@ int run(const std::vector<std::string>& args)
         const Result result = measure(options, [](const std::string& line)
         { std::cerr << line << std::endl; });
 
-        {
-            std::ofstream out(partial, std::ios::binary | std::ios::trunc);
-            out << writeResult(result);
+        // Before the file is written, so that the numbers are not lost with it.
+        std::cout << reportOne(result, path) << std::flush;
 
-            if(!out)
-                throw std::runtime_error("cannot write " + path);
-        }
-
-        std::filesystem::rename(partial, path);
-        std::cout << reportOne(result, path);
+        if(!writeFile(partial, writeResult(result)))
+            throw std::runtime_error("cannot write " + path);
     }
     catch(...)
     {
@@ -148,6 +152,13 @@ int run(const std::vector<std::string>& args)
         std::filesystem::remove(partial, ignored);
         throw;
     }
+
+    std::error_code error;
+    std::filesystem::rename(partial, path, error);
+
+    if(error)
+        throw std::runtime_error("cannot name the result " + path + " (" + error.message()
+                                 + "). It is complete, and in " + partial);
 
     const double seconds =
         std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();

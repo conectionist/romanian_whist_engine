@@ -259,9 +259,10 @@ build-release/tests/reckoner_check compare baseline.txt previous.txt result.txt
 ```
 
 The last file is compared with each of the others. Every game is compared with the same game in
-the other file, because the cards, the opponents and their seeds depend on the game number alone,
-and `--seed` changes only the measured Reckoner's own random numbers. The points of a level are
-reported as a real change only when it is larger than its 99% margin.
+the other file: same cards, same opponents, and `--seed` changes only the measured Reckoner's own
+random numbers. The points of a level are reported as a real change only when the change is larger
+than its 99% margin. The Reckoner table is shown apart and has no verdict, because the opponents
+there are the other three levels, and they change when the Reckoner does.
 
 Reckoner decides by comparing decimals, so another machine or another compiler plays other games.
 Results are comparable only on the same machine and compiler, and `compare` refuses files that were

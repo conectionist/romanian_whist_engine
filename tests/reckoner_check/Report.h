@@ -134,7 +134,8 @@ double distance(const std::vector<unsigned int>& before, const std::vector<unsig
 std::vector<std::string> incompatibilities(const Result& before, const Result& after);
 
 // The change in the average points of a level from `before` to `after`, game for game, with the
-// margin that a 99% interval leaves around it.
+// margin that a 99% interval leaves around it. It is about every table but the Reckoner table, or
+// about that one alone.
 struct PointsChange
 {
     double mean = 0;
@@ -142,7 +143,8 @@ struct PointsChange
     bool real = false;
 };
 
-PointsChange pointsChange(const Result& before, const Result& after, Level level);
+PointsChange pointsChange(const Result& before, const Result& after, Level level,
+                          bool reckonerTable = false);
 
 // The text of the tables for one result, or for the last result against the others (in the order
 // given: baseline, previous, now). `names` say where each came from. compare throws
