@@ -638,6 +638,10 @@ Tuning method: round-robin tournaments of ≥ 5,000 rounds per configuration, fi
 coordinate-descent on one knob at a time, metric = mean points per round at a mixed table
 (1 Reckoner + 3 LowRisk, then 2 + 2, then Reckoner vs Reckoner for self-consistency).
 
+`reckoner_check` measures the four presets on a fixed list of reviewed situations, on random
+situations and in full games, and compares one measurement with another; see "Measuring the
+Reckoner" in the README.
+
 ---
 
 ## 10. Computational cost and engineering notes
