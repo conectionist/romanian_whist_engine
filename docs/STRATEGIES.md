@@ -162,7 +162,7 @@ From the tournament tests in `tests/CyborgTournamentTests.cpp`, which pin these 
 | Table | Cyborg | Others |
 |---|---|---|
 | 1 Cyborg, 3 LowRisk (80 games) | **76.2** | LowRisk 61.0 |
-| 1 Cyborg, 1 Reckoner `beta()`, 2 LowRisk (15 games) | 74.1 | Reckoner **85.3**, LowRisk 59.8 |
+| 1 Cyborg, 1 Reckoner `beta()`, 2 LowRisk (15 games) | 76.1 | Reckoner **81.3**, LowRisk 62.6 |
 
 Against LowRisk it is ahead at every table size — by 17.2, 11.3, 15.1 and 10.9 points a game
 at 2, 3, 5 and 6 players, and by 7.2 in the 8-1-8 structure (smaller samples). The Reckoner is

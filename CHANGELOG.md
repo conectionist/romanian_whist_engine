@@ -18,6 +18,12 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
   rounds and every level's card play. In measured games Gamma gains about 20 points a game and
   Delta about 42, and both are now a little ahead of Beta
   (`docs/reckoner-measurements/`).
+- **The Reckoner no longer loses a trick it needs while it holds the winning card.** When it
+  follows, it keeps only one of two cards of a suit if no unplayed card lies between them, and
+  plays the lower one. The card it has to beat is on the table, so it did not count as lying
+  between them: with the 10 of hearts winning, the 9 and the jack of hearts looked the same, and it
+  played the 9 even when it needed the trick. The card that is winning the trick now counts. All
+  four levels play differently when they follow; bids and leading are unchanged.
 
 ## 6.0.0
 
