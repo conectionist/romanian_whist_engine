@@ -3,6 +3,20 @@
 This project follows [Semantic Versioning](https://semver.org/). The version lives in
 `CMakeLists.txt` and reaches consumers as `romanian_whist::VersionString`.
 
+## Unreleased
+
+### Fixed
+
+- **Gamma and Delta no longer bid far too high in rounds of two cards or more.** They scored each
+  bid as the points they expect for it times the chance of making it (`hitSharpening`). Those
+  points have the opponents' share taken off, so at a big table they are often below 0, and a
+  small chance moved them toward 0 and made an unlikely bid look better. The chance itself was
+  also counted from the sign of the score, so a bid that was made could count as missed. A bid
+  now counts as made when the simulated tricks equal the bid, and the chance scales the points
+  only when they are above 0. Anyone who sets `ReckonerKnobs::hitSharpening` themselves gets the
+  corrected formula too. Alpha and Beta, which do not use it, play as before, and so do one-card
+  rounds and every level's card play.
+
 ## 6.0.0
 
 **A few old names are gone, which breaks source compatibility for code that uses them.** They are
