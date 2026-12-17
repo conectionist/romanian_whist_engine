@@ -15,7 +15,9 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
   now counts as made when the simulated tricks equal the bid, and the chance scales the points
   only when they are above 0. Anyone who sets `ReckonerKnobs::hitSharpening` themselves gets the
   corrected formula too. Alpha and Beta, which do not use it, play as before, and so do one-card
-  rounds and every level's card play.
+  rounds and every level's card play. In measured games Gamma gains about 20 points a game and
+  Delta about 42, and both are now a little ahead of Beta
+  (`docs/reckoner-measurements/`).
 
 ## 6.0.0
 

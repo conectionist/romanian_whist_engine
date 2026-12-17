@@ -646,9 +646,9 @@ Evaluator / base-policy constants, same at every level: `CATCH` 0.7, `RUFF_W` 0.
 
 The presets were designed as a ladder: Alpha roughly LowRisk-with-memory, Beta already beating
 LowRisk clearly, Gamma the target "skilled human" setting, Delta adding the endgame solver and
-heavier sampling. In play they do not rank in that order — Gamma is often no stronger than Alpha or
-Beta, and Delta overbids and regularly finishes last — which is why they carry neutral names rather
-than difficulty labels.
+heavier sampling. In play Alpha is clearly the weakest, and Gamma and Delta are about equally strong,
+a little ahead of Beta. Delta gains nothing yet from searching more than Gamma, which is why the
+presets carry neutral names rather than difficulty labels.
 
 Tuning method: round-robin tournaments of ≥ 5,000 rounds per configuration, fixed RNG seeds,
 coordinate-descent on one knob at a time, metric = mean points per round at a mixed table
