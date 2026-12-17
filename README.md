@@ -225,6 +225,50 @@ Fix a hit rather than silence it. Where that is not possible, put
 `// NOLINTNEXTLINE(check-name)` above the line, with the reason. `.clang-tidy` lists the checks that
 are off and why.
 
+### Measuring the Reckoner
+
+`reckoner_check` measures the four levels of `ReckonerStrategy` (Alpha, Beta, Gamma and Delta)
+the same way every time, so that a change to the Reckoner can be compared with the Reckoner of
+today and with the step before it. It is built with the tests, and measures each level three ways:
+
+- 66 reviewed situations, each asked 50 times: how often the level makes a choice with each of
+  seven labels, from "clearly wrong" to "clearly correct". A person checked each label.
+- 400 random situations, each asked 10 times and counted the same way. A formula labelled them.
+- Full games at 2 to 6 players, 250 for each of six kinds of table, and 100 where the other three
+  Reckoner levels fill the table: average points, games won and bids made. The other tables are
+  Cyborgs, LowRisk, Ducking, beginners, and a mix of all of those.
+
+The situations are in `tests/reckoner_check/reviewed.txt` and `random.txt`, whose first lines
+describe the format. Build and run it in Release, because a Debug build is far too slow:
+
+```bash
+cmake --preset release
+cmake --build --preset release --target reckoner_check
+build-release/tests/reckoner_check run result.txt
+```
+
+The full run takes over an hour on the two threads it uses by default, and the situations alone
+(`--situations-only`) about two minutes. It writes the result file, and prints a report with the
+share of each level's choices that has each label next to its target, and the average points by
+table and by number of players. `reckoner_check --help` lists the other options.
+
+To see what a change did, run it again and compare the files, oldest first:
+
+```bash
+build-release/tests/reckoner_check compare baseline.txt previous.txt result.txt
+```
+
+The last file is compared with each of the others. Every game is compared with the same game in
+the other file: same cards, same opponents, and `--seed` changes only the measured Reckoner's own
+random numbers. The points of a level are reported as a real change only when the change is larger
+than its 99% margin. The Reckoner table is shown apart and has no verdict, because the opponents
+there are the other three levels, and they change when the Reckoner does.
+
+Reckoner decides by comparing decimals, so another machine or another compiler plays other games.
+Results are comparable only on the same machine and compiler, and `compare` refuses files that were
+measured with other settings or situation files, or on another compiler or operating system. The
+results of each step are kept in `docs/reckoner-measurements/`, one file per step.
+
 ---
 
 ## Quick start
@@ -1015,6 +1059,7 @@ include/romanian_whist/     public headers — this is the include root
 └── detail/                 internal; not part of the public contract
 src/                        implementation
 tests/                      Catch2 suite (see Running the tests)
+tests/reckoner_check/       the Reckoner measuring tool (see Measuring the Reckoner)
 tools/                      format.py and tidy.py (see Formatting and Static analysis)
 docs/RULES.md               the rules this engine implements
 ```
