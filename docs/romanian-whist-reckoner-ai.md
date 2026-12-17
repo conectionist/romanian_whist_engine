@@ -393,8 +393,9 @@ cash that ace early when the suit is about to be ruffable.
 ```
 choosePlay():
     legal = legalCards(myHand, L, trump);  if |legal| == 1: return it
+    sep  = unseen ∪ {card now winning the trick, if any}                    // can stand between two of my cards
     cand = one representative per equivalence class:
-           c1 ~ c2  iff same suit and (unseen & BETWEEN(c1, c2)) == 0    // no live card between them
+           c1 ~ c2  iff same suit and (sep & BETWEEN(c1, c2)) == 0          // nothing live or winning between them
     if following:                                                       // W / Lo as in §4.3
         if mode == DUCK and (cand ∩ Lo) not empty: cand = cand ∩ Lo     // winning is dominated: costs ≥ 1 point
         if mode == TAKE and (cand ∩ W)  not empty: cand = cand ∩ W
@@ -409,7 +410,10 @@ choosePlay():
 ```
 
 Equivalence classes matter: on the first trick of an 8-card hand you often have 8 legal cards
-but only 3–4 distinct decisions.
+but only 3–4 distinct decisions. The card that is winning the trick separates two of my cards too,
+although it is on the table and no longer unseen: if ♥10 is winning, then ♥9 and ♥J are two
+different decisions, because one loses the trick and the other wins it. The class of the base
+policy's card is found with the same `sep`.
 
 ### 5.2 Rollouts
 
