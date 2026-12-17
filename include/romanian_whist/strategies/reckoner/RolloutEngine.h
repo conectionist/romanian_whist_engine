@@ -28,9 +28,15 @@ public:
                                   std::mt19937& rng);
 
 private:
-    static float rollout(const DealSample& sample, common::CardId myFirstCard, common::Mask myHand,
-                         const ReckonerTracker& tracker, const ReckonerKnobs& knobs,
-                         const std::array<int, 6>& targets);
+    struct RolloutResult
+    {
+        float utility;
+        unsigned int myTricks;
+    };
+
+    static RolloutResult rollout(const DealSample& sample, common::CardId myFirstCard,
+                                 common::Mask myHand, const ReckonerTracker& tracker,
+                                 const ReckonerKnobs& knobs, const std::array<int, 6>& targets);
 
     static float scoreUtility(unsigned int myTricks, const std::array<unsigned int, 6>& won,
                               int myBid, const std::array<int, 6>& bids,
