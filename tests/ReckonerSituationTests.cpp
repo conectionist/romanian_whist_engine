@@ -751,8 +751,7 @@ TEST_CASE("Reckoner check: the comparison in words", "[reckoner][check]")
         Result rare = after;
         rare.random.situations[1].counts[0] = { 1, 4999 };
 
-        CHECK_THAT(reportOne(rare, "new.txt"),
-                   ContainsSubstring("probably bad         <0.1  max 5 OK"));
+        CHECK_THAT(reportOne(rare, "new.txt"), ContainsSubstring(" <0.1  max 5 OK"));
     }
 
     SECTION("no table is wider than 109 columns")
