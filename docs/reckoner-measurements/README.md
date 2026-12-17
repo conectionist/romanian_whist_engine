@@ -6,7 +6,22 @@ every change can be compared with the start and with the step before it. How to 
 
 ## Results
 
-Nothing is measured yet.
+Average points per game, for 2 to 6 players, at the five tables whose opponents stay the same (Cyborgs, LowRisk,
+Ducking, beginners, and a mix):
+
+| Step | Result | Alpha | Beta | Gamma | Delta |
+|---|---|---:|---:|---:|---:|
+| 1. Before any fix | [1-baseline.txt](1-baseline.txt) | 63.5 | 85.4 | 69.1 | 47.1 |
+
+Mistakes, which are the choices labelled "clearly wrong", "realistically wrong" or "probably bad", on the reviewed
+situations / on the random ones:
+
+| Step | Alpha | Beta | Gamma | Delta |
+|---|---:|---:|---:|---:|
+| 1. Before any fix | 22.0% / 9.3% | 22.3% / 6.8% | 23.1% / 11.1% | 34.0% / 19.4% |
+| Target | at most 5% | at most 1% | 0% | 0% |
+
+The result files hold much more than this. `reckoner_check compare` shows it for two or three of them.
 
 A step that makes things worse is checked first (is it the measurement, or the assumption behind the fix?). If it
 still makes them worse, it is taken back.
