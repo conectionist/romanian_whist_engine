@@ -1,0 +1,70 @@
+# Reckoner measurements
+
+The Reckoner's fixes are measured with `reckoner_check`, one at a time. This folder keeps the result of each step, so
+every change can be compared with the start and with the step before it. How to run it is in the main
+[README](../../README.md#measuring-the-reckoner).
+
+## Results
+
+Nothing is measured yet.
+
+A step that makes things worse is checked first (is it the measurement, or the assumption behind the fix?). If it
+still makes them worse, it is taken back.
+
+Compare two steps only if both were measured on the same machine with the same compiler. The Reckoner decides by
+comparing decimals, and those differ slightly between platforms. If the machine or the compiler changes, measure the
+last step again first.
+
+## The situations
+
+- `reviewed.txt`: 66 situations picked to cover what matters (bidding and card play, 2 to 6 players, early and late in
+  a round). Their labels were checked one by one by a person.
+- `random.txt`: 400 decisions from random games, labelled by the formula alone. They show whether a change helps in
+  general, or only on the reviewed list. Rounds of 8 cards with 2 players are left out: every card is known there, so
+  the referee below would play the same game over and over.
+
+Both are in [`tests/reckoner_check/`](../../tests/reckoner_check).
+
+## The labels
+
+Every legal choice in a situation has one of seven labels:
+
+| Label | Meaning |
+|---|---|
+| **Clearly wrong** | Certain to miss the bid, while another choice can still make it. |
+| **Realistically wrong** | Can't be proven wrong, but makes the bid less than 2% of the time, while another choice makes it at least 10% of the time. |
+| **Probably bad** | Far behind the best choice: more than 40% on the scale below, or makes the bid less than 40% as often as the best choice does. |
+| **Arguable** | 15% to 40% behind the best choice. |
+| **Reasonably good** | At most 15% behind the best choice. |
+| **Realistically best** | The most points on average. |
+| **Clearly correct** | Certain to make the bid, or the only choice that isn't clearly wrong. |
+
+The scale is *points behind the best choice ÷ (6 + bid)*. 6 + bid is what a player loses by missing a bid by one trick:
+the 5 + bid points for making it, and 1 more. For a bidding decision, the bid is the best choice. If the bid is lost
+whatever the player does, only the points count.
+
+The points come from a separate program, the referee. It deals the unseen cards in thousands of ways that fit the bids
+and the cards played so far, and plays every choice to the end of the round, 4,500 times each, against three kinds of
+opponents: Cyborgs, LowRisk players, and a mix with Ducking players. The formula then gives the labels.
+
+On the reviewed list, a person went over the result and changed the labels they disagreed with. The formula agrees
+with the final labels in 89% of the choices, and is within one step in all but one. The labels are fixed: a change in
+the Reckoner, or in any other strategy, doesn't move them.
+
+## The targets
+
+How often each level should make a choice with each label:
+
+| Label | Alpha | Beta | Gamma | Delta |
+|---|---:|---:|---:|---:|
+| Clearly wrong | 0% | 0% | 0% | 0% |
+| Realistically wrong | 0% | 0% | 0% | 0% |
+| Probably bad | at most 5% | at most 1% | 0% | 0% |
+| Arguable | 50% | 34% | 15% | 5% |
+| Reasonably good | 30% | 33% | 25% | 10% |
+| Realistically best | 20% | 33% | 60% | 85% |
+
+- A clearly correct choice, where there is one, should be made every time, by every level.
+- "Probably bad" is a limit for accidents. No level makes such a choice on purpose.
+- Where a situation has no choice with a label, that share moves to the next better label there. If there is none, it
+  goes to the best label the situation has.
