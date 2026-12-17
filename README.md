@@ -232,8 +232,8 @@ the same way every time, so that a change to the Reckoner can be compared with t
 today and with the step before it. It is built with the tests, and measures each level three ways:
 
 - 66 reviewed situations, each asked 50 times: how often the level makes a choice with each of
-  seven labels, from "clearly wrong" to "clearly correct". The labels were given by hand.
-- 400 random situations, each asked 10 times and counted the same way, labelled by a formula.
+  seven labels, from "clearly wrong" to "clearly correct". A person checked each label.
+- 400 random situations, each asked 10 times and counted the same way. A formula labelled them.
 - Full games at 2 to 6 players, 250 for each of six kinds of table, and 100 where the other three
   Reckoner levels fill the table: average points, games won and bids made. The other tables are
   Cyborgs, LowRisk, Ducking, beginners, and a mix of all of those.

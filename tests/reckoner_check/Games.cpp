@@ -41,26 +41,12 @@ struct Opponent
     Level level = Level::Alpha;
 };
 
-std::string_view kindName(Kind kind)
+// Who sits in the slot-th seat that is not the measured one. The company changes only after the
+// measured level has sat in every seat with it, so no kind is tied to one seat.
+Opponent opponentFor(Table table, unsigned int players, unsigned int game, unsigned int slot,
+                     Level measured)
 {
-    switch(kind)
-    {
-    case Kind::Cyborg:     return "Cyborg";
-    case Kind::LowRisk:    return "LowRisk";
-    case Kind::Ducking:    return "Ducking";
-    case Kind::FirstCard:  return "FirstCard";
-    case Kind::RandomCard: return "RandomCard";
-    case Kind::Reckoner:   return "Reckoner";
-    }
-
-    return "";
-}
-
-// Who sits in the slot-th seat that is not the measured one. The kinds rotate with the game
-// number, so a table of two sees all of them over the games.
-Opponent opponentFor(Table table, unsigned int game, unsigned int slot, Level measured)
-{
-    const unsigned int turn = game + slot;
+    const unsigned int turn = game / players + slot;
 
     switch(table)
     {
@@ -186,14 +172,14 @@ GameResult playGame(Table table, unsigned int players, Level level, unsigned int
     GameEngine engine;
     GameSetup setup;
 
-    // The seat names carry the strategy's name because the Reckoner takes a seat called LowRisk
-    // or Ducking for the strategy of that name.
     for(unsigned int seat = 0; seat < players; ++seat)
     {
+        // Says nothing about who sits there: the Reckoner plays differently against a seat with
+        // LowRisk or Ducking in its name, and players don't give it that hint.
+        const std::string name = "P" + std::to_string(seat);
+
         if(seat == measuredSeat)
         {
-            const std::string name = "Reckoner-" + std::string(levelName(level)) + "-"
-                                   + std::to_string(seat);
             setup.seats.push_back(
                 makeReckonerSeat(name, engine, knobsFor(level),
                                  deriveSeed(seed, { tableIndex, players, game,
@@ -202,14 +188,7 @@ GameResult playGame(Table table, unsigned int players, Level level, unsigned int
         }
 
         const unsigned int slot = seat < measuredSeat ? seat : seat - 1;
-        const Opponent opponent = opponentFor(table, game, slot, level);
-        std::string name(kindName(opponent.kind));
-
-        if(opponent.kind == Kind::Reckoner)
-            name += "-" + std::string(levelName(opponent.level));
-
-        name += "-" + std::to_string(seat);
-
+        const Opponent opponent = opponentFor(table, players, game, slot, level);
         setup.seats.push_back(seatFor(opponent, name, engine,
                                       deriveSeed(kOpponentBase,
                                                  { tableIndex, players, game, slot })));

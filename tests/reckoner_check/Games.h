@@ -42,8 +42,8 @@ struct GameResult
 
 // Game number `game` at `players` seats, the measured level in seat game % players. The cards,
 // the opponents and their seeds follow from the table, the player count and the game number
-// alone, so every level and every version plays the same games. `seed` reaches only the measured
-// Reckoner.
+// alone, so every level and every version plays the same games. Only at the Reckoner table does the
+// company depend on the level: it is the other three. `seed` reaches only the measured Reckoner.
 GameResult playGame(Table table, unsigned int players, Level level, unsigned int game,
                     std::uint64_t seed);
 

@@ -1146,8 +1146,8 @@ std::string gamesCompare(const Result& before, const Result& after, const std::s
 
     out += "Games, now against " + role
          + ". The same games were played in both, so each game is\n"
-           "compared with itself. 'real' means the change is larger than its margin, which\n"
-           "leaves a 99% chance that it is not luck. Otherwise it could be luck.\n";
+           "compared with itself. 'real' means the change is larger than its margin: luck alone\n"
+           "does that less than once in 100 comparisons.\n";
     out += left("level", 8) + right("before", 9) + right("now", 9) + right("change", 9)
          + right("margin", 9) + "  verdict\n";
 
