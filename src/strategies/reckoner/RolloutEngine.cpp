@@ -27,7 +27,7 @@ struct RolloutState
     unsigned int currentLeader = 0;
 };
 
-CardId findEquivalentRepresentative(CardId card, const std::vector<CardId>& cand, Mask unseen,
+CardId findEquivalentRepresentative(CardId card, const std::vector<CardId>& cand, Mask separators,
                                     const DeckProfile& profile)
 {
     for(CardId c : cand)
@@ -42,7 +42,7 @@ CardId findEquivalentRepresentative(CardId card, const std::vector<CardId>& cand
             const CardId high =
                 (cardRank(card, profile.ranksPerSuit) < cardRank(c, profile.ranksPerSuit)) ? c
                                                                                            : card;
-            if((unseen & maskBetween(low, high, profile)) == 0)
+            if((separators & maskBetween(low, high, profile)) == 0)
             {
                 return c;
             }
@@ -352,7 +352,12 @@ CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
         return static_cast<CardId>(std::countr_zero(legal));
 
     // Candidate reduction by equivalence classes (§5.1)
-    const Mask unseen = tracker.getUnseenCards(myHand);
+    // The card that is winning the trick separates two held cards too: the higher one may beat it
+    // and the lower one may not.
+    Mask separators = tracker.getUnseenCards(myHand);
+    if(bestCard != INVALID_CARD_ID)
+        separators |= cardBit(bestCard);
+
     std::vector<CardId> candidates;
 
     for(unsigned int s = 0; s < 4; ++s)
@@ -379,7 +384,7 @@ CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
             {
                 const CardId prev = candidates.back();
                 const CardId curr = suitCards[i];
-                if((unseen & maskBetween(prev, curr, profile)) != 0)
+                if((separators & maskBetween(prev, curr, profile)) != 0)
                 {
                     candidates.push_back(curr);
                 }
@@ -448,7 +453,7 @@ CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
                                                    tracker.won[tracker.mySeat], rem, trickState,
                                                    ctx);
 
-    const CardId baseRep = findEquivalentRepresentative(baseMove, candidates, unseen, profile);
+    const CardId baseRep = findEquivalentRepresentative(baseMove, candidates, separators, profile);
 
     // If K_play == 0 (Alpha preset), use base policy move
     if(knobs.K_play == 0)
