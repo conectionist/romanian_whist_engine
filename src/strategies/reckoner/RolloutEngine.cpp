@@ -92,9 +92,10 @@ float RolloutEngine::scoreUtility(unsigned int myTricks, const std::array<unsign
 }
 
 // NOLINTNEXTLINE(readability-function-cognitive-complexity): laid out like the Reckoner doc, §5.2
-float RolloutEngine::rollout(const DealSample& sample, CardId myFirstCard, Mask myHand,
-                             const ReckonerTracker& tracker, const ReckonerKnobs& knobs,
-                             const std::array<int, 6>& targets)
+RolloutEngine::RolloutResult RolloutEngine::rollout(const DealSample& sample, CardId myFirstCard,
+                                                    Mask myHand, const ReckonerTracker& tracker,
+                                                    const ReckonerKnobs& knobs,
+                                                    const std::array<int, 6>& targets)
 {
     const auto& profile = getDeckProfile(tracker.playerCount);
 
@@ -312,8 +313,9 @@ float RolloutEngine::rollout(const DealSample& sample, CardId myFirstCard, Mask 
         state.currentLeader = state.trick.bestHolder;
     }
 
-    return scoreUtility(state.won[tracker.mySeat], state.won, targets[tracker.mySeat], targets,
-                        tracker, knobs);
+    const unsigned int myTricks = state.won[tracker.mySeat];
+    return { scoreUtility(myTricks, state.won, targets[tracker.mySeat], targets, tracker, knobs),
+             myTricks };
 }
 
 // NOLINTNEXTLINE(readability-function-cognitive-complexity): laid out like the Reckoner doc, §5
@@ -491,7 +493,7 @@ CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
         float totalW = 0.0f;
         for(const auto& s : samples)
         {
-            const float score = rollout(s, c, myHand, tracker, knobs, targets);
+            const float score = rollout(s, c, myHand, tracker, knobs, targets).utility;
             val += s.weight * score;
             totalW += s.weight;
         }
@@ -723,12 +725,11 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
                                                    leadCtx);
             }
 
-            const float score = rollout(s, firstCard, myHand, tracker, knobs, targets);
-            sumUtility += s.weight * score;
+            const RolloutResult result = rollout(s, firstCard, myHand, tracker, knobs, targets);
+            sumUtility += s.weight * result.utility;
             totalW += s.weight;
 
-            // Check if own score was a hit
-            if(score > 0.0f)
+            if(result.myTricks == b)
             {
                 hitWeight += s.weight;
             }
@@ -736,8 +737,9 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
 
         float u = (totalW > 0.0f) ? (sumUtility / totalW) : -100.0f;
 
-        // Apply hitSharpening if specified
-        if(knobs.hitSharpening != 1.0f && totalW > 0.0f)
+        // Only a gain is scaled down by the chance of meeting the bid. Scaling a loss
+        // would pull it toward 0 and make an unlikely bid look better.
+        if(knobs.hitSharpening != 1.0f && totalW > 0.0f && u > 0.0f)
         {
             const float pHit = hitWeight / totalW;
             const float sharpened = std::pow(std::max(0.0f, pHit), knobs.hitSharpening);

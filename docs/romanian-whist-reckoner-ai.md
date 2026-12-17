@@ -515,8 +515,13 @@ chooseBid(R, hand, trumpCard, bidsSoFar, forbidden):
             t_s[b] = tricks I take in rollout(s) from trick 1, opener leading, me playing the base
                      policy with target b, opponents with targets tgt[]
     for b in 0..R with b != forbidden:
-        U[b] = Σ_s w_s · ( score(t_s[b], b) + streakTerm(t_s[b] == b) ) / Σ_s w_s
+        U[b] = Σ_s w_s · ( score(t_s[b], b) + streakTerm(t_s[b] == b) − sab_s[b] ) / Σ_s w_s
                where score(t, b) = (t == b) ? 5 + b : −|b − t|
+               and sab_s[b] is the opponents' share of §5.3: their scores in rollout(s), against
+               their declared bids or tgt[], scaled by lambda
+        P[b] = Σ_s w_s · [t_s[b] == b] / Σ_s w_s        // the share of samples where I make my bid
+        if hitSharpening != 1 and U[b] > 0:
+            U[b] = U[b] · P[b]^hitSharpening
     return argmax U[b]; ties → lower b
 ```
 
@@ -537,8 +542,19 @@ What this captures that LowRisk cannot:
 
 The rollouts use the base policy for me, which is weaker than the MC player that will actually
 play the hand, so U is slightly conservative. That bias is in the safe direction (it prefers
-bids with high simulated hit rate). If tournament results show under-bidding, sharpen with
-`P(hit)^hitSharpening`, `hitSharpening` ≈ 0.85 (§9).
+bids with high simulated hit rate).
+
+`hitSharpening` (§9 lists the value of each level) pushes further the same way: a positive U is
+multiplied by `P(hit)^hitSharpening`, so a bid that is often missed gives up part of its value.
+Two rules apply:
+
+- A bid is met when the tricks I take equal the bid, not when the points are above 0. The points
+  have the opponents' share taken off, so they can be below 0 for a bid that was made.
+- Only a positive U is scaled. A negative U multiplied by a small `P(hit)` moves toward 0, so an
+  unlikely bid would look better, and a bid that is never met would be scaled to 0 and beat every
+  bid that loses. A U of 0 or below is left as it is.
+
+At 1 the sharpening is off.
 
 ### 6.2 One-trick rounds
 
@@ -630,9 +646,9 @@ Evaluator / base-policy constants, same at every level: `CATCH` 0.7, `RUFF_W` 0.
 
 The presets were designed as a ladder: Alpha roughly LowRisk-with-memory, Beta already beating
 LowRisk clearly, Gamma the target "skilled human" setting, Delta adding the endgame solver and
-heavier sampling. In play they do not rank in that order — Gamma is often no stronger than Alpha or
-Beta, and Delta overbids and regularly finishes last — which is why they carry neutral names rather
-than difficulty labels.
+heavier sampling. In play Alpha is clearly the weakest, and Gamma and Delta are about equally strong,
+a little ahead of Beta. Delta gains nothing yet from searching more than Gamma, which is why the
+presets carry neutral names rather than difficulty labels.
 
 Tuning method: round-robin tournaments of ≥ 5,000 rounds per configuration, fixed RNG seeds,
 coordinate-descent on one knob at a time, metric = mean points per round at a mixed table

@@ -86,6 +86,7 @@ add_executable(romanian_whist_engine_tests
     ReckonerTrackerTests.cpp
     SamplerTests.cpp
     BasePolicyTests.cpp
+    ReckonerBiddingTests.cpp
     ReckonerStrategyTests.cpp
     ReckonerTournamentTests.cpp
     ReckonerRobustnessTests.cpp

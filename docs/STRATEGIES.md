@@ -184,8 +184,9 @@ void in which suit, what everyone bid — and searches over deals consistent wit
 each decision.
 
 Four presets, which differ only in the numbers behind them. Their names are deliberately
-neutral, not a difficulty ladder: each one searches more than the one before, but in play that
-has not made it stronger — `delta()` overbids and often finishes last.
+neutral, not a difficulty ladder: each one searches more than the one before, but more search
+does not always make it stronger. `alpha()` is clearly the weakest, and `gamma()` and `delta()`
+are about equally strong, a little ahead of `beta()`.
 
 | Preset | Memory | Deals sampled per card | Notable |
 |---|---|---|---|
