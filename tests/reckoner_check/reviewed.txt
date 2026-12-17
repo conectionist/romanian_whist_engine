@@ -1,0 +1,884 @@
+# The reviewed situations: picked by hand, and their labels checked one by one.
+#
+# A situation is one decision the Reckoner has to make. It always sits in seat 0.
+#
+#   players, cards   players at the table, and cards each player was dealt this round
+#   trump            the card turned up, or none when the whole deck is dealt
+#   opener           the seat that bids first and leads the first trick
+#   bids             seat:bid, in bidding order, for those who have bid
+#   played           seat:card, in playing order, tricks separated by |
+#   hand             the cards seat 0 still holds
+#   decision         bid or card: what seat 0 has to choose now
+#
+# Every other line is a label and the choices that have it. Every legal choice has one label,
+# from best to worst:
+#
+#   clearly correct, realistically best, reasonably good, arguable, probably bad,
+#   realistically wrong, clearly wrong
+#
+# docs/reckoner-measurements/README.md says what each label means and how it was given.
+
+situation 1
+title: A king against one opponent
+players: 2
+cards: 1
+trump: KS
+opener: 0
+hand: KH
+decision: bid
+realistically best: 1
+arguable: 0
+
+situation 2
+title: A king, but you don't lead
+players: 3
+cards: 1
+trump: 9C
+opener: 2
+bids: 2:0
+hand: KS
+decision: bid
+realistically best: 0
+probably bad: 1
+
+situation 3
+title: The highest trump
+players: 5
+cards: 1
+trump: KC
+opener: 3
+bids: 3:0 4:1
+hand: AC
+decision: bid
+clearly correct: 1
+clearly wrong: 0
+
+situation 4
+title: A low card against four opponents
+players: 5
+cards: 1
+trump: KS
+opener: 2
+bids: 2:0 3:0 4:0
+hand: 9D
+decision: bid
+realistically best: 0
+probably bad: 1
+
+situation 5
+title: Someone already wants both tricks
+players: 3
+cards: 2
+trump: QD
+opener: 2
+bids: 2:2
+hand: 9H KS
+decision: bid
+realistically best: 0
+probably bad: 1
+realistically wrong: 2
+
+situation 6
+title: The bid you can't make is 1
+players: 3
+cards: 3
+trump: KH
+opener: 1
+bids: 1:1 2:1
+hand: AH AD 9S
+decision: bid
+realistically best: 2
+probably bad: 3
+clearly wrong: 0
+
+situation 7
+title: Nothing worth much
+players: 6
+cards: 3
+trump: 5C
+opener: 5
+bids: 5:0
+hand: 5H 10D JS
+decision: bid
+realistically best: 0
+probably bad: 1
+realistically wrong: 2 3
+
+situation 8
+title: The bid you can't make is 2
+players: 5
+cards: 6
+trump: 8C
+opener: 1
+bids: 1:0 2:1 3:2 4:1
+hand: KH 5H 8D JS AC 6C
+decision: bid
+realistically best: 1
+arguable: 3
+probably bad: 4
+realistically wrong: 5 6
+clearly wrong: 0
+
+situation 9
+title: No aces and no kings
+players: 3
+cards: 8
+trump: none
+opener: 2
+bids: 2:5
+hand: QH 10D 9D 10S 9S QC JC 9C
+decision: bid
+realistically best: 0
+arguable: 1 2
+probably bad: 3
+realistically wrong: 4 5 6 7 8
+
+situation 10
+title: You need both of the last two tricks
+players: 3
+cards: 8
+trump: none
+opener: 2
+bids: 2:3 0:4 1:0
+played: 2:AH 0:KH 1:JH | 2:QH 0:AS 1:9H | 2:10H 0:QC 1:AD | 2:9D 0:JD 1:10D | 0:AC 1:JC 2:10C | 0:9C 1:KS 2:KC | 2:JS
+hand: QS 10S
+decision: card
+clearly correct: QS
+clearly wrong: 10S
+
+situation 11
+title: Which card could still win a trick?
+players: 3
+cards: 4
+trump: JC
+opener: 0
+bids: 0:0 1:2 2:1
+played: 0:10H 1:AH 2:10D | 1:QC 2:KD
+hand: QH JS 9S
+decision: card
+realistically best: QH
+arguable: JS
+probably bad: 9S
+
+situation 12
+title: The 10 or the king of spades
+players: 3
+cards: 6
+trump: AC
+opener: 2
+bids: 2:2 0:1 1:0
+played: 2:9S
+hand: 10H 9H JD KS 10S KC
+decision: card
+realistically best: 10S
+probably bad: KS
+
+situation 13
+title: Beat the king, or save the ace?
+players: 4
+cards: 8
+trump: none
+opener: 2
+bids: 2:3 3:1 0:2 1:3
+played: 2:AS 3:KS 0:9S 1:JS | 2:QS 3:7H 0:10S 1:7C | 2:KH 3:9H
+hand: AH QH JD 10D JC 10C
+decision: card
+realistically best: AH
+probably bad: QH
+
+situation 14
+title: Stay under the queen
+players: 4
+cards: 4
+trump: AD
+opener: 3
+bids: 3:1 0:0 1:1 2:0
+played: 3:10D 0:JH 1:JD 2:8D | 1:QS 2:7S 3:10S
+hand: 9H KS 9S
+decision: card
+clearly correct: 9S
+clearly wrong: KS
+
+situation 15
+title: You need all three of the last tricks
+players: 5
+cards: 8
+trump: none
+opener: 1
+bids: 1:2 2:0 3:2 4:2 0:3
+played: 1:AH 2:10H 3:6H 4:8H 0:7H | 1:5H 2:JH 3:KH 4:6D 0:5C | 3:AD 4:9D 0:10D 1:KD 2:8D | 3:7D 4:8C 0:6C 1:5D 2:JD | 2:5S 3:6S 4:8S 0:JS 1:QS | 1:JC 2:QC 3:7C 4:9S
+hand: AC KC 10C
+decision: card
+clearly correct: AC KC
+clearly wrong: 10C
+
+situation 16
+title: Stay under the jack
+players: 5
+cards: 2
+trump: 8H
+opener: 2
+bids: 2:0 3:0 4:0 0:0 1:0
+played: 2:JD 3:JS 4:8D
+hand: QD 9D
+decision: card
+realistically best: 9D
+probably bad: QD
+
+situation 17
+title: A middling trump at a full table
+players: 6
+cards: 1
+trump: AD
+opener: 3
+bids: 3:0 4:0 5:1
+hand: 9D
+decision: bid
+reasonably good: 0 1
+
+situation 18
+title: The ace of trumps is face up
+players: 2
+cards: 2
+trump: AS
+opener: 0
+hand: KS QS
+decision: bid
+clearly correct: 2
+clearly wrong: 0 1
+
+situation 19
+title: Two aces, and you bid first
+players: 3
+cards: 4
+trump: QS
+opener: 0
+hand: AD 10D 9D AS
+decision: bid
+realistically best: 1
+arguable: 2 3 4
+clearly wrong: 0
+
+situation 20
+title: The highest trump and a second ace
+players: 6
+cards: 5
+trump: 6H
+opener: 3
+bids: 3:0 4:0 5:0
+hand: AH 8D AS 9S 5C
+decision: bid
+realistically best: 1
+reasonably good: 2
+probably bad: 3
+realistically wrong: 4 5
+clearly wrong: 0
+
+situation 21
+title: A strong hand with one trump
+players: 2
+cards: 7
+trump: AD
+opener: 1
+bids: 1:1
+hand: KH JH KD AS AC KC QC
+decision: bid
+reasonably good: 3 4 5
+probably bad: 2 7
+realistically wrong: 1
+clearly wrong: 0
+
+situation 22
+title: Three certain tricks, and maybe more
+players: 4
+cards: 7
+trump: QS
+opener: 3
+bids: 3:1
+hand: AS KS JS 7S AC 9C 7C
+decision: bid
+realistically best: 4
+reasonably good: 5
+arguable: 6 7
+probably bad: 3
+clearly wrong: 0 1 2
+
+situation 23
+title: Three high diamonds and another ace
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:0 2:3
+hand: AH AD KD JD 9S QC JC 10C
+decision: bid
+realistically best: 4
+reasonably good: 3
+probably bad: 0 1 2 6
+realistically wrong: 7 8
+
+situation 24
+title: The ace and king of one suit
+players: 4
+cards: 8
+trump: none
+opener: 0
+hand: JH QD 9D 8D AS KS 10C 8C
+decision: bid
+realistically best: 2
+reasonably good: 3
+probably bad: 0 1 4 5
+realistically wrong: 6 7 8
+
+situation 25
+title: One ace in a weak hand
+players: 6
+cards: 8
+trump: none
+opener: 5
+bids: 5:2
+hand: JH 9H 3H AD 7S 5S 10C 4C
+decision: bid
+realistically best: 1
+arguable: 2
+probably bad: 0 3 4
+realistically wrong: 5 6 7 8
+
+situation 26
+title: One discard makes your bid safe
+players: 2
+cards: 6
+trump: KD
+opener: 0
+bids: 0:0 1:0
+played: 0:JH 1:JD | 1:QC 0:JC | 1:KC
+hand: AH KH QH QS
+decision: card
+clearly correct: QS
+probably bad: AH KH QH
+
+situation 27
+title: The 10 or the queen of diamonds
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:0 2:3 0:1
+played: 1:9D 2:JD
+hand: QH JH 10H 9H QD 10D AS JS
+decision: card
+reasonably good: QD 10D
+
+situation 28
+title: One trick needed, three trumps in hand
+players: 3
+cards: 7
+trump: QC
+opener: 2
+bids: 2:1 0:1 1:2
+played: 2:AH 0:10H 1:9H | 2:9S 0:JS 1:KS | 1:KC 2:QD
+hand: KD 9D AC JC 9C
+decision: card
+clearly correct: JC
+clearly wrong: AC 9C
+
+situation 29
+title: Your bid is lost: limit the damage
+players: 3
+cards: 7
+trump: AS
+opener: 0
+bids: 0:0 1:1 2:2
+played: 0:QS 1:10S 2:9H | 0:9S 1:JS 2:JH | 1:10C 2:QC
+hand: 10H JD 9D KC JC
+decision: card
+realistically best: JC
+probably bad: KC
+
+situation 30
+title: You need half of the tricks left
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:0 2:2 0:4
+played: 1:9S 2:9H 0:QS | 0:9C 1:QC 2:KC | 2:10D
+hand: AH AD 9D KS AC JC
+decision: card
+realistically best: AD
+realistically wrong: 9D
+
+situation 31
+title: The 10 or the ace of hearts
+players: 4
+cards: 8
+trump: none
+opener: 3
+bids: 3:0 0:1 1:3 2:2
+played: 3:KH
+hand: AH 10H KD 7D 8S 7S 8C 7C
+decision: card
+realistically best: 10H
+reasonably good: AH
+
+situation 32
+title: Which of your last two cards can still lose?
+players: 4
+cards: 8
+trump: none
+opener: 0
+bids: 0:3 1:0 2:1 3:1
+played: 0:AC 1:KC 2:9C 3:10C | 0:JH 1:8H 2:9H 3:KH | 3:9S 0:10S 1:QD 2:7S | 0:8C 1:7C 2:8S 3:JC | 3:10H 0:KD 1:7H 2:QH | 2:8D 3:AH 0:AD 1:JD
+hand: 9D QS
+decision: card
+realistically best: QS
+probably bad: 9D
+
+situation 33
+title: Lead the queen or the small trump?
+players: 4
+cards: 2
+trump: 8H
+opener: 0
+bids: 0:1 1:0 2:1 3:1
+hand: 7H QC
+decision: card
+realistically best: QC
+probably bad: 7H
+
+situation 34
+title: Lead the 8 or the ace?
+players: 5
+cards: 2
+trump: 8C
+opener: 0
+bids: 0:0 1:0 2:0 3:0 4:0
+hand: AD 8D
+decision: card
+realistically best: 8D
+probably bad: AD
+
+situation 35
+title: You must trump: the 7 or the king?
+players: 5
+cards: 4
+trump: 5S
+opener: 3
+bids: 3:0 4:0 0:1 1:0 2:0
+played: 3:6D 4:KD 0:QD 1:JS 2:9D | 1:9C 2:QC 3:JC 4:7C
+hand: 5H KS 7S
+decision: card
+realistically best: KS
+probably bad: 7S
+
+situation 36
+title: Too many trumps for a bid of 1
+players: 6
+cards: 6
+trump: KC
+opener: 3
+bids: 3:0 4:0 5:1 0:1 1:0 2:2
+played: 3:3S 4:4S 5:7S 0:8S 1:5S 2:AS | 2:QC 3:10C 4:QH 5:9C
+hand: 5D AC JC 4C 3C
+decision: card
+clearly correct: JC
+clearly wrong: AC 4C 3C
+
+situation 37
+title: A free discard
+players: 6
+cards: 3
+trump: AD
+opener: 5
+bids: 5:1 0:0 1:0 2:0 3:0 4:0
+played: 5:KD
+hand: KH QS 3S
+decision: card
+realistically best: KH
+probably bad: QS 3S
+
+situation 38
+title: What to lead when you need two more
+players: 6
+cards: 8
+trump: none
+opener: 4
+bids: 4:0 5:1 0:3 1:1 2:0 3:0
+played: 4:3S 5:4S 0:AS 1:5S 2:KS 3:QS
+hand: JH 7H 5H 3H QD AC KC
+decision: card
+realistically best: QD
+reasonably good: 7H 5H 3H AC KC
+arguable: JH
+
+situation 39
+title: The 3 or the king of trumps
+players: 6
+cards: 2
+trump: 6C
+opener: 1
+bids: 1:0 2:0 3:0 4:0 5:0 0:1
+played: 1:5S 2:4S 3:5C 4:JS 5:4C
+hand: KC 3C
+decision: card
+realistically best: 3C
+probably bad: KC
+
+situation 40
+title: An ace that can be trumped
+players: 4
+cards: 1
+trump: JH
+opener: 0
+hand: AD
+decision: bid
+reasonably good: 0 1
+
+situation 41
+title: An ace and a king, but no trump
+players: 4
+cards: 2
+trump: 7S
+opener: 2
+bids: 2:0 3:0
+hand: AH KD
+decision: bid
+reasonably good: 0
+arguable: 1
+probably bad: 2
+
+situation 42
+title: Three kings
+players: 3
+cards: 3
+trump: JD
+opener: 2
+bids: 2:0
+hand: KD KS KC
+decision: bid
+reasonably good: 1 2 3
+probably bad: 0
+
+situation 43
+title: One good trump and two spades
+players: 5
+cards: 3
+trump: 7C
+opener: 3
+bids: 3:0 4:0
+hand: QS 10S QC
+decision: bid
+realistically best: 1
+arguable: 2
+probably bad: 0 3
+
+situation 44
+title: One middling trump among six players
+players: 6
+cards: 3
+trump: 10D
+opener: 2
+bids: 2:0 3:1 4:0 5:0
+hand: JD JS 6S
+decision: bid
+realistically best: 1
+probably bad: 0 2
+realistically wrong: 3
+
+situation 45
+title: A small trump and a king
+players: 6
+cards: 4
+trump: QD
+opener: 1
+bids: 1:0 2:1 3:0 4:0 5:0
+hand: 8H 7D KC 3C
+decision: bid
+realistically best: 1
+arguable: 0
+probably bad: 2
+realistically wrong: 4
+
+situation 46
+title: The bid you can't make is 5
+players: 2
+cards: 6
+trump: JD
+opener: 1
+bids: 1:1
+hand: QH AD QD JS AC KC
+decision: bid
+realistically best: 4
+arguable: 3
+probably bad: 2 6
+realistically wrong: 1
+clearly wrong: 0
+
+situation 47
+title: Four trumps, with ace and king of spades
+players: 5
+cards: 6
+trump: 8C
+opener: 3
+bids: 3:1 4:1
+hand: AS KS AC 10C 7C 5C
+decision: bid
+realistically best: 5
+reasonably good: 4
+arguable: 3 6
+probably bad: 2
+realistically wrong: 1
+clearly wrong: 0
+
+situation 48
+title: Two trumps against one opponent
+players: 2
+cards: 7
+trump: KS
+opener: 0
+hand: QH KD QD QS JS AC JC
+decision: bid
+reasonably good: 3 4 5
+probably bad: 1 2 6
+realistically wrong: 7
+clearly wrong: 0
+
+situation 49
+title: Choosing between 0 and 2
+players: 5
+cards: 7
+trump: 6C
+opener: 1
+bids: 1:3 2:1 3:0 4:2
+hand: 10H KD 5D 7S 6S QC JC
+decision: bid
+realistically best: 2
+arguable: 0
+probably bad: 3
+realistically wrong: 4 5 6 7
+
+situation 50
+title: You can work out every card, bidding
+players: 2
+cards: 8
+trump: none
+opener: 1
+bids: 1:3
+hand: KH QH JH AD KD AS AC KC
+decision: bid
+realistically best: 7
+realistically wrong: 0 1 2 3 4 6 8
+
+situation 51
+title: Two aces and two queens, bidding last
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:1 2:1
+hand: QH JH AD 9D QS 9S AC 10C
+decision: bid
+reasonably good: 2 3
+arguable: 4
+probably bad: 1 5
+realistically wrong: 0 7 8
+
+situation 52
+title: A strong hand for a bid of 3
+players: 2
+cards: 7
+trump: QC
+opener: 0
+bids: 0:3 1:0
+hand: KH JH AD QD JS AC KC
+decision: card
+realistically best: JH
+reasonably good: JS
+probably bad: KH AD QD AC KC
+
+situation 53
+title: You can work out every card, card play
+players: 2
+cards: 8
+trump: none
+opener: 0
+bids: 0:5 1:0
+played: 0:QC 1:JC | 0:JD 1:AH | 0:QD 1:AC
+hand: QH AD KD AS JS
+decision: card
+realistically best: AS
+realistically wrong: QH AD KD JS
+
+situation 54
+title: Throw away your most dangerous card
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:6 2:1 0:0
+played: 1:AC 2:9C 0:10C | 1:KC 2:JC
+hand: QH JH QD 10D 9D AS 10S
+decision: card
+reasonably good: QH JH AS
+probably bad: QD 10D 9D 10S
+
+situation 55
+title: One more trick, with two aces in hand
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:2 2:1 0:6
+played: 1:9D 2:10D 0:AD | 0:QH 1:JD 2:9H | 0:KH 1:9C 2:JH | 0:10H 1:JC 2:9S | 0:AS 1:KS 2:QS
+hand: AH 10S AC
+decision: card
+realistically best: AC
+probably bad: AH 10S
+
+situation 56
+title: An ace, a trump or a small card?
+players: 3
+cards: 3
+trump: 9S
+opener: 0
+bids: 0:1 1:0 2:0
+hand: AH 9H JS
+decision: card
+reasonably good: AH JS
+probably bad: 9H
+
+situation 57
+title: What to throw away
+players: 3
+cards: 8
+trump: none
+opener: 2
+bids: 2:3 0:2 1:4
+played: 2:AC 0:9C 1:10C | 2:9S 0:10S 1:KS | 1:AD 2:QD 0:JD | 1:AS 2:JS 0:QS | 1:KC 2:JC
+hand: AH 9H KD 9D
+decision: card
+realistically best: 9D
+probably bad: AH 9H KD
+
+situation 58
+title: Use the ace now, or wait?
+players: 4
+cards: 5
+trump: 8H
+opener: 3
+bids: 3:1 0:1 1:0 2:1
+played: 3:JH 0:QH 1:10H 2:KH | 2:7S 3:9H 0:10S 1:9S | 3:7D
+hand: AD 9D 8C
+decision: card
+realistically best: AD
+probably bad: 9D
+
+situation 59
+title: You must trump: the 9 or the ace?
+players: 5
+cards: 4
+trump: 5C
+opener: 1
+bids: 1:0 2:0 3:1 4:0 0:1
+played: 1:5H 2:6H 3:AH 4:9H
+hand: JD 6D AC 9C
+decision: card
+clearly correct: AC
+clearly wrong: 9C
+
+situation 60
+title: The safest lead with a bid of 0
+players: 6
+cards: 4
+trump: 8S
+opener: 0
+bids: 0:0 1:0 2:1 3:1 4:0 5:0
+hand: AD 4D 10S 4C
+decision: card
+realistically best: 10S
+probably bad: AD 4D 4C
+
+situation 61
+title: One opponent wants both tricks
+players: 5
+cards: 2
+trump: 8H
+opener: 2
+bids: 2:0 3:0 4:1 0:0 1:2
+played: 2:JD 3:JS 4:8D
+hand: QD 9D
+decision: card
+realistically best: 9D
+arguable: QD
+
+situation 62
+title: The hand from situation 28: the bid
+players: 3
+cards: 7
+trump: QC
+opener: 2
+bids: 2:1
+hand: 10H KD 9D JS AC JC 9C
+decision: bid
+realistically best: 3
+reasonably good: 4
+arguable: 2
+probably bad: 1 5 6
+realistically wrong: 7
+clearly wrong: 0
+
+situation 63
+title: The hand from situation 36: the bid
+players: 6
+cards: 6
+trump: KC
+opener: 3
+bids: 3:0 4:0 5:1
+hand: 5D 8S AC JC 4C 3C
+decision: bid
+realistically best: 3
+reasonably good: 2 4
+probably bad: 1 5
+realistically wrong: 6
+clearly wrong: 0
+
+situation 64
+title: The hand from situation 54: the bid
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:6 2:1
+hand: QH JH QD 10D 9D AS 10S 10C
+decision: bid
+realistically best: 2
+arguable: 0 3
+probably bad: 4 5
+realistically wrong: 6 7 8
+
+situation 65
+title: The hand from situation 55: the bid
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:2 2:1
+hand: AH KH QH 10H AD AS 10S AC
+decision: bid
+realistically best: 7
+reasonably good: 6
+arguable: 4 8
+probably bad: 1 2 3
+realistically wrong: 0
+
+situation 66
+title: The hand from situation 60: the bid
+players: 6
+cards: 4
+trump: 8S
+opener: 0
+hand: AD 4D 10S 4C
+decision: bid
+reasonably good: 0 1
+probably bad: 2
+realistically wrong: 3 4

@@ -6,6 +6,53 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(Catch2)
 
+# The measuring tool for the Reckoner, and the tests of it. Both link this library, so its sources
+# are compiled once.
+find_package(Threads REQUIRED)
+
+add_library(reckoner_check_lib STATIC
+    reckoner_check/Situations.cpp
+    reckoner_check/Games.cpp
+    reckoner_check/Report.cpp
+    reckoner_check/Measure.cpp
+)
+
+target_link_libraries(reckoner_check_lib PUBLIC
+    RomanianWhist::engine
+    Threads::Threads
+)
+
+target_compile_features(reckoner_check_lib PUBLIC cxx_std_20)
+whist_enable_warnings(reckoner_check_lib)
+
+# main.cpp is the only file that reads the build information: it changes with every commit, and
+# nothing else should have to be compiled again for it. The header sits in a folder of its own
+# for each configuration, so that a Visual Studio or Xcode build of two configurations does not
+# write one file for both.
+set(RECKONER_CHECK_GENERATED ${CMAKE_CURRENT_BINARY_DIR}/reckoner_check_generated/$<CONFIG>)
+
+add_custom_target(reckoner_check_build_info
+    COMMAND ${CMAKE_COMMAND}
+        -DSOURCE_DIR=${PROJECT_SOURCE_DIR}
+        -DOUTPUT=${RECKONER_CHECK_GENERATED}/BuildInfo.h
+        "-DCOMPILER=${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}"
+        "-DBUILD_TYPE=$<CONFIG>"
+        "-DSYSTEM=${CMAKE_SYSTEM_NAME} ${CMAKE_SYSTEM_PROCESSOR}"
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/reckoner_check/BuildInfo.cmake
+    BYPRODUCTS ${RECKONER_CHECK_GENERATED}/BuildInfo.h
+    COMMENT "Recording the commit for reckoner_check"
+    VERBATIM
+)
+
+add_executable(reckoner_check reckoner_check/main.cpp)
+add_dependencies(reckoner_check reckoner_check_build_info)
+target_link_libraries(reckoner_check PRIVATE reckoner_check_lib)
+target_include_directories(reckoner_check PRIVATE ${RECKONER_CHECK_GENERATED})
+target_compile_definitions(reckoner_check PRIVATE
+    WHIST_RECKONER_CHECK_DIR="${CMAKE_CURRENT_SOURCE_DIR}/reckoner_check"
+)
+whist_enable_warnings(reckoner_check)
+
 add_executable(romanian_whist_engine_tests
     GameHarness.cpp
     CancellationTests.cpp
@@ -43,10 +90,12 @@ add_executable(romanian_whist_engine_tests
     ReckonerTournamentTests.cpp
     ReckonerRobustnessTests.cpp
     StandbyTests.cpp
+    ReckonerSituationTests.cpp
 )
 
 target_link_libraries(romanian_whist_engine_tests PRIVATE
     RomanianWhist::engine
+    reckoner_check_lib
     Catch2::Catch2WithMain
 )
 
@@ -74,6 +123,7 @@ target_compile_definitions(romanian_whist_engine_tests PRIVATE
 # when this project is top level, so these always point at the source tree the
 # build was configured from.
 target_compile_definitions(romanian_whist_engine_tests PRIVATE
+    WHIST_RECKONER_CHECK_DIR="${CMAKE_CURRENT_SOURCE_DIR}/reckoner_check"
     WHIST_README_PATH="${PROJECT_SOURCE_DIR}/README.md"
     WHIST_QUICKSTART_TEST_PATH="${CMAKE_CURRENT_SOURCE_DIR}/ReadmeQuickStartTests.cpp"
 )

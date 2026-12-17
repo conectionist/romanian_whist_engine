@@ -1,0 +1,4996 @@
+# Random situations: decisions from random games, labelled by the formula alone. No
+# rounds of 8 cards with 2 players: every card is known there, so the labels would rest on
+# too few different games.
+#
+# A situation is one decision the Reckoner has to make. It always sits in seat 0.
+#
+#   players, cards   players at the table, and cards each player was dealt this round
+#   trump            the card turned up, or none when the whole deck is dealt
+#   opener           the seat that bids first and leads the first trick
+#   bids             seat:bid, in bidding order, for those who have bid
+#   played           seat:card, in playing order, tricks separated by |
+#   hand             the cards seat 0 still holds
+#   decision         bid or card: what seat 0 has to choose now
+#
+# Every other line is a label and the choices that have it. Every legal choice has one label,
+# from best to worst:
+#
+#   clearly correct, realistically best, reasonably good, arguable, probably bad,
+#   realistically wrong, clearly wrong
+#
+# docs/reckoner-measurements/README.md says what each label means and how it was given.
+
+situation 1
+players: 3
+cards: 7
+trump: KH
+opener: 0
+hand: AH 9H AD KS 10S AC KC
+decision: bid
+realistically best: 4
+reasonably good: 5
+arguable: 3 6
+probably bad: 2 7
+realistically wrong: 1
+clearly wrong: 0
+
+situation 2
+players: 5
+cards: 3
+trump: 7D
+opener: 1
+bids: 1:0 2:1 3:1 4:0
+hand: QH 8D AS
+decision: bid
+realistically best: 0
+arguable: 2
+realistically wrong: 3
+
+situation 3
+players: 3
+cards: 2
+trump: AS
+opener: 1
+bids: 1:1 2:0
+hand: JS 9S
+decision: bid
+realistically best: 2
+probably bad: 0
+
+situation 4
+players: 4
+cards: 8
+trump: none
+opener: 1
+bids: 1:0 2:4 3:2
+hand: KH JH 7H JD 8D KC 9C 8C
+decision: bid
+realistically best: 0
+reasonably good: 1
+probably bad: 3 4 5
+realistically wrong: 6 7 8
+
+situation 5
+players: 5
+cards: 3
+trump: 7H
+opener: 2
+bids: 2:1 3:0 4:0
+hand: JH 6H AC
+decision: bid
+realistically best: 2
+reasonably good: 1
+probably bad: 0 3
+
+situation 6
+players: 6
+cards: 8
+trump: none
+opener: 5
+bids: 5:0
+hand: AH KH 9H AD 8D 3D 9S KC
+decision: bid
+realistically best: 4
+reasonably good: 3 5
+arguable: 2 6
+probably bad: 0 1 7 8
+
+situation 7
+players: 4
+cards: 7
+trump: QH
+opener: 0
+hand: AH KD JD 9D 7D JS 9S
+decision: bid
+realistically best: 1
+probably bad: 2 3 4
+realistically wrong: 5 6 7
+clearly wrong: 0
+
+situation 8
+players: 4
+cards: 8
+trump: none
+opener: 1
+bids: 1:0 2:1 3:1 0:3
+played: 1:7S 2:7D 3:7H 0:AS | 0:10H 1:9H 2:QH 3:JH | 2:9D 3:QD 0:10D 1:KH | 3:8D 0:8H 1:KS 2:JD | 2:8C 3:9C
+hand: AH 9S KC 7C
+decision: card
+realistically best: KC
+probably bad: 7C
+
+situation 9
+players: 6
+cards: 8
+trump: none
+opener: 3
+bids: 3:1 4:0 5:0 0:0 1:2 2:1
+played: 3:AH 4:7H 5:KH 0:6H 1:10H 2:JH | 3:3S 4:8S 5:4S 0:10S 1:3C 2:AS | 2:5S 3:QH 4:KS 5:JS 0:QS 1:4C | 4:3H 5:9H 0:JC 1:5C 2:KC 3:8H | 5:4D 0:3D 1:JD 2:10D 3:QD 4:5D | 3:4H 4:KD 5:QC
+hand: 9D 7D 6D
+decision: card
+clearly correct: 9D
+reasonably good: 7D 6D
+
+situation 10
+players: 6
+cards: 3
+trump: 6H
+opener: 3
+bids: 3:0 4:0 5:0 0:0 1:0 2:0
+played: 3:4D 4:AC 5:6D 0:AD 1:QD 2:10D
+hand: AS 9C
+decision: card
+realistically best: AS
+reasonably good: 9C
+
+situation 11
+players: 4
+cards: 8
+trump: none
+opener: 1
+bids: 1:0 2:1 3:2
+hand: JH 9H 7H AD QD KS 10C 7C
+decision: bid
+realistically best: 3
+reasonably good: 2
+arguable: 1 4
+probably bad: 0
+realistically wrong: 6 7 8
+
+situation 12
+players: 4
+cards: 7
+trump: KS
+opener: 0
+hand: AH 10H 9H KD 9D 8D AS
+decision: bid
+realistically best: 1
+reasonably good: 2
+probably bad: 3 4
+realistically wrong: 5 6 7
+clearly wrong: 0
+
+situation 13
+players: 6
+cards: 3
+trump: 8C
+opener: 5
+bids: 5:0
+hand: 10D 5S 3C
+decision: bid
+realistically best: 0
+probably bad: 1
+realistically wrong: 2 3
+
+situation 14
+players: 5
+cards: 3
+trump: JC
+opener: 0
+hand: 9D 6S 7C
+decision: bid
+realistically best: 0
+arguable: 1
+probably bad: 2
+realistically wrong: 3
+
+situation 15
+players: 5
+cards: 8
+trump: none
+opener: 1
+bids: 1:1 2:1 3:1 4:1
+hand: QH 6H 5H QD 10D 9S QC 6C
+decision: bid
+realistically best: 2
+reasonably good: 1
+arguable: 0 3
+probably bad: 5
+realistically wrong: 6 7 8
+
+situation 16
+players: 6
+cards: 8
+trump: none
+opener: 1
+bids: 1:0 2:2 3:0 4:0 5:1
+hand: AH 3H JD 7S 4S 7C 6C 4C
+decision: bid
+realistically best: 1
+arguable: 2
+probably bad: 0 3
+realistically wrong: 4 6 7 8
+
+situation 17
+players: 6
+cards: 8
+trump: none
+opener: 2
+bids: 2:0 3:1 4:1 5:1
+hand: AH 9H KD 7D 4D QS 10C 9C
+decision: bid
+realistically best: 2
+reasonably good: 3
+arguable: 1 4
+probably bad: 0 5 6
+realistically wrong: 7 8
+
+situation 18
+players: 2
+cards: 1
+trump: KC
+opener: 0
+hand: AD
+decision: bid
+realistically best: 1
+probably bad: 0
+
+situation 19
+players: 5
+cards: 6
+trump: 10D
+opener: 4
+bids: 4:0
+hand: AH QD JD AS 7S 10C
+decision: bid
+realistically best: 2
+reasonably good: 3
+arguable: 1
+probably bad: 0 4 5
+realistically wrong: 6
+
+situation 20
+players: 3
+cards: 5
+trump: JH
+opener: 1
+bids: 1:0 2:0
+hand: AH 9H 10S AC KC
+decision: bid
+realistically best: 4
+reasonably good: 3
+arguable: 2
+probably bad: 1
+clearly wrong: 0
+
+situation 21
+players: 5
+cards: 6
+trump: QH
+opener: 1
+bids: 1:0 2:0 3:3 4:1 0:1
+played: 1:8D 2:7D 3:KD 4:5D 0:AD | 0:10D 1:9D 2:QC 3:6H 4:6D | 3:AH 4:8H 0:9C 1:10H 2:10S | 3:JH 4:KH
+hand: QS 8S 7S
+decision: card
+realistically best: QS
+reasonably good: 8S 7S
+
+situation 22
+players: 3
+cards: 3
+trump: 10S
+opener: 1
+bids: 1:0 2:0
+hand: 9H 9D QC
+decision: bid
+realistically best: 0
+arguable: 1
+realistically wrong: 2
+
+situation 23
+players: 5
+cards: 6
+trump: KC
+opener: 1
+bids: 1:1 2:0 3:0 4:1
+hand: QH 10H 5H JS 5S QC
+decision: bid
+realistically best: 1
+probably bad: 0 2 3
+realistically wrong: 5 6
+
+situation 24
+players: 3
+cards: 8
+trump: none
+opener: 0
+bids: 0:2 1:3 2:2
+played: 0:10C 1:9H 2:9C | 0:AS 1:QS 2:10S | 0:KD 1:10D 2:9D | 0:JS 1:9S 2:AD
+hand: QH JH QC JC
+decision: card
+realistically best: JH
+reasonably good: QH QC JC
+
+situation 25
+players: 4
+cards: 6
+trump: 10H
+opener: 2
+bids: 2:1 3:2 0:1 1:0
+played: 2:JH 3:AH 0:7H 1:KS | 3:AC 0:JC 1:9C 2:7C | 3:9D 0:8D 1:QS 2:7D | 3:10D
+hand: QH AD KD
+decision: card
+realistically best: KD
+reasonably good: AD
+
+situation 26
+players: 5
+cards: 1
+trump: AD
+opener: 4
+bids: 4:0
+hand: 5S
+decision: bid
+realistically best: 0
+realistically wrong: 1
+
+situation 27
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:2 2:4
+hand: AH JH QD 9D AS KS 10S 10C
+decision: bid
+realistically best: 4
+reasonably good: 3
+arguable: 5
+probably bad: 0 1 6 7
+realistically wrong: 8
+
+situation 28
+players: 6
+cards: 8
+trump: none
+opener: 5
+bids: 5:0
+hand: JH 9H 5H 6D 3D QS 5S 4S
+decision: bid
+realistically best: 0
+arguable: 1
+probably bad: 2 3 4
+realistically wrong: 5 6 7 8
+
+situation 29
+players: 6
+cards: 8
+trump: none
+opener: 0
+bids: 0:2 1:0 2:1 3:0 4:0 5:2
+played: 0:QH 1:10H 2:3D 3:KS 4:JH 5:AH | 5:AS 0:QS 1:8S 2:6D 3:JS 4:10S | 5:3C
+hand: KH 8H 6H 5H 3H AD
+decision: card
+realistically best: 5H
+reasonably good: 8H 6H
+arguable: KH 3H
+probably bad: AD
+
+situation 30
+players: 4
+cards: 8
+trump: none
+opener: 0
+bids: 0:0 1:4 2:2 3:3
+played: 0:10H 1:8D 2:JH 3:QH | 3:AH
+hand: QS 9S 7S JC 10C 8C 7C
+decision: card
+realistically best: QS
+reasonably good: 9S 7S JC 10C 8C 7C
+
+situation 31
+players: 4
+cards: 8
+trump: none
+opener: 1
+bids: 1:1 2:1 3:2 0:3
+played: 1:7C 2:8C 3:KC 0:9C | 3:AS 0:QS 1:8S 2:7S | 3:9S 0:QD 1:KS 2:10S | 1:10C 2:JC 3:JS 0:JH | 2:7H 3:JD 0:QH 1:8H
+hand: AH AD 8D
+decision: card
+realistically best: 8D
+probably bad: AH AD
+
+situation 32
+players: 2
+cards: 3
+trump: JC
+opener: 0
+hand: JH KD QC
+decision: bid
+realistically best: 2
+arguable: 0 1 3
+
+situation 33
+players: 6
+cards: 8
+trump: none
+opener: 3
+bids: 3:2 4:0 5:2 0:2 1:0 2:1
+played: 3:AS 4:QC 5:4S 0:10S 1:QS 2:3S | 3:AC 4:JC 5:7C 0:JD 1:9C 2:KC | 3:4C 4:5C 5:7D 0:6H 1:3C 2:5H | 4:3H 5:9H 0:AH 1:10H 2:8H 3:QD
+hand: AD 3D 7S 5S
+decision: card
+realistically best: AD
+arguable: 7S 5S
+probably bad: 3D
+
+situation 34
+players: 6
+cards: 8
+trump: none
+opener: 4
+bids: 4:3 5:0
+hand: JD 3D 4S AC QC JC 10C 5C
+decision: bid
+realistically best: 1
+reasonably good: 0 2 3
+arguable: 4 5
+probably bad: 6 7
+realistically wrong: 8
+
+situation 35
+players: 5
+cards: 8
+trump: none
+opener: 3
+bids: 3:2 4:0
+hand: QH 7H 8D 6D JS 6S KC 7C
+decision: bid
+realistically best: 1
+reasonably good: 0 2
+probably bad: 3 4
+realistically wrong: 5 6 7 8
+
+situation 36
+players: 2
+cards: 4
+trump: KC
+opener: 1
+bids: 1:0 0:2
+played: 1:QD 0:JC
+hand: QH JH AC
+decision: card
+realistically best: AC
+reasonably good: QH JH
+
+situation 37
+players: 3
+cards: 8
+trump: none
+opener: 0
+hand: KH JH 9H KD 10D QS 10S 9C
+decision: bid
+realistically best: 1
+reasonably good: 0 2
+arguable: 3 4
+probably bad: 5
+realistically wrong: 6 7 8
+
+situation 38
+players: 6
+cards: 8
+trump: none
+opener: 0
+hand: QH 4H JD 3D 4S KC 8C 3C
+decision: bid
+realistically best: 1
+reasonably good: 0
+arguable: 2
+probably bad: 3 4
+realistically wrong: 5 6 7 8
+
+situation 39
+players: 4
+cards: 7
+trump: 7H
+opener: 1
+bids: 1:2 2:1 3:1 0:0
+played: 1:AD 2:KD 3:QD 0:10D | 1:QH 2:9H 3:7C 0:JH | 1:8C 2:KC 3:AC 0:9C | 3:10C 0:JC 1:AH 2:10H | 1:7S 2:AS 3:KS
+hand: 10S 9S 8S
+decision: card
+clearly correct: 10S 9S 8S
+
+situation 40
+players: 6
+cards: 6
+trump: QS
+opener: 1
+bids: 1:0 2:0 3:1 4:0 5:2 0:0
+played: 1:4C 2:6C 3:3S 4:10C 5:5C
+hand: 4H 3H JS AC 7C 3C
+decision: card
+realistically best: AC
+reasonably good: 7C 3C
+
+situation 41
+players: 4
+cards: 8
+trump: none
+opener: 0
+hand: 8H QD 10D 8D 8S QC JC 9C
+decision: bid
+realistically best: 0
+reasonably good: 1
+arguable: 2
+probably bad: 3 4
+realistically wrong: 5 6 7 8
+
+situation 42
+players: 6
+cards: 5
+trump: AC
+opener: 5
+bids: 5:0
+hand: 5H 9D KS QS QC
+decision: bid
+realistically best: 1
+probably bad: 0 2 3
+realistically wrong: 4 5
+
+situation 43
+players: 5
+cards: 5
+trump: 10C
+opener: 3
+bids: 3:2 4:0 0:0 1:0 2:0
+played: 3:KC 4:AC 0:7S 1:JC 2:QC | 4:9H 0:6H 1:7H 2:QH 3:AH | 3:8C 4:KD
+hand: JD 8D 7D
+decision: card
+realistically best: JD
+reasonably good: 8D 7D
+
+situation 44
+players: 6
+cards: 2
+trump: 10H
+opener: 5
+bids: 5:2 0:0 1:0 2:1 3:0 4:0
+played: 5:AH
+hand: 7D AC
+decision: card
+realistically best: AC
+arguable: 7D
+
+situation 45
+players: 2
+cards: 5
+trump: QC
+opener: 1
+bids: 1:1 0:3
+played: 1:JC 0:KC | 0:AD 1:JS | 0:AC 1:KH
+hand: QH QS
+decision: card
+realistically best: QS
+reasonably good: QH
+
+situation 46
+players: 2
+cards: 2
+trump: AD
+opener: 0
+bids: 0:1 1:0
+hand: QD JC
+decision: card
+realistically best: JC
+probably bad: QD
+
+situation 47
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:2 2:1 0:4
+played: 1:AH 2:10H 0:KH | 1:AC 2:9C 0:KC | 1:9H 2:9D 0:JH | 0:AS 1:KD 2:9S | 0:10D 1:JD 2:AD | 2:JC 0:10S 1:10C | 2:QC
+hand: QS JS
+decision: card
+realistically best: JS
+reasonably good: QS
+
+situation 48
+players: 3
+cards: 3
+trump: KS
+opener: 2
+bids: 2:0 0:1 1:1
+played: 2:JH 0:KH 1:AH | 1:QS 2:9H
+hand: AC KC
+decision: card
+realistically best: KC
+reasonably good: AC
+
+situation 49
+players: 4
+cards: 5
+trump: 8C
+opener: 1
+bids: 1:0 2:1 3:2
+hand: QH JH 9H KD 7D
+decision: bid
+realistically best: 0
+probably bad: 1
+realistically wrong: 3 4 5
+
+situation 50
+players: 5
+cards: 3
+trump: 7D
+opener: 3
+bids: 3:0 4:0 0:0 1:0 2:0
+played: 3:5S 4:10S 0:QD 1:JD 2:8S
+hand: JH 7C
+decision: card
+realistically best: JH
+reasonably good: 7C
+
+situation 51
+players: 4
+cards: 7
+trump: 7C
+opener: 1
+bids: 1:4 2:0 3:0
+hand: AH QH 9H KD 8D QS KC
+decision: bid
+realistically best: 2
+reasonably good: 1
+arguable: 0
+probably bad: 4 5
+realistically wrong: 6 7
+
+situation 52
+players: 5
+cards: 3
+trump: KS
+opener: 4
+bids: 4:0
+hand: 10H KD JS
+decision: bid
+realistically best: 1
+probably bad: 0 2 3
+
+situation 53
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:1 2:3 0:1
+played: 1:AD 2:9D 0:QD | 1:9H 2:AH 0:10H | 2:AS 0:9S 1:JS | 2:AC 0:9C 1:QC | 2:JD 0:KD 1:10D
+hand: QH JH 10S
+decision: card
+realistically best: JH
+reasonably good: QH 10S
+
+situation 54
+players: 4
+cards: 4
+trump: 9C
+opener: 0
+hand: AH JD 7D 7S
+decision: bid
+realistically best: 0
+reasonably good: 1
+probably bad: 2
+realistically wrong: 3 4
+
+situation 55
+players: 6
+cards: 8
+trump: none
+opener: 0
+bids: 0:1 1:1 2:1 3:0 4:0 5:1
+played: 0:AH 1:9H 2:4H 3:QH 4:3H 5:10H | 0:QD 1:AD 2:7D 3:6D 4:4D 5:3D | 1:5D 2:KD 3:JH 4:KS 5:10D 0:8D | 2:5H 3:6H 4:KC 5:KH 0:8H 1:QS | 5:4C
+hand: JS 3S 10C 8C
+decision: card
+realistically best: 8C
+arguable: 10C
+
+situation 56
+players: 4
+cards: 8
+trump: none
+opener: 0
+hand: QH 9H AD AS QS 9S 8S 9C
+decision: bid
+realistically best: 4
+reasonably good: 2 3 5
+arguable: 1 6
+probably bad: 0 7
+realistically wrong: 8
+
+situation 57
+players: 5
+cards: 8
+trump: none
+opener: 0
+hand: KH QD 7D KS 8S AC 10C 8C
+decision: bid
+realistically best: 2
+reasonably good: 1 3 4
+probably bad: 0 5 6
+realistically wrong: 7 8
+
+situation 58
+players: 5
+cards: 8
+trump: none
+opener: 2
+bids: 2:1 3:0 4:0 0:3 1:0
+played: 2:5C 3:8C 4:QC 0:AC 1:KC | 0:JS 1:AD 2:8S 3:10S 4:9S | 0:AS 1:QD 2:KS 3:7S 4:QS
+hand: AH 10H 8H 7H 5S
+decision: card
+realistically best: 5S
+reasonably good: 8H 7H
+arguable: 10H
+clearly wrong: AH
+
+situation 59
+players: 5
+cards: 8
+trump: none
+opener: 4
+bids: 4:1
+hand: QH 10H 5H QD JS QC JC 9C
+decision: bid
+realistically best: 1
+reasonably good: 2
+arguable: 0 3
+probably bad: 4 5 6
+realistically wrong: 7 8
+
+situation 60
+players: 5
+cards: 6
+trump: QD
+opener: 4
+bids: 4:0
+hand: JH 7H KD 8D AC 5C
+decision: bid
+realistically best: 2
+reasonably good: 1
+arguable: 3
+probably bad: 0 4
+realistically wrong: 5 6
+
+situation 61
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:2 2:1
+hand: AH JH 10H 9H KD 10D JS 9C
+decision: bid
+realistically best: 2
+reasonably good: 1 3 4
+arguable: 0
+probably bad: 6 7
+realistically wrong: 8
+
+situation 62
+players: 4
+cards: 8
+trump: none
+opener: 0
+bids: 0:1 1:0 2:4 3:1
+hand: QH 9H 9D 7D 10S 9S KC 10C
+decision: card
+realistically best: 9S
+reasonably good: QH 9H 9D 7D 10S KC 10C
+
+situation 63
+players: 3
+cards: 3
+trump: JH
+opener: 0
+hand: QS AC 10C
+decision: bid
+realistically best: 0
+arguable: 1
+probably bad: 2 3
+
+situation 64
+players: 4
+cards: 8
+trump: none
+opener: 0
+bids: 0:2 1:0 2:2 3:0
+played: 0:AS 1:10S 2:9S 3:KS | 0:AH 1:QH 2:8H 3:10H | 0:10C 1:9C 2:8C 3:KD | 0:7S 1:AC 2:9H 3:8S | 3:10D 0:7H 1:8D 2:9D | 3:JD 0:JH 1:7D 2:AD | 2:KH 3:QS
+hand: JC 7C
+decision: card
+realistically best: 7C
+reasonably good: JC
+
+situation 65
+players: 2
+cards: 5
+trump: JC
+opener: 1
+bids: 1:2 0:2
+played: 1:QD 0:JD | 1:JS 0:QC
+hand: AH KH JH
+decision: card
+realistically best: KH
+reasonably good: AH
+realistically wrong: JH
+
+situation 66
+players: 4
+cards: 7
+trump: 8C
+opener: 1
+bids: 1:0 2:2 3:1
+hand: 10H 7H 9D 8D AS QS JC
+decision: bid
+realistically best: 1
+arguable: 2
+probably bad: 0 3
+realistically wrong: 5 6 7
+
+situation 67
+players: 5
+cards: 8
+trump: none
+opener: 1
+bids: 1:0 2:0 3:1 4:0 0:3
+played: 1:5C 2:6C 3:8C 4:7C 0:AC
+hand: 10H 5H AD 10D KS JS 8S
+decision: card
+realistically best: 10D
+reasonably good: 10H 5H AD JS 8S
+arguable: KS
+
+situation 68
+players: 5
+cards: 1
+trump: JC
+opener: 2
+bids: 2:0 3:0 4:1
+hand: 5C
+decision: bid
+realistically best: 0
+arguable: 1
+
+situation 69
+players: 6
+cards: 4
+trump: AH
+opener: 3
+bids: 3:1 4:0 5:0 0:0 1:0 2:0
+played: 3:KH 4:5H 5:3H 0:8H 1:4H 2:10S | 3:5D 4:AS 5:JD
+hand: 5S 8C 4C
+decision: card
+realistically best: 8C
+reasonably good: 5S 4C
+
+situation 70
+players: 3
+cards: 2
+trump: QD
+opener: 2
+bids: 2:2
+hand: 9H KS
+decision: bid
+realistically best: 0
+probably bad: 1
+realistically wrong: 2
+
+situation 71
+players: 5
+cards: 8
+trump: none
+opener: 2
+bids: 2:3 3:1 4:0
+hand: JH 7H 5H 6D JS 9S KC JC
+decision: bid
+realistically best: 1
+reasonably good: 2
+arguable: 0 3
+probably bad: 4
+realistically wrong: 5 6 7 8
+
+situation 72
+players: 5
+cards: 6
+trump: JC
+opener: 3
+bids: 3:2 4:1
+hand: 9H 7H KD KS 7S 5C
+decision: bid
+realistically best: 0
+reasonably good: 1
+probably bad: 2 3
+realistically wrong: 4 5 6
+
+situation 73
+players: 4
+cards: 2
+trump: 7C
+opener: 1
+bids: 1:0 2:0 3:0
+hand: 8D AC
+decision: bid
+clearly correct: 1
+clearly wrong: 0
+
+situation 74
+players: 3
+cards: 2
+trump: JD
+opener: 0
+hand: JS KC
+decision: bid
+realistically best: 0
+probably bad: 1 2
+
+situation 75
+players: 6
+cards: 3
+trump: 5H
+opener: 0
+bids: 0:1 1:1 2:1 3:1 4:0 5:0
+hand: QH 7H KC
+decision: card
+realistically best: KC
+reasonably good: 7H
+arguable: QH
+
+situation 76
+players: 2
+cards: 3
+trump: QD
+opener: 0
+bids: 0:1 1:0
+hand: AH JH JC
+decision: card
+realistically best: AH
+arguable: JC
+probably bad: JH
+
+situation 77
+players: 3
+cards: 7
+trump: 10C
+opener: 1
+bids: 1:4 2:1
+hand: KH JH QD JD 10S QC JC
+decision: bid
+realistically best: 3
+reasonably good: 1
+arguable: 0
+probably bad: 4
+realistically wrong: 5 6 7
+
+situation 78
+players: 2
+cards: 1
+trump: KH
+opener: 0
+hand: JH
+decision: bid
+realistically best: 1
+probably bad: 0
+
+situation 79
+players: 3
+cards: 4
+trump: JH
+opener: 2
+bids: 2:1
+hand: QH 9H 9S AC
+decision: bid
+realistically best: 2
+arguable: 1 3
+probably bad: 4
+realistically wrong: 0
+
+situation 80
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:0 2:5 0:5
+played: 1:9C 2:AC 0:QC | 2:AS 0:JS 1:10S | 2:KS 0:9H 1:AD | 2:QS 0:QH 1:KD | 2:9S
+hand: AH KH 10H KC
+decision: card
+realistically best: KH
+reasonably good: AH 10H KC
+
+situation 81
+players: 5
+cards: 8
+trump: none
+opener: 0
+bids: 0:2 1:0 2:0 3:2 4:0
+played: 0:QS 1:5S 2:9S 3:JS 4:8S | 0:8D 1:7D 2:6D 3:9D 4:5D | 3:AD 4:JD
+hand: AH 9H 8H KS 10S 7S
+decision: card
+realistically best: 7S
+reasonably good: 9H 8H KS 10S
+probably bad: AH
+
+situation 82
+players: 4
+cards: 8
+trump: none
+opener: 1
+bids: 1:1 2:1 3:1
+hand: KH QH 8H 7H AD QD 10D 7S
+decision: bid
+realistically best: 3
+reasonably good: 2
+arguable: 1 4 6
+probably bad: 0 7
+realistically wrong: 8
+
+situation 83
+players: 6
+cards: 8
+trump: none
+opener: 0
+hand: JH AD KD 7D 3D 10S 9S 8C
+decision: bid
+realistically best: 2
+reasonably good: 1 3
+arguable: 0 4
+probably bad: 5 6 7
+realistically wrong: 8
+
+situation 84
+players: 6
+cards: 8
+trump: none
+opener: 1
+bids: 1:0 2:1 3:1 4:0 5:1 0:1
+played: 1:3H 2:8H 3:AH 4:QH 5:9H 0:7H | 3:6H 4:AS 5:KH 0:6D 1:JH 2:4C | 5:5D 0:KD 1:10D 2:JD 3:9D 4:AC | 0:4S 1:6S 2:QS 3:JS 4:9S 5:8S | 2:8D 3:JC 4:KS 5:3D 0:5S 1:7D | 2:8C 3:6C 4:5C 5:KC
+hand: 7S 7C 3C
+decision: card
+realistically best: 3C
+reasonably good: 7C
+
+situation 85
+players: 2
+cards: 7
+trump: KD
+opener: 0
+bids: 0:0 1:6
+played: 0:JH 1:QH | 1:AD 0:JD | 1:KH 0:QD | 0:QS 1:KS | 1:AH 0:JC | 1:AS
+hand: KC QC
+decision: card
+realistically best: QC
+reasonably good: KC
+
+situation 86
+players: 3
+cards: 5
+trump: QC
+opener: 1
+bids: 1:0 2:1 0:1
+played: 1:9D 2:JC 0:KD | 2:9S 0:JS 1:10S
+hand: QH AD 10D
+decision: card
+realistically best: QH
+reasonably good: AD 10D
+
+situation 87
+players: 4
+cards: 1
+trump: QC
+opener: 0
+hand: 9C
+decision: bid
+realistically best: 1
+arguable: 0
+
+situation 88
+players: 4
+cards: 8
+trump: none
+opener: 0
+hand: JH QD 9D 8D AS KS 10C 8C
+decision: bid
+realistically best: 2
+arguable: 1 3
+probably bad: 0 4 5
+realistically wrong: 6 7 8
+
+situation 89
+players: 5
+cards: 8
+trump: none
+opener: 1
+bids: 1:1 2:2 3:1 4:3
+hand: KH QH 5H 6D JS 6S 9C 8C
+decision: bid
+realistically best: 2
+reasonably good: 0
+probably bad: 3 4
+realistically wrong: 5 6 7 8
+
+situation 90
+players: 6
+cards: 8
+trump: none
+opener: 5
+bids: 5:1
+hand: JH 9D 6D 4D AS KS QS KC
+decision: bid
+realistically best: 3
+reasonably good: 4
+arguable: 2
+probably bad: 0 1 5 6
+realistically wrong: 7 8
+
+situation 91
+players: 5
+cards: 8
+trump: none
+opener: 1
+bids: 1:0 2:1 3:0 4:3
+hand: QH 6H 5H JD 10D 10S 9C 6C
+decision: bid
+realistically best: 1
+reasonably good: 2
+arguable: 0
+probably bad: 3
+realistically wrong: 5 6 7 8
+
+situation 92
+players: 4
+cards: 4
+trump: QH
+opener: 2
+bids: 2:2 3:0
+hand: AS KS 8S 7C
+decision: bid
+realistically best: 0
+probably bad: 1 2
+realistically wrong: 3 4
+
+situation 93
+players: 4
+cards: 5
+trump: 10C
+opener: 1
+bids: 1:2 2:1 3:2
+hand: 7H KS JS 7S 7C
+decision: bid
+realistically best: 1
+probably bad: 2
+realistically wrong: 3 4 5
+
+situation 94
+players: 5
+cards: 2
+trump: 10H
+opener: 2
+bids: 2:1 3:0 4:0
+hand: JH 7C
+decision: bid
+realistically best: 1
+arguable: 0
+probably bad: 2
+
+situation 95
+players: 4
+cards: 8
+trump: none
+opener: 1
+bids: 1:0 2:2 3:2
+hand: AH 10H 9D JS 9S KC 9C 8C
+decision: bid
+realistically best: 2
+reasonably good: 1
+arguable: 3
+probably bad: 0 5
+realistically wrong: 6 7 8
+
+situation 96
+players: 6
+cards: 8
+trump: none
+opener: 5
+bids: 5:0
+hand: 9H 3H 9D AS 8S KC 7C 6C
+decision: bid
+realistically best: 2
+reasonably good: 1
+arguable: 0 3
+probably bad: 4 5
+realistically wrong: 6 7 8
+
+situation 97
+players: 6
+cards: 6
+trump: 8S
+opener: 3
+bids: 3:0 4:0 5:1
+hand: 5H 9D 7D 9S 7S 3S
+decision: bid
+realistically best: 1
+reasonably good: 2
+probably bad: 0 3
+realistically wrong: 4 5 6
+
+situation 98
+players: 5
+cards: 2
+trump: 10D
+opener: 0
+bids: 0:1 1:1 2:0 3:0 4:1
+hand: 6D QC
+decision: card
+realistically best: QC
+probably bad: 6D
+
+situation 99
+players: 5
+cards: 8
+trump: none
+opener: 1
+bids: 1:3 2:1 3:1 4:2 0:0
+played: 1:AD 2:6D 3:KD 4:7H 0:7D | 1:10S 2:5S 3:QS 4:7S 0:9S | 3:6C 4:7C 0:KC 1:JD 2:10C
+hand: QH 9H 5H 9D JS
+decision: card
+realistically best: JS
+reasonably good: QH 9H 5H 9D
+
+situation 100
+players: 2
+cards: 3
+trump: QS
+opener: 1
+bids: 1:2
+hand: JD KC QC
+decision: bid
+realistically best: 0
+probably bad: 2
+realistically wrong: 3
+
+situation 101
+players: 3
+cards: 6
+trump: KH
+opener: 1
+bids: 1:0 2:1 0:2
+played: 1:9D 2:10H 0:QD | 2:10C
+hand: AH QH 10D 10S 9S
+decision: card
+realistically best: QH
+reasonably good: AH
+
+situation 102
+players: 2
+cards: 2
+trump: AH
+opener: 0
+bids: 0:0 1:0
+hand: JD JC
+decision: card
+realistically best: JD
+reasonably good: JC
+
+situation 103
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:0 2:3
+hand: KH 10H KD 9D AC QC JC 9C
+decision: bid
+realistically best: 2
+reasonably good: 1 3
+arguable: 0 4
+probably bad: 6 7 8
+
+situation 104
+players: 4
+cards: 8
+trump: none
+opener: 2
+bids: 2:2 3:2 0:2 1:1
+played: 2:AH 3:10H 0:JS 1:7H | 2:AC 3:8C 0:10C 1:QC | 2:7D 3:9D 0:KD 1:JD
+hand: AD QS 9S 8S JC
+decision: card
+realistically best: AD
+reasonably good: JC
+arguable: QS 9S 8S
+
+situation 105
+players: 2
+cards: 3
+trump: KC
+opener: 0
+bids: 0:2 1:2
+hand: JH KD AC
+decision: card
+realistically best: JH
+reasonably good: KD
+probably bad: AC
+
+situation 106
+players: 3
+cards: 4
+trump: 9S
+opener: 2
+bids: 2:1 0:0 1:1
+played: 2:10S 0:10D 1:JS | 1:QH 2:AH 0:JC | 2:9H
+hand: AC 9C
+decision: card
+clearly correct: AC
+arguable: 9C
+
+situation 107
+players: 3
+cards: 8
+trump: none
+opener: 0
+bids: 0:4 1:0 2:3
+played: 0:KH 1:AD 2:JH | 0:AH 1:KD 2:QH | 0:9H 1:QD 2:9D | 0:10H 1:JD 2:10D
+hand: QS KC JC 9C
+decision: card
+realistically best: JC
+reasonably good: QS 9C
+arguable: KC
+
+situation 108
+players: 4
+cards: 2
+trump: QH
+opener: 3
+bids: 3:0
+hand: KH KS
+decision: bid
+realistically best: 1
+reasonably good: 2
+probably bad: 0
+
+situation 109
+players: 2
+cards: 3
+trump: QS
+opener: 1
+bids: 1:2 0:2
+played: 1:JS 0:KS
+hand: AH JC
+decision: card
+realistically best: AH
+arguable: JC
+
+situation 110
+players: 5
+cards: 8
+trump: none
+opener: 0
+bids: 0:1 1:0 2:3 3:0 4:0
+played: 0:7S 1:5S 2:8S 3:10S 4:6S | 3:6H 4:10H 0:5H 1:KH 2:7H | 1:9D 2:8D 3:6D 4:7D 0:AD | 0:10D 1:QD 2:9S 3:JD 4:5D | 1:JC 2:KC 3:7C 4:QC 0:8C | 2:AC 3:KS 4:6C 0:9C 1:AS | 2:5C 3:QH 4:AH
+hand: 9H 8H
+decision: card
+clearly correct: 9H 8H
+
+situation 111
+players: 2
+cards: 5
+trump: JH
+opener: 1
+bids: 1:0 0:2
+played: 1:JS 0:AH
+hand: JD KC QC JC
+decision: card
+realistically best: JC
+reasonably good: KC QC
+realistically wrong: JD
+
+situation 112
+players: 4
+cards: 8
+trump: none
+opener: 3
+bids: 3:3
+hand: QH 9H 10D 7S KC QC JC 10C
+decision: bid
+realistically best: 2
+reasonably good: 0 1 3
+arguable: 4
+probably bad: 5
+realistically wrong: 6 7 8
+
+situation 113
+players: 6
+cards: 3
+trump: 6H
+opener: 0
+hand: QH 7H 3C
+decision: bid
+realistically best: 1
+arguable: 2
+probably bad: 0 3
+
+situation 114
+players: 3
+cards: 2
+trump: QC
+opener: 0
+hand: KS 9C
+decision: bid
+realistically best: 1
+arguable: 0 2
+
+situation 115
+players: 6
+cards: 1
+trump: 8H
+opener: 2
+bids: 2:0 3:0 4:0 5:0
+hand: 7H
+decision: bid
+realistically best: 1
+arguable: 0
+
+situation 116
+players: 3
+cards: 8
+trump: none
+opener: 0
+bids: 0:2 1:1 2:3
+played: 0:JS 1:10S 2:AS | 2:AD 0:JD 1:10D | 2:AC 0:9C 1:JC | 2:9H 0:JH 1:QH | 1:10H 2:KD 0:9S | 1:KH 2:QD
+hand: KS QS 10C
+decision: card
+realistically best: QS
+reasonably good: KS 10C
+
+situation 117
+players: 2
+cards: 5
+trump: AH
+opener: 0
+bids: 0:3 1:1
+played: 0:AD 1:QD | 0:QC 1:JS
+hand: KH JD AC
+decision: card
+realistically best: KH
+realistically wrong: JD
+clearly wrong: AC
+
+situation 118
+players: 6
+cards: 2
+trump: AS
+opener: 0
+bids: 0:2 1:0 2:0 3:0 4:0 5:1
+hand: QS KC
+decision: card
+realistically best: QS
+probably bad: KC
+
+situation 119
+players: 4
+cards: 8
+trump: none
+opener: 0
+bids: 0:1 1:4 2:2 3:0
+played: 0:JS 1:10S 2:KS 3:8S | 2:AC 3:9C 0:7C 1:KC | 2:9S 3:AD 0:QS 1:AS | 1:AH 2:7S 3:7H 0:QH | 1:KH 2:JC 3:8H 0:QD | 1:JH 2:QC 3:9H
+hand: KD 10C 8C
+decision: card
+realistically best: 8C
+reasonably good: 10C
+probably bad: KD
+
+situation 120
+players: 3
+cards: 1
+trump: KD
+opener: 0
+hand: QH
+decision: bid
+realistically best: 1
+reasonably good: 0
+
+situation 121
+players: 4
+cards: 7
+trump: QC
+opener: 1
+bids: 1:0 2:3 3:2
+hand: JH 10H QD 8D 7D JS KC
+decision: bid
+realistically best: 1
+arguable: 0
+realistically wrong: 3 4 5 6 7
+
+situation 122
+players: 2
+cards: 7
+trump: KC
+opener: 0
+bids: 0:2 1:0
+played: 0:QC 1:JC | 0:AH 1:KH
+hand: KD QD JD AS QS
+decision: card
+realistically best: QS
+reasonably good: KD QD JD
+probably bad: AS
+
+situation 123
+players: 5
+cards: 4
+trump: AH
+opener: 0
+hand: 5D AS JS 5C
+decision: bid
+realistically best: 0
+probably bad: 1 2
+realistically wrong: 3 4
+
+situation 124
+players: 2
+cards: 7
+trump: AC
+opener: 0
+bids: 0:1 1:2
+played: 0:AS 1:JS | 0:QC 1:KC | 1:JC 0:KD | 1:JD 0:JH | 1:QS
+hand: AH KH QH
+decision: card
+clearly correct: AH KH QH
+
+situation 125
+players: 6
+cards: 8
+trump: none
+opener: 3
+bids: 3:1 4:2 5:1 0:1 1:2 2:0
+played: 3:AS 4:9S 5:10S 0:3S 1:5S 2:KS | 3:3D 4:4D 5:8D 0:5D 1:JD 2:QC | 1:8H 2:4H 3:5H 4:KH 5:3H 0:JH | 4:7H 5:9H
+hand: 7D 8S 6S KC 6C
+decision: card
+realistically best: 7D
+reasonably good: 8S 6S 6C
+probably bad: KC
+
+situation 126
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:3 2:2
+hand: KH JH 9H AD QD KS QC 9C
+decision: bid
+realistically best: 4
+reasonably good: 2
+arguable: 1 5
+probably bad: 0 6
+realistically wrong: 7 8
+
+situation 127
+players: 4
+cards: 6
+trump: 10S
+opener: 2
+bids: 2:1 3:0
+hand: AD 9D AS JS 8S AC
+decision: bid
+realistically best: 5
+reasonably good: 4 6
+arguable: 3
+probably bad: 1 2
+clearly wrong: 0
+
+situation 128
+players: 2
+cards: 4
+trump: QD
+opener: 0
+hand: KH AD JS JC
+decision: bid
+realistically best: 2
+reasonably good: 1
+probably bad: 3
+realistically wrong: 4
+clearly wrong: 0
+
+situation 129
+players: 5
+cards: 8
+trump: none
+opener: 2
+bids: 2:3 3:2 4:0
+hand: 7H 6H QD 10D 5D 7S KC 5C
+decision: bid
+realistically best: 0
+reasonably good: 1 2
+probably bad: 3 4
+realistically wrong: 5 6 7 8
+
+situation 130
+players: 3
+cards: 4
+trump: KH
+opener: 2
+bids: 2:1 0:1 1:0
+played: 2:9D 0:QD 1:9H | 1:JC 2:KC
+hand: AD KD AS
+decision: card
+realistically best: KD
+reasonably good: AD
+probably bad: AS
+
+situation 131
+players: 3
+cards: 7
+trump: 10S
+opener: 2
+bids: 2:0
+hand: JH KD QD AS 9S KC JC
+decision: bid
+realistically best: 3
+reasonably good: 4
+arguable: 2 5
+probably bad: 1 6
+realistically wrong: 7
+clearly wrong: 0
+
+situation 132
+players: 3
+cards: 6
+trump: QH
+opener: 2
+bids: 2:1
+hand: AH 10H JD JC 10C 9C
+decision: bid
+realistically best: 2
+arguable: 1
+probably bad: 3 4 5
+realistically wrong: 6
+clearly wrong: 0
+
+situation 133
+players: 4
+cards: 8
+trump: none
+opener: 2
+bids: 2:2 3:1 0:2 1:4
+played: 2:8D 3:10D 0:9D 1:7D | 3:7C 0:QC 1:KC 2:7H | 1:AH 2:JD 3:9H 0:8H | 1:AS 2:7S 3:10S 0:QS | 1:10H 2:QD 3:AC 0:KH
+hand: JH AD 8C
+decision: card
+realistically best: AD
+probably bad: JH 8C
+
+situation 134
+players: 4
+cards: 7
+trump: 7S
+opener: 3
+bids: 3:1
+hand: 7H AD AS KS QS 8S 9C
+decision: bid
+realistically best: 5
+reasonably good: 4
+probably bad: 3 6
+realistically wrong: 7
+clearly wrong: 0 1 2
+
+situation 135
+players: 5
+cards: 7
+trump: 8C
+opener: 4
+bids: 4:0
+hand: 8H QD 9D 7D 10S 7S KC
+decision: bid
+realistically best: 1
+probably bad: 0 2
+realistically wrong: 3 4 5 6 7
+
+situation 136
+players: 5
+cards: 8
+trump: none
+opener: 3
+bids: 3:1 4:0 0:3 1:0 2:0
+played: 3:AS 4:KS 0:QS 1:9S 2:5S | 3:5D 4:7D
+hand: AD KD 9D 6D AC 10C 6C
+decision: card
+realistically best: KD
+reasonably good: AD 9D 6D
+
+situation 137
+players: 2
+cards: 4
+trump: QC
+opener: 0
+bids: 0:3 1:0
+hand: KH QD AC KC
+decision: card
+realistically best: QD
+reasonably good: KH
+arguable: AC KC
+
+situation 138
+players: 5
+cards: 5
+trump: 7C
+opener: 4
+bids: 4:0
+hand: 9D 7S JC 10C 8C
+decision: bid
+realistically best: 2
+arguable: 1
+probably bad: 0 3 4
+realistically wrong: 5
+
+situation 139
+players: 3
+cards: 8
+trump: none
+opener: 2
+bids: 2:5
+hand: JH QD 9D JS 10S 9S AC KC
+decision: bid
+realistically best: 2
+arguable: 1
+probably bad: 0 3 4
+realistically wrong: 5 6 7 8
+
+situation 140
+players: 3
+cards: 6
+trump: KC
+opener: 1
+bids: 1:1 2:0
+hand: AH KH AD QD QS 10C
+decision: bid
+realistically best: 3
+reasonably good: 4
+arguable: 2
+probably bad: 1
+realistically wrong: 0 6
+
+situation 141
+players: 4
+cards: 7
+trump: KC
+opener: 1
+bids: 1:0 2:1 3:0
+hand: KD QD 7D QS 9S QC 10C
+decision: bid
+realistically best: 2
+reasonably good: 3
+arguable: 1
+probably bad: 4 5
+realistically wrong: 0 7
+
+situation 142
+players: 2
+cards: 6
+trump: JH
+opener: 0
+bids: 0:2 1:3
+hand: QH AD QD JD KS QC
+decision: card
+realistically best: KS
+reasonably good: QC
+arguable: QH AD QD JD
+
+situation 143
+players: 5
+cards: 8
+trump: none
+opener: 4
+bids: 4:0 0:0 1:0 2:1 3:2
+played: 4:5D 0:QD 1:JD 2:7D 3:KD | 3:AD 4:8D 0:10D 1:9D 2:7C | 3:5H 4:6H
+hand: QH 7H QS 7S 5S 8C
+decision: card
+realistically best: 7H
+arguable: QH
+
+situation 144
+players: 3
+cards: 8
+trump: none
+opener: 0
+bids: 0:3 1:0 2:2
+played: 0:QH 1:9H 2:JH | 0:10H 1:AH 2:9S | 1:9D 2:JD 0:AD
+hand: KH KS JS 10S JC
+decision: card
+realistically best: KH
+arguable: JC
+probably bad: KS JS 10S
+
+situation 145
+players: 6
+cards: 2
+trump: 3D
+opener: 4
+bids: 4:0 5:0
+hand: 4S 5C
+decision: bid
+realistically best: 0
+realistically wrong: 1 2
+
+situation 146
+players: 4
+cards: 8
+trump: none
+opener: 1
+bids: 1:0 2:2 3:1 0:2
+played: 1:7C 2:QC 3:8C 0:7H | 2:JS 3:KS
+hand: KH QH 8H 7D AS 10S 8S
+decision: card
+realistically best: 8S
+reasonably good: AS 10S
+
+situation 147
+players: 6
+cards: 3
+trump: 8H
+opener: 5
+bids: 5:1
+hand: 3H 6S JC
+decision: bid
+realistically best: 0
+probably bad: 1
+realistically wrong: 2 3
+
+situation 148
+players: 6
+cards: 8
+trump: none
+opener: 0
+bids: 0:1 1:0 2:1 3:0 4:0 5:3
+played: 0:7H 1:6H 2:3H 3:8H 4:5H 5:JH | 5:AH 0:QD 1:AD 2:10H 3:9H 4:KH | 5:QH 0:KD 1:AS 2:3D 3:KS 4:4H | 5:5S 0:4S 1:7S 2:6S 3:3S 4:8S | 4:4D 5:JD 0:6D 1:10D 2:8D 3:5D | 5:7C
+hand: 7D QC 10C
+decision: card
+realistically best: QC
+arguable: 10C
+
+situation 149
+players: 4
+cards: 5
+trump: 9C
+opener: 2
+bids: 2:1 3:0 0:1 1:1
+played: 2:8C 3:KD 0:JC 1:8D | 0:AC 1:10S 2:KC 3:AH
+hand: JH QD QS
+decision: card
+realistically best: JH
+reasonably good: QD QS
+
+situation 150
+players: 6
+cards: 4
+trump: 4D
+opener: 3
+bids: 3:0 4:1 5:0 0:0 1:1 2:1
+played: 3:6S 4:JD 5:KS 0:4S 1:JS 2:AS | 4:6C 5:8C 0:9C 1:JC 2:3C 3:6D | 3:10S 4:AC 5:5S
+hand: 8D 3D
+decision: card
+realistically best: 8D
+reasonably good: 3D
+
+situation 151
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:1 2:2
+hand: KH JH 9D AS KS JS 10S 10C
+decision: bid
+realistically best: 4
+arguable: 2 3
+probably bad: 0 1 6 7
+realistically wrong: 8
+
+situation 152
+players: 6
+cards: 5
+trump: AH
+opener: 3
+bids: 3:0 4:1 5:0 0:0 1:0 2:1
+played: 3:4D 4:4H 5:5D 0:QD 1:KD 2:AD | 4:4S 5:KS 0:10S 1:3S 2:5H 3:8S | 2:4C 3:8H 4:AC 5:QC
+hand: QS 5C 3C
+decision: card
+realistically best: 3C
+reasonably good: 5C
+
+situation 153
+players: 4
+cards: 8
+trump: none
+opener: 0
+hand: KH KD KS QS 10S 7S QC 9C
+decision: bid
+realistically best: 4
+reasonably good: 1 2 3
+arguable: 0 5
+probably bad: 6
+realistically wrong: 7 8
+
+situation 154
+players: 5
+cards: 4
+trump: 9C
+opener: 4
+bids: 4:0
+hand: JH 9D 8D 8C
+decision: bid
+realistically best: 1
+arguable: 0
+probably bad: 2
+realistically wrong: 3 4
+
+situation 155
+players: 4
+cards: 7
+trump: 10D
+opener: 3
+bids: 3:2
+hand: 7H 9D 8D 9S 7S 10C 7C
+decision: bid
+realistically best: 0
+reasonably good: 1
+probably bad: 2
+realistically wrong: 3 4 5 6 7
+
+situation 156
+players: 6
+cards: 8
+trump: none
+opener: 1
+bids: 1:0 2:1 3:1 4:0 5:2
+hand: 9H 5D AS QS 10S 10C 8C 6C
+decision: bid
+realistically best: 3
+reasonably good: 2
+arguable: 1
+probably bad: 0 5
+realistically wrong: 6 7 8
+
+situation 157
+players: 5
+cards: 3
+trump: 5S
+opener: 0
+bids: 0:0 1:0 2:0 3:1 4:1
+played: 0:9H 1:5H 2:8H 3:KH 4:AS | 4:7D
+hand: QH JC
+decision: card
+realistically best: QH
+reasonably good: JC
+
+situation 158
+players: 4
+cards: 8
+trump: none
+opener: 2
+bids: 2:1 3:2
+hand: KH QH 10H AD QD 8S KC 7C
+decision: bid
+realistically best: 4
+reasonably good: 3
+arguable: 2 5
+probably bad: 0 1 6
+realistically wrong: 7 8
+
+situation 159
+players: 2
+cards: 5
+trump: AH
+opener: 0
+hand: KH AD QD JS QC
+decision: bid
+realistically best: 2
+reasonably good: 3
+arguable: 1 4
+realistically wrong: 5
+clearly wrong: 0
+
+situation 160
+players: 4
+cards: 5
+trump: 9D
+opener: 2
+bids: 2:1 3:1
+hand: 8H JD KS JS JC
+decision: bid
+realistically best: 1
+arguable: 0 2
+probably bad: 3
+realistically wrong: 4 5
+
+situation 161
+players: 4
+cards: 8
+trump: none
+opener: 1
+bids: 1:3 2:0 3:1 0:2
+played: 1:AH 2:QH 3:7H 0:KH | 1:AS 2:KS 3:JS 0:8S | 1:AC 2:QC 3:8D 0:10C | 1:7S 2:JD 3:QS 0:9S | 3:10H 0:8H 1:10D 2:9H | 3:JH
+hand: KD 7D KC
+decision: card
+realistically best: 7D
+probably bad: KC
+realistically wrong: KD
+
+situation 162
+players: 6
+cards: 8
+trump: none
+opener: 0
+hand: 6H 3H AD QD 4D QS 9S 10C
+decision: bid
+realistically best: 2
+reasonably good: 1 3
+probably bad: 0 4 5
+realistically wrong: 6 7 8
+
+situation 163
+players: 4
+cards: 8
+trump: none
+opener: 3
+bids: 3:0 0:4 1:2 2:1
+played: 3:7S 0:JS 1:AS 2:KS | 1:AH 2:JH 3:KH 0:QD | 1:7H 2:7C 3:8H 0:7D | 3:8S 0:9S 1:10S 2:9D | 1:8D 2:10D 3:JD 0:KD
+hand: AC QC JC
+decision: card
+realistically best: AC
+arguable: QC JC
+
+situation 164
+players: 3
+cards: 3
+trump: AS
+opener: 1
+bids: 1:0 2:0 0:0
+played: 1:QD 2:KD 0:10D | 2:9H
+hand: QC 10C
+decision: card
+realistically best: QC
+reasonably good: 10C
+
+situation 165
+players: 4
+cards: 4
+trump: 8H
+opener: 3
+bids: 3:1
+hand: 10H QD 10S 7S
+decision: bid
+realistically best: 1
+reasonably good: 0
+probably bad: 2
+realistically wrong: 3 4
+
+situation 166
+players: 6
+cards: 7
+trump: 7C
+opener: 2
+bids: 2:0 3:1 4:0 5:1
+hand: 9H AD QD JS 7S KC 9C
+decision: bid
+realistically best: 2
+arguable: 1 3
+probably bad: 0 4
+realistically wrong: 5 6 7
+
+situation 167
+players: 5
+cards: 8
+trump: none
+opener: 0
+hand: 6H KD QD AS 10S 7S KC 10C
+decision: bid
+realistically best: 3
+reasonably good: 2 4
+arguable: 1 5
+probably bad: 0 6 7
+realistically wrong: 8
+
+situation 168
+players: 3
+cards: 4
+trump: 9C
+opener: 2
+bids: 2:1 0:0 1:0
+played: 2:JC
+hand: 10H 10D 10S 9S
+decision: card
+realistically best: 10H
+reasonably good: 10D 10S 9S
+
+situation 169
+players: 3
+cards: 6
+trump: 9D
+opener: 2
+bids: 2:2
+hand: QH 10H AD KD JD 10S
+decision: bid
+realistically best: 3
+arguable: 4
+probably bad: 2 5 6
+clearly wrong: 0 1
+
+situation 170
+players: 3
+cards: 8
+trump: none
+opener: 0
+bids: 0:1 1:1 2:3
+played: 0:KC 1:AC 2:QC | 1:9H 2:AH 0:KH | 2:AD 0:JD 1:10D | 2:AS
+hand: JH QD 9D JC 10C
+decision: card
+realistically best: 10C
+reasonably good: JH QD 9D JC
+
+situation 171
+players: 5
+cards: 8
+trump: none
+opener: 4
+bids: 4:0
+hand: KH 10H KD 9D 7D 6D JS 6C
+decision: bid
+realistically best: 1
+reasonably good: 2
+arguable: 0 3
+probably bad: 4 5 6
+realistically wrong: 7 8
+
+situation 172
+players: 2
+cards: 4
+trump: JH
+opener: 0
+bids: 0:3 1:0
+hand: AH AD KD QS
+decision: card
+realistically best: QS
+reasonably good: AD KD
+probably bad: AH
+
+situation 173
+players: 3
+cards: 4
+trump: JS
+opener: 0
+bids: 0:0 1:1 2:1
+played: 0:QS 1:KS 2:9S | 1:10H 2:KH 0:QD | 2:10S
+hand: 9D 9C
+decision: card
+clearly correct: 9D 9C
+
+situation 174
+players: 4
+cards: 8
+trump: none
+opener: 3
+bids: 3:1
+hand: QH 10H 7H AS QS 10S 9S 9C
+decision: bid
+realistically best: 1
+reasonably good: 0 2 3
+arguable: 4
+probably bad: 5 6 7
+realistically wrong: 8
+
+situation 175
+players: 5
+cards: 3
+trump: QC
+opener: 4
+bids: 4:0 0:0 1:0 2:1 3:0
+played: 4:5S 0:8S 1:6C 2:10H 3:KD | 1:7H 2:JH 3:7D 4:10D
+hand: 9C 8C
+decision: card
+realistically best: 8C
+reasonably good: 9C
+
+situation 176
+players: 6
+cards: 8
+trump: none
+opener: 0
+hand: 9H 7H 6H 4H 4D JS 10S 4C
+decision: bid
+realistically best: 0
+arguable: 1
+probably bad: 2 3 4
+realistically wrong: 5 6 7 8
+
+situation 177
+players: 3
+cards: 8
+trump: none
+opener: 0
+hand: AH KH JH KD 9D AC KC JC
+decision: bid
+realistically best: 5
+reasonably good: 4
+arguable: 3 6 8
+probably bad: 0 1 2 7
+
+situation 178
+players: 5
+cards: 3
+trump: 8H
+opener: 2
+bids: 2:0 3:0 4:0 0:0 1:0
+played: 2:6S 3:5H 4:8S 0:JD 1:6H | 1:10C 2:AS 3:8C 4:6D
+hand: KD 7D
+decision: card
+realistically best: KD
+reasonably good: 7D
+
+situation 179
+players: 6
+cards: 2
+trump: 6D
+opener: 4
+bids: 4:0 5:0
+hand: AC 8C
+decision: bid
+realistically best: 0
+probably bad: 1
+realistically wrong: 2
+
+situation 180
+players: 6
+cards: 2
+trump: 9C
+opener: 0
+hand: AH JS
+decision: bid
+realistically best: 0
+probably bad: 1
+realistically wrong: 2
+
+situation 181
+players: 4
+cards: 8
+trump: none
+opener: 0
+bids: 0:2 1:1 2:1 3:3
+played: 0:10C 1:QC 2:7C 3:9C | 1:7H 2:7D 3:JH 0:8H | 3:10S 0:AS 1:JS 2:9S | 0:AC 1:KH 2:8C 3:JC
+hand: QH 9H QD 8S
+decision: card
+realistically best: QD
+reasonably good: QH 9H 8S
+
+situation 182
+players: 4
+cards: 1
+trump: JD
+opener: 0
+hand: 8H
+decision: bid
+realistically best: 0
+probably bad: 1
+
+situation 183
+players: 6
+cards: 5
+trump: 7C
+opener: 4
+bids: 4:0 5:1 0:0 1:0 2:0 3:0
+played: 4:4S 5:6S 0:8C 1:QS 2:JS 3:9S | 0:9C 1:6C 2:JC 3:3C 4:AC 5:8D | 4:5H 5:KS
+hand: JH 9H 4D
+decision: card
+realistically best: 9H
+reasonably good: JH
+
+situation 184
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:0 2:1 0:3
+played: 1:9C 2:JC 0:QC | 0:KH 1:AH 2:JH | 1:10C 2:9S 0:AC
+hand: 10H 9H 10D 9D JS
+decision: card
+realistically best: 9D
+reasonably good: 10H 9H 10D
+probably bad: JS
+
+situation 185
+players: 5
+cards: 5
+trump: KS
+opener: 2
+bids: 2:0 3:0 4:0 0:0 1:0
+played: 2:8D 3:JD 4:8S 0:7S 1:9S | 1:6C 2:JS 3:QC 4:JC
+hand: 6H AC 9C 5C
+decision: card
+realistically best: AC
+reasonably good: 9C 5C
+
+situation 186
+players: 5
+cards: 8
+trump: none
+opener: 0
+hand: 10H 8H QD JD KC QC 10C 9C
+decision: bid
+realistically best: 2
+reasonably good: 1 3
+arguable: 0 4
+probably bad: 5 6
+realistically wrong: 7 8
+
+situation 187
+players: 3
+cards: 7
+trump: JC
+opener: 1
+bids: 1:2 2:0 0:4
+played: 1:10H 2:JH 0:9H | 2:10D 0:JD 1:9C | 1:QH 2:10C 0:KC | 0:10S 1:9S 2:JS | 2:KD 0:AC 1:QC
+hand: AS KS
+decision: card
+clearly correct: AS KS
+
+situation 188
+players: 4
+cards: 8
+trump: none
+opener: 2
+bids: 2:1 3:2
+hand: KH JH 7H AD QD KS JS 10S
+decision: bid
+realistically best: 3
+reasonably good: 2 4
+arguable: 1 5
+probably bad: 0 6 7
+realistically wrong: 8
+
+situation 189
+players: 6
+cards: 8
+trump: none
+opener: 2
+bids: 2:0 3:1 4:2 5:0 0:2 1:4
+played: 2:3H 3:3D 4:9H 5:8H 0:6H 1:5H | 4:6S 5:5S 0:KS 1:AS 2:JS 3:5D | 1:QS 2:4S 3:6D 4:10S 5:QC
+hand: QD 4D 9S 8S AC 3C
+decision: card
+realistically best: 8S
+reasonably good: 9S
+
+situation 190
+players: 6
+cards: 8
+trump: none
+opener: 3
+bids: 3:0 4:3 5:1
+hand: AH QH 7H 4H 8D 6S 5S 4S
+decision: bid
+realistically best: 1
+reasonably good: 0 2
+probably bad: 3 4 5
+realistically wrong: 6 7 8
+
+situation 191
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:2 2:1
+hand: AH JH JD 9D QS JS 9S KC
+decision: bid
+realistically best: 2
+reasonably good: 3
+arguable: 1 4
+probably bad: 0 6
+realistically wrong: 7 8
+
+situation 192
+players: 6
+cards: 6
+trump: 8S
+opener: 5
+bids: 5:0 0:1 1:1 2:1 3:0 4:0
+played: 5:3H 0:10H 1:5H 2:8H 3:6H 4:3S | 4:4S 5:KD 0:QS 1:AS 2:3C 3:KS | 1:4C 2:AC 3:9C 4:10C 5:8D 0:KC | 2:6D 3:6S 4:4D 5:5D 0:7S 1:10D
+hand: AH KH
+decision: card
+realistically best: KH
+reasonably good: AH
+
+situation 193
+players: 4
+cards: 8
+trump: none
+opener: 1
+bids: 1:1 2:0 3:2 0:3
+played: 1:AH 2:8H 3:7D 0:10H | 1:7H 2:KD 3:7C 0:KH | 0:10C 1:QC 2:QD 3:AC | 3:AD 0:8D 1:KC 2:JD | 3:8C 0:JC 1:QH 2:10D | 0:KS 1:QS 2:8S 3:JS
+hand: AS 9S
+decision: card
+clearly correct: 9S
+clearly wrong: AS
+
+situation 194
+players: 4
+cards: 2
+trump: JD
+opener: 3
+bids: 3:0
+hand: JH 7S
+decision: bid
+realistically best: 0
+probably bad: 1
+realistically wrong: 2
+
+situation 195
+players: 5
+cards: 8
+trump: none
+opener: 3
+bids: 3:1 4:0
+hand: AD 10D 8D 7D 10S 6S 9C 7C
+decision: bid
+realistically best: 1
+reasonably good: 0
+arguable: 2
+probably bad: 3 4 5
+realistically wrong: 6 7 8
+
+situation 196
+players: 5
+cards: 5
+trump: 8C
+opener: 1
+bids: 1:0 2:1 3:1 4:0
+hand: 7D QS 6S 5S 5C
+decision: bid
+realistically best: 1
+reasonably good: 0
+probably bad: 2
+realistically wrong: 4 5
+
+situation 197
+players: 5
+cards: 6
+trump: QS
+opener: 4
+bids: 4:1
+hand: 7H KS JS 10S KC 10C
+decision: bid
+realistically best: 3
+arguable: 2 4
+probably bad: 5
+realistically wrong: 6
+clearly wrong: 0 1
+
+situation 198
+players: 6
+cards: 2
+trump: 4C
+opener: 5
+bids: 5:1 0:0 1:0 2:0 3:0 4:0
+played: 5:KC
+hand: KD 4D
+decision: card
+realistically best: KD
+arguable: 4D
+
+situation 199
+players: 2
+cards: 5
+trump: AH
+opener: 0
+hand: QD AS QS QC JC
+decision: bid
+realistically best: 1
+arguable: 0 2
+probably bad: 3 4
+realistically wrong: 5
+
+situation 200
+players: 6
+cards: 6
+trump: 9H
+opener: 1
+bids: 1:0 2:0 3:0 4:0 5:0 0:1
+played: 1:3S 2:8S 3:JH 4:KS 5:7S 0:9S | 3:3C 4:QC 5:10C 0:KC 1:AC 2:KH | 2:5D 3:6D 4:4H 5:KD
+hand: AD JD JC 9C
+decision: card
+realistically best: JD
+reasonably good: AD
+
+situation 201
+players: 4
+cards: 4
+trump: JC
+opener: 0
+hand: 8H 7H AD 9S
+decision: bid
+realistically best: 0
+reasonably good: 1
+probably bad: 2
+realistically wrong: 3 4
+
+situation 202
+players: 3
+cards: 7
+trump: KS
+opener: 1
+bids: 1:2 2:1
+hand: AH 9H AD JD 10D 9S KC
+decision: bid
+realistically best: 2
+arguable: 1 3
+probably bad: 0 5
+realistically wrong: 6 7
+
+situation 203
+players: 3
+cards: 5
+trump: 10C
+opener: 1
+bids: 1:0 2:2
+hand: QH 9D AS KS 9S
+decision: bid
+realistically best: 1
+reasonably good: 0
+probably bad: 2
+realistically wrong: 4 5
+
+situation 204
+players: 4
+cards: 2
+trump: 9C
+opener: 2
+bids: 2:0 3:0
+hand: 9D 8S
+decision: bid
+realistically best: 0
+probably bad: 1
+realistically wrong: 2
+
+situation 205
+players: 5
+cards: 8
+trump: none
+opener: 3
+bids: 3:1 4:3 0:1 1:2 2:0
+played: 3:6C 4:7C 0:QC 1:10C 2:8C | 0:8H 1:5H 2:9H 3:KH 4:6H | 3:9C 4:7H
+hand: 10H 10D 7D 6D KS 5S
+decision: card
+realistically best: KS
+reasonably good: 10H 10D 7D 6D
+probably bad: 5S
+
+situation 206
+players: 4
+cards: 7
+trump: AH
+opener: 0
+hand: AD JD 10D 9D 10S 8S QC
+decision: bid
+realistically best: 0
+reasonably good: 1
+probably bad: 2 3
+realistically wrong: 4 5 6 7
+
+situation 207
+players: 5
+cards: 7
+trump: 7C
+opener: 1
+bids: 1:0 2:2 3:0 4:0
+hand: 8H 5D KS 7S QC 9C 8C
+decision: bid
+realistically best: 2
+reasonably good: 3
+arguable: 1
+probably bad: 0 4
+realistically wrong: 6 7
+
+situation 208
+players: 3
+cards: 6
+trump: QS
+opener: 0
+bids: 0:2 1:2 2:0
+hand: 10H AD 10D AS 9S QC
+decision: card
+realistically best: QC
+reasonably good: 10H 10D AS 9S
+arguable: AD
+
+situation 209
+players: 3
+cards: 5
+trump: KC
+opener: 1
+bids: 1:0 2:2
+hand: 10H 9H QS JS AC
+decision: bid
+realistically best: 1
+probably bad: 2
+realistically wrong: 4 5
+clearly wrong: 0
+
+situation 210
+players: 6
+cards: 7
+trump: QH
+opener: 4
+bids: 4:1 5:0 0:0 1:0 2:1 3:1
+played: 4:KD 5:10D 0:9D 1:QD 2:8D 3:7D | 4:5H 5:6H 0:4H 1:3H 2:JH 3:8H | 2:6D 3:3D 4:7H 5:KH 0:5D 1:4D | 5:3S
+hand: 9H QS JS 10C
+decision: card
+realistically best: JS
+reasonably good: QS
+
+situation 211
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:6 2:0
+hand: JH 10H KD AS QS AC QC 10C
+decision: bid
+realistically best: 5
+reasonably good: 3 4 6
+arguable: 0 1 7
+probably bad: 8
+
+situation 212
+players: 6
+cards: 8
+trump: none
+opener: 5
+bids: 5:1
+hand: KH 10H 3H KD 4D 3S 6C 4C
+decision: bid
+realistically best: 1
+reasonably good: 2
+arguable: 0 3
+probably bad: 4
+realistically wrong: 5 6 7 8
+
+situation 213
+players: 3
+cards: 8
+trump: none
+opener: 0
+bids: 0:3 1:0 2:2
+played: 0:QS 1:JS 2:KS | 2:AH 0:10H 1:9H | 2:9S 0:AS 1:10S
+hand: KH AD JD 10C 9C
+decision: card
+realistically best: KH
+reasonably good: 10C 9C
+arguable: AD JD
+
+situation 214
+players: 5
+cards: 6
+trump: AD
+opener: 2
+bids: 2:0 3:0 4:0
+hand: QH QD 5D KS 6S 8C
+decision: bid
+realistically best: 2
+reasonably good: 1
+arguable: 3
+probably bad: 0 4
+realistically wrong: 5 6
+
+situation 215
+players: 2
+cards: 6
+trump: QS
+opener: 0
+bids: 0:2 1:3
+played: 0:JC 1:AC | 1:AS 0:JS | 1:AH 0:QH | 1:JD
+hand: AD QD KC
+decision: card
+realistically best: AD
+reasonably good: QD
+
+situation 216
+players: 2
+cards: 6
+trump: AH
+opener: 0
+hand: KH JH QD KS KC JC
+decision: bid
+realistically best: 3
+reasonably good: 2 4 5
+probably bad: 1 6
+clearly wrong: 0
+
+situation 217
+players: 6
+cards: 8
+trump: none
+opener: 5
+bids: 5:0
+hand: AH 4H 9D 9S 6S AC 10C 5C
+decision: bid
+realistically best: 2
+arguable: 1 3
+probably bad: 0 4 5 6
+realistically wrong: 7 8
+
+situation 218
+players: 5
+cards: 1
+trump: 10S
+opener: 4
+bids: 4:0
+hand: JD
+decision: bid
+realistically best: 0
+probably bad: 1
+
+situation 219
+players: 2
+cards: 5
+trump: JS
+opener: 0
+hand: QH AD QD JD AC
+decision: bid
+realistically best: 1
+reasonably good: 2
+probably bad: 0 3 4 5
+
+situation 220
+players: 4
+cards: 4
+trump: 7S
+opener: 2
+bids: 2:0 3:1
+hand: QH 7D QS AC
+decision: bid
+realistically best: 1
+reasonably good: 2
+probably bad: 0 3
+realistically wrong: 4
+
+situation 221
+players: 5
+cards: 5
+trump: JC
+opener: 2
+bids: 2:1 3:0 4:0
+hand: AH 9H 5D 10S AC
+decision: bid
+realistically best: 1
+arguable: 2
+probably bad: 3
+realistically wrong: 4 5
+clearly wrong: 0
+
+situation 222
+players: 6
+cards: 8
+trump: none
+opener: 2
+bids: 2:1 3:1 4:0 5:0
+hand: 7H 4H AD 10S AC 10C 9C 8C
+decision: bid
+realistically best: 2
+reasonably good: 3 4
+arguable: 1 5
+probably bad: 0 6
+realistically wrong: 7 8
+
+situation 223
+players: 6
+cards: 8
+trump: none
+opener: 5
+bids: 5:0
+hand: 5H 8D 3D 7S 5S 10C 7C 4C
+decision: bid
+realistically best: 0
+probably bad: 1 2
+realistically wrong: 3 4 5 6 7 8
+
+situation 224
+players: 3
+cards: 8
+trump: none
+opener: 2
+bids: 2:4 0:2 1:1
+played: 2:AD 0:JD 1:9D | 2:KD 0:QD 1:10D | 2:AS 0:QS 1:9S | 2:JH 0:AH 1:9H
+hand: 10S AC 10C 9C
+decision: card
+realistically best: AC
+reasonably good: 10S
+probably bad: 10C 9C
+
+situation 225
+players: 5
+cards: 8
+trump: none
+opener: 0
+hand: 7H 9D 7D 5D KS QC 10C 6C
+decision: bid
+realistically best: 1
+reasonably good: 0
+arguable: 2
+probably bad: 3 4
+realistically wrong: 5 6 7 8
+
+situation 226
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:0 2:2 0:5
+played: 1:9D 2:10D 0:KD | 0:KS 1:QS 2:10S | 0:AD 1:QD 2:9C | 0:KC 1:QC 2:10C | 0:AC 1:JC 2:10H
+hand: QH JH 9H
+decision: card
+realistically best: 9H
+reasonably good: QH JH
+
+situation 227
+players: 6
+cards: 8
+trump: none
+opener: 2
+bids: 2:1 3:1 4:1 5:2 0:2 1:0
+played: 2:AS 3:10S 4:JS 5:3S 0:7S 1:8S | 2:3D 3:10D 4:5D 5:9D 0:QD 1:JD | 0:AC 1:5C 2:3C 3:QC 4:4C 5:9C | 0:JC 1:6C 2:KD 3:8C 4:7C 5:10C | 0:5H 1:9S 2:4H 3:7H 4:3H 5:QH | 5:4D
+hand: KH JH 6H
+decision: card
+realistically best: JH
+reasonably good: KH 6H
+
+situation 228
+players: 5
+cards: 8
+trump: none
+opener: 4
+bids: 4:0
+hand: 10H 5H QD KS 9S 8S 6S 9C
+decision: bid
+realistically best: 1
+reasonably good: 0
+arguable: 2
+probably bad: 3 4 5
+realistically wrong: 6 7 8
+
+situation 229
+players: 4
+cards: 3
+trump: AS
+opener: 3
+bids: 3:2
+hand: 10H 8D KC
+decision: bid
+realistically best: 0
+probably bad: 1 2
+realistically wrong: 3
+
+situation 230
+players: 5
+cards: 6
+trump: AH
+opener: 2
+bids: 2:1 3:1 4:0
+hand: 10H KD JD KC 8C 7C
+decision: bid
+realistically best: 1
+arguable: 2
+probably bad: 0 3
+realistically wrong: 4 5 6
+
+situation 231
+players: 3
+cards: 3
+trump: 9D
+opener: 1
+bids: 1:0 2:0 0:1
+played: 1:JC 2:KC 0:JD
+hand: KH 9S
+decision: card
+realistically best: 9S
+arguable: KH
+
+situation 232
+players: 3
+cards: 4
+trump: QS
+opener: 2
+bids: 2:0 0:2 1:0
+played: 2:9D 0:KS 1:AD | 0:KH 1:10H 2:10S | 2:KD
+hand: AH JC
+decision: card
+realistically best: AH
+reasonably good: JC
+
+situation 233
+players: 6
+cards: 6
+trump: 7H
+opener: 1
+bids: 1:0 2:1 3:0 4:0 5:0 0:1
+played: 1:4D 2:5D 3:7D 4:6H 5:KD 0:AD | 4:3C 5:JH 0:3H 1:4C 2:KC 3:10H | 5:6D 0:QH 1:9D 2:5H 3:10S 4:KS
+hand: KH 4H JS
+decision: card
+realistically best: JS
+probably bad: 4H
+realistically wrong: KH
+
+situation 234
+players: 6
+cards: 8
+trump: none
+opener: 0
+bids: 0:0 1:2 2:0 3:1 4:0 5:1
+played: 0:10S 1:AS 2:JS 3:4S 4:7S 5:KS | 1:AH 2:9H 3:5H 4:KC 5:3H
+hand: QH JH 4H QD 6D QS 8S
+decision: card
+realistically best: JH
+reasonably good: QH
+arguable: 4H
+
+situation 235
+players: 5
+cards: 8
+trump: none
+opener: 3
+bids: 3:1 4:0 0:2 1:0 2:1
+played: 3:AH 4:10H 0:KH 1:9H 2:QH | 3:5C 4:8C 0:KC 1:7C 2:JC | 0:KS 1:JS 2:6S 3:QS 4:9S | 0:5H 1:AS 2:7H 3:8H 4:AD | 3:8D 4:6D 0:10D 1:7D 2:5D
+hand: JH 6H 5S
+decision: card
+realistically best: 5S
+reasonably good: JH 6H
+
+situation 236
+players: 5
+cards: 2
+trump: 9C
+opener: 4
+bids: 4:0
+hand: QH AC
+decision: bid
+realistically best: 1
+probably bad: 2
+clearly wrong: 0
+
+situation 237
+players: 3
+cards: 8
+trump: none
+opener: 0
+bids: 0:4 1:3 2:0
+played: 0:AD 1:QD 2:KD | 0:10D 1:9H 2:9D
+hand: JH JD KS AC QC 10C
+decision: card
+realistically best: KS
+reasonably good: JD AC QC
+arguable: JH 10C
+
+situation 238
+players: 6
+cards: 4
+trump: KD
+opener: 2
+bids: 2:0 3:0 4:0 5:0 0:1 1:0
+played: 2:4C 3:10H 4:JC 5:6D 0:6C 1:3C | 5:8H
+hand: QD 7D 4S
+decision: card
+realistically best: QD
+arguable: 7D
+
+situation 239
+players: 2
+cards: 2
+trump: JS
+opener: 0
+bids: 0:0 1:0
+hand: QD JC
+decision: card
+realistically best: JC
+reasonably good: QD
+
+situation 240
+players: 5
+cards: 6
+trump: JD
+opener: 1
+bids: 1:0 2:0 3:2 4:2
+hand: QH JH 9H 5H 5D 7S
+decision: bid
+realistically best: 0
+reasonably good: 1
+realistically wrong: 3 4 5 6
+
+situation 241
+players: 2
+cards: 7
+trump: QC
+opener: 0
+hand: AH KH JD AS QS JS KC
+decision: bid
+realistically best: 3
+arguable: 2 5
+probably bad: 1 4 6
+realistically wrong: 0 7
+
+situation 242
+players: 2
+cards: 1
+trump: KS
+opener: 0
+hand: AS
+decision: bid
+clearly correct: 1
+clearly wrong: 0
+
+situation 243
+players: 4
+cards: 8
+trump: none
+opener: 2
+bids: 2:2 3:0 0:3 1:0
+played: 2:AC 3:KC 0:9C 1:QC | 2:KS 3:9S 0:QS 1:JS | 2:8C 3:7C 0:10C 1:AH
+hand: KH 9H 9D 8D AS
+decision: card
+realistically best: 9H
+reasonably good: 9D 8D AS
+arguable: KH
+
+situation 244
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:0 2:4
+hand: KH 9H JD AS QS 10S KC JC
+decision: bid
+realistically best: 3
+reasonably good: 2
+arguable: 1 5
+probably bad: 0 6
+realistically wrong: 7 8
+
+situation 245
+players: 4
+cards: 6
+trump: QS
+opener: 2
+bids: 2:1 3:1 0:1 1:0
+played: 2:AD 3:9S 0:KD 1:QD | 3:7C 0:9C 1:JS 2:8S | 1:JH 2:7H 3:8H 0:9H | 1:JD 2:7D 3:AC 0:AS
+hand: KC 10C
+decision: card
+realistically best: 10C
+reasonably good: KC
+
+situation 246
+players: 6
+cards: 8
+trump: none
+opener: 3
+bids: 3:1 4:1 5:0
+hand: 9H 4H 8D KS 3S AC QC 4C
+decision: bid
+realistically best: 2
+reasonably good: 1 3
+probably bad: 0 4 5
+realistically wrong: 6 7 8
+
+situation 247
+players: 6
+cards: 7
+trump: 7H
+opener: 3
+bids: 3:0 4:1 5:1 0:0 1:1 2:1
+played: 3:6C 4:9C 5:10C 0:3C 1:KC 2:4C | 1:5S 2:6S 3:JS 4:AS 5:3S 0:8S | 4:6D 5:AD 0:KH 1:JD 2:7D 3:KD | 0:9S 1:10S 2:4H 3:KS 4:JC 5:4S | 2:AC 3:8C 4:9D 5:5C
+hand: 8H 6H 5H
+decision: card
+realistically best: 5H
+reasonably good: 8H 6H
+
+situation 248
+players: 6
+cards: 7
+trump: QH
+opener: 2
+bids: 2:0 3:0 4:0 5:1
+hand: AH 7H AD 7D 6D 3D 9C
+decision: bid
+realistically best: 2
+reasonably good: 1
+arguable: 3
+probably bad: 4 5
+realistically wrong: 6 7
+clearly wrong: 0
+
+situation 249
+players: 5
+cards: 5
+trump: 7S
+opener: 4
+bids: 4:1 0:0 1:0 2:0 3:1
+played: 4:KD 0:QS 1:QD 2:AC 3:7D | 0:9H 1:8H 2:JH 3:KH 4:5S | 4:6C
+hand: KC 8C 7C
+decision: card
+realistically best: 7C
+reasonably good: KC 8C
+
+situation 250
+players: 3
+cards: 4
+trump: 9D
+opener: 0
+bids: 0:0 1:0 2:1
+hand: QD 9S QC JC
+decision: card
+realistically best: QD
+probably bad: 9S QC JC
+
+situation 251
+players: 4
+cards: 8
+trump: none
+opener: 2
+bids: 2:1 3:1
+hand: JH AD KD JD 9S 8S KC JC
+decision: bid
+realistically best: 4
+reasonably good: 3
+arguable: 2 5
+probably bad: 0 1 6
+realistically wrong: 7 8
+
+situation 252
+players: 5
+cards: 8
+trump: none
+opener: 4
+bids: 4:0 0:3 1:0 2:1 3:1
+played: 4:6H 0:KH 1:JH 2:7H 3:QH | 0:AD 1:JD 2:7D 3:KD 4:QD | 0:AH 1:9H 2:8H 3:6S 4:KS | 0:5D 1:QS 2:8D 3:6C 4:6D | 2:5S 3:10S 4:9S 0:8S 1:7S | 3:8C 4:9C
+hand: QC JC 7C
+decision: card
+realistically best: 7C
+probably bad: QC JC
+
+situation 253
+players: 6
+cards: 2
+trump: 10D
+opener: 4
+bids: 4:0 5:1
+hand: 8H 5H
+decision: bid
+realistically best: 0
+realistically wrong: 1 2
+
+situation 254
+players: 4
+cards: 7
+trump: 10C
+opener: 0
+bids: 0:0 1:0 2:2 3:2
+played: 0:QC 1:9C 2:JC 3:AC | 3:AD
+hand: 7H KD 7D 10S 9S 8C
+decision: card
+realistically best: KD
+probably bad: 7D
+
+situation 255
+players: 3
+cards: 8
+trump: none
+opener: 0
+hand: JH QD 10D 9D KS AC QC 9C
+decision: bid
+realistically best: 2
+reasonably good: 1 3
+arguable: 0 4
+probably bad: 5 6
+realistically wrong: 7 8
+
+situation 256
+players: 6
+cards: 8
+trump: none
+opener: 4
+bids: 4:0 5:2
+hand: AH 5H 4D JS 7S QC 9C 8C
+decision: bid
+realistically best: 2
+reasonably good: 1
+arguable: 0 3
+probably bad: 4 5
+realistically wrong: 6 7 8
+
+situation 257
+players: 5
+cards: 8
+trump: none
+opener: 3
+bids: 3:0 4:0 0:3 1:0 2:2
+played: 3:5H 4:8H 0:AH 1:QH 2:6H | 0:QS 1:10S 2:JS 3:8S 4:5S
+hand: KS 6S AC 10C 9C 5C
+decision: card
+realistically best: AC
+reasonably good: KS 6S
+arguable: 10C 9C
+probably bad: 5C
+
+situation 258
+players: 5
+cards: 3
+trump: KS
+opener: 2
+bids: 2:0 3:0 4:0 0:0 1:0
+played: 2:8D 3:7D 4:5D 0:JD 1:10D
+hand: 7S 5S
+decision: card
+realistically best: 5S
+reasonably good: 7S
+
+situation 259
+players: 3
+cards: 7
+trump: 9H
+opener: 1
+bids: 1:1 2:1
+hand: QH AD KD 9D KS AC 10C
+decision: bid
+realistically best: 3
+reasonably good: 2
+arguable: 1 4
+probably bad: 0
+realistically wrong: 6 7
+
+situation 260
+players: 4
+cards: 8
+trump: none
+opener: 2
+bids: 2:0 3:2
+hand: AH 9H QD JD JS 9S AC JC
+decision: bid
+realistically best: 3
+reasonably good: 4
+arguable: 2 5
+probably bad: 1 6
+realistically wrong: 0 7 8
+
+situation 261
+players: 5
+cards: 3
+trump: 7D
+opener: 0
+hand: JS 9S 7S
+decision: bid
+realistically best: 0
+probably bad: 1
+realistically wrong: 2 3
+
+situation 262
+players: 4
+cards: 4
+trump: KH
+opener: 1
+bids: 1:0 2:0 3:1 0:1
+played: 1:7C 2:KC 3:QC 0:JC | 2:10D 3:AD 0:AH 1:10H
+hand: KS 7S
+decision: card
+realistically best: 7S
+arguable: KS
+
+situation 263
+players: 5
+cards: 8
+trump: none
+opener: 0
+bids: 0:1 1:0 2:4 3:0 4:0
+played: 0:KH 1:QH 2:5H 3:QD 4:9H | 0:7H 1:6H 2:6C 3:JC 4:8H | 4:5D 0:KC 1:6D 2:10D 3:9D | 2:AC 3:10C 4:9C 0:8C 1:AS | 2:7S 3:9S 4:8S 0:5S 1:10S | 1:JH 2:AD 3:7D 4:AH 0:10H | 4:8D
+hand: JS 6S
+decision: card
+clearly correct: JS 6S
+
+situation 264
+players: 2
+cards: 2
+trump: QD
+opener: 0
+bids: 0:0 1:1
+hand: AH JH
+decision: card
+realistically best: JH
+arguable: AH
+
+situation 265
+players: 6
+cards: 8
+trump: none
+opener: 5
+bids: 5:1 0:1 1:0 2:2 3:0 4:0
+played: 5:AH 0:JH 1:10H 2:4H 3:8H 4:9H | 5:4D 0:QD 1:7D 2:5D 3:JD 4:6D | 0:8D 1:AC 2:3C 3:KD 4:AD 5:3D | 4:3H 5:5H 0:KS 1:6H 2:KH 3:JC | 2:AS 3:9S 4:10S 5:JS 0:10D 1:QS | 2:4S 3:3S 4:5S 5:6S 0:KC 1:7H | 5:QH
+hand: 10C 7C
+decision: card
+realistically best: 10C
+probably bad: 7C
+
+situation 266
+players: 4
+cards: 8
+trump: none
+opener: 0
+bids: 0:2 1:2 2:1 3:0
+played: 0:QH 1:9H 2:AH 3:10H | 2:8D 3:7D 0:9D 1:QD | 1:AD 2:JD 3:KD 0:KS | 1:7C 2:9C 3:QC 0:AC
+hand: KH JS 9S 8S
+decision: card
+realistically best: KH
+probably bad: JS 9S 8S
+
+situation 267
+players: 3
+cards: 6
+trump: JS
+opener: 1
+bids: 1:3 2:0
+hand: QD 9D KS 9S 10C 9C
+decision: bid
+realistically best: 1
+arguable: 2
+probably bad: 0
+realistically wrong: 4 5 6
+
+situation 268
+players: 4
+cards: 4
+trump: 9S
+opener: 0
+bids: 0:0 1:1 2:1 3:1
+played: 0:7C 1:9C 2:JC 3:QC | 3:QH
+hand: JS 10S KC
+decision: card
+realistically best: 10S
+reasonably good: JS
+
+situation 269
+players: 2
+cards: 3
+trump: KD
+opener: 0
+hand: QH AD AS
+decision: bid
+realistically best: 3
+arguable: 2
+probably bad: 1
+clearly wrong: 0
+
+situation 270
+players: 3
+cards: 8
+trump: none
+opener: 0
+hand: AH KH AD QD 10S 9S KC JC
+decision: bid
+realistically best: 4
+reasonably good: 5
+arguable: 3
+probably bad: 1 2 6
+realistically wrong: 0 7 8
+
+situation 271
+players: 4
+cards: 4
+trump: AS
+opener: 0
+bids: 0:1 1:0 2:1 3:1
+hand: QS 10S 9C 8C
+decision: card
+realistically best: 10S
+reasonably good: QS
+arguable: 9C 8C
+
+situation 272
+players: 5
+cards: 6
+trump: 9H
+opener: 0
+hand: KH AD 10D JS 6S 5S
+decision: bid
+realistically best: 1
+arguable: 2
+probably bad: 0 3
+realistically wrong: 4 5 6
+
+situation 273
+players: 3
+cards: 5
+trump: KS
+opener: 0
+bids: 0:2 1:0 2:1
+hand: KH AD 10D AS 9S
+decision: card
+realistically best: KH
+reasonably good: 9S
+arguable: AD 10D AS
+
+situation 274
+players: 6
+cards: 8
+trump: none
+opener: 2
+bids: 2:1 3:2 4:4 5:2 0:1 1:0
+played: 2:8C 3:5C 4:4C 5:6H 0:AC 1:QC
+hand: 9H QD 9D 5D JS 4S 3C
+decision: card
+realistically best: 3C
+reasonably good: 9H 9D 5D JS 4S
+arguable: QD
+
+situation 275
+players: 3
+cards: 8
+trump: none
+opener: 2
+bids: 2:1
+hand: KH 10H KD QS 10S 9S AC KC
+decision: bid
+realistically best: 3
+reasonably good: 4
+arguable: 2 5
+probably bad: 0 1 6 7
+realistically wrong: 8
+
+situation 276
+players: 4
+cards: 4
+trump: JS
+opener: 1
+bids: 1:0 2:0 3:1 0:0
+played: 1:9D 2:8D 3:QD 0:QS | 0:KH 1:QH 2:9H 3:8H
+hand: 10C 7C
+decision: card
+realistically best: 7C
+reasonably good: 10C
+
+situation 277
+players: 4
+cards: 8
+trump: none
+opener: 1
+bids: 1:2 2:1 3:4
+hand: QH 10H 7H 10D QS JS 8S JC
+decision: bid
+realistically best: 0
+arguable: 2
+probably bad: 3 4
+realistically wrong: 5 6 7 8
+
+situation 278
+players: 6
+cards: 8
+trump: none
+opener: 0
+hand: AD KD QD 5D AS 8S KC 10C
+decision: bid
+realistically best: 6
+reasonably good: 3 4 5
+arguable: 2 7
+probably bad: 0 1 8
+
+situation 279
+players: 4
+cards: 5
+trump: 7S
+opener: 1
+bids: 1:0 2:0 3:1 0:1
+played: 1:8D 2:10D 3:9D 0:JD
+hand: AH QH 8S 9C
+decision: card
+realistically best: 8S
+reasonably good: QH 9C
+arguable: AH
+
+situation 280
+players: 6
+cards: 8
+trump: none
+opener: 4
+bids: 4:0 5:3 0:2 1:0 2:1 3:0
+played: 4:3D 5:AD 0:JD 1:10D 2:5D 3:7D | 5:5S 0:4S 1:AH 2:7S 3:9S 4:3S | 3:3H 4:7H 5:8H 0:QH 1:6H 2:10H
+hand: KH 6D AS QS 6S
+decision: card
+realistically best: KH
+arguable: 6D AS QS 6S
+
+situation 281
+players: 4
+cards: 8
+trump: none
+opener: 0
+hand: KD 10D 9D QS JS 10S 7S AC
+decision: bid
+realistically best: 2
+reasonably good: 1
+arguable: 0 3 4
+probably bad: 5 6
+realistically wrong: 7 8
+
+situation 282
+players: 4
+cards: 8
+trump: none
+opener: 3
+bids: 3:1 0:3 1:0 2:2
+played: 3:AH 0:7H 1:QH 2:8H | 3:8D 0:KD 1:7D 2:9D | 0:AC 1:JC 2:KC 3:10C | 0:QC 1:9C 2:9H 3:KH | 0:8S 1:10S 2:AS 3:QS | 2:7S 3:QD
+hand: JH 8C 7C
+decision: card
+clearly correct: JH
+arguable: 8C 7C
+
+situation 283
+players: 3
+cards: 4
+trump: JH
+opener: 0
+bids: 0:2 1:0 2:0
+played: 0:10H 1:AS 2:QS
+hand: AH AD 9C
+decision: card
+realistically best: AH
+realistically wrong: 9C
+clearly wrong: AD
+
+situation 284
+players: 4
+cards: 8
+trump: none
+opener: 2
+bids: 2:4 3:1
+hand: QH KD 10D 7D KS 7S 10C 7C
+decision: bid
+realistically best: 2
+reasonably good: 0 1
+arguable: 3
+probably bad: 4
+realistically wrong: 5 6 7 8
+
+situation 285
+players: 5
+cards: 8
+trump: none
+opener: 4
+bids: 4:0 0:1 1:0 2:4 3:2
+played: 4:5H 0:7H 1:KS 2:8H 3:9H | 3:AS 4:QS 0:8S 1:10S 2:7S | 3:9D 4:8D 0:AD 1:6D 2:JD
+hand: 10D 5D 6S QC 9C
+decision: card
+realistically best: 5D
+reasonably good: 10D 6S 9C
+arguable: QC
+
+situation 286
+players: 4
+cards: 4
+trump: JD
+opener: 2
+bids: 2:1 3:1
+hand: 10H 7S QC 7C
+decision: bid
+realistically best: 0
+probably bad: 1
+realistically wrong: 2 3 4
+
+situation 287
+players: 6
+cards: 6
+trump: 6D
+opener: 3
+bids: 3:0 4:0 5:0
+hand: KH JH 4H AD JS 10C
+decision: bid
+realistically best: 1
+arguable: 2
+probably bad: 3 4
+realistically wrong: 5 6
+clearly wrong: 0
+
+situation 288
+players: 4
+cards: 2
+trump: 9H
+opener: 2
+bids: 2:2 3:0
+hand: JD 7S
+decision: bid
+realistically best: 0
+probably bad: 1
+realistically wrong: 2
+
+situation 289
+players: 5
+cards: 3
+trump: 7D
+opener: 1
+bids: 1:0 2:0 3:1 4:0 0:0
+played: 1:7H 2:QC 3:9H 4:QH 0:9D
+hand: 7S 7C
+decision: card
+realistically best: 7S
+reasonably good: 7C
+
+situation 290
+players: 6
+cards: 8
+trump: none
+opener: 0
+bids: 0:0 1:0 2:2 3:0 4:1 5:1
+played: 0:6H 1:5H 2:QH 3:9H 4:AH 5:7H | 4:3S 5:7S 0:4S 1:6S 2:9S 3:5S | 2:AD 3:6D 4:8D 5:9D 0:4D 1:KD | 2:7C 3:6C 4:8C 5:AC 0:4C 1:5C | 5:3C
+hand: 10H 8H 7D 8S
+decision: card
+realistically best: 7D
+reasonably good: 10H 8H 8S
+
+situation 291
+players: 6
+cards: 7
+trump: 7S
+opener: 1
+bids: 1:1 2:3 3:1 4:0 5:1
+hand: KH 8H 7H 10C 9C 7C 3C
+decision: bid
+realistically best: 0
+realistically wrong: 2 3 4 5 6 7
+
+situation 292
+players: 5
+cards: 4
+trump: 9S
+opener: 4
+bids: 4:1
+hand: KD QD 7S 5S
+decision: bid
+realistically best: 1
+arguable: 2
+probably bad: 0 3
+realistically wrong: 4
+
+situation 293
+players: 4
+cards: 3
+trump: 9D
+opener: 3
+bids: 3:0
+hand: QH JD 10S
+decision: bid
+realistically best: 1
+probably bad: 0 2 3
+
+situation 294
+players: 5
+cards: 8
+trump: none
+opener: 4
+bids: 4:0
+hand: KH AD 5D AS 10S 8S 6S AC
+decision: bid
+realistically best: 3
+reasonably good: 4 5
+arguable: 2 6
+probably bad: 0 1 7
+realistically wrong: 8
+
+situation 295
+players: 5
+cards: 8
+trump: none
+opener: 0
+bids: 0:2 1:1 2:1 3:1 4:0
+played: 0:5H 1:6H 2:10H 3:8H 4:QD | 2:7D 3:9D 4:5D 0:JC 1:AD | 1:5S 2:10S 3:AS 4:QS
+hand: 9H KS 6S AC 8C 5C
+decision: card
+realistically best: 6S
+probably bad: KS
+
+situation 296
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:2 2:4
+hand: JH 9H AD 9D KS QS JS 10S
+decision: bid
+realistically best: 1
+reasonably good: 3
+arguable: 0 4
+probably bad: 5 6
+realistically wrong: 7 8
+
+situation 297
+players: 5
+cards: 5
+trump: 8D
+opener: 0
+bids: 0:1 1:1 2:0 3:1 4:0
+played: 0:5D 1:QD 2:QH 3:9D 4:KH | 1:5C 2:6C 3:9C 4:7C 0:AD
+hand: 7H 10D 7D
+decision: card
+realistically best: 7H
+reasonably good: 10D 7D
+
+situation 298
+players: 2
+cards: 3
+trump: AH
+opener: 1
+bids: 1:0 0:1
+played: 1:KD 0:JS | 1:AD
+hand: AS QC
+decision: card
+realistically best: QC
+reasonably good: AS
+
+situation 299
+players: 2
+cards: 5
+trump: QC
+opener: 0
+bids: 0:3 1:1
+played: 0:KD 1:QD | 0:AS 1:JS
+hand: AH QH JC
+decision: card
+realistically best: QH
+reasonably good: AH
+arguable: JC
+
+situation 300
+players: 4
+cards: 3
+trump: 7S
+opener: 1
+bids: 1:0 2:0 3:0 0:1
+played: 1:7D 2:KD 3:JS 0:AS
+hand: KC 10C
+decision: card
+realistically best: 10C
+arguable: KC
+
+situation 301
+players: 5
+cards: 8
+trump: none
+opener: 4
+bids: 4:0 0:4 1:0 2:1 3:1
+played: 4:7C 0:6C 1:5C 2:8C 3:AC | 3:6S 4:8S
+hand: 5H AD 6D AS KS QS 9S
+decision: card
+realistically best: QS
+reasonably good: AS KS 9S
+
+situation 302
+players: 4
+cards: 8
+trump: none
+opener: 0
+hand: 8H AD JD KS JS 10S JC 9C
+decision: bid
+realistically best: 3
+reasonably good: 2
+arguable: 1 4
+probably bad: 0 5 6
+realistically wrong: 7 8
+
+situation 303
+players: 2
+cards: 7
+trump: QH
+opener: 0
+hand: KH AD QD AS KS QS JC
+decision: bid
+realistically best: 4
+reasonably good: 3
+arguable: 2 5
+probably bad: 1 6
+realistically wrong: 0 7
+
+situation 304
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:3 2:3 0:3
+played: 1:AS 2:KS 0:9S | 1:QS 2:10S 0:KH | 1:JS 2:10D 0:10C | 1:9D 2:JD 0:QD | 0:AH 1:QH 2:JH | 0:AD 1:KD 2:QC
+hand: 9H JC
+decision: card
+realistically best: 9H
+reasonably good: JC
+
+situation 305
+players: 4
+cards: 8
+trump: none
+opener: 3
+bids: 3:1 0:1 1:1 2:1
+played: 3:AH 0:JH 1:9H 2:10H | 3:7H 0:8H 1:KH 2:7S | 1:7C 2:10C 3:8C
+hand: QH 8D 7D AS JC 9C
+decision: card
+realistically best: 9C
+realistically wrong: JC
+
+situation 306
+players: 4
+cards: 3
+trump: 9H
+opener: 2
+bids: 2:0 3:1 0:2 1:1
+played: 2:9C 3:10S
+hand: AH QH KD
+decision: card
+realistically best: QH
+reasonably good: AH
+
+situation 307
+players: 5
+cards: 5
+trump: QH
+opener: 4
+bids: 4:1
+hand: KH 9H JS 6S KC
+decision: bid
+realistically best: 2
+reasonably good: 1
+arguable: 3
+probably bad: 0 4
+realistically wrong: 5
+
+situation 308
+players: 6
+cards: 4
+trump: 4H
+opener: 2
+bids: 2:0 3:1 4:1 5:0
+hand: JH KD 10D 10S
+decision: bid
+realistically best: 1
+probably bad: 0 2
+realistically wrong: 3 4
+
+situation 309
+players: 3
+cards: 5
+trump: JS
+opener: 2
+bids: 2:1
+hand: QH AD KD JD KS
+decision: bid
+realistically best: 1
+reasonably good: 2
+arguable: 3
+probably bad: 0 4 5
+
+situation 310
+players: 6
+cards: 5
+trump: 9H
+opener: 1
+bids: 1:1 2:0 3:0 4:1 5:0 0:0
+played: 1:KH 2:QH 3:8H 4:4H 5:AC 0:3H | 1:6H 2:AS 3:KS 4:AH 5:AD 0:JD | 4:4S 5:5D
+hand: 8D 4D 9C
+decision: card
+realistically best: 9C
+reasonably good: 8D 4D
+
+situation 311
+players: 3
+cards: 3
+trump: KD
+opener: 2
+bids: 2:1 0:1 1:0
+played: 2:AS
+hand: AD 10S 9S
+decision: card
+realistically best: 9S
+reasonably good: 10S
+
+situation 312
+players: 5
+cards: 7
+trump: AH
+opener: 4
+bids: 4:1 0:3 1:0 2:0 3:0
+played: 4:AD 0:KD 1:QD 2:10D 3:JD | 4:7C 0:KC 1:10C 2:7H 3:5C | 2:6D 3:8H 4:9D
+hand: KH 6H AS KS JC
+decision: card
+realistically best: KH
+reasonably good: 6H
+
+situation 313
+players: 3
+cards: 3
+trump: JH
+opener: 2
+bids: 2:0 0:1 1:0
+played: 2:10S 0:QH 1:AS
+hand: JD 9D
+decision: card
+realistically best: 9D
+reasonably good: JD
+
+situation 314
+players: 3
+cards: 8
+trump: none
+opener: 2
+bids: 2:3
+hand: 10H AD KD JD 9D KS 10S 9C
+decision: bid
+realistically best: 0
+reasonably good: 2 3 4 5
+arguable: 1
+probably bad: 6
+realistically wrong: 7 8
+
+situation 315
+players: 3
+cards: 1
+trump: KD
+opener: 0
+hand: AH
+decision: bid
+realistically best: 1
+arguable: 0
+
+situation 316
+players: 5
+cards: 8
+trump: none
+opener: 4
+bids: 4:2 0:1 1:1 2:1 3:0
+played: 4:AD 0:JD 1:KD 2:5S 3:10D | 4:AS
+hand: 10H QD 6D 5D KS QS 10S
+decision: card
+realistically best: QS
+reasonably good: KS 10S
+
+situation 317
+players: 6
+cards: 8
+trump: none
+opener: 4
+bids: 4:1 5:2 0:2 1:0 2:1 3:1
+played: 4:6S 5:9S 0:QS 1:QH 2:10S 3:7S
+hand: 10H 3H KD AS 5S 3S 6C
+decision: card
+realistically best: KD
+reasonably good: 10H 3H 5S 6C
+arguable: AS 3S
+
+situation 318
+players: 6
+cards: 8
+trump: none
+opener: 2
+bids: 2:0 3:1 4:0 5:2
+hand: 8H 10D 3D AS JS 8S 10C 5C
+decision: bid
+realistically best: 2
+reasonably good: 1
+arguable: 0 3
+probably bad: 4 5
+realistically wrong: 6 7 8
+
+situation 319
+players: 3
+cards: 7
+trump: 9S
+opener: 1
+bids: 1:0 2:2
+hand: QH AD KD 10D 9D KS AC
+decision: bid
+realistically best: 2
+arguable: 1 3
+probably bad: 0 4 6
+realistically wrong: 7
+
+situation 320
+players: 3
+cards: 5
+trump: 9H
+opener: 2
+bids: 2:2
+hand: KH 10H KS QS JS
+decision: bid
+realistically best: 1
+reasonably good: 2
+arguable: 4
+probably bad: 0 3 5
+
+situation 321
+players: 2
+cards: 3
+trump: AC
+opener: 0
+hand: QH KD KC
+decision: bid
+realistically best: 3
+reasonably good: 2
+arguable: 1
+clearly wrong: 0
+
+situation 322
+players: 4
+cards: 8
+trump: none
+opener: 0
+bids: 0:1 1:0 2:4 3:1
+played: 0:JD 1:10D 2:AD 3:QD | 2:AH 3:QH 0:8H 1:7H | 2:8S 3:10S 0:AS 1:9S
+hand: 10H 9H JC 10C 7C
+decision: card
+realistically best: 9H
+reasonably good: 10H JC 10C 7C
+
+situation 323
+players: 4
+cards: 8
+trump: none
+opener: 2
+bids: 2:3 3:0
+hand: QH JH 10H 10D 7D QC 10C 7C
+decision: bid
+realistically best: 1
+reasonably good: 0 2
+arguable: 3
+probably bad: 4 5
+realistically wrong: 6 7 8
+
+situation 324
+players: 5
+cards: 8
+trump: none
+opener: 1
+bids: 1:2 2:2 3:1 4:1 0:3
+played: 1:AH 2:8H 3:9H 4:JH 0:6H | 1:5C 2:5D 3:8C 4:10C
+hand: JD 9S 7S AC QC JC 7C
+decision: card
+realistically best: JC
+reasonably good: QC
+arguable: 7C
+probably bad: AC
+
+situation 325
+players: 5
+cards: 5
+trump: QH
+opener: 4
+bids: 4:0
+hand: JD 8S KC 9C 7C
+decision: bid
+realistically best: 0
+probably bad: 1 2
+realistically wrong: 3 4 5
+
+situation 326
+players: 3
+cards: 8
+trump: none
+opener: 2
+bids: 2:1 0:4 1:1
+played: 2:AD
+hand: AH QH KD QD 10D AC JC 10C
+decision: card
+realistically best: QD
+reasonably good: KD 10D
+
+situation 327
+players: 3
+cards: 5
+trump: 9S
+opener: 1
+bids: 1:1 2:0 0:0
+played: 1:9C 2:JS 0:10C | 2:9H 0:10H 1:JH | 1:JC 2:KD 0:10S
+hand: KH QH
+decision: card
+realistically best: QH
+reasonably good: KH
+
+situation 328
+players: 4
+cards: 8
+trump: none
+opener: 2
+bids: 2:1 3:1 0:3 1:1
+played: 2:AD 3:7D 0:8D 1:QD | 2:7S 3:8S 0:10S 1:7H | 0:9C 1:JC 2:10C 3:KC | 3:8H 0:10H 1:KH 2:JH | 1:9H 2:QS 3:AS 0:QH
+hand: AH 10D 7C
+decision: card
+realistically best: AH
+probably bad: 10D
+realistically wrong: 7C
+
+situation 329
+players: 3
+cards: 2
+trump: 10D
+opener: 0
+hand: QC JC
+decision: bid
+realistically best: 0
+probably bad: 1 2
+
+situation 330
+players: 4
+cards: 8
+trump: none
+opener: 3
+bids: 3:2 0:3 1:0 2:2
+played: 3:AC 0:7C 1:JC 2:QC | 3:7D 0:AD 1:QD 2:8D | 0:AS 1:10S 2:8S 3:9S | 0:KC 1:8C 2:9D 3:9C | 0:7S 1:10H 2:JS 3:KS | 3:7H 0:8H 1:JH 2:AH | 2:KD 3:JD
+hand: KH 9H
+decision: card
+clearly correct: KH
+reasonably good: 9H
+
+situation 331
+players: 5
+cards: 7
+trump: 9S
+opener: 3
+bids: 3:1 4:1
+hand: 7H JD 9D 7D 6D KS KC
+decision: bid
+realistically best: 1
+arguable: 0 2
+probably bad: 3
+realistically wrong: 4 5 6 7
+
+situation 332
+players: 5
+cards: 4
+trump: 5C
+opener: 2
+bids: 2:0 3:0 4:0
+hand: 7H JS 8S AC
+decision: bid
+realistically best: 1
+probably bad: 2
+realistically wrong: 3 4
+clearly wrong: 0
+
+situation 333
+players: 3
+cards: 6
+trump: JS
+opener: 1
+bids: 1:0 2:1
+hand: AH JH AD QS AC 10C
+decision: bid
+realistically best: 3
+reasonably good: 2 4
+probably bad: 1
+realistically wrong: 0 6
+
+situation 334
+players: 3
+cards: 8
+trump: none
+opener: 0
+bids: 0:3 1:0 2:4
+played: 0:10D 1:9D 2:QD | 2:AD 0:JD 1:KD | 2:9C 0:AC 1:10C | 0:JS 1:QS 2:10S | 1:9H 2:JC 0:JH | 0:QH 1:10H 2:KS
+hand: KH 9S
+decision: card
+realistically best: KH
+reasonably good: 9S
+
+situation 335
+players: 6
+cards: 3
+trump: 7S
+opener: 2
+bids: 2:0 3:0 4:0 5:0
+hand: QH 7H AD
+decision: bid
+realistically best: 0
+probably bad: 1 2
+realistically wrong: 3
+
+situation 336
+players: 2
+cards: 3
+trump: JH
+opener: 1
+bids: 1:0 0:2
+played: 1:JD
+hand: AH KH AS
+decision: card
+realistically best: KH
+reasonably good: AH
+
+situation 337
+players: 3
+cards: 3
+trump: KS
+opener: 1
+bids: 1:1 2:0 0:1
+played: 1:KD 2:QD 0:AD
+hand: QH QS
+decision: card
+realistically best: QS
+reasonably good: QH
+
+situation 338
+players: 6
+cards: 3
+trump: QH
+opener: 5
+bids: 5:0 0:0 1:0 2:0 3:0 4:0
+played: 5:7S 0:7H 1:8C 2:AS 3:4S 4:4H
+hand: 6D 5C
+decision: card
+realistically best: 6D
+reasonably good: 5C
+
+situation 339
+players: 6
+cards: 8
+trump: none
+opener: 5
+bids: 5:1 0:1 1:1 2:0 3:1 4:1
+played: 5:AS 0:JS 1:3S 2:10S 3:4H 4:5S | 5:3C 0:JC 1:6C 2:QC 3:10C 4:AC | 4:5C 5:QH 0:4C 1:9C 2:KC 3:6H | 2:3H 3:7H 4:KD 5:JH 0:KH 1:AH | 1:5D 2:3D 3:8D 4:6D 5:4D
+hand: 10D 7D KS 4S
+decision: card
+realistically best: 10D
+probably bad: 7D
+
+situation 340
+players: 5
+cards: 2
+trump: 6D
+opener: 1
+bids: 1:0 2:1 3:0 4:0
+hand: JD 5S
+decision: bid
+realistically best: 0
+realistically wrong: 2
+
+situation 341
+players: 3
+cards: 8
+trump: none
+opener: 0
+bids: 0:5 1:0 2:2
+played: 0:AD 1:JD 2:QD
+hand: KH 10D KS JS AC KC QC
+decision: card
+realistically best: 10D
+reasonably good: KH KS JS AC KC QC
+
+situation 342
+players: 5
+cards: 7
+trump: 8D
+opener: 3
+bids: 3:1 4:0
+hand: QH 6H 10D 9D 7D 6D KC
+decision: bid
+realistically best: 3
+reasonably good: 4
+arguable: 2
+probably bad: 1 5
+realistically wrong: 0 6 7
+
+situation 343
+players: 6
+cards: 1
+trump: QC
+opener: 5
+bids: 5:0
+hand: JC
+decision: bid
+realistically best: 1
+probably bad: 0
+
+situation 344
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:0 2:4
+hand: 9H JD 10D AS KS QC 10C 9C
+decision: bid
+realistically best: 2
+probably bad: 0 1 3 5
+realistically wrong: 6 7 8
+
+situation 345
+players: 4
+cards: 8
+trump: none
+opener: 2
+bids: 2:2 3:3 0:1 1:3
+played: 2:AD 3:10D
+hand: 9H 9D 7D KS 10S JC 9C 7C
+decision: card
+realistically best: 9D
+reasonably good: 7D
+
+situation 346
+players: 5
+cards: 8
+trump: none
+opener: 4
+bids: 4:3 0:2 1:1 2:0 3:0
+played: 4:AD 0:10D 1:5C 2:9D 3:7D | 4:KD 0:5D 1:8C 2:JD 3:8D | 4:AC 0:QS 1:KC 2:6C 3:QC | 4:7H 0:KH 1:JH 2:9H 3:10H | 0:AS 1:JS 2:KS 3:7S 4:10S | 0:6S 1:AH 2:5H 3:5S 4:QH
+hand: QD 6D
+decision: card
+realistically best: 6D
+reasonably good: QD
+
+situation 347
+players: 4
+cards: 2
+trump: 10D
+opener: 3
+bids: 3:0
+hand: KH QH
+decision: bid
+realistically best: 0
+probably bad: 1 2
+
+situation 348
+players: 2
+cards: 5
+trump: AD
+opener: 0
+bids: 0:2 1:0
+played: 0:KD 1:QD | 0:JC 1:JD | 1:JH 0:JS | 1:KS
+hand: KC QC
+decision: card
+realistically best: QC
+reasonably good: KC
+
+situation 349
+players: 4
+cards: 6
+trump: 7H
+opener: 0
+hand: AH KH AD 9S 8C 7C
+decision: bid
+realistically best: 3
+probably bad: 2 4
+realistically wrong: 5 6
+clearly wrong: 0 1
+
+situation 350
+players: 5
+cards: 8
+trump: none
+opener: 4
+bids: 4:1 0:2 1:1 2:1 3:0
+played: 4:AS
+hand: AH 10H KD JD 7D 9S 8S 8C
+decision: card
+realistically best: 8S
+reasonably good: 9S
+
+situation 351
+players: 3
+cards: 2
+trump: QC
+opener: 0
+hand: QH AD
+decision: bid
+realistically best: 0
+reasonably good: 1
+probably bad: 2
+
+situation 352
+players: 4
+cards: 3
+trump: 10H
+opener: 1
+bids: 1:1 2:1 3:0
+hand: QD JS QC
+decision: bid
+realistically best: 0
+probably bad: 2
+realistically wrong: 3
+
+situation 353
+players: 6
+cards: 8
+trump: none
+opener: 5
+bids: 5:1
+hand: KH 9H 3H AS 9S 9C 7C 4C
+decision: bid
+realistically best: 2
+reasonably good: 1
+arguable: 0 3
+probably bad: 4 5
+realistically wrong: 6 7 8
+
+situation 354
+players: 3
+cards: 1
+trump: 10D
+opener: 2
+bids: 2:0
+hand: 9D
+decision: bid
+realistically best: 1
+probably bad: 0
+
+situation 355
+players: 5
+cards: 1
+trump: 8S
+opener: 0
+hand: JC
+decision: bid
+realistically best: 0
+probably bad: 1
+
+situation 356
+players: 2
+cards: 2
+trump: KC
+opener: 0
+bids: 0:0 1:0
+hand: QH JD
+decision: card
+realistically best: JD
+reasonably good: QH
+
+situation 357
+players: 5
+cards: 8
+trump: none
+opener: 4
+bids: 4:1 0:1 1:1 2:0 3:4
+played: 4:AC 0:JC 1:5H 2:9C 3:8C | 4:7D 0:5D 1:8D 2:9D 3:AD | 3:AH 4:QS 0:KH 1:7H 2:10H | 3:JS 4:8S 0:KS 1:7S 2:10S | 0:5C 1:10D 2:6C 3:KC 4:10C | 3:8H 4:6S 0:JH 1:9H 2:6H
+hand: QC 7C
+decision: card
+realistically best: 7C
+reasonably good: QC
+
+situation 358
+players: 2
+cards: 6
+trump: JD
+opener: 0
+bids: 0:4 1:0
+played: 0:KH 1:AH | 1:JS 0:QS | 0:JC 1:QC | 1:KC 0:KD
+hand: AD AS
+decision: card
+realistically best: AD
+arguable: AS
+
+situation 359
+players: 6
+cards: 8
+trump: none
+opener: 5
+bids: 5:2 0:1 1:1 2:0 3:1 4:1
+played: 5:AD 0:5S 1:KD 2:10D 3:3D 4:4D | 5:AS 0:9S 1:6S 2:JD 3:3S 4:4H | 5:4S 0:10C 1:10S 2:QD 3:7S 4:6D | 1:8C 2:6C 3:7C 4:9C 5:KC 0:AC
+hand: 5H 3H 5C 4C
+decision: card
+realistically best: 3H
+reasonably good: 5H 5C 4C
+
+situation 360
+players: 5
+cards: 2
+trump: 8C
+opener: 2
+bids: 2:0 3:0 4:0 0:0 1:1
+played: 2:10D 3:8S 4:QS
+hand: JH 8H
+decision: card
+realistically best: JH
+reasonably good: 8H
+
+situation 361
+players: 6
+cards: 8
+trump: none
+opener: 0
+bids: 0:3 1:0 2:1 3:0 4:0 5:0
+played: 0:6D 1:7D 2:3H 3:5D 4:4D 5:QC | 1:4C 2:JC 3:9C 4:7C 5:10C 0:8C | 2:4H 3:KH 4:KS 5:9H 0:AH 1:JH | 0:AD 1:AS 2:QH 3:KD 4:9D 5:QS | 0:JD 1:KC 2:AC 3:10D 4:8D 5:10S | 0:6H 1:5H 2:7H 3:9S 4:5C 5:6S | 2:8H 3:6C 4:3D 5:7S
+hand: QD 4S
+decision: card
+clearly correct: 4S
+reasonably good: QD
+
+situation 362
+players: 5
+cards: 8
+trump: none
+opener: 0
+hand: 9H 7H 5H 10D KS QS JS 9C
+decision: bid
+realistically best: 2
+reasonably good: 1
+arguable: 0 3
+probably bad: 4 5
+realistically wrong: 6 7 8
+
+situation 363
+players: 2
+cards: 4
+trump: AH
+opener: 0
+bids: 0:2 1:1
+played: 0:KD 1:KH | 1:JS 0:AS
+hand: AD QC
+decision: card
+realistically best: AD
+reasonably good: QC
+
+situation 364
+players: 5
+cards: 6
+trump: 7C
+opener: 0
+hand: KH 7D AS QS 9S JC
+decision: bid
+realistically best: 1
+arguable: 0 2
+probably bad: 3 4
+realistically wrong: 5 6
+
+situation 365
+players: 6
+cards: 7
+trump: 5C
+opener: 2
+bids: 2:0 3:1 4:0 5:1 0:1 1:1
+played: 2:5D 3:AC 4:3D 5:AD
+hand: 3H KD 9D AS KS JC 7C
+decision: card
+realistically best: KD
+reasonably good: 9D
+
+situation 366
+players: 5
+cards: 8
+trump: none
+opener: 1
+bids: 1:3 2:0 3:2 4:4 0:0
+played: 1:AD 2:10D 3:8D 4:7S
+hand: QH QD 7D 5D 10S 6S 10C 5C
+decision: card
+realistically best: QD
+reasonably good: 7D 5D
+
+situation 367
+players: 6
+cards: 7
+trump: 4C
+opener: 1
+bids: 1:0 2:0 3:1 4:0 5:0
+hand: 8H 7H AS 9S 3S JC 3C
+decision: bid
+realistically best: 1
+arguable: 2
+probably bad: 0 3
+realistically wrong: 4 5 7
+
+situation 368
+players: 3
+cards: 6
+trump: JH
+opener: 0
+hand: AH 9H 9D AS 10S AC
+decision: bid
+realistically best: 3
+arguable: 2 4
+probably bad: 1 5
+realistically wrong: 6
+clearly wrong: 0
+
+situation 369
+players: 4
+cards: 6
+trump: 10S
+opener: 2
+bids: 2:1 3:2
+hand: KH KD 8D AS QS KC
+decision: bid
+realistically best: 3
+reasonably good: 2
+arguable: 4
+probably bad: 1 5
+realistically wrong: 6
+clearly wrong: 0
+
+situation 370
+players: 4
+cards: 8
+trump: none
+opener: 2
+bids: 2:0 3:0 0:3 1:0
+played: 2:9D 3:7D 0:QD 1:AD | 1:7H 2:8H 3:QH 0:8C | 3:7C 0:QC 1:JC 2:10C | 0:AC 1:AH 2:JS 3:KC
+hand: 10D AS 7S 9C
+decision: card
+realistically best: AS
+reasonably good: 10D
+arguable: 9C
+probably bad: 7S
+
+situation 371
+players: 5
+cards: 6
+trump: 7D
+opener: 2
+bids: 2:1 3:0 4:0 0:2 1:0
+played: 2:AH 3:QH 4:KH 0:10H 1:7H | 2:8D 3:QD 4:AD 0:JD 1:10D | 4:6C
+hand: AS KS AC 10C
+decision: card
+realistically best: AC
+reasonably good: 10C
+
+situation 372
+players: 6
+cards: 8
+trump: none
+opener: 3
+bids: 3:0 4:0 5:2
+hand: 5H AD 8D 3D AS QC 9C 7C
+decision: bid
+realistically best: 2
+reasonably good: 3
+arguable: 1
+probably bad: 0 4 5 6
+realistically wrong: 7 8
+
+situation 373
+players: 6
+cards: 6
+trump: 8D
+opener: 1
+bids: 1:0 2:0 3:1 4:0 5:0
+hand: JD 7D 5S 3S JC 3C
+decision: bid
+realistically best: 1
+arguable: 2
+probably bad: 0 3
+realistically wrong: 4 6
+
+situation 374
+players: 6
+cards: 7
+trump: 3D
+opener: 2
+bids: 2:1 3:0 4:1 5:0 0:2 1:0
+played: 2:AC 3:JC 4:10C 5:7C 0:QC 1:6C | 2:4D 3:7D 4:10D 5:KH 0:AD 1:KD | 0:3H 1:JH 2:8H 3:8D 4:QH 5:9H | 3:9D 4:QD 5:10S
+hand: 7H AS KS 5S
+decision: card
+realistically best: KS
+reasonably good: 7H AS
+arguable: 5S
+
+situation 375
+players: 3
+cards: 8
+trump: none
+opener: 2
+bids: 2:3
+hand: AH KH 10H JD AS KS JS 10C
+decision: bid
+realistically best: 5
+arguable: 2 3 4 6
+probably bad: 0 1 7
+realistically wrong: 8
+
+situation 376
+players: 4
+cards: 1
+trump: 10H
+opener: 2
+bids: 2:0 3:0
+hand: 10S
+decision: bid
+realistically best: 0
+probably bad: 1
+
+situation 377
+players: 3
+cards: 8
+trump: none
+opener: 1
+bids: 1:0 2:4 0:5
+played: 1:9D 2:10D 0:AD | 0:AH 1:KH 2:QH | 0:JH 1:QS 2:10H | 0:JS 1:10S 2:QD | 0:KS 1:9S 2:KD | 0:10C 1:9C 2:QC | 2:AC
+hand: 9H AS
+decision: card
+clearly correct: 9H AS
+
+situation 378
+players: 2
+cards: 5
+trump: JC
+opener: 0
+bids: 0:2 1:1
+played: 0:KC 1:AC | 1:JH 0:AH | 0:JS 1:QC | 1:QD
+hand: KS QS
+decision: card
+realistically best: QS
+reasonably good: KS
+
+situation 379
+players: 6
+cards: 5
+trump: 9S
+opener: 5
+bids: 5:0 0:1 1:1 2:1 3:0 4:0
+played: 5:3D 0:AS 1:AD 2:10S 3:KD 4:7D | 0:QS 1:5S 2:3H 3:KH 4:3S 5:JS | 0:7C 1:7S 2:8C 3:QC 4:9C 5:QH | 1:4H 2:JH 3:QD 4:10H 5:7H
+hand: KC 5C
+decision: card
+realistically best: KC
+reasonably good: 5C
+
+situation 380
+players: 2
+cards: 3
+trump: KS
+opener: 0
+bids: 0:1 1:0
+played: 0:AD 1:JS | 1:JH
+hand: QC JC
+decision: card
+realistically best: JC
+reasonably good: QC
+
+situation 381
+players: 4
+cards: 8
+trump: none
+opener: 0
+hand: AH 10H 9H KD JS 8S QC 7C
+decision: bid
+realistically best: 2
+reasonably good: 1 3
+arguable: 0 4
+probably bad: 5
+realistically wrong: 6 7 8
+
+situation 382
+players: 6
+cards: 8
+trump: none
+opener: 4
+bids: 4:1 5:1
+hand: KH 3D JS 9S 7S 4S KC QC
+decision: bid
+realistically best: 2
+reasonably good: 1
+arguable: 3
+probably bad: 0 4 5
+realistically wrong: 6 7 8
+
+situation 383
+players: 5
+cards: 7
+trump: 10C
+opener: 2
+bids: 2:1 3:1 4:1
+hand: 9H 6H QS 10S 9S 7C 6C
+decision: bid
+realistically best: 1
+probably bad: 0 2 3
+realistically wrong: 4 5 6 7
+
+situation 384
+players: 6
+cards: 6
+trump: 3S
+opener: 2
+bids: 2:0 3:2 4:1 5:1 0:0 1:0
+played: 2:4H 3:10H 4:5H 5:4S 0:7H 1:6S | 1:4C 2:6C 3:AC 4:KC 5:8C
+hand: JH KD 10D KS 10S
+decision: card
+realistically best: KS
+reasonably good: 10S
+
+situation 385
+players: 3
+cards: 7
+trump: QD
+opener: 0
+bids: 0:1 1:1 2:2
+played: 0:AD 1:JD 2:10D
+hand: AH QH JH 10H 9H 10C
+decision: card
+realistically best: 10C
+reasonably good: QH JH 10H 9H
+arguable: AH
+
+situation 386
+players: 6
+cards: 1
+trump: AS
+opener: 3
+bids: 3:0 4:0 5:1
+hand: AH
+decision: bid
+realistically best: 0
+probably bad: 1
+
+situation 387
+players: 5
+cards: 4
+trump: KD
+opener: 2
+bids: 2:1 3:0 4:0
+hand: 7H QD 5D 7S
+decision: bid
+realistically best: 1
+arguable: 2
+probably bad: 0
+realistically wrong: 3 4
+
+situation 388
+players: 5
+cards: 8
+trump: none
+opener: 2
+bids: 2:1 3:1 4:1
+hand: AH JH 6H 5H KD JD 10S 10C
+decision: bid
+realistically best: 2
+arguable: 1 3 4
+probably bad: 0 5 6
+realistically wrong: 7 8
+
+situation 389
+players: 4
+cards: 5
+trump: 7D
+opener: 2
+bids: 2:0 3:1 0:1 1:0
+played: 2:9D 3:10D 0:JD 1:8D | 0:10S 1:QS 2:JS 3:AS | 3:7S 0:KC 1:KH 2:KD | 2:9C 3:AC
+hand: AH JH
+decision: card
+realistically best: AH
+reasonably good: JH
+
+situation 390
+players: 5
+cards: 2
+trump: 9C
+opener: 4
+bids: 4:1 0:0 1:0 2:0 3:0
+played: 4:KC
+hand: 9H 5H
+decision: card
+clearly correct: 9H
+reasonably good: 5H
+
+situation 391
+players: 6
+cards: 8
+trump: none
+opener: 1
+bids: 1:1 2:1 3:1 4:1 5:1 0:2
+played: 1:AS 2:4S 3:6S 4:8S 5:4D 0:KS | 1:3D 2:AD 3:4H 4:QD 5:6D 0:JD | 2:3H 3:JH 4:9H 5:7D 0:KH 1:QH | 0:QC 1:8C 2:3C 3:5C 4:JC 5:4C
+hand: 6H 3S KC 9C
+decision: card
+realistically best: 6H
+reasonably good: 3S
+arguable: 9C
+probably bad: KC
+
+situation 392
+players: 6
+cards: 6
+trump: 7S
+opener: 1
+bids: 1:0 2:0 3:1 4:0 5:0 0:0
+played: 1:5H 2:4S 3:3C 4:7H 5:10H 0:QS | 0:9S 1:6S 2:5S 3:4D 4:10S 5:JC | 4:5D 5:6D
+hand: KD 10D 3D 10C
+decision: card
+realistically best: 10D
+reasonably good: KD 3D
+
+situation 393
+players: 6
+cards: 5
+trump: QH
+opener: 5
+bids: 5:0
+hand: 8H AD 10S 10C 3C
+decision: bid
+realistically best: 1
+arguable: 0
+probably bad: 2
+realistically wrong: 3 4 5
+
+situation 394
+players: 3
+cards: 4
+trump: 10S
+opener: 1
+bids: 1:0 2:1 0:1
+played: 1:9D 2:QS 0:KS
+hand: KH 10H 9H
+decision: card
+realistically best: 9H
+reasonably good: 10H
+arguable: KH
+
+situation 395
+players: 5
+cards: 8
+trump: none
+opener: 0
+bids: 0:2 1:0 2:2 3:0 4:0
+played: 0:10S 1:6S 2:8H 3:9S 4:7S | 0:KD 1:6D 2:10D 3:7D 4:8D | 0:6C 1:5C 2:10C 3:9C 4:8C | 2:AC 3:JC 4:KC
+hand: JD 9D KS QS 8S
+decision: card
+realistically best: 9D
+reasonably good: JD KS QS
+arguable: 8S
+
+situation 396
+players: 2
+cards: 7
+trump: KS
+opener: 1
+bids: 1:0
+hand: KH QD QS AC KC QC JC
+decision: bid
+realistically best: 5
+arguable: 3
+probably bad: 2 6
+realistically wrong: 0 1 4
+
+situation 397
+players: 5
+cards: 8
+trump: none
+opener: 4
+bids: 4:0
+hand: 9H 8H JD 10D 5D 5S KC JC
+decision: bid
+realistically best: 1
+reasonably good: 2
+arguable: 0
+probably bad: 3 4
+realistically wrong: 5 6 7 8
+
+situation 398
+players: 3
+cards: 6
+trump: KH
+opener: 1
+bids: 1:0 2:1
+hand: AH 10H 9H 10D AC 9C
+decision: bid
+realistically best: 4
+reasonably good: 3
+arguable: 2
+probably bad: 6
+realistically wrong: 1
+clearly wrong: 0
+
+situation 399
+players: 3
+cards: 3
+trump: QD
+opener: 0
+hand: KH 9H JS
+decision: bid
+realistically best: 0
+probably bad: 1 2 3
+
+situation 400
+players: 3
+cards: 3
+trump: JS
+opener: 0
+hand: KH AD 10D
+decision: bid
+realistically best: 0
+reasonably good: 1
+probably bad: 2 3
