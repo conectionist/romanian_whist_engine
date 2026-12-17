@@ -1,4 +1,5 @@
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include "GameHarness.h"
 
@@ -14,6 +15,7 @@
 #include <cstdint>
 #include <optional>
 #include <random>
+#include <string>
 #include <vector>
 
 using namespace romanian_whist;
@@ -25,6 +27,8 @@ using namespace romanian_whist::test;
 
 namespace
 {
+constexpr std::uint32_t seedCount = 10;
+
 // The pack a table of `playerCount` plays with, as the engine builds it.
 Deck packOf(unsigned int playerCount)
 {
@@ -65,6 +69,55 @@ double averageOverbid(const ReckonerKnobs& knobs, unsigned int playerCount, unsi
     }
 
     return (bidSum - estimateSum) / handCount;
+}
+
+ReckonerKnobs presetNamed(const std::string& name)
+{
+    if(name == "Beta")
+        return ReckonerKnobs::beta();
+    if(name == "Gamma")
+        return ReckonerKnobs::gamma();
+
+    return ReckonerKnobs::delta();
+}
+
+// A round of two cards with the ace of hearts turned up. The seat right before the Reckoner opened
+// and bid; the seats after the Reckoner have not bid yet.
+struct OpenedRound
+{
+    unsigned int playerCount;
+    unsigned int mySeat;
+    unsigned int openerBid;
+    std::optional<unsigned int> forbiddenBet;
+};
+
+unsigned int bidAfterOpener(ReckonerKnobs knobs, const OpenedRound& round,
+                            const std::vector<Card>& hand, std::uint32_t seed)
+{
+    knobs.bidNoise = 0.0f;
+
+    const unsigned int opener = (round.mySeat + round.playerCount - 1) % round.playerCount;
+
+    ReckonerTracker tracker;
+    tracker.rankGapConfScale = knobs.rankGapConfScale;
+    tracker.initRound(round.playerCount, 2, round.mySeat, opener, Card{ Rank::Ace, Suit::Hearts });
+    tracker.bids[opener] = static_cast<int>(round.openerBid);
+
+    std::mt19937 rng(seed);
+
+    return RolloutEngine::chooseBid(2, common::cardsToMask(hand, round.playerCount),
+                                    round.forbiddenBet, tracker, knobs, rng);
+}
+
+void requireEverySeedBids(const std::string& preset, const OpenedRound& round,
+                          const std::vector<Card>& hand, unsigned int expected)
+{
+    for(std::uint32_t seed = 0; seed < seedCount; ++seed)
+    {
+        CAPTURE(preset, seed);
+
+        REQUIRE(bidAfterOpener(presetNamed(preset), round, hand, seed) == expected);
+    }
 }
 } // namespace
 
@@ -117,4 +170,48 @@ TEST_CASE("RolloutEngine: bids stay near what the hands are worth", "[reckoner][
         CAPTURE(overbid);
         REQUIRE(overbid <= largestOverbid);
     }
+}
+
+TEST_CASE("RolloutEngine: a hand that cannot win a trick bids 0 when another seat opens",
+          "[reckoner][bidding]")
+{
+    const std::string preset = GENERATE(as<std::string>{}, "Beta", "Gamma", "Delta");
+
+    SECTION("Two players: the opener bid 1, so 1 is forbidden")
+    {
+        // The two jacks are among the weakest cards of this pack, so 0 is clearly right.
+        const OpenedRound round{ .playerCount = 2, .mySeat = 0, .openerBid = 1, .forbiddenBet = 1 };
+
+        requireEverySeedBids(preset, round,
+                             { Card{ Rank::Jack, Suit::Clubs },
+                               Card{ Rank::Jack, Suit::Diamonds } },
+                             0);
+    }
+
+    SECTION("Three players: the Reckoner bids in the middle, after an opener who bid 2")
+    {
+        // The opener bid for both tricks, so it leads its best card, which the two 9s, the lowest
+        // cards of this pack, will not beat.
+        const OpenedRound round{
+            .playerCount = 3, .mySeat = 1, .openerBid = 2, .forbiddenBet = std::nullopt
+        };
+
+        requireEverySeedBids(preset, round,
+                             { Card{ Rank::Nine, Suit::Clubs },
+                               Card{ Rank::Nine, Suit::Diamonds } },
+                             0);
+    }
+}
+
+TEST_CASE("RolloutEngine: the two highest trumps bid for both tricks when another seat opens",
+          "[reckoner][bidding]")
+{
+    const std::string preset = GENERATE(as<std::string>{}, "Beta", "Gamma", "Delta");
+
+    // The ace of hearts is turned up, so the king and the queen are the two highest trumps left.
+    const OpenedRound round{ .playerCount = 2, .mySeat = 0, .openerBid = 1, .forbiddenBet = 1 };
+
+    requireEverySeedBids(preset, round,
+                         { Card{ Rank::King, Suit::Hearts }, Card{ Rank::Queen, Suit::Hearts } },
+                         2);
 }

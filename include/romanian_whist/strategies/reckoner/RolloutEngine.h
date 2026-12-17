@@ -34,7 +34,9 @@ private:
         unsigned int myTricks;
     };
 
-    static RolloutResult rollout(const DealSample& sample, common::CardId myFirstCard,
+    // Without myCard, the policy plays every seat still to play in the current trick, mine
+    // included, and the first card played sets the suit.
+    static RolloutResult rollout(const DealSample& sample, std::optional<common::CardId> myCard,
                                  common::Mask myHand, const ReckonerTracker& tracker,
                                  const ReckonerKnobs& knobs, const std::array<int, 6>& targets);
 
