@@ -23,7 +23,8 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
   plays the lower one. The card it has to beat is on the table, so it did not count as lying
   between them: with the 10 of hearts winning, the 9 and the jack of hearts looked the same, and it
   played the 9 even when it needed the trick. The card that is winning the trick now counts. All
-  four levels play differently when they follow; bids and leading are unchanged.
+  four levels play differently when they follow; bids and leading are unchanged. In measured games
+  every level gains between 1.5 and 2 points a game (`docs/reckoner-measurements/`).
 
 ## 6.0.0
 
