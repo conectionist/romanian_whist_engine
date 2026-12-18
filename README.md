@@ -121,7 +121,7 @@ games pinned to golden scores, and the shared round tracker pinned to golden sta
 
 One test — Reckoner's exact final scores — is compiled only on Linux/GCC, the toolchain it was
 pinned against. Reckoner decides by argmax over floats, so a different libm plays a different
-game; `tests/CMakeLists.txt` has the measurements. Nothing else in the suite is float-dependent.
+game. Nothing else in the suite is float-dependent.
 
 The `asan` preset runs the same tests under AddressSanitizer and UndefinedBehaviorSanitizer, as
 CI does, and fails on any report. It needs GCC or Clang:
