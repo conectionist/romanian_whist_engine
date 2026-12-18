@@ -115,12 +115,12 @@ TEST_CASE("ReckonerStrategy: pinned scores across every deck profile",
         return finalScores(engine);
     };
 
-    REQUIRE(run(2, GameStructure::S_181, 10) == std::vector<int>{ 70, -27 });
-    REQUIRE(run(3, GameStructure::S_181, 11) == std::vector<int>{ 66, 50, 41 });
-    REQUIRE(run(4, GameStructure::S_181, 12) == std::vector<int>{ 78, 86, 80, 70 });
-    REQUIRE(run(4, GameStructure::S_818, 13) == std::vector<int>{ 57, 49, 99, 1 });
-    REQUIRE(run(5, GameStructure::S_181, 14) == std::vector<int>{ 124, 99, 83, 92, 96 });
-    REQUIRE(run(6, GameStructure::S_818, 15) == std::vector<int>{ 156, 110, 105, 84, 121, 117 });
+    REQUIRE(run(2, GameStructure::S_181, 10) == std::vector<int>{ 115, -28 });
+    REQUIRE(run(3, GameStructure::S_181, 11) == std::vector<int>{ 85, 39, 42 });
+    REQUIRE(run(4, GameStructure::S_181, 12) == std::vector<int>{ 87, 68, 78, 63 });
+    REQUIRE(run(4, GameStructure::S_818, 13) == std::vector<int>{ 109, 52, 107, 53 });
+    REQUIRE(run(5, GameStructure::S_181, 14) == std::vector<int>{ 145, 99, 110, 92, 76 });
+    REQUIRE(run(6, GameStructure::S_818, 15) == std::vector<int>{ 129, 76, 111, 87, 88, 89 });
 }
 #endif
 

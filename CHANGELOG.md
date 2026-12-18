@@ -25,6 +25,18 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
   played the 9 even when it needed the trick. The card that is winning the trick now counts. All
   four levels play differently when they follow; bids and leading are unchanged. In measured games
   every level gains between 1.5 and 2 points a game (`docs/reckoner-measurements/`).
+- **Beta, Gamma and Delta no longer count the opener's first card as their own when they bid.**
+  When another player opened the round, the simulation behind the bid played that player's first
+  card for the Reckoner, and then let the opener play again. So the Reckoner was credited with a
+  trick it could not win, and it bid too high, most of all with two or three players and, at every
+  table, in rounds of 8 cards. With 2 players, 2 cards, the ace of hearts turned up and an opener
+  who bid 1, a Reckoner holding the jacks of clubs and diamonds bid 2 every time (Beta with its
+  random bids switched off); it now bids 0. In rounds of two cards or more where another player
+  opens, the three levels now simulate the round as it is played: the opener leads, and the Reckoner
+  plays in its turn. When the Reckoner opens, its bids do not change. Alpha, which does not simulate
+  its bids, and every level's card play are unchanged. In measured games Beta, Gamma and Delta
+  each gain about 10 points a game, and their wrong bids on the reviewed situations fall from about
+  21% to under 3% (`docs/reckoner-measurements/`).
 
 ## 6.0.0
 
