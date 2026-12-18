@@ -12,6 +12,7 @@
 #include <cstdint>
 #include <random>
 #include <string>
+#include <vector>
 
 using namespace romanian_whist;
 using namespace romanian_whist::reckoner;
@@ -33,11 +34,14 @@ ReckonerKnobs presetNamed(const std::string& name)
     return ReckonerKnobs::delta();
 }
 
-// A round of two cards with the king of spades turned up. Seat 0 opened with the 7 of hearts, seat 1
-// followed with the 8 and seat 2 with the 10, which is winning. The Reckoner sits in seat 3, plays
-// last and holds the 9 and the jack of hearts. The other three bid 1 each, so none of the Reckoner's
-// bids makes the total equal to the two tricks. Its random moves are off.
-Card playLast(ReckonerKnobs knobs, int bid, std::uint32_t seed)
+struct LastSeat
+{
+    Card winning; // seat 2's card, which is winning the trick
+    std::vector<Card> hand;
+};
+
+// The other three bid 1 each, so none of the Reckoner's bids is forbidden.
+Card playLast(ReckonerKnobs knobs, int bid, std::uint32_t seed, const LastSeat& last)
 {
     knobs.epsilon = 0.0f;
 
@@ -52,18 +56,17 @@ Card playLast(ReckonerKnobs knobs, int bid, std::uint32_t seed)
 
     tracker.recordCardPlayed(0, Card{ Rank::Seven, Suit::Hearts });
     tracker.recordCardPlayed(1, Card{ Rank::Eight, Suit::Hearts });
-    tracker.recordCardPlayed(2, Card{ Rank::Ten, Suit::Hearts });
+    tracker.recordCardPlayed(2, last.winning);
 
-    const common::Mask hand = common::cardsToMask({ Card{ Rank::Nine, Suit::Hearts },
-                                                    Card{ Rank::Jack, Suit::Hearts } },
-                                                  playerCount);
+    const common::Mask hand = common::cardsToMask(last.hand, playerCount);
 
     std::mt19937 rng(seed);
 
     return common::idToCard(RolloutEngine::choosePlay(hand, tracker, knobs, rng), playerCount);
 }
 
-void requireEverySeedPlays(const std::string& preset, int bid, const Card& expected)
+void requireEverySeedPlays(const std::string& preset, int bid, const LastSeat& last,
+                           const Card& expected)
 {
     const ReckonerKnobs knobs = presetNamed(preset);
 
@@ -71,7 +74,7 @@ void requireEverySeedPlays(const std::string& preset, int bid, const Card& expec
     {
         CAPTURE(preset, seed);
 
-        REQUIRE(playLast(knobs, bid, seed) == expected);
+        REQUIRE(playLast(knobs, bid, seed, last) == expected);
     }
 }
 } // namespace
@@ -84,19 +87,49 @@ TEST_CASE("RolloutEngine: the winning card counts as a card between two held car
 
     const Card nine{ Rank::Nine, Suit::Hearts };
     const Card jack{ Rank::Jack, Suit::Hearts };
+    const LastSeat last{ Card{ Rank::Ten, Suit::Hearts }, { nine, jack } };
 
     SECTION("Both tricks are needed: it takes this one")
     {
-        requireEverySeedPlays(preset, 2, jack);
+        requireEverySeedPlays(preset, 2, last, jack);
     }
 
     SECTION("One of the two is needed: it takes this one")
     {
-        requireEverySeedPlays(preset, 1, jack);
+        requireEverySeedPlays(preset, 1, last, jack);
     }
 
     SECTION("None is needed: it keeps out of this one")
     {
-        requireEverySeedPlays(preset, 0, nine);
+        requireEverySeedPlays(preset, 0, last, nine);
+    }
+}
+
+TEST_CASE("RolloutEngine: a trump that is winning counts as a card between two held trumps",
+          "[reckoner][play]")
+{
+    // Seat 2 had no heart and took the trick with the 10 of spades, a trump. The Reckoner has no
+    // heart either, so both its trumps are legal, and the jack beats the 10 where the 9 does not.
+    const std::string preset = GENERATE(as<std::string>{}, "Alpha", "Beta", "Gamma", "Delta");
+
+    const Card nine{ Rank::Nine, Suit::Spades };
+    const Card jack{ Rank::Jack, Suit::Spades };
+    const LastSeat last{ Card{ Rank::Ten, Suit::Spades }, { nine, jack } };
+
+    SECTION("Both tricks are needed: it takes this one")
+    {
+        requireEverySeedPlays(preset, 2, last, jack);
+    }
+
+    SECTION("One of the two is needed: it keeps the jack for the last trick")
+    {
+        // The jack wins the last trick unless the queen or the ace of spades is still out, three
+        // times in four, so keeping it for then makes exactly one trick likelier than taking this.
+        requireEverySeedPlays(preset, 1, last, nine);
+    }
+
+    SECTION("None is needed: it keeps out of this one")
+    {
+        requireEverySeedPlays(preset, 0, last, nine);
     }
 }

@@ -22,8 +22,9 @@ using namespace romanian_whist;
 using namespace romanian_whist::reckoner;
 using namespace romanian_whist::test;
 
-// The Reckoner's decimals differ a little between compilers, so these cases pin no exact value:
-// they ask for a bid that is certain, and for a bid that stays near what the hand is worth.
+// The Reckoner's decimals and random draws differ a little between compilers, so these cases pin
+// no exact value: they ask for a bid that wins by a wide margin, and for bids that stay near what
+// the hands are worth.
 
 namespace
 {
@@ -81,14 +82,17 @@ ReckonerKnobs presetNamed(const std::string& name)
     return ReckonerKnobs::delta();
 }
 
-// A round of two cards with the ace of hearts turned up. The seat right before the Reckoner opened
-// and bid; the seats after the Reckoner have not bid yet.
+// The seat right before the Reckoner opened and bid; the seats after the Reckoner have not bid yet.
+// The round has two cards and the ace of hearts turned up unless it says otherwise.
 struct OpenedRound
 {
     unsigned int playerCount;
     unsigned int mySeat;
     unsigned int openerBid;
     std::optional<unsigned int> forbiddenBet;
+    unsigned int cards = 2;
+    Card turnedUp{ Rank::Ace, Suit::Hearts };
+    bool openerLeadsScore = false;
 };
 
 unsigned int bidAfterOpener(ReckonerKnobs knobs, const OpenedRound& round,
@@ -100,12 +104,14 @@ unsigned int bidAfterOpener(ReckonerKnobs knobs, const OpenedRound& round,
 
     ReckonerTracker tracker;
     tracker.rankGapConfScale = knobs.rankGapConfScale;
-    tracker.initRound(round.playerCount, 2, round.mySeat, opener, Card{ Rank::Ace, Suit::Hearts });
+    tracker.initRound(round.playerCount, round.cards, round.mySeat, opener, round.turnedUp);
     tracker.bids[opener] = static_cast<int>(round.openerBid);
+    if(round.openerLeadsScore)
+        tracker.scoreLeaderSeat = opener;
 
     std::mt19937 rng(seed);
 
-    return RolloutEngine::chooseBid(2, common::cardsToMask(hand, round.playerCount),
+    return RolloutEngine::chooseBid(round.cards, common::cardsToMask(hand, round.playerCount),
                                     round.forbiddenBet, tracker, knobs, rng);
 }
 
@@ -151,8 +157,11 @@ TEST_CASE("RolloutEngine: a hand that takes every trick bids for every trick",
 
 TEST_CASE("RolloutEngine: bids stay near what the hands are worth", "[reckoner][bidding]")
 {
-    // A hand worth about one trick must not be bid for three or four.
+    // On average a bid is at most a trick above what the hand is worth, so a hand worth about one
+    // trick is not bid for three or four. Delta's is also at most a trick below; Gamma's hands here
+    // are too weak for that limit to fail.
     constexpr double largestOverbid = 1.0;
+    constexpr double smallestOverbid = -1.0;
     constexpr std::uint32_t firstSeed = 201;
 
     SECTION("Delta, 6 players, 7 cards")
@@ -161,6 +170,7 @@ TEST_CASE("RolloutEngine: bids stay near what the hands are worth", "[reckoner][
 
         CAPTURE(overbid);
         REQUIRE(overbid <= largestOverbid);
+        REQUIRE(overbid >= smallestOverbid);
     }
 
     SECTION("Gamma, 6 players, 5 cards")
@@ -214,4 +224,24 @@ TEST_CASE("RolloutEngine: the two highest trumps bid for both tricks when anothe
     requireEverySeedBids(preset, round,
                          { Card{ Rank::King, Suit::Hearts }, Card{ Rank::Queen, Suit::Hearts } },
                          2);
+}
+
+TEST_CASE("RolloutEngine: a bid that misses by one is not counted as made", "[reckoner][bidding]")
+{
+    // Five tricks are close to certain (the hearts, and the ace and queen of the trump diamonds); the
+    // king of clubs wins a sixth only if the opponent lacks the ace. The opponent leads the score, so
+    // its missed 4 weighs enough that a bid of 6 taking 5 scores above 0, though it isn't made.
+    const OpenedRound round{ .playerCount = 2,
+                             .mySeat = 1,
+                             .openerBid = 4,
+                             .forbiddenBet = 2,
+                             .cards = 6,
+                             .turnedUp = Card{ Rank::Jack, Suit::Diamonds },
+                             .openerLeadsScore = true };
+
+    requireEverySeedBids("Gamma", round,
+                         { Card{ Rank::Ace, Suit::Hearts }, Card{ Rank::King, Suit::Hearts },
+                           Card{ Rank::Jack, Suit::Hearts }, Card{ Rank::Ace, Suit::Diamonds },
+                           Card{ Rank::Queen, Suit::Diamonds }, Card{ Rank::King, Suit::Clubs } },
+                         5);
 }

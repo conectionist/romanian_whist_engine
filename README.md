@@ -120,8 +120,10 @@ The suite covers the rules, the observer contract, move validation, cancellation
 games pinned to golden scores, and the shared round tracker pinned to golden state.
 
 One test — Reckoner's exact final scores — is compiled only on Linux/GCC, the toolchain it was
-pinned against. Reckoner decides by argmax over floats, so a different libm plays a different
-game; `tests/CMakeLists.txt` has the measurements. Nothing else in the suite is float-dependent.
+pinned against. Reckoner decides by argmax over floats and draws with the standard library's
+random distributions, and both differ between toolchains, so another one plays a different game.
+The other Reckoner tests ask only for choices that win by a wide margin, so that they hold on every
+toolchain.
 
 The `asan` preset runs the same tests under AddressSanitizer and UndefinedBehaviorSanitizer, as
 CI does, and fails on any report. It needs GCC or Clang:

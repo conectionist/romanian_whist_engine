@@ -68,28 +68,9 @@ TEST_CASE("ReckonerStrategy: full game integration across player counts and pres
     }
 }
 
-// Reckoner's exact scores, pinned - on ONE toolchain.
-//
-// This exists to guard the machinery underneath the strategy against changes
-// that leave it working but playing worse. The tournament test next door only
-// asserts that Reckoner beats LowRisk on average, which a change that made it
-// 15% worse would sail straight through. These vectors would not.
-//
-// Every deck profile is covered (2 through 6 players, so every ranksPerSuit from
-// 4 to 12) and both round structures, because the mask arithmetic is indexed by
-// player count and an off-by-one there shows up in one profile and no others.
-//
-// WHY IT IS GUARDED: Reckoner chooses by argmax over floats fed by std::exp and
-// std::pow, so the same source legitimately plays a different game on a
-// different libm. CI measured all three - see the comment on
-// WHIST_PIN_FLOAT_GOLDENS in tests/CMakeLists.txt for the numbers. The vectors
-// below are pinned against Linux/GCC and are not checked elsewhere, which means
-// they do NOT guard the shared round tracker on Windows or macOS: that job
-// belongs to CyborgMemoryTests.cpp, which pins integer state and runs everywhere.
-//
-// A deliberate change to how Reckoner decides SHOULD break this. Re-pin it in the
-// same commit, and say in the message what moved and why - on a Linux/GCC build,
-// because that is the only place these numbers mean anything.
+// Beta's exact scores catch a change that leaves the Reckoner working but changes how it plays.
+// Its decimals and random draws differ between standard libraries, so they are pinned on Linux with
+// GCC only: re-pin them there when a change to how the Reckoner decides moves them.
 #if defined(WHIST_PIN_FLOAT_GOLDENS)
 TEST_CASE("ReckonerStrategy: pinned scores across every deck profile",
           "[reckoner][golden][fp-pinned]")
@@ -115,6 +96,8 @@ TEST_CASE("ReckonerStrategy: pinned scores across every deck profile",
         return finalScores(engine);
     };
 
+    // Every player count and both structures: the card masks depend on the player count, so a
+    // mistake in them can show up at one table size only.
     REQUIRE(run(2, GameStructure::S_181, 10) == std::vector<int>{ 115, -28 });
     REQUIRE(run(3, GameStructure::S_181, 11) == std::vector<int>{ 85, 39, 42 });
     REQUIRE(run(4, GameStructure::S_181, 12) == std::vector<int>{ 87, 68, 78, 63 });

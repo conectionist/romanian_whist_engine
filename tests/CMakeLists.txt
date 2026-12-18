@@ -130,22 +130,9 @@ target_compile_definitions(romanian_whist_engine_tests PRIVATE
     WHIST_QUICKSTART_TEST_PATH="${CMAKE_CURRENT_SOURCE_DIR}/ReadmeQuickStartTests.cpp"
 )
 
-# ReckonerStrategy picks cards by argmax over floats produced by std::exp and
-# std::pow, so a different libm - or an FMA-contracting target - legitimately
-# breaks a tie the other way and the whole game diverges from there. It is not a
-# bug in Reckoner; there is simply no portable answer to pin.
-#
-# One game, 2 players S_181 seed 10, built from one commit on each CI toolchain:
-#
-#     Linux   / GCC         { 76, -18 }
-#     macOS   / AppleClang   { 77, -18 }
-#     Windows / MSVC         { 61, -19 }
-#
-# So the exact-score pin is checked only on the toolchain it was pinned against.
-# -ffp-contract=off would NOT make it portable: these are three different libm
-# implementations, not one contraction setting. The portable guard over the
-# shared round tracker lives in CyborgMemoryTests.cpp, which pins integers only
-# and runs everywhere.
+# The Reckoner's decimals (std::exp, std::pow) and its random draws (std::shuffle and the standard
+# distributions) both come from the standard library, which differs between CI toolchains, so its
+# exact scores are pinned on Linux with GCC only.
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
     target_compile_definitions(romanian_whist_engine_tests PRIVATE WHIST_PIN_FLOAT_GOLDENS=1)
 endif()
