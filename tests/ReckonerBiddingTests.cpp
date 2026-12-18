@@ -13,8 +13,10 @@
 #include <romanian_whist/strategies/reckoner/RolloutEngine.h>
 
 #include <cstdint>
+#include <limits>
 #include <optional>
 #include <random>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -22,9 +24,9 @@ using namespace romanian_whist;
 using namespace romanian_whist::reckoner;
 using namespace romanian_whist::test;
 
-// The Reckoner's decimals and random draws differ a little between compilers, so these cases pin
-// no exact value: they ask for a bid that wins by a wide margin, and for bids that stay near what
-// the hands are worth.
+// The Reckoner's decimals and random draws differ a little between compilers, so the cases that
+// search pin no exact value: they ask for a bid that wins by a wide margin, and for bids that stay
+// near what the hands are worth.
 
 namespace
 {
@@ -279,4 +281,15 @@ TEST_CASE("RolloutEngine::guessBid: a forbidden bid moves to the allowed bid nea
                          << (row.forbidden ? std::to_string(*row.forbidden) : "none"));
         CHECK(RolloutEngine::guessBid(row.estimate, row.cards, row.forbidden) == row.expected);
     }
+}
+
+TEST_CASE("RolloutEngine::guessBid: any estimate gives a bid in 0..R, and R = 0 is refused",
+          "[reckoner][bidding]")
+{
+    CHECK(RolloutEngine::guessBid(std::numeric_limits<float>::quiet_NaN(), 3, std::nullopt) == 0);
+    CHECK(RolloutEngine::guessBid(std::numeric_limits<float>::quiet_NaN(), 3, 0U) == 1);
+    CHECK(RolloutEngine::guessBid(1e30f, 3, std::nullopt) == 3);
+    CHECK(RolloutEngine::guessBid(std::numeric_limits<float>::infinity(), 3, 3U) == 2);
+    CHECK(RolloutEngine::guessBid(-1e30f, 3, std::nullopt) == 0);
+    CHECK_THROWS_AS(RolloutEngine::guessBid(0.4f, 0, std::nullopt), std::invalid_argument);
 }

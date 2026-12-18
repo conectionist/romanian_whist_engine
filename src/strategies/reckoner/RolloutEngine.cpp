@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <stdexcept>
 #include <utility>
 
 namespace romanian_whist::reckoner
@@ -551,7 +552,12 @@ CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
 unsigned int RolloutEngine::guessBid(float estimate, unsigned int R,
                                      std::optional<unsigned int> forbidden)
 {
-    const int bid = std::clamp(static_cast<int>(std::round(estimate)), 0, static_cast<int>(R));
+    if(R == 0)
+        throw std::invalid_argument("guessBid: R must be at least 1");
+
+    // Limited before it becomes an int, so that any float, NaN included, gives a bid in 0..R.
+    const float limited = std::fmin(std::fmax(estimate, 0.0f), static_cast<float>(R));
+    const int bid = static_cast<int>(std::round(limited));
     if(!forbidden || std::cmp_not_equal(bid, *forbidden))
         return static_cast<unsigned int>(bid);
 
