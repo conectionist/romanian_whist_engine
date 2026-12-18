@@ -34,7 +34,9 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
   random bids switched off); it now bids 0. In rounds of two cards or more where another player
   opens, the three levels now simulate the round as it is played: the opener leads, and the Reckoner
   plays in its turn. When the Reckoner opens, its bids do not change. Alpha, which does not simulate
-  its bids, and every level's card play are unchanged.
+  its bids, and every level's card play are unchanged. In measured games Beta, Gamma and Delta
+  each gain about 10 points a game, and their wrong bids on the reviewed situations fall from about
+  21% to under 3% (`docs/reckoner-measurements/`).
 
 ## 6.0.0
 
