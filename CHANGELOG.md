@@ -15,9 +15,9 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
   now counts as made when the simulated tricks equal the bid, and the chance scales the points
   only when they are above 0. Anyone who sets `ReckonerKnobs::hitSharpening` themselves gets the
   corrected formula too. This fix doesn't change Alpha or Beta, which do not use it, one-card
-  rounds, or any level's card play. In measured games Gamma gains about 20 points a game and
-  Delta about 42, and both are now a little ahead of Beta
-  (`docs/reckoner-measurements/`).
+  rounds, or the rules for card play at any level; the cards played change only where a bid does.
+  In measured games Gamma gains about 20 points a game and Delta about 42, and both are now a
+  little ahead of Beta (`docs/reckoner-measurements/`).
 - **The Reckoner no longer loses a trick it needs while it holds the winning card.** When it
   follows, it keeps only one of two cards of a suit if no unplayed card lies between them, and
   plays the lower one. The card it has to beat is on the table, so it did not count as lying
@@ -36,9 +36,10 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
   random bids switched off); it now bids 0. In rounds of two cards or more where another player
   opens, the three levels now simulate the round as it is played: the opener leads, and the Reckoner
   plays in its turn. When the Reckoner opens, its bids do not change. This fix doesn't change Alpha,
-  which does not simulate its bids, or any level's card play. In measured games Beta, Gamma and
-  Delta each gain about 10 points a game, and their wrong bids on the reviewed situations fall from
-  about 21% to under 3% (`docs/reckoner-measurements/`).
+  which does not simulate its bids, or the rules for card play at any level; the cards played
+  change only where a bid does. In measured games Beta, Gamma and Delta each gain about 10 points a
+  game, and their wrong bids on the reviewed situations fall from about 21% to under 3%
+  (`docs/reckoner-measurements/`).
 
 ## 6.0.0
 

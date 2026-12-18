@@ -68,9 +68,9 @@ TEST_CASE("ReckonerStrategy: full game integration across player counts and pres
     }
 }
 
-// Exact scores catch a change that keeps the Reckoner working but makes it play worse. They are
-// pinned on Linux with GCC only, because its decimals differ on other maths libraries: re-pin them
-// there when a change to how the Reckoner decides moves them.
+// Beta's exact scores catch a change that leaves the Reckoner working but changes how it plays.
+// Its decimals and random draws differ between standard libraries, so they are pinned on Linux with
+// GCC only: re-pin them there when a change to how the Reckoner decides moves them.
 #if defined(WHIST_PIN_FLOAT_GOLDENS)
 TEST_CASE("ReckonerStrategy: pinned scores across every deck profile",
           "[reckoner][golden][fp-pinned]")

@@ -130,9 +130,9 @@ target_compile_definitions(romanian_whist_engine_tests PRIVATE
     WHIST_QUICKSTART_TEST_PATH="${CMAKE_CURRENT_SOURCE_DIR}/ReadmeQuickStartTests.cpp"
 )
 
-# The Reckoner breaks ties between decimals that come from std::exp and std::pow, and each CI
-# toolchain has its own maths library, so its exact scores are pinned on Linux with GCC only.
-# A flag such as -ffp-contract=off would not make them portable.
+# The Reckoner's decimals (std::exp, std::pow) and its random draws (std::shuffle and the standard
+# distributions) both come from the standard library, which differs between CI toolchains, so its
+# exact scores are pinned on Linux with GCC only.
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
     target_compile_definitions(romanian_whist_engine_tests PRIVATE WHIST_PIN_FLOAT_GOLDENS=1)
 endif()
