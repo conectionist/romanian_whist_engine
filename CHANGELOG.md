@@ -53,8 +53,9 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
   The simulation recorded this for every card it played out, the Reckoner's later cards included,
   but not for the card the Reckoner was weighing, so the players after it chose their cards as if
   it might still hold that suit or a trump. That card is now recorded too. This fix doesn't change
-  Alpha, which doesn't simulate, or bids, whose simulations have no card to weigh. The
-  cards that change are the near-ties, where the guess about one suit tips the choice.
+  Alpha, which doesn't simulate, or bids, whose simulations have no card to weigh. In measured
+  games about 1 game in 25 to 30 plays differently, but the points and the choices on the reviewed
+  situations don't change beyond the margins (`docs/reckoner-measurements/`).
 
 ## 6.0.0
 
