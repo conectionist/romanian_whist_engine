@@ -6,6 +6,7 @@
 #include <array>
 #include <bit>
 #include <cstdint>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -161,6 +162,23 @@ constexpr unsigned int cardSuit(CardId c, unsigned int ranksPerSuit)
 constexpr unsigned int cardRank(CardId c, unsigned int ranksPerSuit)
 {
     return c % ranksPerSuit;
+}
+
+// The void bits (bit s is 1 << s, as in voidMask) that playing `card` into a trick led in
+// `leadSuit` proves. Failing to follow proves a void in the lead suit; discarding a card that is
+// not a trump proves no trump either, because the must-trump rule would not have allowed it.
+constexpr std::uint8_t voidsShownBy(CardId card, Suit leadSuit, std::optional<Suit> trumpSuit,
+                                    unsigned int ranksPerSuit)
+{
+    const unsigned int cSuit = cardSuit(card, ranksPerSuit);
+    const unsigned int lSuit = static_cast<unsigned int>(leadSuit);
+    if(cSuit == lSuit)
+        return 0;
+
+    unsigned int voids = 1U << lSuit;
+    if(trumpSuit && cSuit != static_cast<unsigned int>(*trumpSuit))
+        voids |= 1U << static_cast<unsigned int>(*trumpSuit);
+    return static_cast<std::uint8_t>(voids);
 }
 
 constexpr Mask maskSuit(unsigned int suit, const DeckProfile& profile)

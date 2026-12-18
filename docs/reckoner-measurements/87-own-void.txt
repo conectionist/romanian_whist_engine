@@ -1,0 +1,3586 @@
+reckoner-check-result 1
+engine-version 6.0.0
+commit 64c2eeb4ba69
+compiler GNU 13.3.0
+build-type Release
+os Linux x86_64
+seed 2026
+reviewed-tries 50
+random-tries 10
+games 250
+reckoner-games 100
+levels Alpha Beta Gamma Delta
+tables cyborg lowrisk ducking beginners mixed reckoner
+players 2 3 4 5 6
+list reviewed fingerprint 3b9f4fd13ffa15da situations 66
+situation 1 bid
+title A king against one opponent
+choices 0 1
+labels arguable realistically-best
+Alpha 0 50
+Beta 0 50
+Gamma 0 50
+Delta 0 50
+situation 2 bid
+title A king, but you don't lead
+choices 0 1
+labels realistically-best probably-bad
+Alpha 0 50
+Beta 50 0
+Gamma 50 0
+Delta 50 0
+situation 3 bid
+title The highest trump
+choices 0 1
+labels clearly-wrong clearly-correct
+Alpha 0 50
+Beta 0 50
+Gamma 0 50
+Delta 0 50
+situation 4 bid
+title A low card against four opponents
+choices 0 1
+labels realistically-best probably-bad
+Alpha 50 0
+Beta 50 0
+Gamma 50 0
+Delta 50 0
+situation 5 bid
+title Someone already wants both tricks
+choices 0 1 2
+labels realistically-best probably-bad realistically-wrong
+Alpha 0 50 0
+Beta 49 1 0
+Gamma 50 0 0
+Delta 50 0 0
+situation 6 bid
+title The bid you can't make is 1
+choices 0 2 3
+labels clearly-wrong realistically-best probably-bad
+Alpha 0 50 0
+Beta 0 50 0
+Gamma 0 50 0
+Delta 0 50 0
+situation 7 bid
+title Nothing worth much
+choices 0 1 2 3
+labels realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 50 0 0 0
+Beta 50 0 0 0
+Gamma 50 0 0 0
+Delta 50 0 0 0
+situation 8 bid
+title The bid you can't make is 2
+choices 0 1 3 4 5 6
+labels clearly-wrong realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 50 0 0 0 0
+Beta 0 50 0 0 0 0
+Gamma 0 50 0 0 0 0
+Delta 0 50 0 0 0 0
+situation 9 bid
+title No aces and no kings
+choices 0 1 2 3 4 5 6 7 8
+labels realistically-best arguable arguable probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 50 0 0 0 0 0 0 0 0
+Beta 47 3 0 0 0 0 0 0 0
+Gamma 50 0 0 0 0 0 0 0 0
+Delta 50 0 0 0 0 0 0 0 0
+situation 10 card
+title You need both of the last two tricks
+choices QS 10S
+labels clearly-correct clearly-wrong
+Alpha 50 0
+Beta 50 0
+Gamma 50 0
+Delta 50 0
+situation 11 card
+title Which card could still win a trick?
+choices QH JS 9S
+labels clearly-correct arguable probably-bad
+Alpha 45 3 2
+Beta 49 0 1
+Gamma 50 0 0
+Delta 50 0 0
+situation 12 card
+title The 10 or the king of spades
+choices KS 10S
+labels probably-bad realistically-best
+Alpha 7 43
+Beta 0 50
+Gamma 0 50
+Delta 0 50
+situation 13 card
+title Beat the king, or save the ace?
+choices AH QH
+labels realistically-best probably-bad
+Alpha 46 4
+Beta 49 1
+Gamma 50 0
+Delta 50 0
+situation 14 card
+title Stay under the queen
+choices KS 9S
+labels clearly-wrong clearly-correct
+Alpha 0 50
+Beta 0 50
+Gamma 0 50
+Delta 0 50
+situation 15 card
+title You need all three of the last tricks
+choices AC KC 10C
+labels clearly-correct clearly-correct clearly-wrong
+Alpha 0 50 0
+Beta 0 50 0
+Gamma 0 50 0
+Delta 0 50 0
+situation 16 card
+title Stay under the jack
+choices QD 9D
+labels probably-bad realistically-best
+Alpha 0 50
+Beta 0 50
+Gamma 0 50
+Delta 0 50
+situation 17 bid
+title A middling trump at a full table
+choices 0 1
+labels reasonably-good reasonably-good
+Alpha 0 50
+Beta 0 50
+Gamma 0 50
+Delta 0 50
+situation 18 bid
+title The ace of trumps is face up
+choices 0 1 2
+labels clearly-wrong clearly-wrong clearly-correct
+Alpha 0 0 50
+Beta 0 3 47
+Gamma 0 0 50
+Delta 0 0 50
+situation 19 bid
+title Two aces, and you bid first
+choices 0 1 2 3 4
+labels clearly-wrong realistically-best arguable arguable arguable
+Alpha 0 0 50 0 0
+Beta 0 36 3 0 11
+Gamma 0 50 0 0 0
+Delta 0 49 0 0 1
+situation 20 bid
+title The highest trump and a second ace
+choices 0 1 2 3 4 5
+labels clearly-wrong realistically-best reasonably-good probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 50 0 0 0
+Beta 1 49 0 0 0 0
+Gamma 0 50 0 0 0 0
+Delta 0 50 0 0 0 0
+situation 21 bid
+title A strong hand with one trump
+choices 0 1 2 3 4 5 7
+labels clearly-wrong realistically-wrong probably-bad reasonably-good reasonably-good reasonably-good probably-bad
+Alpha 0 0 0 0 0 50 0
+Beta 0 0 0 17 0 33 0
+Gamma 0 0 0 38 0 12 0
+Delta 0 0 0 40 0 10 0
+situation 22 bid
+title Three certain tricks, and maybe more
+choices 0 1 2 3 4 5 6 7
+labels clearly-wrong clearly-wrong clearly-wrong probably-bad realistically-best reasonably-good arguable arguable
+Alpha 0 0 0 0 0 50 0 0
+Beta 0 0 0 0 0 2 7 41
+Gamma 0 0 0 0 0 0 16 34
+Delta 0 0 0 0 0 0 0 50
+situation 23 bid
+title Three high diamonds and another ace
+choices 0 1 2 3 4 6 7 8
+labels probably-bad probably-bad probably-bad reasonably-good realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 0 0 50 0 0 0
+Beta 0 0 0 10 6 34 0 0
+Gamma 0 0 0 8 2 40 0 0
+Delta 0 0 0 2 0 48 0 0
+situation 24 bid
+title The ace and king of one suit
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad probably-bad realistically-best reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 50 0 0 0 0 0 0
+Beta 0 0 49 1 0 0 0 0 0
+Gamma 0 0 50 0 0 0 0 0 0
+Delta 0 0 50 0 0 0 0 0 0
+situation 25 bid
+title One ace in a weak hand
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 50 0 0 0 0 0 0 0
+Beta 1 49 0 0 0 0 0 0 0
+Gamma 0 50 0 0 0 0 0 0 0
+Delta 0 50 0 0 0 0 0 0 0
+situation 26 card
+title One discard makes your bid safe
+choices AH KH QH QS
+labels probably-bad probably-bad probably-bad clearly-correct
+Alpha 4 3 42 1
+Beta 0 0 1 49
+Gamma 0 0 0 50
+Delta 0 0 0 50
+situation 27 card
+title The 10 or the queen of diamonds
+choices QD 10D
+labels reasonably-good reasonably-good
+Alpha 4 46
+Beta 12 38
+Gamma 3 47
+Delta 0 50
+situation 28 card
+title One trick needed, three trumps in hand
+choices AC JC 9C
+labels clearly-wrong clearly-correct clearly-wrong
+Alpha 3 42 5
+Beta 0 49 1
+Gamma 0 50 0
+Delta 0 50 0
+situation 29 card
+title Your bid is lost: limit the damage
+choices KC JC
+labels probably-bad realistically-best
+Alpha 0 50
+Beta 0 50
+Gamma 0 50
+Delta 0 50
+situation 30 card
+title You need half of the tricks left
+choices AD 9D
+labels realistically-best realistically-wrong
+Alpha 5 45
+Beta 3 47
+Gamma 0 50
+Delta 0 50
+situation 31 card
+title The 10 or the ace of hearts
+choices AH 10H
+labels reasonably-good realistically-best
+Alpha 3 47
+Beta 1 49
+Gamma 0 50
+Delta 0 50
+situation 32 card
+title Which of your last two cards can still lose?
+choices 9D QS
+labels probably-bad realistically-best
+Alpha 3 47
+Beta 49 1
+Gamma 50 0
+Delta 50 0
+situation 33 card
+title Lead the queen or the small trump?
+choices 7H QC
+labels probably-bad realistically-best
+Alpha 2 48
+Beta 1 49
+Gamma 0 50
+Delta 0 50
+situation 34 card
+title Lead the 8 or the ace?
+choices AD 8D
+labels probably-bad realistically-best
+Alpha 4 46
+Beta 1 49
+Gamma 0 50
+Delta 0 50
+situation 35 card
+title You must trump: the 7 or the king?
+choices KS 7S
+labels realistically-best probably-bad
+Alpha 7 43
+Beta 49 1
+Gamma 50 0
+Delta 50 0
+situation 36 card
+title Too many trumps for a bid of 1
+choices AC JC 4C 3C
+labels clearly-wrong clearly-correct clearly-wrong clearly-wrong
+Alpha 1 46 2 1
+Beta 1 48 0 1
+Gamma 0 50 0 0
+Delta 0 50 0 0
+situation 37 card
+title A free discard
+choices KH QS 3S
+labels realistically-best probably-bad probably-bad
+Alpha 44 3 3
+Beta 49 1 0
+Gamma 50 0 0
+Delta 50 0 0
+situation 38 card
+title What to lead when you need two more
+choices JH 7H 5H 3H QD AC KC
+labels arguable reasonably-good reasonably-good reasonably-good realistically-best reasonably-good reasonably-good
+Alpha 2 2 0 39 0 2 5
+Beta 0 2 1 0 43 0 4
+Gamma 0 0 0 0 46 0 4
+Delta 0 0 0 0 50 0 0
+situation 39 card
+title The 3 or the king of trumps
+choices KC 3C
+labels probably-bad realistically-best
+Alpha 1 49
+Beta 3 47
+Gamma 0 50
+Delta 0 50
+situation 40 bid
+title An ace that can be trumped
+choices 0 1
+labels reasonably-good reasonably-good
+Alpha 0 50
+Beta 39 11
+Gamma 39 11
+Delta 39 11
+situation 41 bid
+title An ace and a king, but no trump
+choices 0 1 2
+labels reasonably-good arguable probably-bad
+Alpha 0 50 0
+Beta 47 3 0
+Gamma 50 0 0
+Delta 48 2 0
+situation 42 bid
+title Three kings
+choices 0 1 2 3
+labels probably-bad reasonably-good reasonably-good reasonably-good
+Alpha 0 0 50 0
+Beta 0 1 42 7
+Gamma 0 0 42 8
+Delta 0 0 48 2
+situation 43 bid
+title One good trump and two spades
+choices 0 1 2 3
+labels probably-bad realistically-best arguable probably-bad
+Alpha 0 50 0 0
+Beta 1 49 0 0
+Gamma 0 50 0 0
+Delta 0 50 0 0
+situation 44 bid
+title One middling trump among six players
+choices 0 1 2 3
+labels probably-bad realistically-best probably-bad realistically-wrong
+Alpha 0 50 0 0
+Beta 2 46 2 0
+Gamma 0 50 0 0
+Delta 0 50 0 0
+situation 45 bid
+title A small trump and a king
+choices 0 1 2 4
+labels arguable realistically-best probably-bad realistically-wrong
+Alpha 0 50 0 0
+Beta 4 45 1 0
+Gamma 0 50 0 0
+Delta 0 50 0 0
+situation 46 bid
+title The bid you can't make is 5
+choices 0 1 2 3 4 6
+labels clearly-wrong realistically-wrong probably-bad arguable realistically-best probably-bad
+Alpha 0 0 0 0 50 0
+Beta 0 0 0 1 49 0
+Gamma 0 0 0 0 50 0
+Delta 0 0 0 0 50 0
+situation 47 bid
+title Four trumps, with ace and king of spades
+choices 0 1 2 3 4 5 6
+labels clearly-wrong realistically-wrong probably-bad arguable reasonably-good realistically-best arguable
+Alpha 0 0 0 50 0 0 0
+Beta 0 0 0 1 31 17 1
+Gamma 0 0 0 0 42 8 0
+Delta 0 0 0 0 46 4 0
+situation 48 bid
+title Two trumps against one opponent
+choices 0 1 2 3 4 5 6 7
+labels clearly-wrong probably-bad probably-bad reasonably-good reasonably-good reasonably-good probably-bad realistically-wrong
+Alpha 0 0 0 50 0 0 0 0
+Beta 0 0 0 0 49 1 0 0
+Gamma 0 0 0 0 50 0 0 0
+Delta 0 0 0 0 50 0 0 0
+situation 49 bid
+title Choosing between 0 and 2
+choices 0 2 3 4 5 6 7
+labels arguable realistically-best probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 50 0 0 0 0 0 0
+Beta 0 50 0 0 0 0 0
+Gamma 0 50 0 0 0 0 0
+Delta 0 50 0 0 0 0 0
+situation 50 bid
+title You can work out every card, bidding
+choices 0 1 2 3 4 6 7 8
+labels clearly-wrong realistically-wrong realistically-wrong realistically-wrong realistically-wrong realistically-wrong realistically-best clearly-wrong
+Alpha 0 0 0 0 0 50 0 0
+Beta 0 0 0 0 0 1 49 0
+Gamma 0 0 0 0 0 0 50 0
+Delta 0 0 0 0 0 0 50 0
+situation 51 bid
+title Two aces and two queens, bidding last
+choices 0 1 2 3 4 5 7 8
+labels realistically-wrong probably-bad reasonably-good reasonably-good arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 50 0 0 0 0 0
+Beta 0 0 2 42 6 0 0 0
+Gamma 0 0 0 50 0 0 0 0
+Delta 0 0 0 50 0 0 0 0
+situation 52 card
+title A strong hand for a bid of 3
+choices KH JH AD QD JS AC KC
+labels probably-bad realistically-best probably-bad probably-bad reasonably-good probably-bad probably-bad
+Alpha 1 3 1 2 1 3 39
+Beta 2 0 0 0 1 1 46
+Gamma 0 0 0 0 0 0 50
+Delta 0 0 0 0 0 0 50
+situation 53 card
+title You can work out every card, card play
+choices QH AD KD AS JS
+labels realistically-wrong realistically-wrong realistically-wrong realistically-best realistically-wrong
+Alpha 0 1 2 44 3
+Beta 46 0 3 0 1
+Gamma 50 0 0 0 0
+Delta 50 0 0 0 0
+situation 54 card
+title Throw away your most dangerous card
+choices QH JH QD 10D 9D AS 10S
+labels reasonably-good reasonably-good probably-bad probably-bad probably-bad reasonably-good probably-bad
+Alpha 4 2 1 1 3 38 1
+Beta 1 5 1 0 0 42 1
+Gamma 0 2 0 0 0 48 0
+Delta 0 2 0 0 0 48 0
+situation 55 card
+title One more trick, with two aces in hand
+choices AH 10S AC
+labels probably-bad probably-bad realistically-best
+Alpha 2 46 2
+Beta 0 1 49
+Gamma 0 0 50
+Delta 0 0 50
+situation 56 card
+title An ace, a trump or a small card?
+choices AH 9H JS
+labels reasonably-good probably-bad reasonably-good
+Alpha 49 1 0
+Beta 1 3 46
+Gamma 0 0 50
+Delta 0 0 50
+situation 57 card
+title What to throw away
+choices AH 9H KD 9D
+labels probably-bad probably-bad probably-bad clearly-correct
+Alpha 45 2 1 2
+Beta 0 0 1 49
+Gamma 0 0 0 50
+Delta 0 0 0 50
+situation 58 card
+title Use the ace now, or wait?
+choices AD 9D
+labels realistically-best probably-bad
+Alpha 49 1
+Beta 50 0
+Gamma 50 0
+Delta 50 0
+situation 59 card
+title You must trump: the 9 or the ace?
+choices AC 9C
+labels clearly-correct clearly-wrong
+Alpha 2 48
+Beta 50 0
+Gamma 50 0
+Delta 50 0
+situation 60 card
+title The safest lead with a bid of 0
+choices AD 4D 10S 4C
+labels probably-bad probably-bad realistically-best probably-bad
+Alpha 2 1 1 46
+Beta 1 0 49 0
+Gamma 0 0 50 0
+Delta 0 0 50 0
+situation 61 card
+title One opponent wants both tricks
+choices QD 9D
+labels arguable realistically-best
+Alpha 0 50
+Beta 0 50
+Gamma 0 50
+Delta 0 50
+situation 62 bid
+title The hand from situation 28: the bid
+choices 0 1 2 3 4 5 6 7
+labels clearly-wrong probably-bad arguable realistically-best reasonably-good probably-bad probably-bad realistically-wrong
+Alpha 0 0 0 50 0 0 0 0
+Beta 0 0 0 10 39 1 0 0
+Gamma 0 0 0 7 43 0 0 0
+Delta 0 0 0 2 48 0 0 0
+situation 63 bid
+title The hand from situation 36: the bid
+choices 0 1 2 3 4 5 6
+labels clearly-wrong probably-bad reasonably-good realistically-best reasonably-good probably-bad realistically-wrong
+Alpha 0 0 0 50 0 0 0
+Beta 0 0 2 46 2 0 0
+Gamma 0 0 0 50 0 0 0
+Delta 0 0 0 50 0 0 0
+situation 64 bid
+title The hand from situation 54: the bid
+choices 0 2 3 4 5 6 7 8
+labels arguable realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 50 0 0 0 0 0 0 0
+Beta 19 30 1 0 0 0 0 0
+Gamma 20 30 0 0 0 0 0 0
+Delta 29 21 0 0 0 0 0 0
+situation 65 bid
+title The hand from situation 55: the bid
+choices 0 1 2 3 4 6 7 8
+labels clearly-wrong probably-bad probably-bad probably-bad arguable reasonably-good realistically-best arguable
+Alpha 0 0 0 0 0 50 0 0
+Beta 0 0 0 0 0 0 2 48
+Gamma 0 0 0 0 0 0 0 50
+Delta 0 0 0 0 0 0 0 50
+situation 66 bid
+title The hand from situation 60: the bid
+choices 0 1 2 3 4
+labels reasonably-good reasonably-good probably-bad realistically-wrong realistically-wrong
+Alpha 0 50 0 0 0
+Beta 0 48 2 0 0
+Gamma 0 50 0 0 0
+Delta 0 50 0 0 0
+list random fingerprint 02bfacbfbe824b13 situations 400
+situation 1 bid
+choices 0 1 2 3 4 5 6 7
+labels clearly-wrong realistically-wrong probably-bad arguable realistically-best reasonably-good arguable probably-bad
+Alpha 0 0 0 0 0 10 0 0
+Beta 0 0 0 0 1 9 0 0
+Gamma 0 0 0 0 0 10 0 0
+Delta 0 0 0 0 0 10 0 0
+situation 2 bid
+choices 0 2 3
+labels realistically-best arguable realistically-wrong
+Alpha 10 0 0
+Beta 1 9 0
+Gamma 0 10 0
+Delta 0 10 0
+situation 3 bid
+choices 0 2
+labels probably-bad realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 4 bid
+choices 0 1 3 4 5 6 7 8
+labels realistically-best reasonably-good probably-bad probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0
+Beta 10 0 0 0 0 0 0 0
+Gamma 10 0 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0 0
+situation 5 bid
+choices 0 1 2 3
+labels probably-bad reasonably-good realistically-best probably-bad
+Alpha 0 0 10 0
+Beta 0 0 10 0
+Gamma 0 0 10 0
+Delta 0 0 10 0
+situation 6 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad probably-bad arguable reasonably-good realistically-best reasonably-good arguable probably-bad probably-bad
+Alpha 0 0 0 10 0 0 0 0 0
+Beta 0 0 0 0 1 0 9 0 0
+Gamma 0 0 0 0 0 1 9 0 0
+Delta 0 0 0 0 0 0 10 0 0
+situation 7 bid
+choices 0 1 2 3 4 5 6 7
+labels clearly-wrong realistically-best probably-bad probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0 0
+Beta 0 10 0 0 0 0 0 0
+Gamma 0 10 0 0 0 0 0 0
+Delta 0 10 0 0 0 0 0 0
+situation 8 card
+choices KC 7C
+labels clearly-correct probably-bad
+Alpha 10 0
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 9 card
+choices 9D 7D 6D
+labels clearly-correct reasonably-good reasonably-good
+Alpha 10 0 0
+Beta 10 0 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 10 card
+choices AS 9C
+labels realistically-best reasonably-good
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 1 9
+situation 11 bid
+choices 0 1 2 3 4 6 7 8
+labels probably-bad arguable reasonably-good realistically-best arguable realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0 0
+Beta 0 0 6 4 0 0 0 0
+Gamma 0 0 8 2 0 0 0 0
+Delta 0 0 8 2 0 0 0 0
+situation 12 bid
+choices 0 1 2 3 4 5 6 7
+labels clearly-wrong realistically-best reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0 0
+Beta 0 9 1 0 0 0 0 0
+Gamma 0 10 0 0 0 0 0 0
+Delta 0 10 0 0 0 0 0 0
+situation 13 bid
+choices 0 1 2 3
+labels realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0
+Beta 10 0 0 0
+Gamma 10 0 0 0
+Delta 10 0 0 0
+situation 14 bid
+choices 0 1 2 3
+labels realistically-best arguable probably-bad realistically-wrong
+Alpha 0 10 0 0
+Beta 2 8 0 0
+Gamma 2 8 0 0
+Delta 0 10 0 0
+situation 15 bid
+choices 0 1 2 3 5 6 7 8
+labels arguable reasonably-good realistically-best arguable probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0 0 0 0
+Beta 2 8 0 0 0 0 0 0
+Gamma 0 10 0 0 0 0 0 0
+Delta 0 10 0 0 0 0 0 0
+situation 16 bid
+choices 0 1 2 3 4 6 7 8
+labels probably-bad realistically-best arguable probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0
+Beta 0 10 0 0 0 0 0 0
+Gamma 0 10 0 0 0 0 0 0
+Delta 0 10 0 0 0 0 0 0
+situation 17 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable realistically-best reasonably-good arguable probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0 0
+Beta 0 0 7 3 0 0 0 0 0
+Gamma 0 0 5 5 0 0 0 0 0
+Delta 0 0 6 4 0 0 0 0 0
+situation 18 bid
+choices 0 1
+labels probably-bad realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 19 bid
+choices 0 1 2 3 4 5 6
+labels probably-bad arguable realistically-best reasonably-good probably-bad probably-bad realistically-wrong
+Alpha 0 0 0 10 0 0 0
+Beta 0 0 0 10 0 0 0
+Gamma 0 0 0 10 0 0 0
+Delta 0 0 0 10 0 0 0
+situation 20 bid
+choices 0 1 2 3 4
+labels clearly-wrong probably-bad arguable reasonably-good realistically-best
+Alpha 0 0 0 0 10
+Beta 0 0 0 0 10
+Gamma 0 0 0 0 10
+Delta 0 0 0 0 10
+situation 21 card
+choices QS 8S 7S
+labels realistically-best reasonably-good reasonably-good
+Alpha 9 1 0
+Beta 10 0 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 22 bid
+choices 0 1 2
+labels realistically-best arguable realistically-wrong
+Alpha 0 10 0
+Beta 9 1 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 23 bid
+choices 0 1 2 3 5 6
+labels probably-bad realistically-best probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0
+Beta 1 9 0 0 0 0
+Gamma 0 10 0 0 0 0
+Delta 0 10 0 0 0 0
+situation 24 card
+choices QH JH QC JC
+labels reasonably-good realistically-best reasonably-good reasonably-good
+Alpha 0 10 0 0
+Beta 0 9 0 1
+Gamma 0 10 0 0
+Delta 0 10 0 0
+situation 25 card
+choices AD KD
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 26 bid
+choices 0 1
+labels clearly-correct clearly-wrong
+Alpha 10 0
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 27 bid
+choices 0 1 3 4 5 6 7 8
+labels probably-bad probably-bad reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong
+Alpha 0 0 10 0 0 0 0 0
+Beta 0 0 10 0 0 0 0 0
+Gamma 0 0 10 0 0 0 0 0
+Delta 0 0 10 0 0 0 0 0
+situation 28 bid
+choices 0 1 2 3 4 5 6 7 8
+labels realistically-best arguable probably-bad probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0 0 0 0 0
+Beta 10 0 0 0 0 0 0 0 0
+Gamma 10 0 0 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0 0 0
+situation 29 card
+choices KH 8H 6H 5H 3H AD
+labels arguable reasonably-good reasonably-good realistically-best arguable probably-bad
+Alpha 0 0 0 2 1 7
+Beta 0 8 0 2 0 0
+Gamma 0 2 0 8 0 0
+Delta 0 5 0 5 0 0
+situation 30 card
+choices QS 9S 7S JC 10C 8C 7C
+labels realistically-best reasonably-good reasonably-good reasonably-good reasonably-good reasonably-good reasonably-good
+Alpha 9 0 0 1 0 0 0
+Beta 10 0 0 0 0 0 0
+Gamma 7 1 0 0 1 0 1
+Delta 5 0 0 0 3 0 2
+situation 31 card
+choices AH AD 8D
+labels probably-bad probably-bad realistically-best
+Alpha 0 10 0
+Beta 0 0 10
+Gamma 0 0 10
+Delta 0 0 10
+situation 32 bid
+choices 0 1 2 3
+labels arguable arguable realistically-best arguable
+Alpha 0 0 10 0
+Beta 0 0 10 0
+Gamma 0 0 10 0
+Delta 0 0 10 0
+situation 33 card
+choices AD 3D 7S 5S
+labels realistically-best probably-bad arguable arguable
+Alpha 10 0 0 0
+Beta 7 0 1 2
+Gamma 10 0 0 0
+Delta 10 0 0 0
+situation 34 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good realistically-best reasonably-good reasonably-good arguable arguable probably-bad probably-bad realistically-wrong
+Alpha 0 0 10 0 0 0 0 0 0
+Beta 3 7 0 0 0 0 0 0 0
+Gamma 3 7 0 0 0 0 0 0 0
+Delta 3 7 0 0 0 0 0 0 0
+situation 35 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good realistically-best reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0 0 0 0 0
+Beta 7 3 0 0 0 0 0 0 0
+Gamma 9 1 0 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0 0 0
+situation 36 card
+choices QH JH AC
+labels reasonably-good reasonably-good realistically-best
+Alpha 0 0 10
+Beta 0 1 9
+Gamma 0 4 6
+Delta 0 10 0
+situation 37 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good realistically-best reasonably-good arguable arguable probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0 0
+Beta 10 0 0 0 0 0 0 0 0
+Gamma 10 0 0 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0 0 0
+situation 38 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0 0 0 0 0
+Beta 9 1 0 0 0 0 0 0 0
+Gamma 10 0 0 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0 0 0
+situation 39 card
+choices 10S 9S 8S
+labels clearly-correct clearly-correct clearly-correct
+Alpha 0 0 10
+Beta 0 0 10
+Gamma 0 0 10
+Delta 0 0 10
+situation 40 card
+choices AC 7C 3C
+labels realistically-best reasonably-good reasonably-good
+Alpha 9 0 1
+Beta 10 0 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 41 bid
+choices 0 1 2 3 4 5 6 7 8
+labels realistically-best reasonably-good arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0 0 0 0 0
+Beta 10 0 0 0 0 0 0 0 0
+Gamma 10 0 0 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0 0 0
+situation 42 bid
+choices 0 1 2 3 4 5
+labels probably-bad realistically-best probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0
+Beta 0 10 0 0 0 0
+Gamma 0 10 0 0 0 0
+Delta 0 10 0 0 0 0
+situation 43 card
+choices JD 8D 7D
+labels realistically-best reasonably-good reasonably-good
+Alpha 10 0 0
+Beta 10 0 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 44 card
+choices 7D AC
+labels arguable realistically-best
+Alpha 2 8
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 45 card
+choices QH QS
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 46 card
+choices QD JC
+labels probably-bad realistically-best
+Alpha 2 8
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 47 card
+choices QS JS
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 48 card
+choices AC KC
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 49 bid
+choices 0 1 3 4 5
+labels realistically-best probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0
+Beta 10 0 0 0 0
+Gamma 10 0 0 0 0
+Delta 10 0 0 0 0
+situation 50 card
+choices JH 7C
+labels realistically-best reasonably-good
+Alpha 0 10
+Beta 1 9
+Gamma 0 10
+Delta 0 10
+situation 51 bid
+choices 0 1 2 4 5 6 7
+labels arguable reasonably-good realistically-best probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0
+Beta 0 8 2 0 0 0 0
+Gamma 0 9 1 0 0 0 0
+Delta 0 10 0 0 0 0 0
+situation 52 bid
+choices 0 1 2 3
+labels probably-bad realistically-best probably-bad probably-bad
+Alpha 0 10 0 0
+Beta 0 10 0 0
+Gamma 0 10 0 0
+Delta 0 10 0 0
+situation 53 card
+choices QH JH 10S
+labels clearly-correct clearly-correct clearly-correct
+Alpha 1 0 9
+Beta 0 0 10
+Gamma 0 0 10
+Delta 0 0 10
+situation 54 bid
+choices 0 1 2 3 4
+labels realistically-best reasonably-good probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0
+Beta 10 0 0 0 0
+Gamma 10 0 0 0 0
+Delta 10 0 0 0 0
+situation 55 card
+choices 10C 8C
+labels arguable realistically-best
+Alpha 9 1
+Beta 1 9
+Gamma 1 9
+Delta 0 10
+situation 56 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable reasonably-good reasonably-good realistically-best reasonably-good arguable probably-bad realistically-wrong
+Alpha 0 0 10 0 0 0 0 0 0
+Beta 0 8 2 0 0 0 0 0 0
+Gamma 0 10 0 0 0 0 0 0 0
+Delta 0 9 0 0 0 0 0 0 1
+situation 57 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad reasonably-good realistically-best reasonably-good reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0 0 0
+Beta 0 0 2 2 6 0 0 0 0
+Gamma 0 0 3 6 1 0 0 0 0
+Delta 0 0 1 1 8 0 0 0 0
+situation 58 card
+choices AH 10H 8H 7H 5S
+labels clearly-wrong arguable reasonably-good reasonably-good realistically-best
+Alpha 0 0 0 10 0
+Beta 1 0 0 9 0
+Gamma 0 0 0 9 1
+Delta 0 0 0 10 0
+situation 59 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable realistically-best reasonably-good arguable probably-bad probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0 0 0 0 0
+Beta 4 5 0 1 0 0 0 0 0
+Gamma 2 6 2 0 0 0 0 0 0
+Delta 2 5 3 0 0 0 0 0 0
+situation 60 bid
+choices 0 1 2 3 4 5 6
+labels probably-bad reasonably-good realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0
+Beta 0 1 9 0 0 0 0
+Gamma 0 0 10 0 0 0 0
+Delta 0 0 10 0 0 0 0
+situation 61 bid
+choices 0 1 2 3 4 6 7 8
+labels arguable reasonably-good realistically-best reasonably-good reasonably-good probably-bad probably-bad realistically-wrong
+Alpha 0 0 10 0 0 0 0 0
+Beta 9 1 0 0 0 0 0 0
+Gamma 10 0 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0 0
+situation 62 card
+choices QH 9H 9D 7D 10S 9S KC 10C
+labels reasonably-good reasonably-good reasonably-good reasonably-good reasonably-good realistically-best reasonably-good reasonably-good
+Alpha 0 0 0 10 0 0 0 0
+Beta 3 1 0 0 0 0 2 4
+Gamma 1 2 0 1 0 1 1 4
+Delta 2 0 0 0 0 2 1 5
+situation 63 bid
+choices 0 1 2 3
+labels realistically-best arguable probably-bad probably-bad
+Alpha 0 10 0 0
+Beta 10 0 0 0
+Gamma 10 0 0 0
+Delta 10 0 0 0
+situation 64 card
+choices JC 7C
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 65 card
+choices AH KH JH
+labels reasonably-good realistically-best clearly-wrong
+Alpha 1 9 0
+Beta 0 10 0
+Gamma 0 10 0
+Delta 0 10 0
+situation 66 bid
+choices 0 1 2 3 5 6 7
+labels probably-bad realistically-best arguable probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0
+Beta 0 9 1 0 0 0 0
+Gamma 0 10 0 0 0 0 0
+Delta 0 10 0 0 0 0 0
+situation 67 card
+choices 10H 5H AD 10D KS JS 8S
+labels reasonably-good reasonably-good reasonably-good realistically-best arguable reasonably-good reasonably-good
+Alpha 0 8 0 1 0 0 1
+Beta 3 0 1 5 0 0 1
+Gamma 0 0 1 9 0 0 0
+Delta 1 0 0 9 0 0 0
+situation 68 bid
+choices 0 1
+labels realistically-best arguable
+Alpha 0 10
+Beta 8 2
+Gamma 9 1
+Delta 10 0
+situation 69 card
+choices 5S 8C 4C
+labels reasonably-good realistically-best reasonably-good
+Alpha 0 10 0
+Beta 1 9 0
+Gamma 2 8 0
+Delta 0 10 0
+situation 70 bid
+choices 0 1 2
+labels realistically-best probably-bad realistically-wrong
+Alpha 0 10 0
+Beta 10 0 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 71 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable realistically-best reasonably-good arguable probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0 0 0 0 0
+Beta 1 7 2 0 0 0 0 0 0
+Gamma 3 7 0 0 0 0 0 0 0
+Delta 1 9 0 0 0 0 0 0 0
+situation 72 bid
+choices 0 1 2 3 4 5 6
+labels realistically-best reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0
+Beta 7 3 0 0 0 0 0
+Gamma 8 2 0 0 0 0 0
+Delta 9 1 0 0 0 0 0
+situation 73 bid
+choices 0 1
+labels clearly-wrong clearly-correct
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 74 bid
+choices 0 1 2
+labels realistically-best probably-bad probably-bad
+Alpha 0 10 0
+Beta 10 0 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 75 card
+choices QH 7H KC
+labels arguable reasonably-good realistically-best
+Alpha 0 9 1
+Beta 0 0 10
+Gamma 0 0 10
+Delta 0 1 9
+situation 76 card
+choices AH JH JC
+labels realistically-best probably-bad arguable
+Alpha 0 0 10
+Beta 9 0 1
+Gamma 10 0 0
+Delta 10 0 0
+situation 77 bid
+choices 0 1 3 4 5 6 7
+labels arguable reasonably-good realistically-best probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0
+Beta 0 0 10 0 0 0 0
+Gamma 0 1 9 0 0 0 0
+Delta 0 0 10 0 0 0 0
+situation 78 bid
+choices 0 1
+labels probably-bad realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 79 bid
+choices 0 1 2 3 4
+labels realistically-wrong arguable realistically-best arguable probably-bad
+Alpha 0 0 0 10 0
+Beta 0 0 4 6 0
+Gamma 0 0 2 8 0
+Delta 0 0 0 10 0
+situation 80 card
+choices AH KH 10H KC
+labels reasonably-good realistically-best reasonably-good reasonably-good
+Alpha 0 0 9 1
+Beta 0 1 9 0
+Gamma 0 0 10 0
+Delta 0 0 0 10
+situation 81 card
+choices AH 9H 8H KS 10S 7S
+labels probably-bad reasonably-good reasonably-good reasonably-good reasonably-good realistically-best
+Alpha 6 1 1 0 1 1
+Beta 1 0 1 0 0 8
+Gamma 0 0 0 0 0 10
+Delta 1 0 0 0 0 9
+situation 82 bid
+choices 0 1 2 3 4 6 7 8
+labels probably-bad arguable reasonably-good realistically-best arguable arguable probably-bad realistically-wrong
+Alpha 0 0 10 0 0 0 0 0
+Beta 0 0 1 7 2 0 0 0
+Gamma 0 3 2 5 0 0 0 0
+Delta 0 2 0 8 0 0 0 0
+situation 83 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good realistically-best reasonably-good arguable probably-bad probably-bad probably-bad realistically-wrong
+Alpha 0 0 10 0 0 0 0 0 0
+Beta 0 3 7 0 0 0 0 0 0
+Gamma 0 3 7 0 0 0 0 0 0
+Delta 0 2 8 0 0 0 0 0 0
+situation 84 card
+choices 7C 3C
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 85 card
+choices KC QC
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 86 card
+choices QH AD 10D
+labels realistically-best reasonably-good reasonably-good
+Alpha 0 0 10
+Beta 9 0 1
+Gamma 10 0 0
+Delta 10 0 0
+situation 87 bid
+choices 0 1
+labels arguable realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 88 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0 0 0
+Beta 0 1 9 0 0 0 0 0 0
+Gamma 0 0 10 0 0 0 0 0 0
+Delta 0 0 10 0 0 0 0 0 0
+situation 89 bid
+choices 0 2 3 4 5 6 7 8
+labels reasonably-good realistically-best probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0 0 0 0
+Beta 10 0 0 0 0 0 0 0
+Gamma 10 0 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0 0
+situation 90 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad probably-bad arguable realistically-best reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 0 10 0 0 0 0 0
+Beta 0 0 1 9 0 0 0 0 0
+Gamma 0 0 0 8 2 0 0 0 0
+Delta 0 0 0 8 2 0 0 0 0
+situation 91 bid
+choices 0 1 2 3 5 6 7 8
+labels arguable realistically-best reasonably-good probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0 0 0 0
+Beta 6 4 0 0 0 0 0 0
+Gamma 7 3 0 0 0 0 0 0
+Delta 9 1 0 0 0 0 0 0
+situation 92 bid
+choices 0 1 2 3 4
+labels realistically-best probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0
+Beta 10 0 0 0 0
+Gamma 10 0 0 0 0
+Delta 10 0 0 0 0
+situation 93 bid
+choices 1 2 3 4 5
+labels realistically-best probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0
+Beta 10 0 0 0 0
+Gamma 10 0 0 0 0
+Delta 10 0 0 0 0
+situation 94 bid
+choices 0 1 2
+labels arguable realistically-best probably-bad
+Alpha 0 10 0
+Beta 1 9 0
+Gamma 0 10 0
+Delta 0 10 0
+situation 95 bid
+choices 0 1 2 3 5 6 7 8
+labels probably-bad reasonably-good realistically-best arguable probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0
+Beta 0 8 2 0 0 0 0 0
+Gamma 0 9 1 0 0 0 0 0
+Delta 0 10 0 0 0 0 0 0
+situation 96 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0 0
+Beta 0 5 5 0 0 0 0 0 0
+Gamma 0 6 4 0 0 0 0 0 0
+Delta 0 9 1 0 0 0 0 0 0
+situation 97 bid
+choices 0 1 2 3 4 5 6
+labels probably-bad realistically-best reasonably-good probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0
+Beta 0 7 3 0 0 0 0
+Gamma 0 6 4 0 0 0 0
+Delta 0 4 6 0 0 0 0
+situation 98 card
+choices 6D QC
+labels probably-bad realistically-best
+Alpha 1 9
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 99 card
+choices QH 9H 5H 9D JS
+labels reasonably-good reasonably-good reasonably-good reasonably-good realistically-best
+Alpha 0 0 10 0 0
+Beta 0 2 2 4 2
+Gamma 0 0 0 6 4
+Delta 0 0 0 8 2
+situation 100 bid
+choices 0 2 3
+labels realistically-best probably-bad realistically-wrong
+Alpha 0 10 0
+Beta 10 0 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 101 card
+choices AH QH
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 102 card
+choices JD JC
+labels realistically-best reasonably-good
+Alpha 8 2
+Beta 7 3
+Gamma 5 5
+Delta 6 4
+situation 103 bid
+choices 0 1 2 3 4 6 7 8
+labels arguable reasonably-good realistically-best reasonably-good arguable probably-bad probably-bad probably-bad
+Alpha 0 0 10 0 0 0 0 0
+Beta 9 0 0 0 0 0 0 1
+Gamma 10 0 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0 0
+situation 104 card
+choices AD QS 9S 8S JC
+labels realistically-best arguable arguable arguable reasonably-good
+Alpha 10 0 0 0 0
+Beta 8 1 0 0 1
+Gamma 10 0 0 0 0
+Delta 10 0 0 0 0
+situation 105 card
+choices JH KD AC
+labels realistically-best reasonably-good probably-bad
+Alpha 0 0 10
+Beta 8 2 0
+Gamma 9 1 0
+Delta 10 0 0
+situation 106 card
+choices AC 9C
+labels clearly-correct arguable
+Alpha 9 1
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 107 card
+choices QS KC JC 9C
+labels reasonably-good arguable realistically-best reasonably-good
+Alpha 0 0 0 10
+Beta 9 0 1 0
+Gamma 10 0 0 0
+Delta 10 0 0 0
+situation 108 bid
+choices 0 1 2
+labels probably-bad realistically-best reasonably-good
+Alpha 0 0 10
+Beta 0 10 0
+Gamma 0 10 0
+Delta 0 10 0
+situation 109 card
+choices AH JC
+labels realistically-best arguable
+Alpha 1 9
+Beta 9 1
+Gamma 10 0
+Delta 10 0
+situation 110 card
+choices 9H 8H
+labels clearly-correct clearly-correct
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 111 card
+choices JD KC QC JC
+labels realistically-wrong reasonably-good reasonably-good realistically-best
+Alpha 0 0 0 10
+Beta 0 0 0 10
+Gamma 0 0 0 10
+Delta 0 0 0 10
+situation 112 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good reasonably-good realistically-best reasonably-good arguable probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0 0
+Beta 0 6 3 1 0 0 0 0 0
+Gamma 0 9 1 0 0 0 0 0 0
+Delta 0 8 2 0 0 0 0 0 0
+situation 113 bid
+choices 0 1 2 3
+labels probably-bad realistically-best arguable probably-bad
+Alpha 0 0 10 0
+Beta 0 2 8 0
+Gamma 0 3 7 0
+Delta 0 6 4 0
+situation 114 bid
+choices 0 1 2
+labels arguable realistically-best arguable
+Alpha 0 0 10
+Beta 0 9 1
+Gamma 0 10 0
+Delta 0 10 0
+situation 115 bid
+choices 0 1
+labels arguable realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 116 card
+choices KS QS 10C
+labels reasonably-good realistically-best reasonably-good
+Alpha 0 10 0
+Beta 0 10 0
+Gamma 0 10 0
+Delta 0 10 0
+situation 117 card
+choices KH JD AC
+labels clearly-correct clearly-wrong clearly-wrong
+Alpha 0 9 1
+Beta 0 9 1
+Gamma 10 0 0
+Delta 10 0 0
+situation 118 card
+choices QS KC
+labels realistically-best probably-bad
+Alpha 10 0
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 119 card
+choices KD 10C 8C
+labels clearly-wrong reasonably-good realistically-best
+Alpha 7 1 2
+Beta 10 0 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 120 bid
+choices 0 1
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 5 5
+Gamma 5 5
+Delta 4 6
+situation 121 bid
+choices 0 1 3 4 5 6 7
+labels arguable realistically-best realistically-wrong realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0
+Beta 0 10 0 0 0 0 0
+Gamma 0 10 0 0 0 0 0
+Delta 0 10 0 0 0 0 0
+situation 122 card
+choices KD QD JD AS QS
+labels reasonably-good reasonably-good reasonably-good clearly-wrong realistically-best
+Alpha 2 0 8 0 0
+Beta 0 0 8 1 1
+Gamma 0 0 10 0 0
+Delta 0 0 10 0 0
+situation 123 bid
+choices 0 1 2 3 4
+labels realistically-best probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0
+Beta 10 0 0 0 0
+Gamma 10 0 0 0 0
+Delta 10 0 0 0 0
+situation 124 card
+choices AH KH QH
+labels clearly-correct clearly-correct clearly-correct
+Alpha 0 0 10
+Beta 0 0 10
+Gamma 0 0 10
+Delta 0 0 10
+situation 125 card
+choices 7D 8S 6S KC 6C
+labels realistically-best reasonably-good reasonably-good probably-bad reasonably-good
+Alpha 0 0 1 9 0
+Beta 0 7 1 0 2
+Gamma 0 6 1 0 3
+Delta 0 10 0 0 0
+situation 126 bid
+choices 0 1 2 4 5 6 7 8
+labels probably-bad arguable reasonably-good realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0 0
+Beta 0 1 9 0 0 0 0 0
+Gamma 0 0 10 0 0 0 0 0
+Delta 0 0 10 0 0 0 0 0
+situation 127 bid
+choices 0 1 2 3 4 5 6
+labels clearly-wrong probably-bad probably-bad arguable reasonably-good realistically-best reasonably-good
+Alpha 0 0 0 0 10 0 0
+Beta 0 0 0 0 0 6 4
+Gamma 0 0 0 0 0 9 1
+Delta 0 0 0 0 0 7 3
+situation 128 bid
+choices 0 1 2 3 4
+labels clearly-wrong reasonably-good realistically-best probably-bad realistically-wrong
+Alpha 0 0 0 10 0
+Beta 0 8 2 0 0
+Gamma 0 10 0 0 0
+Delta 0 10 0 0 0
+situation 129 bid
+choices 0 1 2 3 4 5 6 7 8
+labels realistically-best reasonably-good reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0 0 0 0 0
+Beta 10 0 0 0 0 0 0 0 0
+Gamma 10 0 0 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0 0 0
+situation 130 card
+choices AD KD AS
+labels reasonably-good realistically-best probably-bad
+Alpha 2 0 8
+Beta 0 10 0
+Gamma 0 10 0
+Delta 0 10 0
+situation 131 bid
+choices 0 1 2 3 4 5 6 7
+labels clearly-wrong probably-bad arguable realistically-best reasonably-good arguable probably-bad realistically-wrong
+Alpha 0 0 0 10 0 0 0 0
+Beta 0 0 1 5 4 0 0 0
+Gamma 0 0 1 0 9 0 0 0
+Delta 0 0 0 2 8 0 0 0
+situation 132 bid
+choices 0 1 2 3 4 5 6
+labels clearly-wrong arguable realistically-best probably-bad probably-bad probably-bad realistically-wrong
+Alpha 0 0 10 0 0 0 0
+Beta 0 1 8 0 1 0 0
+Gamma 0 0 10 0 0 0 0
+Delta 0 0 10 0 0 0 0
+situation 133 card
+choices JH AD 8C
+labels probably-bad clearly-correct probably-bad
+Alpha 0 10 0
+Beta 0 10 0
+Gamma 0 10 0
+Delta 0 10 0
+situation 134 bid
+choices 0 1 2 3 4 5 6 7
+labels clearly-wrong clearly-wrong clearly-wrong probably-bad reasonably-good realistically-best probably-bad realistically-wrong
+Alpha 0 0 0 0 0 10 0 0
+Beta 0 0 0 0 0 8 2 0
+Gamma 0 0 0 0 0 10 0 0
+Delta 0 0 0 0 0 10 0 0
+situation 135 bid
+choices 0 1 2 3 4 5 6 7
+labels probably-bad realistically-best probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0
+Beta 0 10 0 0 0 0 0 0
+Gamma 0 10 0 0 0 0 0 0
+Delta 0 10 0 0 0 0 0 0
+situation 136 card
+choices AD KD 9D 6D
+labels reasonably-good realistically-best reasonably-good reasonably-good
+Alpha 3 7 0 0
+Beta 0 10 0 0
+Gamma 0 10 0 0
+Delta 0 10 0 0
+situation 137 card
+choices KH QD AC KC
+labels reasonably-good realistically-best arguable arguable
+Alpha 2 7 1 0
+Beta 0 9 0 1
+Gamma 0 10 0 0
+Delta 1 9 0 0
+situation 138 bid
+choices 0 1 2 3 4 5
+labels probably-bad arguable realistically-best probably-bad probably-bad realistically-wrong
+Alpha 0 0 10 0 0 0
+Beta 0 0 9 1 0 0
+Gamma 0 0 10 0 0 0
+Delta 0 0 10 0 0 0
+situation 139 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable realistically-best probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0 0 0
+Beta 0 0 10 0 0 0 0 0 0
+Gamma 0 0 10 0 0 0 0 0 0
+Delta 0 0 10 0 0 0 0 0 0
+situation 140 bid
+choices 0 1 2 3 4 6
+labels realistically-wrong probably-bad arguable realistically-best reasonably-good realistically-wrong
+Alpha 0 0 0 10 0 0
+Beta 0 0 0 1 9 0
+Gamma 0 0 0 0 10 0
+Delta 0 0 0 0 10 0
+situation 141 bid
+choices 0 1 2 3 4 5 7
+labels realistically-wrong arguable realistically-best reasonably-good probably-bad probably-bad realistically-wrong
+Alpha 0 0 10 0 0 0 0
+Beta 0 0 8 2 0 0 0
+Gamma 0 0 9 1 0 0 0
+Delta 0 0 10 0 0 0 0
+situation 142 card
+choices QH AD QD JD KS QC
+labels arguable arguable arguable arguable realistically-best reasonably-good
+Alpha 0 9 0 0 0 1
+Beta 1 0 0 0 1 8
+Gamma 0 0 0 0 0 10
+Delta 0 0 0 0 0 10
+situation 143 card
+choices QH 7H
+labels arguable realistically-best
+Alpha 10 0
+Beta 1 9
+Gamma 2 8
+Delta 0 10
+situation 144 card
+choices KH KS JS 10S JC
+labels realistically-best probably-bad probably-bad probably-bad arguable
+Alpha 9 0 0 1 0
+Beta 10 0 0 0 0
+Gamma 10 0 0 0 0
+Delta 10 0 0 0 0
+situation 145 bid
+choices 0 1 2
+labels realistically-best realistically-wrong realistically-wrong
+Alpha 10 0 0
+Beta 10 0 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 146 card
+choices AS 10S 8S
+labels reasonably-good reasonably-good realistically-best
+Alpha 9 0 1
+Beta 10 0 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 147 bid
+choices 0 1 2 3
+labels realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0
+Beta 10 0 0 0
+Gamma 10 0 0 0
+Delta 10 0 0 0
+situation 148 card
+choices QC 10C
+labels realistically-best arguable
+Alpha 9 1
+Beta 9 1
+Gamma 10 0
+Delta 10 0
+situation 149 card
+choices JH QD QS
+labels realistically-best reasonably-good reasonably-good
+Alpha 10 0 0
+Beta 9 0 1
+Gamma 8 1 1
+Delta 5 1 4
+situation 150 card
+choices 8D 3D
+labels realistically-best reasonably-good
+Alpha 9 1
+Beta 8 2
+Gamma 7 3
+Delta 9 1
+situation 151 bid
+choices 0 1 2 3 4 6 7 8
+labels probably-bad probably-bad arguable arguable realistically-best probably-bad probably-bad realistically-wrong
+Alpha 0 0 0 10 0 0 0 0
+Beta 0 0 0 0 10 0 0 0
+Gamma 0 0 0 0 10 0 0 0
+Delta 0 0 0 0 10 0 0 0
+situation 152 card
+choices 5C 3C
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 153 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good reasonably-good reasonably-good realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0 0
+Beta 1 9 0 0 0 0 0 0 0
+Gamma 1 9 0 0 0 0 0 0 0
+Delta 0 10 0 0 0 0 0 0 0
+situation 154 bid
+choices 0 1 2 3 4
+labels arguable realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0
+Beta 2 8 0 0 0
+Gamma 0 10 0 0 0
+Delta 0 10 0 0 0
+situation 155 bid
+choices 0 1 2 3 4 5 6 7
+labels realistically-best reasonably-good probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0 0 0 0
+Beta 5 4 1 0 0 0 0 0
+Gamma 9 1 0 0 0 0 0 0
+Delta 8 2 0 0 0 0 0 0
+situation 156 bid
+choices 0 1 2 3 5 6 7 8
+labels probably-bad arguable reasonably-good realistically-best probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0
+Beta 0 0 2 8 0 0 0 0
+Gamma 0 0 3 7 0 0 0 0
+Delta 0 0 1 9 0 0 0 0
+situation 157 card
+choices QH JC
+labels realistically-best reasonably-good
+Alpha 7 3
+Beta 9 1
+Gamma 6 4
+Delta 5 5
+situation 158 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad probably-bad arguable reasonably-good realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0 0 0
+Beta 0 0 0 2 8 0 0 0 0
+Gamma 0 0 0 1 9 0 0 0 0
+Delta 0 0 0 0 10 0 0 0 0
+situation 159 bid
+choices 0 1 2 3 4 5
+labels clearly-wrong arguable realistically-best reasonably-good arguable realistically-wrong
+Alpha 0 0 0 10 0 0
+Beta 0 1 6 2 1 0
+Gamma 0 4 4 0 2 0
+Delta 0 4 1 0 5 0
+situation 160 bid
+choices 0 1 2 3 4 5
+labels arguable realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0
+Beta 0 8 2 0 0 0
+Gamma 0 10 0 0 0 0
+Delta 0 10 0 0 0 0
+situation 161 card
+choices KD 7D KC
+labels clearly-wrong realistically-best probably-bad
+Alpha 0 0 10
+Beta 0 10 0
+Gamma 0 10 0
+Delta 0 10 0
+situation 162 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad reasonably-good realistically-best reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0 0
+Beta 0 4 5 1 0 0 0 0 0
+Gamma 0 3 7 0 0 0 0 0 0
+Delta 0 5 5 0 0 0 0 0 0
+situation 163 card
+choices AC QC JC
+labels realistically-best arguable arguable
+Alpha 10 0 0
+Beta 9 1 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 164 card
+choices QC 10C
+labels realistically-best reasonably-good
+Alpha 10 0
+Beta 8 2
+Gamma 10 0
+Delta 10 0
+situation 165 bid
+choices 0 1 2 3 4
+labels reasonably-good realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0
+Beta 0 10 0 0 0
+Gamma 0 10 0 0 0
+Delta 0 10 0 0 0
+situation 166 bid
+choices 0 1 2 3 4 5 6 7
+labels probably-bad arguable realistically-best arguable probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0 0
+Beta 0 0 8 2 0 0 0 0
+Gamma 0 0 8 2 0 0 0 0
+Delta 0 0 10 0 0 0 0 0
+situation 167 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable reasonably-good realistically-best reasonably-good arguable probably-bad probably-bad realistically-wrong
+Alpha 0 0 10 0 0 0 0 0 0
+Beta 0 0 0 1 7 2 0 0 0
+Gamma 0 0 0 2 7 1 0 0 0
+Delta 0 0 0 2 7 1 0 0 0
+situation 168 card
+choices 10H 10D 10S 9S
+labels realistically-best reasonably-good reasonably-good reasonably-good
+Alpha 9 1 0 0
+Beta 6 4 0 0
+Gamma 9 1 0 0
+Delta 8 2 0 0
+situation 169 bid
+choices 0 1 2 3 4 5 6
+labels clearly-wrong clearly-wrong probably-bad realistically-best arguable probably-bad probably-bad
+Alpha 0 0 0 0 10 0 0
+Beta 0 0 0 7 3 0 0
+Gamma 0 0 0 7 3 0 0
+Delta 0 0 0 8 2 0 0
+situation 170 card
+choices JH QD 9D JC 10C
+labels reasonably-good reasonably-good reasonably-good reasonably-good realistically-best
+Alpha 0 1 0 1 8
+Beta 6 0 4 0 0
+Gamma 9 0 1 0 0
+Delta 9 0 1 0 0
+situation 171 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable realistically-best reasonably-good arguable probably-bad probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0 0
+Beta 2 8 0 0 0 0 0 0 0
+Gamma 2 8 0 0 0 0 0 0 0
+Delta 2 8 0 0 0 0 0 0 0
+situation 172 card
+choices AH AD KD QS
+labels probably-bad reasonably-good reasonably-good realistically-best
+Alpha 10 0 0 0
+Beta 0 0 0 10
+Gamma 0 0 0 10
+Delta 0 0 0 10
+situation 173 card
+choices 9D 9C
+labels clearly-correct clearly-correct
+Alpha 8 2
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 174 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good realistically-best reasonably-good reasonably-good arguable probably-bad probably-bad probably-bad realistically-wrong
+Alpha 0 0 10 0 0 0 0 0 0
+Beta 2 5 3 0 0 0 0 0 0
+Gamma 0 9 1 0 0 0 0 0 0
+Delta 0 10 0 0 0 0 0 0 0
+situation 175 card
+choices 9C 8C
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 176 bid
+choices 0 1 2 3 4 5 6 7 8
+labels realistically-best arguable probably-bad probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0 0 0 0 0
+Beta 10 0 0 0 0 0 0 0 0
+Gamma 10 0 0 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0 0 0
+situation 177 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad probably-bad probably-bad arguable reasonably-good realistically-best arguable probably-bad arguable
+Alpha 0 0 0 0 0 10 0 0 0
+Beta 0 0 0 0 0 0 0 0 10
+Gamma 0 0 0 0 0 0 0 0 10
+Delta 0 0 0 0 0 0 0 0 10
+situation 178 card
+choices KD 7D
+labels realistically-best reasonably-good
+Alpha 7 3
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 179 bid
+choices 0 1 2
+labels realistically-best probably-bad realistically-wrong
+Alpha 10 0 0
+Beta 10 0 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 180 bid
+choices 0 1 2
+labels realistically-best probably-bad realistically-wrong
+Alpha 10 0 0
+Beta 10 0 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 181 card
+choices QH 9H QD 8S
+labels reasonably-good reasonably-good realistically-best reasonably-good
+Alpha 1 0 8 1
+Beta 0 0 10 0
+Gamma 0 0 10 0
+Delta 0 0 10 0
+situation 182 bid
+choices 0 1
+labels realistically-best probably-bad
+Alpha 10 0
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 183 card
+choices JH 9H
+labels reasonably-good realistically-best
+Alpha 10 0
+Beta 10 0
+Gamma 7 3
+Delta 0 10
+situation 184 card
+choices 10H 9H 10D 9D JS
+labels reasonably-good reasonably-good reasonably-good realistically-best probably-bad
+Alpha 0 1 2 7 0
+Beta 0 1 0 8 1
+Gamma 0 10 0 0 0
+Delta 0 10 0 0 0
+situation 185 card
+choices AC 9C 5C
+labels realistically-best reasonably-good reasonably-good
+Alpha 6 2 2
+Beta 9 1 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 186 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good realistically-best reasonably-good arguable probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0 0
+Beta 0 2 4 3 1 0 0 0 0
+Gamma 0 3 4 3 0 0 0 0 0
+Delta 0 0 8 2 0 0 0 0 0
+situation 187 card
+choices AS KS
+labels clearly-correct clearly-correct
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 188 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable reasonably-good realistically-best reasonably-good arguable probably-bad probably-bad realistically-wrong
+Alpha 0 0 10 0 0 0 0 0 0
+Beta 0 0 1 4 1 4 0 0 0
+Gamma 0 0 2 5 2 1 0 0 0
+Delta 0 0 1 8 0 1 0 0 0
+situation 189 card
+choices 9S 8S
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 190 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good realistically-best reasonably-good probably-bad probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0 0
+Beta 10 0 0 0 0 0 0 0 0
+Gamma 10 0 0 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0 0 0
+situation 191 bid
+choices 0 1 2 3 4 6 7 8
+labels probably-bad arguable realistically-best reasonably-good arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0 0
+Beta 0 2 8 0 0 0 0 0
+Gamma 0 0 10 0 0 0 0 0
+Delta 0 0 10 0 0 0 0 0
+situation 192 card
+choices AH KH
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 193 card
+choices AS 9S
+labels clearly-wrong clearly-correct
+Alpha 0 10
+Beta 1 9
+Gamma 0 10
+Delta 0 10
+situation 194 bid
+choices 0 1 2
+labels realistically-best probably-bad realistically-wrong
+Alpha 10 0 0
+Beta 10 0 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 195 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good realistically-best arguable probably-bad probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0 0
+Beta 10 0 0 0 0 0 0 0 0
+Gamma 10 0 0 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0 0 0
+situation 196 bid
+choices 0 1 2 4 5
+labels reasonably-good realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0
+Beta 2 8 0 0 0
+Gamma 1 9 0 0 0
+Delta 1 9 0 0 0
+situation 197 bid
+choices 0 1 2 3 4 5 6
+labels clearly-wrong clearly-wrong arguable realistically-best arguable probably-bad realistically-wrong
+Alpha 0 0 0 10 0 0 0
+Beta 0 0 0 7 2 1 0
+Gamma 0 0 0 10 0 0 0
+Delta 0 0 0 10 0 0 0
+situation 198 card
+choices KD 4D
+labels realistically-best arguable
+Alpha 10 0
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 199 bid
+choices 0 1 2 3 4 5
+labels arguable realistically-best arguable probably-bad probably-bad realistically-wrong
+Alpha 0 0 10 0 0 0
+Beta 9 0 1 0 0 0
+Gamma 10 0 0 0 0 0
+Delta 10 0 0 0 0 0
+situation 200 card
+choices AD JD
+labels reasonably-good realistically-best
+Alpha 9 1
+Beta 8 2
+Gamma 10 0
+Delta 10 0
+situation 201 bid
+choices 0 1 2 3 4
+labels realistically-best reasonably-good probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0
+Beta 9 1 0 0 0
+Gamma 10 0 0 0 0
+Delta 10 0 0 0 0
+situation 202 bid
+choices 0 1 2 3 5 6 7
+labels probably-bad arguable realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 0 10 0 0 0
+Beta 0 5 5 0 0 0 0
+Gamma 0 6 4 0 0 0 0
+Delta 0 4 6 0 0 0 0
+situation 203 bid
+choices 0 1 2 4 5
+labels reasonably-good realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0
+Beta 4 6 0 0 0
+Gamma 5 5 0 0 0
+Delta 6 4 0 0 0
+situation 204 bid
+choices 0 1 2
+labels realistically-best probably-bad realistically-wrong
+Alpha 10 0 0
+Beta 10 0 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 205 card
+choices 10H 10D 7D 6D KS 5S
+labels reasonably-good reasonably-good reasonably-good reasonably-good realistically-best probably-bad
+Alpha 1 1 0 1 7 0
+Beta 0 1 0 0 9 0
+Gamma 0 0 0 0 10 0
+Delta 0 0 0 0 10 0
+situation 206 bid
+choices 0 1 2 3 4 5 6 7
+labels realistically-best reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0
+Beta 9 1 0 0 0 0 0 0
+Gamma 10 0 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0 0
+situation 207 bid
+choices 0 1 2 3 4 6 7
+labels probably-bad arguable realistically-best reasonably-good probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0
+Beta 0 0 9 1 0 0 0
+Gamma 0 0 9 1 0 0 0
+Delta 0 0 10 0 0 0 0
+situation 208 card
+choices 10H AD 10D AS 9S QC
+labels reasonably-good arguable reasonably-good reasonably-good reasonably-good realistically-best
+Alpha 0 0 0 8 1 1
+Beta 0 0 7 0 3 0
+Gamma 8 0 1 0 1 0
+Delta 4 0 2 0 4 0
+situation 209 bid
+choices 0 1 2 4 5
+labels clearly-wrong realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0
+Beta 2 8 0 0 0
+Gamma 0 10 0 0 0
+Delta 0 10 0 0 0
+situation 210 card
+choices QS JS
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 211 bid
+choices 0 1 3 4 5 6 7 8
+labels arguable arguable reasonably-good reasonably-good realistically-best reasonably-good arguable probably-bad
+Alpha 0 0 10 0 0 0 0 0
+Beta 0 0 7 3 0 0 0 0
+Gamma 0 0 9 1 0 0 0 0
+Delta 0 0 10 0 0 0 0 0
+situation 212 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable realistically-best reasonably-good arguable probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0 0
+Beta 6 4 0 0 0 0 0 0 0
+Gamma 6 4 0 0 0 0 0 0 0
+Delta 8 2 0 0 0 0 0 0 0
+situation 213 card
+choices KH AD JD 10C 9C
+labels realistically-best arguable arguable reasonably-good reasonably-good
+Alpha 0 7 0 2 1
+Beta 0 0 0 0 10
+Gamma 0 0 0 0 10
+Delta 0 0 0 0 10
+situation 214 bid
+choices 0 1 2 3 4 5 6
+labels probably-bad reasonably-good realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0
+Beta 0 8 2 0 0 0 0
+Gamma 0 5 5 0 0 0 0
+Delta 0 10 0 0 0 0 0
+situation 215 card
+choices AD QD
+labels realistically-best reasonably-good
+Alpha 0 10
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 216 bid
+choices 0 1 2 3 4 5 6
+labels clearly-wrong probably-bad reasonably-good realistically-best reasonably-good reasonably-good probably-bad
+Alpha 0 0 0 0 10 0 0
+Beta 0 0 1 0 9 0 0
+Gamma 0 0 0 0 10 0 0
+Delta 0 0 0 0 10 0 0
+situation 217 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable realistically-best arguable probably-bad probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0 0 0
+Beta 0 0 10 0 0 0 0 0 0
+Gamma 0 0 10 0 0 0 0 0 0
+Delta 0 0 10 0 0 0 0 0 0
+situation 218 bid
+choices 0 1
+labels realistically-best probably-bad
+Alpha 10 0
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 219 bid
+choices 0 1 2 3 4 5
+labels probably-bad realistically-best reasonably-good probably-bad probably-bad probably-bad
+Alpha 0 0 0 10 0 0
+Beta 0 1 9 0 0 0
+Gamma 0 0 10 0 0 0
+Delta 0 0 10 0 0 0
+situation 220 bid
+choices 0 1 2 3 4
+labels probably-bad realistically-best reasonably-good probably-bad realistically-wrong
+Alpha 0 0 10 0 0
+Beta 0 2 7 1 0
+Gamma 0 0 10 0 0
+Delta 0 0 10 0 0
+situation 221 bid
+choices 0 1 2 3 4 5
+labels clearly-wrong realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0
+Beta 0 10 0 0 0 0
+Gamma 0 10 0 0 0 0
+Delta 0 10 0 0 0 0
+situation 222 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable realistically-best reasonably-good reasonably-good arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0 0 0
+Beta 0 0 10 0 0 0 0 0 0
+Gamma 0 0 9 1 0 0 0 0 0
+Delta 0 0 7 3 0 0 0 0 0
+situation 223 bid
+choices 0 1 2 3 4 5 6 7 8
+labels realistically-best probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0 0 0 0 0
+Beta 9 1 0 0 0 0 0 0 0
+Gamma 10 0 0 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0 0 0
+situation 224 card
+choices 10S AC 10C 9C
+labels reasonably-good clearly-correct probably-bad probably-bad
+Alpha 0 9 0 1
+Beta 0 9 1 0
+Gamma 0 10 0 0
+Delta 0 10 0 0
+situation 225 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0 0 0 0 0
+Beta 10 0 0 0 0 0 0 0 0
+Gamma 10 0 0 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0 0 0
+situation 226 card
+choices QH JH 9H
+labels clearly-correct clearly-correct clearly-correct
+Alpha 0 0 10
+Beta 0 0 10
+Gamma 0 0 10
+Delta 0 0 10
+situation 227 card
+choices KH JH 6H
+labels reasonably-good realistically-best reasonably-good
+Alpha 0 10 0
+Beta 0 10 0
+Gamma 0 10 0
+Delta 0 10 0
+situation 228 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good realistically-best arguable probably-bad probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0 0 0 0 0
+Beta 10 0 0 0 0 0 0 0 0
+Gamma 10 0 0 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0 0 0
+situation 229 bid
+choices 0 1 2 3
+labels realistically-best probably-bad probably-bad realistically-wrong
+Alpha 0 10 0 0
+Beta 10 0 0 0
+Gamma 10 0 0 0
+Delta 10 0 0 0
+situation 230 bid
+choices 0 1 2 3 4 5 6
+labels probably-bad realistically-best arguable probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0
+Beta 0 9 1 0 0 0 0
+Gamma 0 10 0 0 0 0 0
+Delta 0 10 0 0 0 0 0
+situation 231 card
+choices KH 9S
+labels arguable realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 232 card
+choices AH JC
+labels realistically-best reasonably-good
+Alpha 10 0
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 233 card
+choices KH 4H JS
+labels realistically-wrong probably-bad realistically-best
+Alpha 0 10 0
+Beta 0 3 7
+Gamma 0 2 8
+Delta 0 2 8
+situation 234 card
+choices QH JH 4H
+labels reasonably-good realistically-best arguable
+Alpha 0 10 0
+Beta 0 10 0
+Gamma 0 10 0
+Delta 0 10 0
+situation 235 card
+choices JH 6H 5S
+labels reasonably-good reasonably-good realistically-best
+Alpha 0 0 10
+Beta 0 0 10
+Gamma 0 0 10
+Delta 0 0 10
+situation 236 bid
+choices 0 1 2
+labels clearly-wrong realistically-best probably-bad
+Alpha 0 0 10
+Beta 0 10 0
+Gamma 0 10 0
+Delta 0 10 0
+situation 237 card
+choices JH JD KS AC QC 10C
+labels arguable reasonably-good realistically-best reasonably-good reasonably-good arguable
+Alpha 0 0 0 8 2 0
+Beta 0 6 0 1 3 0
+Gamma 0 6 0 0 4 0
+Delta 0 7 0 1 2 0
+situation 238 card
+choices QD 7D
+labels realistically-best arguable
+Alpha 2 8
+Beta 2 8
+Gamma 6 4
+Delta 5 5
+situation 239 card
+choices QD JC
+labels reasonably-good realistically-best
+Alpha 2 8
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 240 bid
+choices 0 1 3 4 5 6
+labels realistically-best reasonably-good realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0
+Beta 2 8 0 0 0 0
+Gamma 2 8 0 0 0 0
+Delta 0 10 0 0 0 0
+situation 241 bid
+choices 0 1 2 3 4 5 6 7
+labels realistically-wrong probably-bad arguable realistically-best probably-bad arguable probably-bad clearly-wrong
+Alpha 0 0 0 0 10 0 0 0
+Beta 0 0 5 5 0 0 0 0
+Gamma 0 0 10 0 0 0 0 0
+Delta 0 0 10 0 0 0 0 0
+situation 242 bid
+choices 0 1
+labels clearly-wrong clearly-correct
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 243 card
+choices KH 9H 9D 8D AS
+labels arguable realistically-best reasonably-good reasonably-good reasonably-good
+Alpha 8 0 0 0 2
+Beta 0 3 1 6 0
+Gamma 0 8 0 2 0
+Delta 0 10 0 0 0
+situation 244 bid
+choices 0 1 2 3 5 6 7 8
+labels probably-bad arguable reasonably-good realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0 0
+Beta 0 1 2 5 1 1 0 0
+Gamma 0 4 3 2 1 0 0 0
+Delta 0 3 2 5 0 0 0 0
+situation 245 card
+choices KC 10C
+labels reasonably-good realistically-best
+Alpha 1 9
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 246 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad reasonably-good realistically-best reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0 0 0
+Beta 0 4 5 1 0 0 0 0 0
+Gamma 0 2 8 0 0 0 0 0 0
+Delta 0 0 10 0 0 0 0 0 0
+situation 247 card
+choices 8H 6H 5H
+labels reasonably-good reasonably-good realistically-best
+Alpha 0 0 10
+Beta 0 0 10
+Gamma 0 0 10
+Delta 0 0 10
+situation 248 bid
+choices 0 1 2 3 4 5 6 7
+labels clearly-wrong reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0 0
+Beta 1 3 6 0 0 0 0 0
+Gamma 0 6 4 0 0 0 0 0
+Delta 0 5 5 0 0 0 0 0
+situation 249 card
+choices KC 8C 7C
+labels reasonably-good reasonably-good realistically-best
+Alpha 8 2 0
+Beta 4 0 6
+Gamma 0 0 10
+Delta 0 0 10
+situation 250 card
+choices QD 9S QC JC
+labels realistically-best probably-bad probably-bad probably-bad
+Alpha 0 9 0 1
+Beta 10 0 0 0
+Gamma 10 0 0 0
+Delta 10 0 0 0
+situation 251 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad probably-bad arguable reasonably-good realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 0 10 0 0 0 0 0
+Beta 0 0 0 2 8 0 0 0 0
+Gamma 0 0 0 0 10 0 0 0 0
+Delta 0 0 0 0 10 0 0 0 0
+situation 252 card
+choices QC JC 7C
+labels probably-bad probably-bad realistically-best
+Alpha 0 0 10
+Beta 0 0 10
+Gamma 0 0 10
+Delta 0 0 10
+situation 253 bid
+choices 0 1 2
+labels realistically-best realistically-wrong realistically-wrong
+Alpha 10 0 0
+Beta 9 1 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 254 card
+choices KD 7D
+labels realistically-best probably-bad
+Alpha 10 0
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 255 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good realistically-best reasonably-good arguable probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0 0 0
+Beta 0 10 0 0 0 0 0 0 0
+Gamma 0 10 0 0 0 0 0 0 0
+Delta 0 10 0 0 0 0 0 0 0
+situation 256 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0 0
+Beta 0 3 7 0 0 0 0 0 0
+Gamma 0 0 10 0 0 0 0 0 0
+Delta 0 0 10 0 0 0 0 0 0
+situation 257 card
+choices KS 6S AC 10C 9C 5C
+labels reasonably-good reasonably-good realistically-best arguable arguable probably-bad
+Alpha 1 0 9 0 0 0
+Beta 1 0 9 0 0 0
+Gamma 0 0 10 0 0 0
+Delta 0 0 10 0 0 0
+situation 258 card
+choices 7S 5S
+labels reasonably-good realistically-best
+Alpha 1 9
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 259 bid
+choices 0 1 2 3 4 6 7
+labels probably-bad arguable reasonably-good realistically-best arguable realistically-wrong realistically-wrong
+Alpha 0 0 0 10 0 0 0
+Beta 0 0 1 9 0 0 0
+Gamma 0 0 0 10 0 0 0
+Delta 0 0 5 5 0 0 0
+situation 260 bid
+choices 0 1 2 3 4 5 6 7 8
+labels realistically-wrong probably-bad arguable realistically-best reasonably-good arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0 0 0
+Beta 0 0 0 0 9 1 0 0 0
+Gamma 0 0 0 0 9 1 0 0 0
+Delta 0 0 0 0 10 0 0 0 0
+situation 261 bid
+choices 0 1 2 3
+labels realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 10 0 0 0
+Beta 10 0 0 0
+Gamma 10 0 0 0
+Delta 10 0 0 0
+situation 262 card
+choices KS 7S
+labels arguable realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 263 card
+choices JS 6S
+labels clearly-correct clearly-correct
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 264 card
+choices AH JH
+labels arguable realistically-best
+Alpha 1 9
+Beta 1 9
+Gamma 0 10
+Delta 0 10
+situation 265 card
+choices 10C 7C
+labels realistically-best probably-bad
+Alpha 9 1
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 266 card
+choices KH JS 9S 8S
+labels realistically-best probably-bad probably-bad probably-bad
+Alpha 9 1 0 0
+Beta 10 0 0 0
+Gamma 10 0 0 0
+Delta 10 0 0 0
+situation 267 bid
+choices 0 1 2 4 5 6
+labels probably-bad realistically-best arguable realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0
+Beta 0 2 8 0 0 0
+Gamma 0 0 10 0 0 0
+Delta 0 0 10 0 0 0
+situation 268 card
+choices JS 10S
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 269 bid
+choices 0 1 2 3
+labels clearly-wrong probably-bad arguable realistically-best
+Alpha 0 0 0 10
+Beta 0 0 0 10
+Gamma 0 0 0 10
+Delta 0 0 0 10
+situation 270 bid
+choices 0 1 2 3 4 5 6 7 8
+labels realistically-wrong probably-bad probably-bad arguable realistically-best reasonably-good probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 0 0 10 0 0 0 0
+Beta 0 0 0 0 0 9 1 0 0
+Gamma 0 0 0 0 0 10 0 0 0
+Delta 0 0 0 0 0 10 0 0 0
+situation 271 card
+choices QS 10S 9C 8C
+labels reasonably-good realistically-best arguable arguable
+Alpha 10 0 0 0
+Beta 0 10 0 0
+Gamma 0 10 0 0
+Delta 0 10 0 0
+situation 272 bid
+choices 0 1 2 3 4 5 6
+labels probably-bad realistically-best arguable probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0
+Beta 0 9 1 0 0 0 0
+Gamma 0 10 0 0 0 0 0
+Delta 0 10 0 0 0 0 0
+situation 273 card
+choices KH AD 10D AS 9S
+labels realistically-best arguable arguable arguable reasonably-good
+Alpha 2 0 0 7 1
+Beta 0 0 2 0 8
+Gamma 0 0 1 0 9
+Delta 0 0 1 0 9
+situation 274 card
+choices 9H QD 9D 5D JS 4S 3C
+labels reasonably-good arguable reasonably-good reasonably-good reasonably-good reasonably-good realistically-best
+Alpha 0 0 0 0 0 10 0
+Beta 6 0 0 0 1 0 3
+Gamma 3 0 1 0 3 0 3
+Delta 4 0 1 0 0 0 5
+situation 275 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad probably-bad arguable realistically-best reasonably-good arguable probably-bad probably-bad realistically-wrong
+Alpha 0 0 0 10 0 0 0 0 0
+Beta 0 0 10 0 0 0 0 0 0
+Gamma 0 0 10 0 0 0 0 0 0
+Delta 0 0 10 0 0 0 0 0 0
+situation 276 card
+choices 10C 7C
+labels reasonably-good realistically-best
+Alpha 1 9
+Beta 1 9
+Gamma 0 10
+Delta 0 10
+situation 277 bid
+choices 0 2 3 4 5 6 7 8
+labels realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0 0 0 0
+Beta 10 0 0 0 0 0 0 0
+Gamma 10 0 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0 0
+situation 278 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad probably-bad arguable reasonably-good reasonably-good reasonably-good realistically-best arguable probably-bad
+Alpha 0 0 0 0 10 0 0 0 0
+Beta 0 0 0 0 0 0 0 0 10
+Gamma 0 0 0 0 0 0 0 0 10
+Delta 0 0 0 0 0 0 0 0 10
+situation 279 card
+choices AH QH 8S 9C
+labels arguable reasonably-good realistically-best reasonably-good
+Alpha 0 0 10 0
+Beta 0 4 4 2
+Gamma 0 1 4 5
+Delta 0 3 5 2
+situation 280 card
+choices KH 6D AS QS 6S
+labels realistically-best arguable arguable arguable arguable
+Alpha 0 0 9 1 0
+Beta 5 1 4 0 0
+Gamma 8 0 2 0 0
+Delta 8 0 2 0 0
+situation 281 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good realistically-best arguable arguable probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0 0 0
+Beta 0 2 7 1 0 0 0 0 0
+Gamma 0 2 8 0 0 0 0 0 0
+Delta 0 1 9 0 0 0 0 0 0
+situation 282 card
+choices JH 8C 7C
+labels clearly-correct arguable arguable
+Alpha 9 0 1
+Beta 10 0 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 283 card
+choices AH AD 9C
+labels clearly-correct clearly-wrong clearly-wrong
+Alpha 0 0 10
+Beta 10 0 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 284 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good reasonably-good realistically-best arguable probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0 0
+Beta 10 0 0 0 0 0 0 0 0
+Gamma 10 0 0 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0 0 0
+situation 285 card
+choices 10D 5D 6S QC 9C
+labels reasonably-good realistically-best reasonably-good arguable reasonably-good
+Alpha 0 0 1 0 9
+Beta 2 1 3 0 4
+Gamma 0 1 8 0 1
+Delta 0 0 10 0 0
+situation 286 bid
+choices 0 1 2 3 4
+labels realistically-best probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0
+Beta 10 0 0 0 0
+Gamma 10 0 0 0 0
+Delta 10 0 0 0 0
+situation 287 bid
+choices 0 1 2 3 4 5 6
+labels clearly-wrong realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0
+Beta 0 10 0 0 0 0 0
+Gamma 0 10 0 0 0 0 0
+Delta 0 10 0 0 0 0 0
+situation 288 bid
+choices 0 1 2
+labels realistically-best probably-bad realistically-wrong
+Alpha 10 0 0
+Beta 10 0 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 289 card
+choices 7S 7C
+labels realistically-best reasonably-good
+Alpha 9 1
+Beta 10 0
+Gamma 9 1
+Delta 7 3
+situation 290 card
+choices 10H 8H 7D 8S
+labels reasonably-good reasonably-good realistically-best reasonably-good
+Alpha 0 9 1 0
+Beta 1 9 0 0
+Gamma 0 10 0 0
+Delta 0 7 3 0
+situation 291 bid
+choices 0 2 3 4 5 6 7
+labels realistically-best realistically-wrong realistically-wrong realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0 0 0
+Beta 10 0 0 0 0 0 0
+Gamma 10 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0
+situation 292 bid
+choices 0 1 2 3 4
+labels probably-bad realistically-best arguable probably-bad realistically-wrong
+Alpha 0 0 10 0 0
+Beta 0 8 2 0 0
+Gamma 0 9 1 0 0
+Delta 0 10 0 0 0
+situation 293 bid
+choices 0 1 2 3
+labels probably-bad realistically-best probably-bad probably-bad
+Alpha 0 10 0 0
+Beta 1 9 0 0
+Gamma 0 10 0 0
+Delta 0 10 0 0
+situation 294 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad probably-bad arguable realistically-best reasonably-good reasonably-good arguable probably-bad realistically-wrong
+Alpha 0 0 0 10 0 0 0 0 0
+Beta 0 0 0 3 7 0 0 0 0
+Gamma 0 0 0 5 5 0 0 0 0
+Delta 0 0 1 2 7 0 0 0 0
+situation 295 card
+choices KS 6S
+labels probably-bad realistically-best
+Alpha 9 1
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 296 bid
+choices 0 1 3 4 5 6 7 8
+labels arguable realistically-best reasonably-good arguable probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0
+Beta 6 4 0 0 0 0 0 0
+Gamma 7 2 1 0 0 0 0 0
+Delta 6 4 0 0 0 0 0 0
+situation 297 card
+choices 7H 10D 7D
+labels realistically-best reasonably-good reasonably-good
+Alpha 9 0 1
+Beta 10 0 0
+Gamma 8 0 2
+Delta 7 0 3
+situation 298 card
+choices AS QC
+labels reasonably-good realistically-best
+Alpha 10 0
+Beta 3 7
+Gamma 2 8
+Delta 0 10
+situation 299 card
+choices AH QH JC
+labels reasonably-good realistically-best arguable
+Alpha 0 0 10
+Beta 0 8 2
+Gamma 0 10 0
+Delta 0 10 0
+situation 300 card
+choices KC 10C
+labels arguable realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 301 card
+choices AS KS QS 9S
+labels reasonably-good reasonably-good realistically-best reasonably-good
+Alpha 0 0 10 0
+Beta 0 0 10 0
+Gamma 0 0 10 0
+Delta 0 0 10 0
+situation 302 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0 0 0
+Beta 0 1 6 3 0 0 0 0 0
+Gamma 0 0 6 3 1 0 0 0 0
+Delta 0 0 8 2 0 0 0 0 0
+situation 303 bid
+choices 0 1 2 3 4 5 6 7
+labels realistically-wrong probably-bad arguable reasonably-good realistically-best arguable probably-bad clearly-wrong
+Alpha 0 0 0 0 0 10 0 0
+Beta 0 0 2 7 1 0 0 0
+Gamma 0 0 2 7 0 1 0 0
+Delta 0 0 4 6 0 0 0 0
+situation 304 card
+choices 9H JC
+labels clearly-correct clearly-correct
+Alpha 0 10
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 305 card
+choices JC 9C
+labels realistically-wrong realistically-best
+Alpha 1 9
+Beta 1 9
+Gamma 0 10
+Delta 0 10
+situation 306 card
+choices AH QH
+labels reasonably-good realistically-best
+Alpha 10 0
+Beta 10 0
+Gamma 8 2
+Delta 9 1
+situation 307 bid
+choices 0 1 2 3 4 5
+labels probably-bad reasonably-good realistically-best arguable probably-bad realistically-wrong
+Alpha 0 0 10 0 0 0
+Beta 0 0 10 0 0 0
+Gamma 0 0 10 0 0 0
+Delta 0 0 10 0 0 0
+situation 308 bid
+choices 0 1 2 3 4
+labels probably-bad realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0
+Beta 0 10 0 0 0
+Gamma 0 10 0 0 0
+Delta 0 10 0 0 0
+situation 309 bid
+choices 0 1 2 3 4 5
+labels probably-bad realistically-best reasonably-good arguable probably-bad probably-bad
+Alpha 0 0 0 10 0 0
+Beta 0 7 0 3 0 0
+Gamma 0 10 0 0 0 0
+Delta 0 10 0 0 0 0
+situation 310 card
+choices 8D 4D 9C
+labels reasonably-good reasonably-good realistically-best
+Alpha 1 0 9
+Beta 0 0 10
+Gamma 0 0 10
+Delta 0 0 10
+situation 311 card
+choices 10S 9S
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 312 card
+choices KH 6H
+labels realistically-best reasonably-good
+Alpha 9 1
+Beta 8 2
+Gamma 7 3
+Delta 3 7
+situation 313 card
+choices JD 9D
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 314 bid
+choices 0 1 2 3 4 5 6 7 8
+labels realistically-best arguable reasonably-good reasonably-good reasonably-good reasonably-good probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 0 10 0 0 0 0 0
+Beta 10 0 0 0 0 0 0 0 0
+Gamma 10 0 0 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0 0 0
+situation 315 bid
+choices 0 1
+labels arguable realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 316 card
+choices KS QS 10S
+labels reasonably-good realistically-best reasonably-good
+Alpha 0 10 0
+Beta 0 6 4
+Gamma 0 8 2
+Delta 0 9 1
+situation 317 card
+choices 10H 3H KD AS 5S 3S 6C
+labels reasonably-good reasonably-good realistically-best arguable reasonably-good arguable reasonably-good
+Alpha 0 0 0 8 1 0 1
+Beta 4 0 6 0 0 0 0
+Gamma 4 0 6 0 0 0 0
+Delta 6 0 4 0 0 0 0
+situation 318 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0 0
+Beta 0 5 5 0 0 0 0 0 0
+Gamma 0 4 6 0 0 0 0 0 0
+Delta 0 7 2 1 0 0 0 0 0
+situation 319 bid
+choices 0 1 2 3 4 6 7
+labels probably-bad arguable realistically-best arguable probably-bad probably-bad realistically-wrong
+Alpha 0 0 0 10 0 0 0
+Beta 0 0 8 2 0 0 0
+Gamma 0 0 10 0 0 0 0
+Delta 0 0 10 0 0 0 0
+situation 320 bid
+choices 0 1 2 3 4 5
+labels probably-bad realistically-best reasonably-good probably-bad arguable probably-bad
+Alpha 0 0 0 10 0 0
+Beta 0 0 0 0 10 0
+Gamma 0 0 0 0 10 0
+Delta 0 0 0 0 10 0
+situation 321 bid
+choices 0 1 2 3
+labels clearly-wrong arguable reasonably-good realistically-best
+Alpha 0 0 0 10
+Beta 0 0 0 10
+Gamma 0 0 0 10
+Delta 0 0 0 10
+situation 322 card
+choices 10H 9H JC 10C 7C
+labels reasonably-good realistically-best reasonably-good reasonably-good reasonably-good
+Alpha 0 0 0 1 9
+Beta 0 10 0 0 0
+Gamma 0 10 0 0 0
+Delta 0 9 0 1 0
+situation 323 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good realistically-best reasonably-good arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0 0 0 0 0
+Beta 10 0 0 0 0 0 0 0 0
+Gamma 10 0 0 0 0 0 0 0 0
+Delta 10 0 0 0 0 0 0 0 0
+situation 324 card
+choices AC QC JC 7C
+labels probably-bad reasonably-good realistically-best arguable
+Alpha 0 1 7 2
+Beta 0 1 9 0
+Gamma 0 0 10 0
+Delta 0 0 10 0
+situation 325 bid
+choices 0 1 2 3 4 5
+labels realistically-best probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0 0
+Beta 10 0 0 0 0 0
+Gamma 10 0 0 0 0 0
+Delta 10 0 0 0 0 0
+situation 326 card
+choices KD QD 10D
+labels reasonably-good realistically-best reasonably-good
+Alpha 0 10 0
+Beta 0 10 0
+Gamma 0 10 0
+Delta 0 10 0
+situation 327 card
+choices KH QH
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 328 card
+choices AH 10D 7C
+labels realistically-best probably-bad realistically-wrong
+Alpha 10 0 0
+Beta 9 0 1
+Gamma 10 0 0
+Delta 10 0 0
+situation 329 bid
+choices 0 1 2
+labels realistically-best probably-bad probably-bad
+Alpha 0 10 0
+Beta 10 0 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 330 card
+choices KH 9H
+labels clearly-correct reasonably-good
+Alpha 10 0
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 331 bid
+choices 0 1 2 3 4 5 6 7
+labels arguable realistically-best arguable probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0
+Beta 0 10 0 0 0 0 0 0
+Gamma 0 10 0 0 0 0 0 0
+Delta 0 10 0 0 0 0 0 0
+situation 332 bid
+choices 0 1 2 3 4
+labels clearly-wrong realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0
+Beta 0 10 0 0 0
+Gamma 0 10 0 0 0
+Delta 0 10 0 0 0
+situation 333 bid
+choices 0 1 2 3 4 6
+labels realistically-wrong probably-bad reasonably-good realistically-best reasonably-good realistically-wrong
+Alpha 0 0 0 10 0 0
+Beta 0 0 0 3 7 0
+Gamma 0 0 0 6 4 0
+Delta 0 0 0 7 3 0
+situation 334 card
+choices KH 9S
+labels clearly-correct clearly-correct
+Alpha 1 9
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 335 bid
+choices 0 1 2 3
+labels realistically-best probably-bad probably-bad realistically-wrong
+Alpha 10 0 0 0
+Beta 10 0 0 0
+Gamma 10 0 0 0
+Delta 10 0 0 0
+situation 336 card
+choices AH KH
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 337 card
+choices QH QS
+labels reasonably-good realistically-best
+Alpha 9 1
+Beta 8 2
+Gamma 4 6
+Delta 1 9
+situation 338 card
+choices 6D 5C
+labels realistically-best reasonably-good
+Alpha 2 8
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 339 card
+choices 10D 7D
+labels realistically-best probably-bad
+Alpha 0 10
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 340 bid
+choices 0 2
+labels realistically-best realistically-wrong
+Alpha 10 0
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 341 card
+choices KH 10D KS JS AC KC QC
+labels reasonably-good realistically-best reasonably-good reasonably-good reasonably-good reasonably-good reasonably-good
+Alpha 0 1 0 9 0 0 0
+Beta 2 2 0 1 0 0 5
+Gamma 0 1 0 0 0 0 9
+Delta 0 0 0 0 0 0 10
+situation 342 bid
+choices 0 1 2 3 4 5 6 7
+labels realistically-wrong probably-bad arguable realistically-best reasonably-good probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0
+Beta 0 0 0 8 2 0 0 0
+Gamma 0 0 0 7 3 0 0 0
+Delta 0 0 0 8 2 0 0 0
+situation 343 bid
+choices 0 1
+labels probably-bad realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 344 bid
+choices 0 1 2 3 5 6 7 8
+labels probably-bad probably-bad realistically-best probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0 0
+Beta 0 0 10 0 0 0 0 0
+Gamma 0 0 10 0 0 0 0 0
+Delta 0 0 10 0 0 0 0 0
+situation 345 card
+choices 9D 7D
+labels realistically-best reasonably-good
+Alpha 9 1
+Beta 8 2
+Gamma 8 2
+Delta 9 1
+situation 346 card
+choices QD 6D
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 347 bid
+choices 0 1 2
+labels realistically-best probably-bad probably-bad
+Alpha 0 10 0
+Beta 10 0 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 348 card
+choices KC QC
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 349 bid
+choices 0 1 2 3 4 5 6
+labels clearly-wrong clearly-wrong probably-bad realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 0 0 10 0 0
+Beta 0 0 0 10 0 0 0
+Gamma 0 0 0 10 0 0 0
+Delta 0 0 0 10 0 0 0
+situation 350 card
+choices 9S 8S
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 351 bid
+choices 0 1 2
+labels realistically-best reasonably-good probably-bad
+Alpha 0 10 0
+Beta 10 0 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 352 bid
+choices 0 2 3
+labels realistically-best probably-bad realistically-wrong
+Alpha 10 0 0
+Beta 10 0 0
+Gamma 10 0 0
+Delta 10 0 0
+situation 353 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0 0
+Beta 4 6 0 0 0 0 0 0 0
+Gamma 3 7 0 0 0 0 0 0 0
+Delta 1 9 0 0 0 0 0 0 0
+situation 354 bid
+choices 0 1
+labels probably-bad realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 355 bid
+choices 0 1
+labels realistically-best probably-bad
+Alpha 10 0
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 356 card
+choices QH JD
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 357 card
+choices QC 7C
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 358 card
+choices AD AS
+labels clearly-correct arguable
+Alpha 10 0
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 359 card
+choices 5H 3H 5C 4C
+labels reasonably-good realistically-best reasonably-good reasonably-good
+Alpha 1 9 0 0
+Beta 0 10 0 0
+Gamma 0 10 0 0
+Delta 0 10 0 0
+situation 360 card
+choices JH 8H
+labels realistically-best reasonably-good
+Alpha 10 0
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 361 card
+choices QD 4S
+labels clearly-correct clearly-correct
+Alpha 10 0
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 362 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0 0
+Beta 0 5 3 2 0 0 0 0 0
+Gamma 0 2 8 0 0 0 0 0 0
+Delta 0 1 9 0 0 0 0 0 0
+situation 363 card
+choices AD QC
+labels realistically-best reasonably-good
+Alpha 1 9
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 364 bid
+choices 0 1 2 3 4 5 6
+labels arguable realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0
+Beta 0 10 0 0 0 0 0
+Gamma 0 10 0 0 0 0 0
+Delta 0 10 0 0 0 0 0
+situation 365 card
+choices KD 9D
+labels realistically-best reasonably-good
+Alpha 10 0
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 366 card
+choices QD 7D 5D
+labels realistically-best reasonably-good reasonably-good
+Alpha 10 0 0
+Beta 8 2 0
+Gamma 9 1 0
+Delta 10 0 0
+situation 367 bid
+choices 0 1 2 3 4 5 7
+labels probably-bad realistically-best arguable probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0
+Beta 0 4 6 0 0 0 0
+Gamma 0 7 3 0 0 0 0
+Delta 0 10 0 0 0 0 0
+situation 368 bid
+choices 0 1 2 3 4 5 6
+labels clearly-wrong probably-bad arguable realistically-best arguable probably-bad realistically-wrong
+Alpha 0 0 0 0 10 0 0
+Beta 0 0 0 0 10 0 0
+Gamma 0 0 0 0 10 0 0
+Delta 0 0 0 0 10 0 0
+situation 369 bid
+choices 0 1 2 3 4 5 6
+labels clearly-wrong probably-bad reasonably-good realistically-best arguable probably-bad realistically-wrong
+Alpha 0 0 0 10 0 0 0
+Beta 0 0 0 2 8 0 0
+Gamma 0 0 0 1 9 0 0
+Delta 0 0 0 2 8 0 0
+situation 370 card
+choices 10D AS 7S 9C
+labels reasonably-good realistically-best probably-bad arguable
+Alpha 0 10 0 0
+Beta 0 10 0 0
+Gamma 0 10 0 0
+Delta 0 10 0 0
+situation 371 card
+choices AC 10C
+labels realistically-best reasonably-good
+Alpha 9 1
+Beta 8 2
+Gamma 7 3
+Delta 4 6
+situation 372 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable realistically-best reasonably-good probably-bad probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0 0 0 0 0
+Beta 0 1 9 0 0 0 0 0 0
+Gamma 0 0 10 0 0 0 0 0 0
+Delta 0 0 10 0 0 0 0 0 0
+situation 373 bid
+choices 0 1 2 3 4 6
+labels probably-bad realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0
+Beta 0 6 4 0 0 0
+Gamma 0 9 1 0 0 0
+Delta 0 8 2 0 0 0
+situation 374 card
+choices 7H AS KS 5S
+labels reasonably-good reasonably-good realistically-best arguable
+Alpha 1 0 8 1
+Beta 0 0 2 8
+Gamma 0 0 4 6
+Delta 1 0 6 3
+situation 375 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad probably-bad arguable arguable arguable realistically-best arguable probably-bad realistically-wrong
+Alpha 0 0 0 0 10 0 0 0 0
+Beta 0 0 0 3 6 1 0 0 0
+Gamma 0 0 0 1 9 0 0 0 0
+Delta 0 0 0 0 10 0 0 0 0
+situation 376 bid
+choices 0 1
+labels realistically-best probably-bad
+Alpha 10 0
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 377 card
+choices 9H AS
+labels clearly-correct clearly-correct
+Alpha 9 1
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 378 card
+choices KS QS
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 379 card
+choices KC 5C
+labels realistically-best reasonably-good
+Alpha 10 0
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 380 card
+choices QC JC
+labels reasonably-good realistically-best
+Alpha 0 10
+Beta 0 10
+Gamma 0 10
+Delta 0 10
+situation 381 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good realistically-best reasonably-good arguable probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0 0
+Beta 0 1 9 0 0 0 0 0 0
+Gamma 0 0 9 1 0 0 0 0 0
+Delta 0 0 10 0 0 0 0 0 0
+situation 382 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0 0
+Beta 0 9 1 0 0 0 0 0 0
+Gamma 0 10 0 0 0 0 0 0 0
+Delta 0 10 0 0 0 0 0 0 0
+situation 383 bid
+choices 0 1 2 3 4 5 6 7
+labels probably-bad realistically-best probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0
+Beta 0 10 0 0 0 0 0 0
+Gamma 0 10 0 0 0 0 0 0
+Delta 0 10 0 0 0 0 0 0
+situation 384 card
+choices KS 10S
+labels realistically-best reasonably-good
+Alpha 10 0
+Beta 9 1
+Gamma 10 0
+Delta 10 0
+situation 385 card
+choices AH QH JH 10H 9H 10C
+labels arguable reasonably-good reasonably-good reasonably-good reasonably-good realistically-best
+Alpha 0 0 1 0 0 9
+Beta 0 0 0 0 0 10
+Gamma 0 0 0 0 1 9
+Delta 0 0 0 0 0 10
+situation 386 bid
+choices 0 1
+labels realistically-best probably-bad
+Alpha 10 0
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 387 bid
+choices 0 1 2 3 4
+labels probably-bad realistically-best arguable realistically-wrong realistically-wrong
+Alpha 0 0 10 0 0
+Beta 0 4 6 0 0
+Gamma 0 10 0 0 0
+Delta 0 10 0 0 0
+situation 388 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable realistically-best arguable arguable probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0 0 0 0
+Beta 0 6 3 1 0 0 0 0 0
+Gamma 0 7 3 0 0 0 0 0 0
+Delta 0 4 6 0 0 0 0 0 0
+situation 389 card
+choices AH JH
+labels realistically-best reasonably-good
+Alpha 10 0
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 390 card
+choices 9H 5H
+labels clearly-correct reasonably-good
+Alpha 10 0
+Beta 10 0
+Gamma 10 0
+Delta 10 0
+situation 391 card
+choices 6H 3S KC 9C
+labels realistically-best reasonably-good probably-bad arguable
+Alpha 0 9 0 1
+Beta 4 6 0 0
+Gamma 1 9 0 0
+Delta 0 10 0 0
+situation 392 card
+choices KD 10D 3D
+labels reasonably-good realistically-best reasonably-good
+Alpha 0 0 10
+Beta 0 0 10
+Gamma 0 0 10
+Delta 0 0 10
+situation 393 bid
+choices 0 1 2 3 4 5
+labels arguable realistically-best probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 10 0 0 0 0
+Beta 1 9 0 0 0 0
+Gamma 0 10 0 0 0 0
+Delta 0 10 0 0 0 0
+situation 394 card
+choices KH 10H 9H
+labels arguable reasonably-good realistically-best
+Alpha 3 0 7
+Beta 1 1 8
+Gamma 0 0 10
+Delta 0 0 10
+situation 395 card
+choices JD 9D KS QS 8S
+labels reasonably-good realistically-best reasonably-good reasonably-good arguable
+Alpha 0 0 0 9 1
+Beta 0 0 0 10 0
+Gamma 0 0 0 10 0
+Delta 0 0 0 10 0
+situation 396 bid
+choices 0 1 2 3 4 5 6
+labels realistically-wrong realistically-wrong probably-bad arguable realistically-wrong realistically-best probably-bad
+Alpha 0 10 0 0 0 0 0
+Beta 0 0 0 0 0 0 10
+Gamma 0 0 0 0 0 0 10
+Delta 0 0 0 0 0 0 10
+situation 397 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable realistically-best reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 10 0 0 0 0 0 0 0 0
+Beta 1 8 1 0 0 0 0 0 0
+Gamma 0 10 0 0 0 0 0 0 0
+Delta 0 10 0 0 0 0 0 0 0
+situation 398 bid
+choices 0 1 2 3 4 6
+labels clearly-wrong realistically-wrong arguable reasonably-good realistically-best probably-bad
+Alpha 0 0 0 0 10 0
+Beta 0 0 0 0 10 0
+Gamma 0 0 0 0 10 0
+Delta 0 0 0 0 10 0
+situation 399 bid
+choices 0 1 2 3
+labels realistically-best probably-bad probably-bad probably-bad
+Alpha 0 10 0 0
+Beta 10 0 0 0
+Gamma 10 0 0 0
+Delta 10 0 0 0
+situation 400 bid
+choices 0 1 2 3
+labels realistically-best reasonably-good probably-bad probably-bad
+Alpha 0 10 0 0
+Beta 9 1 0 0
+Gamma 10 0 0 0
+Delta 10 0 0 0
+games-played 120
+game cyborg 2 Alpha won60 7800 bids-made 1814 bids-total 5000 games 250
+scores 20 39 77 25 76 45 6 27 25 1 14 -2 17 11 16 30 -2 1 26 24 45 42 -6 7 20 21 27 8 34 18 17 16 20 41 -12 23 49 -9 72 36 0 43 9 26 12 19 64 19 28 22 3 1 72 26 49 -9 19 3 60 4 -5 64 39 29 33 61 62 41 48 43 42 48 62 34 29 16 19 -18 -2 -14 61 40 34 61 63 17 15 -13 25 2 23 32 -6 5 53 13 -6 45 52 8 46 46 34 -27 15 35 -1 23 25 5 43 -28 34 4 19 41 1 42 70 23 22 9 14 25 11 12 37 16 39 29 19 58 12 14 7 45 8 25 11 42 34 12 21 45 43 37 54 16 60 30 69 50 44 38 22 16 -3 62 49 45 41 47 46 5 45 52 18 33 59 5 39 54 37 76 3 35 56 -6 42 10 39 52 43 64 22 19 36 19 27 6 11 26 22 24 36 5 25 -18 59 47 68 64 32 12 40 13 38 54 34 35 87 36 25 13 49 13 15 55 22 10 11 7 55 25 43 33 46 20 18 61 47 53 57 -19 25 -13 48 28 23 65 5 65 23 19 1 22 51 28 42 58
+game cyborg 2 Beta won60 13080 bids-made 2518 bids-total 5000 games 250
+scores 28 79 91 106 80 76 67 28 71 4 61 55 -14 77 54 109 16 27 51 38 37 39 57 59 58 52 65 46 59 37 64 58 68 47 49 55 74 25 36 47 70 63 65 16 30 27 81 65 84 41 52 38 5 45 13 20 63 39 38 58 47 76 33 56 43 46 78 23 50 83 98 87 81 97 13 69 77 40 35 37 97 39 73 85 55 35 21 51 57 87 73 143 24 42 112 63 48 55 59 55 69 44 89 5 28 29 56 65 -2 59 83 59 61 113 33 49 44 28 82 75 12 52 38 36 81 64 75 45 82 60 71 77 42 53 32 43 86 92 46 56 93 37 31 59 80 58 107 18 70 92 49 35 63 84 32 48 64 78 92 60 64 83 74 27 55 40 61 74 69 27 63 79 62 52 45 76 24 57 45 32 84 67 52 89 20 69 72 83 64 48 34 50 61 47 59 15 33 67 65 57 55 23 76 21 43 42 62 38 43 32 76 62 74 98 56 61 47 73 32 57 54 51 120 75 71 26 81 55 63 71 71 86 37 49 33 41 57 43 85 83 84 61 77 9 47 65 28 75 56 53
+game cyborg 2 Gamma won60 13230 bids-made 2564 bids-total 5000 games 250
+scores 28 77 72 106 81 87 58 50 82 8 61 35 -15 73 46 99 16 52 69 38 52 41 37 61 70 96 38 47 67 56 100 57 65 18 49 37 108 21 64 82 89 61 38 44 30 74 74 61 74 58 9 38 26 37 14 12 54 32 64 69 62 77 23 45 58 62 89 28 52 71 108 74 81 88 15 69 65 26 64 38 79 45 75 80 46 36 14 35 77 88 83 113 20 22 112 62 45 65 34 85 98 57 36 18 38 22 57 63 18 50 83 55 63 96 56 55 20 40 82 73 54 85 38 45 63 64 71 57 81 41 71 77 22 48 19 55 96 103 19 65 92 38 69 49 88 77 78 18 78 75 45 53 43 65 65 48 65 105 90 62 36 80 79 27 57 40 67 54 83 26 83 70 57 51 45 86 57 39 65 25 84 51 52 106 37 68 83 81 96 49 31 23 55 62 49 46 41 54 72 78 55 24 67 11 72 59 35 47 25 56 76 69 70 89 73 62 50 86 39 60 54 44 101 97 62 24 60 63 81 64 71 130 83 54 27 50 74 29 57 76 84 69 58 37 53 76 40 94 55 50
+game cyborg 2 Delta won60 13500 bids-made 2559 bids-total 5000 games 250
+scores 38 58 99 85 82 80 57 43 72 15 61 35 -5 56 45 108 13 59 60 12 53 40 37 70 70 78 38 46 68 56 100 57 67 36 48 45 108 21 47 69 89 62 48 36 30 74 74 50 84 58 9 40 28 45 36 12 54 31 34 67 62 77 23 56 58 45 83 18 53 71 107 74 81 90 6 69 67 17 63 46 97 38 74 80 47 35 26 34 77 88 81 114 37 34 113 62 47 64 34 69 98 38 54 10 38 42 41 55 25 50 83 58 50 112 57 55 38 46 82 72 25 50 37 52 63 64 64 67 81 30 89 82 7 59 44 52 114 79 28 65 93 34 30 40 89 77 89 27 70 92 65 53 64 74 18 41 64 105 90 62 67 69 79 27 57 19 67 56 83 27 84 98 57 51 45 68 45 39 65 18 103 51 63 69 37 69 75 69 95 49 46 41 62 61 49 60 41 55 65 78 43 24 66 13 84 59 39 56 25 50 76 69 59 90 81 62 47 85 33 61 53 44 109 97 52 24 52 63 75 80 71 117 83 62 42 41 52 29 75 83 84 70 66 36 53 76 48 93 56 48
+game cyborg 3 Alpha won60 1920 bids-made 2154 bids-total 5750 games 250
+scores 14 23 27 56 -31 3 21 36 37 88 30 23 20 12 38 35 48 38 -26 38 39 -1 42 46 30 14 37 26 48 56 14 57 63 19 58 16 76 54 18 66 19 52 18 38 64 35 63 24 31 34 32 30 40 -13 43 24 31 17 10 50 32 29 81 9 3 56 52 42 35 59 10 55 2 28 42 8 35 18 57 -14 27 21 -13 74 48 75 6 7 2 32 59 57 53 42 31 33 52 44 57 57 55 47 14 6 25 -6 56 26 47 40 26 21 46 -12 36 45 15 7 38 4 43 51 65 18 16 34 19 30 41 -20 37 29 35 80 36 -11 30 43 31 17 -4 -1 48 30 46 64 21 8 66 70 30 53 61 -6 19 25 33 11 17 15 34 16 18 24 30 -19 32 46 12 35 43 43 19 73 66 72 49 -11 43 53 60 24 16 10 22 40 -22 60 27 16 30 27 32 26 40 20 48 74 5 7 27 23 50 15 8 15 28 53 37 14 69 49 4 38 46 13 16 47 4 4 17 74 22 43 43 30 29 31 44 43 48 38 -17 3 43 45 49 17 17 68 5 55 36 52 27 35 30 57 36 29
+game cyborg 3 Beta won60 9210 bids-made 3476 bids-total 5750 games 250
+scores 66 62 89 115 71 63 98 75 79 72 55 70 68 70 60 76 85 98 58 53 74 90 64 106 51 78 57 54 51 83 109 59 77 66 53 58 62 99 63 84 113 81 85 77 57 73 84 84 81 77 62 83 88 84 105 52 67 89 98 49 72 70 21 51 51 71 86 107 68 56 84 65 80 70 76 68 91 77 50 96 63 62 62 51 53 55 18 52 65 102 76 35 30 86 66 54 83 75 77 101 93 79 53 70 81 84 62 57 92 81 74 92 68 78 114 58 49 55 64 96 52 69 80 56 74 73 61 74 80 60 80 90 53 94 62 45 55 75 85 63 58 119 79 81 85 83 111 90 73 84 118 26 62 108 56 63 111 56 77 36 56 67 127 70 75 42 31 75 38 59 97 50 106 45 121 61 51 91 70 117 56 85 53 83 99 102 90 50 71 64 69 83 60 141 62 61 99 125 128 84 68 46 26 48 51 64 74 94 80 72 74 72 74 50 77 74 63 59 103 82 81 71 51 79 61 105 58 137 54 101 84 53 67 94 79 105 115 63 79 77 110 38 91 42 80 65 99 46 47 83
+game cyborg 3 Gamma won60 11190 bids-made 3589 bids-total 5750 games 250
+scores 79 79 89 105 89 53 135 87 72 99 77 73 59 61 94 77 92 91 51 82 82 75 42 106 62 68 83 33 53 77 106 66 57 69 59 64 75 107 72 108 81 94 101 100 74 95 84 68 90 88 85 86 98 111 129 66 92 86 95 77 90 96 19 51 75 78 86 100 56 62 68 109 79 53 62 68 118 77 75 98 65 58 73 82 52 72 41 42 95 110 106 53 60 95 88 52 81 104 109 87 119 80 72 73 82 79 62 69 117 62 73 84 64 85 102 56 75 76 92 88 87 94 89 79 92 83 67 91 72 83 90 83 90 98 64 54 87 69 57 88 70 114 81 87 95 79 110 109 105 102 109 32 60 113 76 36 93 46 119 44 78 70 111 74 74 44 77 93 27 49 90 51 120 58 91 76 74 56 91 96 61 68 31 43 98 108 85 77 73 61 87 81 97 92 54 62 84 122 139 66 59 49 44 48 60 65 89 97 99 70 85 107 52 60 55 81 106 41 102 81 87 90 60 84 68 96 59 104 24 101 100 54 73 106 56 83 70 76 65 80 92 56 90 51 86 44 95 81 60 95
+game cyborg 3 Delta won60 11130 bids-made 3596 bids-total 5750 games 250
+scores 87 117 88 104 89 62 136 84 88 83 61 69 75 62 99 86 86 90 57 72 82 69 71 90 59 67 82 35 68 65 106 62 76 75 49 62 77 101 65 76 92 94 70 99 67 74 84 78 83 88 85 103 79 104 108 59 92 100 112 84 99 79 21 47 73 71 86 118 50 73 75 103 60 67 41 68 117 78 86 95 66 78 61 56 53 82 47 39 84 110 89 53 54 93 100 69 81 96 87 87 106 107 65 70 89 90 54 61 112 71 96 73 68 77 100 46 64 56 101 88 74 92 86 101 88 56 52 72 63 62 83 65 74 108 72 35 87 98 74 93 65 114 70 67 85 72 130 94 81 110 100 35 62 113 67 36 106 61 119 53 86 77 126 36 79 51 64 85 60 61 104 49 100 48 85 99 67 80 85 104 54 88 35 53 115 130 71 96 82 75 76 82 97 99 62 75 72 134 149 104 61 64 51 66 76 62 82 86 94 78 91 90 58 67 73 91 88 56 102 79 87 64 52 109 69 122 58 100 35 101 95 54 72 84 64 81 104 39 56 60 92 58 91 51 62 56 130 64 48 102
+game cyborg 4 Alpha won60 2700 bids-made 3357 bids-total 6500 games 250
+scores 48 39 36 52 54 72 49 43 90 56 70 79 29 65 78 89 71 18 57 91 40 70 83 84 27 58 91 121 43 65 45 25 72 50 67 76 39 77 51 80 22 41 33 77 86 69 55 43 -13 55 57 20 83 72 52 67 66 59 82 68 39 9 38 57 56 73 5 71 81 82 87 86 52 42 73 63 70 72 64 55 59 49 89 41 16 56 66 68 68 79 109 42 45 101 64 79 55 44 39 61 81 82 95 79 98 92 70 92 82 45 72 40 94 41 61 66 44 60 23 58 39 63 41 64 38 107 74 72 74 54 44 88 78 81 71 45 26 61 68 30 36 70 73 63 38 23 86 107 51 72 42 60 38 41 78 63 33 75 58 62 61 4 52 43 92 16 51 53 41 76 62 30 30 73 42 60 64 93 62 61 64 58 37 97 53 75 101 84 70 79 40 92 65 82 73 60 28 68 53 76 24 88 49 64 44 73 68 54 72 68 120 71 51 53 64 81 71 19 30 78 69 15 70 72 43 94 56 94 115 50 17 75 52 74 48 59 86 78 67 55 39 41 57 46 69 48 53 73 61 96
+game cyborg 4 Beta won60 9030 bids-made 4395 bids-total 6500 games 250
+scores 82 89 98 78 119 98 68 81 111 83 109 71 112 113 112 76 106 69 83 113 83 95 50 105 95 117 112 134 125 120 80 67 95 81 123 101 53 91 57 137 112 135 75 135 111 110 48 110 55 97 78 88 114 56 66 90 98 120 76 70 92 107 117 62 100 87 57 66 75 99 98 115 92 53 107 92 91 130 108 82 111 107 103 75 84 105 104 88 97 134 103 65 127 118 79 100 106 106 58 64 83 111 99 86 51 82 91 98 113 89 84 125 112 124 103 107 72 109 71 62 118 94 57 108 89 110 108 80 103 77 85 86 82 93 105 76 103 65 90 122 107 91 93 106 72 82 104 122 115 117 102 47 78 125 95 109 112 95 54 62 94 70 130 79 107 90 101 94 62 123 111 97 114 78 71 83 104 93 100 99 82 95 139 119 65 112 94 126 138 96 87 81 90 80 111 90 82 115 79 83 64 112 60 115 76 103 79 74 100 77 93 115 69 98 135 72 139 93 103 82 110 99 101 109 105 80 138 69 79 84 93 91 79 89 92 84 94 126 101 121 121 116 71 99 74 103 87 79 104 107
+game cyborg 4 Gamma won60 10080 bids-made 4526 bids-total 6500 games 250
+scores 104 100 118 54 117 79 74 116 111 80 104 77 115 122 144 96 112 60 87 120 76 110 59 127 101 93 120 124 116 102 71 71 76 102 123 108 52 98 84 147 151 144 62 114 113 118 71 71 64 95 102 107 153 82 56 110 111 116 97 72 87 106 96 70 93 86 70 75 83 106 99 147 97 68 102 105 119 137 108 93 74 90 128 70 102 113 99 79 134 132 100 82 129 138 86 93 107 112 47 135 110 87 100 83 112 103 92 98 135 85 113 125 112 124 101 126 87 90 54 75 73 84 97 106 98 128 102 102 127 104 110 101 102 105 153 51 87 77 141 123 122 87 89 106 57 90 111 133 78 131 108 84 94 125 112 121 139 104 51 70 61 71 107 105 87 96 117 110 63 118 103 79 120 59 94 114 138 107 81 108 66 102 139 119 81 91 104 119 110 104 70 96 74 97 135 99 78 115 89 87 77 126 85 107 90 88 136 78 96 57 52 100 61 137 88 91 110 107 91 79 117 91 118 107 114 88 118 90 88 98 111 98 70 102 89 110 101 106 87 136 137 86 74 126 78 102 99 81 127 118
+game cyborg 4 Delta won60 10380 bids-made 4528 bids-total 6500 games 250
+scores 102 86 117 52 105 96 83 147 110 100 111 87 114 128 128 131 112 70 79 111 81 93 91 127 83 104 122 141 91 128 80 61 76 111 88 99 60 97 82 156 133 128 117 133 112 113 88 71 80 86 101 107 116 46 72 109 84 89 104 71 80 105 81 54 86 85 76 68 83 116 101 95 131 70 145 83 103 137 109 100 92 106 128 82 93 123 74 80 114 124 117 75 119 139 120 117 91 113 69 92 78 82 101 82 104 93 83 83 117 94 121 142 106 124 121 106 115 91 72 97 71 92 93 132 106 123 127 84 126 94 109 86 97 104 93 86 103 82 142 134 108 106 97 117 62 94 128 114 110 142 109 85 76 123 106 134 145 90 67 86 72 90 104 86 88 97 116 93 71 111 102 105 113 75 93 108 131 120 81 115 72 109 139 122 65 91 110 126 127 113 86 90 78 96 99 96 68 108 89 71 79 127 91 105 63 90 109 97 138 70 69 107 76 138 106 102 109 61 92 72 116 86 127 113 111 87 117 109 86 92 111 87 99 96 73 142 102 106 78 136 112 93 72 118 62 86 75 80 103 91
+game cyborg 5 Alpha won60 2970 bids-made 4591 bids-total 7250 games 250
+scores 82 100 74 94 104 66 90 90 102 97 104 89 88 77 83 122 85 81 133 71 85 109 89 89 146 81 60 126 81 79 90 68 75 65 83 79 89 101 68 80 69 123 86 91 90 110 91 129 87 95 104 73 49 84 107 31 101 106 67 87 91 100 76 118 82 79 84 94 122 79 81 64 100 110 97 67 131 118 70 87 81 116 113 80 116 73 78 167 63 61 71 96 136 94 112 85 94 58 82 89 99 97 104 101 78 87 91 103 85 109 99 100 138 88 76 135 130 79 72 87 80 87 96 67 108 91 99 101 61 95 51 115 119 93 111 72 86 81 83 116 90 61 117 123 86 150 86 118 90 95 91 72 87 81 95 78 73 92 74 64 67 128 91 71 118 106 86 114 70 99 89 91 104 62 54 71 70 78 125 111 84 86 92 68 58 82 118 34 89 118 107 84 86 67 102 63 132 105 84 82 84 92 72 70 97 91 56 47 108 79 109 98 105 80 68 53 74 103 80 70 102 81 87 76 63 170 101 97 48 82 73 110 104 136 66 121 116 76 35 83 105 105 68 82 104 126 93 115 63 71
+game cyborg 5 Beta won60 8250 bids-made 5209 bids-total 7250 games 250
+scores 91 106 94 137 113 119 81 131 119 117 87 120 136 116 109 106 135 130 99 130 92 124 98 76 112 98 111 152 132 103 123 76 140 128 106 101 105 118 96 109 127 135 64 125 67 115 92 122 128 70 126 85 104 101 125 111 123 149 97 112 115 122 117 90 115 123 130 85 151 96 137 64 125 142 103 127 107 114 166 79 84 141 91 102 113 121 123 160 140 91 90 118 117 130 140 132 120 101 130 122 81 111 121 131 93 113 114 127 134 121 106 140 89 109 128 139 150 102 139 99 118 132 109 106 98 106 121 108 108 105 106 69 130 114 117 63 95 99 121 145 148 115 110 141 104 122 138 124 132 115 123 147 171 104 127 80 121 94 105 59 103 137 116 107 141 133 106 111 113 85 89 65 146 99 97 115 110 107 91 73 87 115 145 102 90 87 121 116 101 109 97 157 96 132 102 109 101 91 123 94 132 117 125 91 98 83 113 92 118 96 120 106 130 120 111 116 121 146 132 113 53 129 94 66 94 138 94 82 136 91 111 126 115 156 82 127 116 81 91 102 131 95 110 81 113 109 132 83 112 107
+game cyborg 5 Gamma won60 9600 bids-made 5334 bids-total 7250 games 250
+scores 53 122 90 118 116 110 95 129 118 112 104 167 136 111 119 161 90 129 148 125 100 122 112 96 110 109 144 141 140 119 141 74 115 121 98 102 104 133 122 106 130 138 95 108 81 124 86 129 116 80 133 102 101 92 123 127 150 142 97 116 133 131 124 104 144 124 114 127 134 132 147 105 114 144 145 143 139 125 137 113 81 121 108 102 99 124 84 160 156 98 112 122 120 154 150 150 138 116 113 106 103 121 130 115 99 138 136 118 154 113 114 129 119 114 110 141 132 118 124 117 150 120 101 136 94 87 139 138 117 127 90 94 110 88 102 80 82 105 153 133 125 138 125 124 107 127 129 151 131 145 98 122 145 120 128 106 129 134 100 103 100 129 147 90 114 146 131 123 138 69 111 113 165 114 95 127 118 89 142 79 110 79 134 102 78 93 115 128 109 125 97 133 129 109 113 137 102 86 110 100 103 122 117 159 86 82 70 76 126 135 136 112 155 131 115 145 107 154 120 108 92 124 80 107 137 124 112 100 137 147 113 129 132 149 99 131 121 74 89 126 122 120 129 84 120 136 143 106 94 83
+game cyborg 5 Delta won60 9390 bids-made 5343 bids-total 7250 games 250
+scores 52 131 65 146 119 143 72 133 139 112 97 154 135 104 119 117 92 113 115 115 100 147 119 105 138 109 124 149 132 103 104 68 124 105 102 107 122 149 97 91 154 135 85 94 81 113 91 129 142 82 116 112 123 85 118 151 140 140 82 125 132 129 140 104 123 112 113 87 114 109 163 108 133 149 144 154 147 167 139 109 74 126 109 108 118 148 92 152 132 98 121 139 108 156 121 160 152 106 113 99 105 111 140 101 107 139 107 112 130 85 133 164 118 98 122 122 132 97 114 106 147 167 86 118 84 117 137 166 115 103 101 93 119 74 111 72 95 123 128 133 123 132 120 142 105 127 119 122 130 166 124 147 145 120 129 102 123 133 111 66 97 117 127 107 122 147 131 116 139 74 145 106 107 116 114 99 113 84 142 72 111 91 151 92 63 95 129 121 116 127 103 140 109 116 119 106 93 85 116 132 131 140 109 108 102 97 85 102 117 135 136 117 126 118 120 119 140 155 111 112 105 128 127 81 105 130 109 94 130 151 139 135 131 129 93 136 138 82 70 127 104 120 119 92 120 142 115 77 94 98
+game cyborg 6 Alpha won60 2940 bids-made 5384 bids-total 8000 games 250
+scores 86 111 115 102 101 112 79 114 111 100 134 93 88 141 132 127 97 101 117 90 115 90 102 119 71 81 157 104 47 135 130 80 126 154 118 108 99 129 137 128 103 77 111 113 125 106 78 100 127 104 90 133 84 117 127 117 162 104 94 74 84 131 93 80 122 119 144 112 113 116 129 117 135 115 109 83 121 91 58 124 128 81 122 93 99 111 91 56 99 116 89 139 124 81 129 99 121 122 100 97 87 94 72 124 177 89 110 84 102 135 86 113 110 106 136 157 108 110 119 126 110 107 143 75 61 72 87 120 120 102 129 114 77 135 106 91 135 109 85 129 161 93 60 138 98 87 149 102 80 130 98 75 97 124 153 90 108 131 107 118 103 121 85 128 87 89 119 89 80 107 81 89 91 123 100 99 155 87 130 116 79 116 117 121 97 76 97 77 107 101 100 100 124 88 142 112 66 129 146 53 150 109 120 116 95 112 71 92 96 132 106 106 111 94 127 110 83 97 98 130 96 164 118 131 101 64 91 90 142 147 108 86 109 119 134 98 48 81 138 141 112 101 115 105 95 114 120 112 117 118
+game cyborg 6 Beta won60 6330 bids-made 5986 bids-total 8000 games 250
+scores 136 123 116 137 101 116 136 157 136 133 129 150 150 156 144 135 121 141 140 128 141 136 128 123 149 131 122 101 137 138 110 138 141 172 125 178 112 113 172 159 107 121 138 163 102 96 115 138 133 131 130 147 108 153 131 136 135 148 141 130 129 135 118 118 122 186 135 123 123 163 114 111 104 84 127 153 118 112 121 129 135 108 189 150 145 128 143 101 156 98 106 149 134 123 135 119 117 147 157 112 150 106 146 146 170 142 150 105 148 139 111 125 169 117 147 113 126 116 110 155 121 146 114 134 137 97 155 142 124 130 191 138 87 140 115 122 111 119 111 105 152 110 139 155 145 80 160 130 81 99 133 106 102 168 125 109 115 139 122 154 122 165 169 139 120 161 145 91 135 120 132 139 127 133 108 118 149 115 103 139 104 101 136 108 137 128 114 111 149 108 118 154 143 125 126 137 137 127 122 147 183 128 116 150 88 110 135 136 151 110 128 112 127 98 103 150 78 160 100 130 107 165 112 117 138 94 149 103 130 101 128 141 102 112 153 93 128 105 135 105 133 122 112 160 91 129 118 149 116 104
+game cyborg 6 Gamma won60 7650 bids-made 6101 bids-total 8000 games 250
+scores 145 118 90 132 137 135 159 157 132 139 122 155 117 158 147 135 128 170 140 113 126 145 103 129 143 136 145 126 147 162 125 154 133 153 146 178 138 111 153 161 82 125 148 163 110 102 116 155 183 154 133 149 153 152 120 162 170 139 148 112 129 171 149 144 140 162 186 160 120 144 98 115 119 77 134 137 158 89 110 122 127 131 142 142 121 133 118 123 163 137 164 173 138 134 133 129 133 146 148 114 143 138 161 128 170 127 148 105 146 126 134 88 174 144 148 137 136 98 139 153 139 162 139 136 107 102 128 153 112 130 197 139 111 157 142 126 122 127 111 111 155 136 126 140 149 112 124 163 117 112 137 137 137 167 142 122 134 133 137 150 159 138 121 145 105 122 145 130 160 137 135 138 155 133 87 144 125 93 103 113 139 108 143 112 128 109 116 110 107 154 112 130 151 154 144 125 153 128 137 130 177 110 102 149 96 126 134 145 140 134 138 105 129 137 186 143 77 159 107 147 149 174 96 114 155 121 124 122 137 108 144 113 124 142 157 98 113 113 158 150 161 119 132 150 100 155 134 120 124 109
+game cyborg 6 Delta won60 7920 bids-made 6135 bids-total 8000 games 250
+scores 163 118 122 179 108 136 167 140 139 151 131 158 122 157 145 136 135 133 140 132 149 124 111 129 160 127 138 134 148 162 140 129 142 169 154 160 105 131 153 194 100 124 157 132 122 103 141 123 183 154 124 141 147 143 120 162 159 150 141 111 119 160 125 132 140 142 165 159 121 164 115 128 112 99 145 137 131 105 129 140 104 136 174 116 140 141 143 124 169 135 155 164 138 133 153 136 123 146 150 92 142 165 181 119 170 151 157 117 146 140 144 103 169 128 188 131 142 99 115 170 131 163 117 152 87 137 111 135 117 152 197 132 87 140 140 149 88 126 116 111 176 119 161 157 135 110 161 137 95 107 111 129 130 185 141 110 118 127 138 159 157 142 140 144 121 123 129 117 154 137 151 139 139 150 100 143 132 87 108 107 150 108 149 117 128 142 108 95 139 134 112 142 141 146 130 132 140 112 154 130 184 141 105 155 87 152 149 136 141 140 145 109 115 106 187 107 84 169 114 151 137 174 152 133 138 122 135 135 135 137 137 136 134 126 157 120 119 105 159 151 143 120 121 168 95 158 128 145 123 118
+game lowrisk 2 Alpha won60 11460 bids-made 1855 bids-total 5000 games 250
+scores 7 27 -25 37 -1 16 18 30 15 20 12 43 15 37 61 86 -19 68 21 58 3 39 23 52 62 14 -1 18 31 33 13 50 -2 24 12 24 5 25 -3 -14 -10 41 58 56 36 55 -1 7 32 17 47 49 13 22 48 0 36 30 28 -22 13 19 35 9 33 19 42 36 61 4 16 -12 43 22 31 -19 5 63 14 39 19 60 9 27 -20 16 47 17 49 -26 3 50 4 -4 -9 -10 41 16 3 27 34 27 74 34 9 25 42 46 52 -3 15 4 11 18 21 35 46 37 21 58 64 39 -2 30 93 41 20 14 78 -27 59 46 46 60 55 57 57 52 57 18 48 30 19 40 46 13 38 17 59 44 73 48 49 11 12 20 -13 19 23 30 34 27 61 -4 53 -33 14 31 25 41 19 45 -14 10 -4 33 26 20 12 31 17 55 56 59 1 27 56 36 18 -25 6 48 20 54 53 26 21 51 11 2 55 -1 12 24 20 23 18 12 -22 58 30 47 40 15 26 24 29 49 30 25 52 21 46 49 36 6 13 3 33 49 47 28 46 74 34 3 4 20 33 -3 64 0 46 33 49 35 38 42 31 35
+game lowrisk 2 Beta won60 14130 bids-made 2579 bids-total 5000 games 250
+scores 90 39 42 54 49 31 57 32 61 22 90 69 51 52 66 53 40 60 52 58 29 100 46 73 87 56 49 82 64 83 16 49 40 61 69 47 41 52 32 53 63 85 52 28 90 54 58 36 52 41 60 87 16 18 50 49 58 22 48 36 44 35 33 39 49 76 93 90 74 43 39 -4 63 69 75 60 56 77 79 86 25 126 58 36 16 49 10 28 81 42 39 65 31 58 18 52 62 80 49 39 48 37 66 55 57 64 59 18 66 54 71 33 28 39 55 43 39 63 20 78 39 57 40 63 104 51 91 55 109 58 105 76 96 46 44 57 59 54 83 68 114 73 53 81 75 101 63 75 52 60 69 21 75 79 88 59 7 54 89 72 50 58 62 -10 78 26 78 17 50 77 43 67 24 88 45 51 73 37 21 58 97 49 82 42 36 64 57 42 42 18 30 66 65 70 66 58 56 104 50 36 80 38 40 49 51 55 59 57 24 68 71 68 74 67 23 24 60 27 26 33 53 39 78 66 74 98 35 37 55 86 64 69 50 79 27 72 46 62 43 39 72 49 43 111 56 40 82 2 43 67
+game lowrisk 2 Gamma won60 14580 bids-made 2649 bids-total 5000 games 250
+scores 66 57 41 70 55 32 51 78 53 67 89 67 63 63 47 54 46 57 75 56 46 93 57 87 114 28 59 85 64 84 30 59 70 88 69 34 59 60 22 58 61 32 36 21 80 62 65 52 47 58 70 88 30 40 41 64 70 30 71 25 63 36 47 38 68 66 92 95 71 41 48 14 54 60 92 40 56 90 79 79 25 103 79 53 28 49 7 30 67 41 39 66 30 39 25 52 67 80 37 29 63 55 48 56 45 84 67 23 46 55 70 27 46 45 50 54 60 64 20 81 54 59 26 60 88 55 59 55 81 59 103 75 97 53 58 57 76 65 65 68 100 59 33 60 82 111 63 64 64 70 77 21 76 81 60 72 26 58 90 58 56 58 69 -11 83 21 91 42 48 73 32 69 42 97 51 61 59 63 35 62 105 50 70 42 26 64 45 62 57 34 24 73 46 67 61 63 45 95 68 32 76 47 37 44 76 62 69 58 38 87 58 75 83 66 33 26 71 25 49 54 53 58 74 56 59 66 44 43 67 85 71 79 60 30 16 44 47 63 48 45 70 56 39 117 56 39 57 2 42 94
+game lowrisk 2 Delta won60 14520 bids-made 2646 bids-total 5000 games 250
+scores 84 56 41 70 56 33 51 77 52 50 65 53 63 51 56 44 48 57 63 46 37 110 57 87 106 39 58 65 44 84 48 58 71 60 70 36 59 65 38 58 56 39 58 18 67 54 58 53 50 57 67 88 11 29 62 51 69 21 71 25 47 54 46 38 67 66 92 88 81 37 50 16 63 59 92 67 45 90 80 67 32 126 79 55 7 49 18 11 67 50 36 66 29 38 31 52 66 81 50 22 63 40 46 56 44 83 66 45 53 52 81 25 46 51 50 61 48 74 31 88 26 66 32 50 88 63 83 55 82 51 105 75 105 38 41 62 75 58 75 68 100 58 33 63 70 118 70 64 76 70 77 21 76 71 76 71 22 58 81 56 46 58 68 -10 82 7 99 43 56 66 31 76 24 97 58 59 73 63 35 83 97 50 47 42 46 85 44 61 50 43 16 84 66 64 69 62 45 95 50 32 58 47 29 43 59 62 69 39 38 87 69 72 83 76 42 50 70 25 52 54 68 50 94 67 53 54 33 43 67 79 54 78 60 37 5 44 46 63 48 47 70 56 37 100 56 40 49 -10 41 71
+game lowrisk 3 Alpha won60 3780 bids-made 2192 bids-total 5750 games 250
+scores 56 52 28 72 56 43 60 46 3 -20 44 -3 59 36 57 20 53 21 2 54 15 30 63 35 -10 12 35 9 41 30 33 21 24 -16 24 30 33 46 -2 33 1 5 66 2 46 28 65 1 25 31 35 2 40 -8 24 30 7 2 22 7 26 -6 29 30 35 57 31 27 25 35 -2 64 5 19 41 47 38 76 23 46 37 58 51 26 -11 25 48 39 41 49 53 51 20 70 55 48 37 37 6 18 4 -3 23 99 56 62 37 54 48 48 41 39 55 54 56 17 44 31 44 0 56 39 41 43 23 21 62 24 20 50 17 7 50 47 49 13 30 19 -9 10 29 38 -7 11 52 32 23 8 24 13 16 41 45 59 35 40 67 31 37 26 14 11 52 59 46 64 53 26 16 59 54 2 7 16 40 16 28 51 24 28 81 39 46 34 40 32 52 17 64 33 32 60 40 -10 63 6 55 4 70 53 -1 55 46 39 9 1 17 27 7 9 20 19 59 21 30 41 13 49 -6 21 5 59 29 43 41 29 40 34 36 11 44 -1 57 27 7 20 46 2 9 28 39 42 24 6 39 10 19 61 18 17
+game lowrisk 3 Beta won60 11010 bids-made 3559 bids-total 5750 games 250
+scores 53 104 84 51 61 75 103 59 110 32 90 58 84 74 77 103 50 61 79 108 129 73 18 86 46 121 66 81 66 54 101 56 58 80 71 94 74 79 102 79 51 85 103 57 116 85 103 68 88 90 86 57 67 85 110 55 70 69 57 75 66 56 64 56 29 95 46 85 72 85 57 90 40 92 82 75 66 77 100 78 38 116 62 33 88 96 102 95 40 93 106 62 74 80 91 61 141 53 91 73 63 34 57 59 77 64 81 52 79 76 82 57 84 69 133 56 110 77 101 78 55 64 55 67 56 42 97 92 118 88 62 108 58 78 95 46 90 100 50 78 86 76 107 97 94 84 72 86 67 88 92 53 84 90 64 108 93 85 94 114 59 54 77 70 65 48 83 41 93 119 63 52 77 122 59 34 71 94 42 53 61 57 75 50 107 103 72 27 47 75 107 53 46 83 63 81 74 84 100 48 113 94 62 45 53 60 87 66 62 75 91 39 83 59 100 59 89 85 68 78 51 86 81 65 112 96 78 67 59 52 80 96 76 64 44 72 101 71 56 106 81 78 56 65 40 89 106 105 79 65
+game lowrisk 3 Gamma won60 12510 bids-made 3673 bids-total 5750 games 250
+scores 61 104 78 51 87 90 105 93 108 34 91 73 92 134 87 74 65 78 69 101 106 37 46 83 41 121 72 96 107 80 110 66 81 66 69 99 128 62 144 79 55 59 100 87 85 106 85 65 88 101 85 85 76 75 127 79 50 76 74 100 94 61 82 79 43 88 49 102 77 71 75 104 59 59 83 83 63 88 115 72 54 87 63 44 73 77 45 93 26 85 104 61 92 94 102 65 83 49 71 74 72 57 66 35 127 64 92 57 77 100 82 88 104 110 148 51 110 106 99 76 61 83 62 69 59 44 73 100 130 84 71 92 54 81 86 55 60 112 55 66 99 93 111 101 107 89 66 83 42 88 79 58 100 83 78 107 79 64 81 102 70 54 84 77 114 81 81 69 80 118 98 81 81 124 69 57 87 92 37 63 88 33 58 57 106 101 78 75 63 79 90 84 62 83 94 62 75 101 63 76 119 131 71 63 98 75 89 93 75 131 100 54 84 52 115 67 64 74 90 72 51 31 80 74 109 89 100 52 59 78 79 81 78 70 50 57 74 80 47 113 93 83 56 59 47 86 86 129 91 95
+game lowrisk 3 Delta won60 12510 bids-made 3668 bids-total 5750 games 250
+scores 54 87 95 51 69 70 112 82 99 23 91 80 99 93 71 115 54 84 67 92 128 41 58 73 33 104 73 82 79 87 99 55 82 60 64 100 110 55 126 79 60 59 107 89 77 88 69 65 131 92 85 77 73 85 126 80 51 82 76 92 80 62 54 78 36 86 63 110 82 61 66 112 52 85 82 104 47 87 97 78 37 96 75 43 80 86 87 96 22 84 110 70 68 74 122 73 89 64 88 74 83 40 57 49 111 71 92 43 49 100 101 98 93 102 140 70 128 112 99 102 78 102 69 69 72 66 91 91 130 99 65 101 49 87 82 56 61 68 34 70 96 84 141 96 113 113 74 73 49 87 97 66 92 91 71 108 80 82 95 90 63 54 80 66 103 58 102 70 90 116 103 78 69 96 58 58 80 86 64 74 63 40 68 57 99 119 79 36 63 78 96 85 62 75 73 56 76 82 91 76 112 96 61 63 67 62 115 72 68 111 127 47 91 72 118 68 57 67 95 85 49 78 78 63 103 83 109 54 52 76 80 96 83 91 33 49 96 80 69 112 97 133 56 77 33 76 88 121 90 65
+game lowrisk 4 Alpha won60 3300 bids-made 3378 bids-total 6500 games 250
+scores 98 58 67 72 50 74 46 58 8 93 39 108 14 20 74 19 25 58 85 46 16 84 59 50 88 97 51 26 39 50 31 67 70 21 111 60 58 64 31 46 43 59 78 48 62 54 43 41 81 104 65 66 78 61 36 94 83 42 86 76 90 50 61 38 29 37 60 15 55 91 71 31 82 86 73 85 66 84 58 37 86 59 57 55 87 50 72 22 62 63 65 25 85 82 73 82 78 27 52 83 33 88 55 49 33 72 114 31 102 95 60 30 54 102 28 79 71 86 88 77 67 93 79 21 63 72 53 15 65 68 72 56 52 44 75 42 91 44 41 103 61 70 76 56 70 62 80 64 44 63 45 59 78 123 32 58 46 93 94 53 71 52 66 29 47 70 39 48 65 74 53 80 48 36 18 36 96 54 79 67 102 41 86 75 71 89 77 54 42 26 70 64 28 101 38 54 60 64 62 82 47 81 74 32 28 71 48 62 73 74 42 71 35 40 75 58 87 60 59 64 64 78 61 70 38 41 74 45 47 43 32 76 52 39 76 62 68 55 72 59 62 66 77 52 76 64 29 48 63 14
+game lowrisk 4 Beta won60 10080 bids-made 4453 bids-total 6500 games 250
+scores 105 91 70 129 70 70 89 83 64 136 84 72 70 71 157 91 57 85 102 124 102 104 58 76 92 112 84 129 100 63 111 100 110 64 116 95 103 106 56 88 69 103 89 146 101 126 111 120 82 125 91 122 100 82 107 81 69 100 117 73 65 149 98 111 112 65 93 76 79 54 53 75 101 53 102 93 87 116 90 110 125 112 98 76 113 130 96 93 78 96 48 103 82 100 124 125 110 83 105 105 77 147 84 107 96 82 131 106 52 134 89 72 102 109 64 93 108 92 103 87 121 75 91 75 103 100 102 126 101 117 155 80 94 95 111 93 115 86 80 103 80 126 94 68 81 93 139 84 69 84 115 77 147 90 50 112 42 91 132 52 102 88 93 107 92 90 93 104 91 120 108 149 70 86 41 89 123 93 67 131 65 114 108 97 83 106 122 98 62 12 53 104 77 101 82 92 101 107 94 110 104 82 95 139 78 103 111 98 88 95 93 132 81 70 128 117 116 129 82 79 83 98 106 96 88 107 91 82 77 71 70 100 95 101 79 69 136 72 120 103 78 99 130 93 88 77 48 128 106 83
+game lowrisk 4 Gamma won60 11550 bids-made 4579 bids-total 6500 games 250
+scores 142 90 72 110 95 64 134 93 64 117 113 99 70 59 122 117 49 99 109 133 95 82 88 77 77 77 96 136 124 47 86 139 116 88 112 114 102 113 96 95 75 95 100 138 103 92 95 94 68 112 104 121 81 109 81 81 77 99 120 87 82 118 118 111 128 97 88 104 94 60 93 81 99 108 77 109 108 119 121 109 119 129 100 90 106 109 105 105 77 104 133 83 112 91 148 120 83 114 105 98 93 157 83 105 86 124 130 87 89 100 66 92 109 88 61 109 109 73 108 87 139 77 91 92 142 90 74 122 93 133 157 105 84 108 121 117 106 85 79 117 108 130 62 65 98 90 120 92 57 65 116 80 130 118 62 98 87 70 117 65 139 107 91 114 89 120 137 93 95 120 84 145 78 70 63 88 140 126 76 127 82 106 132 122 110 99 145 92 90 46 92 106 70 105 73 120 115 112 134 146 96 81 92 127 87 155 98 103 96 115 87 134 84 115 154 112 114 148 96 78 111 111 124 133 93 110 114 82 96 107 92 108 101 126 84 72 142 117 130 104 82 112 85 100 97 82 50 103 96 55
+game lowrisk 4 Delta won60 11280 bids-made 4527 bids-total 6500 games 250
+scores 122 90 65 124 85 98 97 116 64 98 96 88 63 65 129 97 58 84 94 127 94 82 89 92 91 88 92 144 106 67 92 97 140 88 150 105 104 112 109 81 75 95 73 145 103 98 86 80 88 112 95 106 74 125 84 73 85 119 119 86 82 117 119 112 123 103 79 100 120 70 96 103 117 109 97 100 113 119 113 116 100 121 91 82 106 96 74 81 81 96 97 98 111 72 142 103 89 70 111 81 73 165 101 115 91 100 134 79 52 133 79 87 117 107 76 101 124 74 82 87 132 66 81 103 100 109 76 128 83 121 155 109 92 106 111 117 121 86 78 116 121 112 87 62 91 90 145 115 43 65 107 80 132 84 71 101 96 99 139 76 131 97 96 115 81 115 108 118 95 100 83 125 78 70 64 86 139 111 77 124 58 89 126 103 90 103 146 91 72 54 86 122 88 99 72 96 105 111 120 126 86 72 100 88 92 154 99 103 88 114 89 125 84 91 146 116 91 147 118 95 92 102 113 96 67 138 109 89 64 91 70 125 102 118 98 80 101 81 127 99 90 107 98 95 97 82 72 110 113 61
+game lowrisk 5 Alpha won60 4140 bids-made 4634 bids-total 7250 games 250
+scores 95 66 114 122 75 68 63 80 68 103 51 77 75 83 113 90 112 66 147 96 88 71 89 125 103 127 86 114 84 116 93 91 110 62 99 84 79 77 80 52 91 81 102 87 91 85 84 112 142 75 103 68 73 81 135 83 117 91 81 89 102 103 69 123 70 105 92 51 98 91 73 114 64 54 87 82 102 72 91 49 88 69 84 86 85 75 100 91 102 92 41 82 42 133 112 93 96 109 68 84 90 114 62 77 90 61 90 75 110 86 87 101 92 91 136 82 130 93 82 117 74 116 63 72 96 87 51 104 85 96 116 80 124 94 43 47 94 85 94 76 133 89 122 109 57 113 63 60 56 118 102 94 65 106 84 105 83 87 58 59 41 98 79 95 34 83 89 60 98 88 100 100 98 93 57 75 90 102 114 83 98 83 112 98 74 127 78 76 114 93 105 114 80 83 74 86 97 68 60 88 91 70 79 115 83 99 71 66 89 35 123 56 122 93 82 105 75 114 82 86 101 104 142 115 91 69 93 72 109 98 99 92 95 62 98 107 116 76 115 122 78 54 100 87 133 112 127 58 111 112
+game lowrisk 5 Beta won60 9960 bids-made 5327 bids-total 7250 games 250
+scores 162 81 150 104 105 139 109 114 79 132 130 122 137 78 160 123 124 146 150 113 122 109 130 142 151 95 133 159 123 95 132 160 142 88 137 116 92 105 124 119 117 94 124 131 89 103 129 105 129 114 141 87 74 115 103 83 122 137 103 107 86 100 90 95 109 106 120 87 124 156 123 127 87 79 88 127 139 108 111 103 114 102 68 151 131 83 149 113 97 129 106 90 92 101 129 111 132 104 88 116 96 102 135 114 127 111 109 128 113 127 128 95 136 106 106 117 151 103 101 99 115 105 109 100 153 111 113 132 127 149 94 94 127 121 118 109 86 110 127 129 114 120 138 145 141 99 90 102 121 134 148 113 102 97 98 144 97 119 106 107 104 99 78 106 92 94 106 136 161 148 109 112 132 108 105 149 82 96 96 124 149 146 145 138 91 134 135 92 126 116 100 113 143 145 105 148 144 87 106 92 97 105 107 128 136 100 118 116 117 111 106 91 102 107 163 100 120 90 136 90 126 149 148 126 123 166 122 106 122 81 116 114 127 104 139 168 94 142 116 132 95 89 120 133 150 123 103 71 123 131
+game lowrisk 5 Gamma won60 10980 bids-made 5466 bids-total 7250 games 250
+scores 143 119 134 97 131 152 104 119 90 121 130 110 121 114 164 99 132 124 111 141 122 103 133 195 136 96 139 141 140 113 163 171 167 83 135 126 118 121 156 150 115 105 174 123 107 104 134 141 145 106 143 90 67 108 125 107 122 105 87 88 118 120 107 145 99 148 129 119 111 129 123 142 105 112 118 125 118 106 105 102 123 104 54 132 144 97 174 107 97 163 95 90 101 130 140 128 132 133 75 145 92 128 112 158 141 99 119 105 156 148 110 92 126 97 110 127 173 125 114 129 109 158 115 120 154 109 137 153 143 121 131 102 141 132 117 85 116 124 119 137 147 128 132 160 138 103 116 100 114 123 156 138 105 123 122 134 119 117 114 115 107 117 113 116 104 90 96 146 142 150 145 120 111 134 114 111 107 111 110 160 129 125 165 154 79 155 157 118 110 132 119 102 114 155 122 162 96 101 93 71 122 99 113 147 119 107 104 105 117 69 140 87 108 95 186 124 126 92 118 86 123 148 142 133 123 116 128 118 115 118 107 130 137 116 136 139 111 107 118 141 95 78 138 108 166 100 110 91 122 138
+game lowrisk 5 Delta won60 11400 bids-made 5479 bids-total 7250 games 250
+scores 151 125 151 77 99 146 116 129 90 125 95 109 154 89 160 106 124 118 142 148 123 110 115 174 137 95 148 140 147 126 158 171 158 82 153 127 98 93 132 139 105 118 173 139 101 111 147 141 130 112 142 123 81 126 97 100 136 131 87 115 122 137 114 114 97 132 137 102 131 148 144 125 113 109 134 126 124 106 137 103 123 92 49 140 157 111 149 97 98 144 106 83 119 121 134 114 132 103 72 146 134 162 104 141 140 88 109 103 136 117 128 100 119 105 110 117 165 94 129 126 108 130 102 126 134 109 134 111 143 123 131 145 141 133 117 107 117 131 145 124 122 108 133 162 152 102 103 92 104 120 156 138 114 120 139 115 127 93 121 98 114 115 94 142 104 99 99 113 151 125 144 120 106 134 156 107 99 86 126 142 130 129 142 154 84 155 159 98 119 148 118 133 120 128 128 162 141 91 115 90 109 132 106 137 131 100 97 112 141 96 122 114 97 110 163 113 120 84 118 85 116 149 125 132 118 135 128 134 96 87 144 103 136 116 133 142 145 107 124 141 93 98 137 94 155 100 127 103 105 131
+game lowrisk 6 Alpha won60 2790 bids-made 5400 bids-total 8000 games 250
+scores 102 51 139 73 91 99 69 114 84 129 123 94 112 148 118 93 89 104 136 94 133 120 94 111 107 142 77 163 111 112 95 100 104 115 111 101 140 76 121 108 98 135 64 147 99 143 96 79 100 70 130 118 97 99 96 92 106 115 97 122 94 85 106 66 81 113 105 97 125 93 170 116 73 129 93 147 145 98 126 137 104 115 82 103 99 84 104 92 95 123 73 111 130 121 101 74 98 124 126 70 118 112 114 84 115 124 117 117 76 104 143 91 105 136 112 83 141 112 106 73 83 121 107 86 139 92 124 112 85 123 103 116 119 104 101 88 116 112 108 82 79 95 110 91 129 127 120 136 86 81 102 126 108 106 91 86 68 71 80 115 103 76 97 84 125 99 65 85 112 125 72 113 110 143 84 134 113 114 91 104 107 140 130 117 123 135 59 129 137 129 120 175 138 116 111 97 104 69 150 74 149 105 106 125 100 86 93 109 119 147 69 111 147 119 75 39 99 105 76 105 86 102 109 119 108 87 114 90 142 46 109 121 72 87 100 119 60 113 74 89 110 96 87 76 94 90 124 112 135 117
+game lowrisk 6 Beta won60 8940 bids-made 6153 bids-total 8000 games 250
+scores 117 130 177 86 122 180 120 133 127 161 110 139 125 161 152 147 114 147 136 140 121 146 139 149 125 182 143 123 135 137 123 151 136 192 125 145 133 151 115 140 133 155 151 130 141 128 119 169 153 134 139 141 142 142 91 138 113 116 160 148 121 130 142 102 138 157 122 128 144 120 147 119 116 88 127 156 132 159 115 177 134 125 104 124 139 133 142 136 130 145 146 158 156 140 152 136 131 157 157 122 142 143 155 157 141 137 154 127 119 139 174 137 127 134 139 101 166 140 113 116 117 133 116 86 145 138 160 151 123 142 161 146 119 114 131 143 100 151 88 117 95 139 133 165 124 133 114 162 119 84 119 149 135 150 127 163 81 105 128 94 116 106 121 135 147 162 114 114 106 148 114 145 95 158 112 136 121 133 131 135 142 147 133 165 124 131 150 137 168 160 128 147 134 137 160 142 128 137 176 151 155 143 98 120 122 120 103 146 126 149 138 116 144 139 128 111 125 152 121 156 107 116 148 145 137 122 111 134 133 105 129 119 133 121 157 125 116 167 105 93 170 160 137 137 112 122 150 155 190 146
+game lowrisk 6 Gamma won60 9870 bids-made 6243 bids-total 8000 games 250
+scores 115 145 177 131 149 147 109 169 101 178 119 126 166 169 171 172 113 121 139 130 127 161 140 151 133 165 143 147 102 138 134 132 133 167 160 130 124 140 104 168 109 149 151 114 150 136 110 161 152 126 122 125 112 145 92 140 117 152 160 153 141 112 152 112 157 140 122 138 165 129 142 130 126 88 156 170 149 146 128 184 134 138 164 122 124 112 152 151 118 162 154 167 164 145 146 160 119 158 147 144 173 143 134 129 124 142 137 110 117 124 176 137 120 117 143 110 149 168 114 131 109 134 146 116 148 151 166 127 111 149 141 154 126 126 122 135 95 168 114 125 121 131 134 158 138 141 139 154 144 122 128 134 136 147 143 160 112 106 143 126 134 145 122 134 152 158 123 108 134 130 132 164 123 150 102 131 122 134 154 135 136 133 133 150 121 147 107 120 160 161 126 126 153 125 143 136 147 122 171 142 177 140 118 139 139 127 129 146 120 151 131 127 168 137 124 109 131 116 126 156 132 139 135 180 151 144 125 155 139 122 129 119 116 118 126 139 114 165 108 111 160 127 144 136 136 156 136 175 172 143
+game lowrisk 6 Delta won60 10020 bids-made 6254 bids-total 8000 games 250
+scores 115 133 170 118 148 158 121 139 119 136 129 146 157 169 156 171 156 146 111 124 132 137 166 143 117 161 147 123 129 131 109 142 129 193 158 145 128 141 134 151 116 134 151 167 141 135 130 131 137 134 122 127 148 152 99 160 119 145 173 163 141 120 144 102 165 130 129 163 157 105 174 140 133 104 133 168 168 137 108 172 139 153 147 107 156 123 169 151 138 157 146 166 148 138 170 147 104 121 153 165 155 176 131 118 141 154 120 99 120 147 168 143 137 106 145 108 149 157 102 136 113 132 131 121 138 143 181 149 103 148 112 152 136 111 122 159 111 145 135 111 131 138 112 139 131 145 170 161 168 125 142 139 156 161 134 146 140 121 136 99 134 114 121 150 151 156 105 128 111 131 118 153 131 150 104 139 159 133 148 127 126 125 159 148 137 169 126 144 140 156 136 138 153 117 142 151 134 122 169 161 138 119 101 151 108 149 141 145 120 157 138 151 152 143 98 94 165 134 128 153 108 143 139 173 141 144 131 137 129 112 139 145 133 127 139 116 126 165 107 100 159 158 134 136 135 147 154 167 172 167
+game ducking 2 Alpha won60 14670 bids-made 2143 bids-total 5000 games 250
+scores 48 24 46 28 63 59 36 48 -9 7 51 40 8 5 29 81 57 47 38 36 7 21 50 47 18 64 32 13 53 11 31 42 14 85 38 64 4 77 20 72 44 23 33 46 76 74 60 -1 17 11 20 50 -8 71 44 32 37 43 46 25 50 54 32 -2 56 43 17 47 56 58 61 33 67 53 69 74 45 24 16 62 40 61 36 46 56 -11 -6 46 55 14 33 43 53 55 60 62 32 4 40 63 18 54 57 8 72 44 57 59 27 39 57 34 1 40 36 55 33 53 46 61 52 76 37 22 54 28 66 63 47 64 26 13 58 52 10 47 66 71 -4 46 24 23 88 39 34 57 27 23 25 101 58 17 8 53 61 23 52 -15 23 33 70 46 14 45 20 38 54 14 30 23 17 23 18 70 10 65 48 -13 19 48 38 40 30 35 -9 66 25 64 83 40 38 45 12 50 61 57 65 49 39 -13 64 54 73 61 25 45 12 38 44 58 74 43 26 61 12 43 47 36 1 47 49 66 67 35 44 67 12 43 39 38 25 54 7 28 29 23 59 33 24 -1 60 96 1 29 61 72 26 15 26 74
+game ducking 2 Beta won60 15000 bids-made 3070 bids-total 5000 games 250
+scores 47 39 76 27 129 83 79 88 53 55 101 66 33 63 111 101 96 89 55 81 70 77 63 94 82 64 36 63 105 64 56 59 63 92 28 101 67 94 75 66 122 70 84 58 130 149 60 10 83 60 78 106 86 118 95 109 93 103 93 104 72 84 40 82 88 75 43 32 131 115 103 81 96 109 108 81 80 96 63 77 48 114 67 117 72 54 87 69 89 78 63 81 82 81 93 124 75 76 58 103 70 97 56 43 107 118 115 81 101 129 80 106 63 59 74 69 60 63 67 78 124 76 82 65 110 78 114 67 66 127 57 99 38 40 59 73 90 96 89 90 85 96 134 91 44 79 80 55 59 59 75 75 45 88 96 53 83 69 17 42 87 77 109 37 91 85 70 27 79 62 82 109 31 50 63 76 81 78 91 89 51 64 62 107 71 71 38 131 82 98 71 69 53 88 111 92 100 33 82 56 88 104 111 123 87 49 86 63 64 97 74 104 57 99 66 95 115 45 79 88 75 89 114 48 91 115 89 80 94 103 68 78 59 129 58 41 86 71 57 56 133 108 133 68 68 107 39 97 72 122
+game ducking 2 Gamma won60 15000 bids-made 3148 bids-total 5000 games 250
+scores 52 46 82 27 99 90 86 100 47 55 101 69 35 79 97 109 94 97 44 91 54 78 73 71 72 83 36 76 104 75 43 67 70 102 77 105 74 87 81 76 97 79 97 78 137 136 88 1 76 50 78 134 91 75 94 135 111 103 76 84 91 83 53 104 69 78 43 77 148 115 113 87 87 112 100 81 82 96 61 75 52 114 58 109 78 45 75 69 126 79 81 80 109 80 93 115 92 52 59 100 66 113 56 71 106 122 114 96 81 135 110 106 73 66 82 82 60 72 86 95 122 76 79 46 86 48 105 73 58 126 72 81 47 46 48 81 92 101 122 97 87 88 115 114 71 91 80 49 68 59 89 75 63 95 115 81 83 70 24 85 97 114 117 42 103 79 63 55 39 45 91 99 48 70 79 83 112 72 99 96 51 65 36 108 89 99 44 86 75 96 72 83 52 87 90 99 90 42 62 77 89 96 119 129 86 78 86 81 78 108 88 104 47 91 68 94 100 58 64 91 81 117 121 62 75 114 89 80 103 103 68 64 55 114 71 79 102 101 57 66 133 108 90 72 81 116 73 97 93 122
+game ducking 2 Delta won60 15000 bids-made 3114 bids-total 5000 games 250
+scores 52 39 66 35 108 82 95 100 47 55 103 69 34 91 99 97 93 97 56 92 51 85 79 85 71 84 34 75 103 74 55 59 70 111 65 102 75 77 75 79 98 67 98 86 137 136 69 1 76 37 78 110 111 75 95 116 111 103 98 75 92 83 39 104 87 83 41 45 148 131 102 81 88 130 100 69 82 96 61 82 71 114 75 119 73 23 94 89 109 78 81 81 101 80 94 93 84 52 68 78 78 97 56 65 106 127 114 96 98 116 93 82 62 58 82 69 60 72 76 84 92 76 80 47 86 70 105 74 58 127 63 81 47 48 38 80 91 101 113 84 71 96 116 96 87 72 80 55 65 48 89 82 53 88 115 55 83 70 24 86 97 96 109 42 92 78 71 47 56 55 89 106 31 47 71 67 112 71 119 96 31 64 36 98 85 99 44 87 74 95 71 90 53 66 90 90 99 41 62 55 89 96 111 129 104 79 86 82 68 95 88 111 57 85 65 95 68 57 64 92 82 118 121 60 85 114 103 80 96 109 68 70 45 102 71 73 100 99 55 85 133 108 90 80 73 116 73 78 93 124
+game ducking 3 Alpha won60 12360 bids-made 2407 bids-total 5750 games 250
+scores 81 36 29 24 28 34 20 79 35 38 45 60 25 1 42 40 49 69 48 62 40 58 65 44 41 47 20 15 89 7 -14 23 61 40 9 30 52 44 40 46 59 42 54 90 47 9 35 46 26 34 1 34 -16 1 -5 87 25 28 64 34 21 21 23 68 29 27 39 64 4 56 30 40 61 62 68 25 63 39 50 62 28 18 42 40 52 44 80 8 20 52 48 35 65 33 89 37 48 6 41 8 68 34 67 26 60 25 -18 6 52 21 47 33 37 62 49 11 30 28 56 21 70 51 44 77 52 63 58 41 62 50 67 55 59 39 53 8 59 40 19 52 38 47 71 35 30 41 7 41 19 5 26 39 42 39 -3 24 71 33 21 10 14 54 32 23 35 63 68 58 25 34 54 53 0 37 44 59 30 44 37 58 46 50 34 67 47 57 46 35 46 4 15 61 46 32 43 65 43 23 64 25 62 16 50 84 51 13 22 54 71 4 2 23 31 43 38 61 46 14 53 59 24 27 54 52 41 44 70 56 72 -2 56 54 59 66 68 15 31 96 44 3 59 47 85 37 18 47 -10 37 57 41
+game ducking 3 Beta won60 14940 bids-made 3833 bids-total 5750 games 250
+scores 116 90 85 71 94 120 60 110 61 96 99 67 118 111 86 68 77 58 62 91 114 92 68 96 80 96 80 71 80 97 59 51 84 58 53 65 73 83 107 66 89 87 70 115 80 90 48 105 97 82 51 60 85 115 62 92 139 63 118 83 97 61 69 146 90 87 157 136 104 84 141 80 105 63 96 85 111 108 67 145 58 119 104 151 94 79 114 98 122 103 101 123 99 97 90 106 45 109 85 36 109 77 105 113 60 46 61 73 76 116 91 83 128 95 141 53 72 63 111 82 99 105 122 116 71 53 52 72 75 104 114 112 75 78 49 85 71 112 110 73 101 111 64 71 87 115 80 98 77 93 79 80 106 99 83 89 96 72 69 115 85 110 72 61 94 89 129 68 36 96 74 96 116 95 93 83 67 85 84 79 72 75 107 82 85 60 120 105 128 84 130 84 78 108 80 115 57 83 98 120 130 34 67 99 80 75 101 71 59 64 97 66 49 82 70 66 84 94 95 101 46 114 75 111 99 108 97 110 115 96 84 73 128 112 90 149 75 93 133 75 80 89 103 97 94 96 92 79 97 63
+game ducking 3 Gamma won60 15000 bids-made 3891 bids-total 5750 games 250
+scores 116 121 92 64 81 151 90 102 60 66 98 95 121 103 83 75 86 101 69 115 100 107 89 128 107 108 82 53 92 96 68 51 76 56 70 77 75 82 105 66 82 54 89 122 78 78 91 91 107 99 51 52 93 123 51 85 118 86 117 72 120 86 69 146 83 68 119 128 94 86 142 94 93 58 119 75 116 93 47 134 84 108 119 147 108 57 85 92 128 115 89 131 62 90 81 88 124 109 81 55 128 83 129 58 92 66 69 60 75 116 112 105 119 92 157 88 98 70 107 81 124 75 107 116 61 72 73 97 80 97 115 77 70 87 72 99 83 100 113 72 101 110 54 82 79 105 103 85 72 78 71 108 88 115 75 93 112 53 102 114 66 87 82 53 93 97 128 58 39 93 94 97 128 84 69 69 105 101 95 89 93 80 111 68 113 82 105 93 128 79 131 82 86 99 50 115 91 67 120 122 127 51 84 107 73 95 107 71 67 70 90 58 71 135 101 113 95 104 101 98 73 112 66 94 99 92 104 110 106 71 73 52 148 103 140 122 74 127 118 81 73 93 91 113 87 95 126 80 88 54
+game ducking 3 Delta won60 15000 bids-made 3910 bids-total 5750 games 250
+scores 103 121 96 72 77 132 91 100 59 84 98 102 117 110 77 59 83 84 62 106 101 107 90 127 82 91 89 54 73 96 59 65 63 57 42 76 78 104 86 75 83 72 77 129 79 94 83 91 98 112 72 61 93 114 96 99 118 88 117 69 119 100 75 145 95 60 151 108 96 71 125 93 112 46 94 75 116 91 64 124 77 107 119 146 107 55 91 92 127 95 78 107 73 90 49 114 110 107 88 63 108 60 112 84 93 85 70 49 74 83 112 123 125 102 136 79 84 70 76 99 124 89 115 96 99 71 71 45 77 96 99 111 89 80 61 98 91 123 117 101 99 132 33 65 77 123 79 78 71 81 77 100 103 100 82 99 92 64 107 94 67 91 90 63 87 99 129 75 60 123 93 107 128 110 87 70 86 89 130 81 108 109 96 75 124 76 111 92 120 86 138 68 84 70 79 115 95 77 101 138 127 59 86 108 91 58 126 78 58 54 91 66 72 135 106 102 75 95 121 81 65 77 85 95 106 105 132 111 122 54 79 72 131 96 115 121 75 152 134 109 79 89 92 123 87 95 102 73 98 55
+game ducking 4 Alpha won60 10470 bids-made 3514 bids-total 6500 games 250
+scores 97 117 -9 70 73 75 62 65 52 35 98 18 45 48 78 62 55 52 63 63 71 66 114 34 37 66 85 64 91 22 82 26 46 77 45 82 115 54 84 55 83 74 88 69 51 89 54 62 83 19 32 44 21 40 78 75 76 25 33 60 79 52 48 99 82 82 45 122 62 96 99 56 47 46 61 29 93 14 76 40 41 39 60 95 104 87 79 20 83 53 89 36 53 88 79 57 61 76 82 73 46 94 58 68 84 59 91 66 43 127 60 81 24 53 73 67 30 64 52 52 73 86 67 58 74 74 105 91 76 81 74 72 53 56 21 108 99 30 60 1 51 41 51 50 61 101 104 58 74 88 90 62 60 101 50 55 79 79 61 76 51 -17 70 37 75 54 37 56 27 42 56 64 61 63 74 48 74 83 55 62 49 68 80 73 44 45 90 59 61 46 43 83 74 88 58 91 62 61 55 25 21 72 50 49 57 65 91 52 70 78 82 25 70 36 71 117 69 44 57 60 57 49 95 76 68 33 67 55 59 39 76 60 57 68 71 20 73 40 41 78 60 76 47 92 35 59 49 42 79 82
+game ducking 4 Beta won60 14490 bids-made 4609 bids-total 6500 games 250
+scores 91 134 54 88 95 89 114 102 96 109 134 110 96 81 136 104 101 140 162 102 96 101 153 88 97 76 139 121 112 113 112 135 143 87 137 122 103 117 130 103 76 101 81 101 83 113 104 118 105 128 102 102 123 59 87 93 102 113 66 117 98 63 94 115 121 85 133 125 94 148 74 107 112 101 114 85 105 84 91 96 100 95 65 98 136 152 100 109 140 71 141 139 96 82 148 121 83 79 113 98 118 129 71 92 117 73 115 105 113 123 40 91 70 120 126 107 102 60 97 104 99 118 134 101 138 116 126 121 112 137 120 116 96 93 81 71 126 71 109 80 110 113 77 80 98 84 89 103 92 126 119 66 86 112 73 112 92 138 118 96 121 39 101 126 97 100 92 118 76 66 97 127 89 105 89 111 104 110 106 101 101 102 127 116 67 63 48 86 85 79 77 113 75 119 126 129 75 97 103 93 78 105 104 93 106 63 142 149 85 138 110 143 151 93 84 97 104 116 41 75 107 126 86 90 126 118 103 142 92 89 78 93 108 98 94 65 115 100 120 76 108 108 112 132 106 102 86 104 137 107
+game ducking 4 Gamma won60 14700 bids-made 4713 bids-total 6500 games 250
+scores 118 118 83 103 82 108 107 126 139 110 133 109 94 101 108 125 78 142 137 72 95 129 126 119 87 103 150 108 122 87 104 123 151 92 109 95 121 124 138 136 87 108 89 104 81 102 110 105 110 118 82 121 85 79 104 90 101 114 77 109 108 36 109 147 127 88 131 108 76 133 89 116 149 100 130 62 140 113 107 123 83 105 84 106 139 132 126 102 145 100 147 158 119 112 130 86 84 103 113 105 91 104 81 81 108 91 134 113 110 110 37 78 103 120 127 138 97 92 119 132 77 112 143 110 115 106 129 100 112 131 95 162 109 103 109 75 117 85 89 94 137 113 79 79 127 77 86 86 94 116 133 85 98 113 73 97 119 135 111 95 136 65 117 133 89 105 100 106 57 86 110 124 80 113 113 111 133 135 108 95 130 102 133 124 74 80 85 111 104 81 54 101 75 128 103 97 130 96 98 96 86 105 123 85 107 75 135 143 95 110 86 142 164 93 114 102 110 94 54 124 130 151 86 108 107 137 71 124 100 116 97 106 118 120 116 87 123 130 131 110 99 133 88 129 91 101 130 139 139 103
+game ducking 4 Delta won60 14700 bids-made 4701 bids-total 6500 games 250
+scores 128 109 82 95 99 102 102 126 113 107 132 114 68 101 131 100 86 129 143 100 96 122 110 102 78 87 132 108 109 103 105 135 157 87 123 86 103 127 125 155 94 107 71 85 87 87 114 99 108 109 90 123 116 87 103 103 102 138 90 118 109 74 116 135 121 96 131 121 82 133 89 106 149 103 105 71 139 134 99 104 80 104 85 99 141 153 125 103 122 58 140 157 129 103 117 103 94 79 101 98 114 130 78 93 101 100 129 105 110 121 66 86 96 120 132 120 80 70 113 131 86 111 126 110 117 109 137 130 77 139 101 124 89 119 75 74 117 80 81 89 137 123 79 106 111 80 108 87 125 99 126 109 99 123 76 127 109 134 114 95 128 44 109 133 107 130 99 116 96 86 123 144 78 112 109 105 108 113 107 93 103 85 94 108 82 68 86 105 107 89 69 102 75 108 90 137 132 112 98 82 86 141 112 73 86 84 147 117 94 110 94 144 150 101 100 100 98 117 65 88 104 127 80 115 104 153 86 149 138 114 84 127 105 134 106 107 149 121 112 103 69 125 83 130 101 119 128 103 120 134
+game ducking 5 Alpha won60 10380 bids-made 4719 bids-total 7250 games 250
+scores 66 47 81 69 97 95 126 89 64 78 122 112 131 103 70 87 59 111 25 73 84 98 103 120 88 105 76 101 67 62 69 71 103 98 75 107 99 21 83 81 128 80 108 93 72 144 115 105 64 69 87 108 111 105 88 95 95 101 90 94 111 84 69 82 79 111 106 112 81 61 77 90 103 93 84 98 96 112 140 78 91 72 84 35 57 77 80 60 69 64 67 70 118 49 121 94 98 36 98 124 61 107 118 86 76 138 104 102 96 84 61 90 103 59 82 137 97 68 110 61 85 92 70 97 106 112 95 139 57 92 112 88 88 66 94 121 92 75 132 96 119 71 84 95 60 96 124 118 101 129 105 135 82 93 118 77 75 95 118 137 74 94 117 114 102 90 97 97 47 73 78 108 109 38 85 95 68 110 74 113 70 106 55 60 125 66 96 69 97 114 85 66 70 43 101 102 97 98 89 112 128 90 103 102 77 93 75 101 98 121 39 88 65 70 42 79 105 47 95 109 113 74 46 92 94 128 63 52 92 124 91 117 58 99 113 77 90 74 100 63 93 108 105 55 100 109 127 77 99 52
+game ducking 5 Beta won60 13980 bids-made 5429 bids-total 7250 games 250
+scores 111 125 135 125 118 66 128 150 152 118 138 149 107 133 88 146 126 138 107 89 118 127 87 132 125 92 146 120 135 99 118 117 116 113 121 164 115 88 97 146 143 118 90 123 102 173 117 144 152 89 83 127 118 155 138 128 145 148 126 105 132 128 160 137 125 102 102 116 115 156 103 96 126 100 113 158 102 126 174 125 113 134 113 113 117 108 83 84 88 106 156 126 117 67 141 92 143 138 95 116 110 124 128 92 107 142 126 129 122 132 91 134 111 139 129 120 113 108 108 77 146 115 111 115 110 96 78 158 112 114 147 160 104 100 166 146 149 92 116 128 141 88 106 100 80 144 131 120 102 126 95 123 140 119 116 133 124 144 132 103 110 107 126 104 119 134 118 150 110 124 120 93 151 101 107 108 118 99 99 118 83 103 142 79 135 124 140 116 117 113 180 131 101 103 136 93 118 122 125 142 122 99 117 152 140 150 79 146 144 122 100 148 115 157 90 110 126 92 85 158 136 102 80 110 120 138 140 160 156 155 110 141 93 157 110 128 162 97 104 81 106 70 113 120 134 175 135 108 142 77
+game ducking 5 Gamma won60 14370 bids-made 5485 bids-total 7250 games 250
+scores 80 98 135 129 118 78 117 151 139 112 162 166 118 129 124 188 140 146 103 98 117 117 129 139 129 140 160 119 138 99 117 119 153 151 105 165 145 91 92 148 145 121 113 107 88 181 95 131 153 85 81 126 95 124 137 107 145 159 117 103 132 118 142 149 141 138 122 143 123 136 128 136 153 108 103 123 91 150 183 107 99 142 90 127 155 77 105 103 75 95 133 121 160 99 131 111 142 92 97 122 100 117 124 114 90 169 140 112 144 129 104 120 141 165 102 113 145 118 109 78 121 145 108 121 110 97 133 158 121 159 154 128 91 110 149 120 148 123 143 124 160 121 147 123 88 137 130 150 119 147 113 120 125 136 127 108 105 94 149 127 108 94 137 135 136 126 117 143 114 117 131 92 150 104 120 97 127 114 107 145 96 133 168 84 149 90 132 112 118 106 164 150 122 116 122 108 104 164 140 134 95 91 135 160 126 148 98 131 167 149 79 113 109 156 60 113 108 79 103 133 127 98 97 140 113 138 150 136 173 145 105 132 97 134 118 165 148 112 102 79 105 79 150 81 113 154 136 106 128 77
+game ducking 5 Delta won60 14760 bids-made 5511 bids-total 7250 games 250
+scores 94 99 143 124 117 84 142 134 134 97 138 149 110 142 126 163 122 138 100 117 116 109 122 119 135 113 167 108 143 91 117 126 146 124 119 149 129 99 117 155 145 138 150 104 101 171 113 131 171 84 89 126 96 125 112 98 145 147 119 139 132 110 150 142 151 135 123 112 131 137 128 118 131 140 119 153 98 144 184 125 89 126 105 113 149 69 96 111 107 98 140 128 118 94 146 102 137 103 91 115 99 124 158 105 90 171 130 135 149 131 74 108 140 163 102 111 137 109 110 80 147 128 116 104 137 87 119 181 103 140 133 138 101 110 137 136 167 103 144 111 138 121 146 121 90 122 130 149 134 134 121 119 133 154 121 110 115 98 142 117 95 121 125 119 93 126 142 141 84 115 119 121 143 97 140 111 147 114 116 118 96 149 160 98 139 92 150 104 138 114 179 142 139 102 104 100 104 165 146 117 127 108 153 154 100 148 84 163 168 118 77 119 125 157 82 113 101 89 113 133 141 98 106 117 130 144 132 167 176 156 111 159 103 108 118 128 147 79 115 80 114 116 110 94 119 162 154 104 142 83
+game ducking 6 Alpha won60 8820 bids-made 5468 bids-total 8000 games 250
+scores 118 140 106 91 122 107 135 105 93 134 106 133 136 139 123 106 108 142 125 89 161 66 76 159 128 129 59 77 120 62 72 134 82 92 98 119 69 95 101 124 91 75 139 100 85 124 126 85 113 97 119 108 113 78 126 91 145 57 109 109 138 104 139 127 101 79 107 113 88 85 111 139 89 150 71 60 102 116 127 105 85 101 118 132 102 130 109 81 105 85 137 103 116 62 114 80 100 91 95 87 118 71 135 94 100 74 90 121 91 102 68 106 101 107 103 103 59 127 94 94 63 113 110 125 93 114 101 92 86 77 134 115 123 128 113 127 95 137 73 86 104 71 118 95 105 106 103 151 104 134 118 118 91 68 142 77 89 74 135 128 108 84 75 126 135 118 115 96 55 121 103 148 134 110 88 102 127 90 107 87 113 91 157 115 96 126 154 102 79 98 102 109 110 110 81 115 135 151 104 106 57 103 103 102 77 100 86 92 90 108 119 82 156 138 114 107 93 116 141 87 98 135 76 79 91 100 146 136 110 121 56 91 110 93 128 108 121 130 77 91 71 118 69 108 91 104 118 126 107 100
+game ducking 6 Beta won60 13320 bids-made 6170 bids-total 8000 games 250
+scores 152 138 96 145 154 177 181 143 134 159 122 163 152 130 116 140 184 154 156 105 125 105 107 157 161 167 148 126 118 130 126 154 96 115 133 177 124 106 131 116 109 168 166 109 95 104 146 133 129 128 129 109 149 146 178 67 167 90 180 159 157 133 121 150 131 127 145 135 128 139 142 160 130 141 111 111 132 119 170 143 111 168 112 140 130 120 123 115 147 121 168 80 115 106 159 103 120 147 125 125 156 152 154 137 197 116 124 159 121 102 153 119 126 92 152 125 99 131 123 104 149 145 159 123 152 143 125 134 121 91 141 121 151 157 118 131 163 189 108 104 107 126 116 116 170 171 147 200 110 125 154 158 144 138 96 177 123 109 158 166 163 127 172 96 127 102 157 119 99 117 177 165 164 112 131 161 118 100 173 98 157 128 140 113 125 138 153 143 117 134 136 97 192 145 106 143 130 119 172 122 122 98 142 158 176 90 98 126 133 135 120 99 178 146 148 117 129 143 156 135 101 126 108 166 104 123 142 160 169 130 147 159 129 122 163 124 139 160 125 136 134 131 131 120 134 107 186 125 114 119
+game ducking 6 Gamma won60 13920 bids-made 6302 bids-total 8000 games 250
+scores 168 137 124 128 138 160 162 142 164 182 153 154 158 130 139 135 155 145 184 113 152 76 116 155 162 195 115 168 153 142 113 161 121 121 160 176 104 135 120 175 124 150 178 112 114 131 149 108 122 137 164 137 164 147 174 97 175 103 158 135 156 171 144 178 141 117 156 149 127 154 149 166 159 131 123 107 115 152 154 150 102 117 133 129 136 137 120 114 146 129 157 106 124 130 160 166 122 111 138 151 128 171 176 129 173 145 149 127 136 111 168 126 144 141 157 137 107 129 108 138 108 121 177 105 177 130 125 137 134 93 161 137 158 166 111 162 161 141 138 137 125 134 186 139 168 152 166 200 120 126 150 174 152 147 147 158 148 87 160 144 158 128 92 100 120 115 166 144 99 125 178 167 202 143 131 168 156 125 161 114 157 118 163 155 136 171 156 154 142 170 152 90 197 161 132 142 129 121 114 138 166 93 127 157 151 91 98 107 111 148 117 112 170 120 156 158 142 149 157 117 93 137 141 138 120 85 112 149 177 163 138 149 148 124 159 134 157 158 104 117 140 131 117 107 156 106 157 119 143 120
+game ducking 6 Delta won60 13650 bids-made 6314 bids-total 8000 games 250
+scores 185 137 111 123 139 194 162 158 174 199 128 155 166 116 122 127 167 163 177 110 151 94 115 155 169 194 137 186 142 141 120 168 120 130 159 175 81 130 113 130 116 165 176 134 104 137 167 102 154 137 121 124 157 155 173 102 192 113 158 128 129 169 137 157 151 120 140 180 148 152 135 175 184 131 149 102 139 129 170 187 102 143 132 164 133 138 134 113 132 113 174 95 150 110 162 158 115 106 136 114 118 172 176 146 179 136 149 132 120 103 168 117 145 147 164 144 93 129 113 111 134 130 158 98 159 148 120 130 124 118 153 154 132 171 109 144 164 148 114 136 125 101 159 148 153 160 159 189 119 147 142 165 153 147 127 169 121 89 158 171 138 127 124 101 115 132 159 135 106 90 173 165 184 142 138 158 140 133 182 98 155 141 163 148 137 154 159 147 124 162 158 107 185 173 123 135 147 148 148 131 166 100 119 167 131 122 113 138 126 166 119 119 153 122 163 123 141 143 164 111 94 119 122 175 127 82 88 163 178 169 151 176 147 133 171 135 178 158 100 126 139 139 132 126 133 108 172 125 135 166
+game beginners 2 Alpha won60 13620 bids-made 1947 bids-total 5000 games 250
+scores -1 37 31 13 63 59 26 -11 41 63 53 39 35 52 50 31 53 34 75 9 42 55 -4 62 5 39 38 52 60 37 27 40 22 63 38 22 6 -2 19 9 38 30 19 6 15 42 12 23 63 51 7 -1 33 -9 79 36 -2 35 59 33 50 -13 52 39 42 33 10 -1 15 68 21 63 36 -17 32 35 19 45 20 23 60 78 12 30 21 47 59 40 61 26 -13 14 57 8 75 36 51 32 54 33 22 30 51 23 35 37 -10 58 63 1 8 4 -13 22 -4 20 13 68 -5 19 37 6 46 8 68 19 31 -11 -6 58 60 31 60 28 26 41 -5 61 77 76 19 31 17 62 40 54 33 20 46 53 20 33 59 66 55 4 92 34 29 19 79 38 73 39 -7 64 50 -14 49 20 27 19 34 39 68 44 49 8 23 70 3 59 7 5 6 50 35 72 8 28 56 46 -6 28 14 17 44 47 27 17 19 47 37 5 38 57 6 9 41 33 5 11 48 24 11 14 31 -1 39 37 23 21 -20 3 74 18 55 10 36 40 -9 4 40 -29 70 18 38 56 31 27 48 -17 32 67 13 45 22 35 55 81
+game beginners 2 Beta won60 14700 bids-made 2656 bids-total 5000 games 250
+scores 16 78 90 56 89 88 106 74 20 97 70 44 65 72 53 33 57 37 84 57 109 49 17 33 76 116 51 83 59 70 56 69 65 71 82 36 25 71 35 25 50 42 42 68 101 74 47 34 62 50 91 32 80 39 63 44 94 80 41 55 80 33 82 54 66 80 81 42 45 32 26 41 85 32 93 44 63 50 72 88 77 92 35 33 62 74 45 47 75 88 56 2 46 59 94 41 56 54 80 41 79 128 62 56 69 20 50 91 91 71 54 52 -6 45 44 25 104 90 54 50 87 44 53 34 82 71 60 28 89 63 74 34 58 87 57 52 49 51 74 134 48 69 52 49 39 45 60 65 70 61 66 51 57 83 77 75 99 48 49 86 86 41 117 43 48 47 60 81 89 67 93 26 61 64 78 27 -1 83 64 84 68 65 23 45 91 0 81 63 53 39 103 86 28 58 74 59 67 73 50 74 46 30 64 20 76 77 62 42 78 67 45 39 63 50 68 45 39 31 36 76 47 85 59 58 61 57 55 59 94 56 40 65 44 30 70 77 91 95 48 56 54 7 67 61 32 72 53 21 52 87
+game beginners 2 Gamma won60 14940 bids-made 2727 bids-total 5000 games 250
+scores 52 85 89 55 97 88 120 65 22 88 43 53 86 78 51 28 65 29 94 66 89 42 -8 11 91 66 68 90 72 78 38 49 87 71 61 78 57 41 47 44 57 50 38 75 100 75 48 48 67 50 68 40 79 57 97 68 104 71 42 69 72 42 90 20 66 110 86 41 55 65 60 61 93 38 112 48 54 80 70 87 107 75 32 39 65 74 46 49 97 69 74 25 55 62 77 52 67 53 80 62 77 128 61 69 75 13 40 65 84 65 46 52 -6 63 35 55 117 94 44 65 69 58 68 49 81 48 81 37 95 30 82 -2 94 83 36 28 44 70 69 136 63 60 24 60 50 88 58 56 69 88 83 63 64 83 77 94 108 54 48 67 86 32 80 53 45 65 50 96 91 85 97 34 78 69 86 24 53 100 45 63 68 93 15 36 61 -2 52 69 46 32 81 68 37 64 56 59 57 69 59 55 102 57 74 20 75 74 68 75 98 77 58 35 64 57 65 35 39 33 45 87 59 85 62 54 73 120 55 52 94 70 40 84 45 31 78 83 103 75 62 52 68 12 56 49 37 61 38 49 47 88
+game beginners 2 Delta won60 14940 bids-made 2717 bids-total 5000 games 250
+scores 51 76 65 47 96 88 103 93 21 98 59 51 86 72 26 20 64 36 93 67 89 42 22 21 93 81 49 83 64 95 54 49 87 48 71 75 38 47 54 43 51 50 32 67 99 74 37 31 63 50 60 40 80 47 86 82 105 71 63 69 54 32 89 20 73 110 79 52 55 48 51 34 93 38 118 60 65 80 71 76 86 70 29 39 65 60 54 49 97 96 81 24 57 43 77 62 67 54 80 62 77 128 62 69 63 13 48 67 84 64 47 51 -6 54 34 62 117 82 44 76 80 52 37 30 82 71 72 46 89 20 66 14 83 99 55 37 37 70 50 136 61 60 32 61 50 67 51 56 69 68 84 46 64 83 53 94 112 54 48 67 85 31 87 52 49 64 52 103 88 102 97 34 68 69 75 25 46 83 45 63 68 100 15 36 62 -4 81 76 48 33 89 66 27 57 74 59 65 81 59 54 102 58 79 19 81 67 68 49 108 78 47 44 63 57 59 35 40 33 45 77 59 84 69 54 73 99 62 51 94 53 51 84 52 31 70 84 103 75 64 53 75 -4 62 60 37 68 53 42 58 88
+game beginners 3 Alpha won60 12600 bids-made 2244 bids-total 5750 games 250
+scores 56 35 30 -1 24 19 50 23 20 46 48 21 66 51 40 4 32 24 86 28 45 50 71 34 41 59 24 70 36 20 18 30 33 10 17 45 75 16 85 61 41 18 4 60 51 26 47 25 47 -18 10 5 -17 48 70 25 26 26 44 0 21 53 -4 52 39 70 23 33 70 34 48 7 30 35 47 16 16 -3 37 48 58 34 32 39 18 28 39 17 74 49 51 41 27 25 34 38 38 18 83 15 25 55 51 32 23 44 -16 40 41 32 89 15 29 26 23 44 -1 15 7 66 61 59 37 55 -7 68 21 24 24 36 14 40 40 72 46 56 30 95 60 35 11 14 59 20 23 48 77 46 44 16 50 25 76 74 66 58 43 51 10 5 26 47 9 54 57 12 68 29 69 37 54 1 25 42 45 60 57 44 58 31 27 49 78 45 110 28 62 35 16 64 16 27 45 1 16 10 96 48 14 53 34 7 29 71 56 5 37 20 24 15 35 34 38 65 49 14 53 45 46 21 21 32 -5 18 3 35 32 8 28 47 68 27 44 56 35 19 27 33 53 51 11 8 61 41 43 47 -27 33 40 23
+game beginners 3 Beta won60 14940 bids-made 3518 bids-total 5750 games 250
+scores 119 78 71 51 63 89 53 51 55 44 49 91 54 86 73 65 76 53 122 89 84 112 70 67 37 70 53 111 69 66 108 70 54 128 59 56 96 86 83 57 97 60 44 70 106 35 69 68 65 32 81 62 42 98 93 61 68 44 85 90 61 125 78 90 74 104 132 68 98 88 50 86 68 113 73 99 65 64 90 87 47 55 65 88 47 59 75 83 67 83 56 54 75 62 105 98 82 53 94 41 80 121 51 80 92 77 95 76 87 69 56 79 82 34 57 58 85 75 100 81 124 92 101 71 75 110 80 54 33 127 90 56 90 108 34 63 60 88 85 65 92 46 74 54 93 85 87 82 62 102 105 121 67 73 90 79 111 143 111 56 90 101 64 81 62 34 87 73 47 71 90 57 64 101 82 90 47 82 73 58 74 72 67 69 106 74 74 62 66 86 32 59 48 42 92 95 54 63 112 70 60 85 62 93 91 41 66 99 80 99 71 79 119 57 89 92 84 44 61 98 6 62 98 63 60 60 76 70 91 49 62 46 79 104 79 79 85 73 87 54 78 110 95 100 63 81 112 65 80 59
+game beginners 3 Gamma won60 14970 bids-made 3569 bids-total 5750 games 250
+scores 75 70 72 83 77 83 62 52 75 71 73 78 54 105 72 64 72 78 105 97 65 83 64 70 47 88 47 91 66 74 95 81 55 107 54 54 84 95 91 50 76 36 68 82 77 29 102 90 83 24 62 89 43 64 100 77 104 74 92 71 71 96 78 105 74 101 124 66 98 113 31 109 49 81 80 118 54 68 99 71 76 46 57 91 72 64 82 84 79 117 64 54 55 67 106 74 88 63 75 40 97 102 74 79 93 74 89 80 112 59 81 78 93 44 70 112 101 85 72 90 95 91 89 62 74 101 38 44 37 123 78 61 37 119 69 66 47 110 93 61 73 67 67 40 81 91 99 89 66 80 83 114 71 83 82 88 75 110 114 63 90 94 110 70 74 44 101 40 82 63 88 92 70 87 104 101 53 74 96 73 82 71 92 61 137 83 75 63 77 84 45 52 83 73 74 96 50 83 90 69 95 95 78 82 94 35 64 86 69 98 97 87 111 69 96 89 116 24 66 75 18 49 94 87 74 62 78 68 79 76 79 89 78 93 94 109 86 65 35 55 60 78 96 100 63 80 79 67 78 74
+game beginners 3 Delta won60 15000 bids-made 3575 bids-total 5750 games 250
+scores 75 70 71 67 96 83 53 60 79 36 70 79 54 95 74 55 78 84 131 96 91 101 99 95 30 70 31 112 60 64 93 90 46 113 53 44 74 64 99 73 68 86 76 64 112 35 89 82 76 48 105 80 60 31 130 61 103 43 93 83 80 115 78 106 72 102 124 69 126 104 42 119 36 119 59 125 74 76 106 64 75 70 48 86 77 75 82 84 86 91 69 55 55 64 105 95 72 62 116 40 87 103 63 97 82 95 82 65 113 68 82 70 78 32 84 87 85 93 81 80 94 68 81 61 66 101 71 -1 50 107 68 41 65 124 51 37 68 78 83 81 81 75 60 30 85 69 122 89 77 71 113 108 81 91 73 114 106 109 111 28 123 84 111 46 74 46 83 57 84 70 88 106 88 92 95 99 62 119 103 58 75 78 92 54 137 83 93 71 78 50 41 51 84 52 66 96 47 84 73 56 76 102 79 85 93 65 75 86 68 96 79 97 112 52 113 89 121 23 59 69 21 45 105 87 62 61 67 59 62 69 80 33 104 92 77 73 93 80 65 82 50 87 114 100 44 73 118 93 72 59
+game beginners 4 Alpha won60 12510 bids-made 3314 bids-total 6500 games 250
+scores 62 89 93 73 72 47 81 29 50 68 55 88 46 28 56 56 67 85 52 33 33 55 48 45 78 65 101 50 87 24 78 57 53 40 14 42 92 65 73 13 28 28 66 57 68 58 86 20 53 53 69 74 43 68 46 2 73 97 56 38 61 53 49 106 67 33 17 64 76 72 80 72 47 33 70 80 62 67 63 29 33 36 103 49 58 58 100 64 59 75 46 54 77 73 51 86 87 71 74 39 40 43 61 81 58 116 27 60 96 50 49 63 8 32 48 77 66 48 60 40 100 48 23 72 32 69 51 58 108 83 78 76 68 85 109 30 15 75 52 69 67 95 6 54 86 73 96 31 55 73 69 81 4 47 48 34 52 20 45 76 50 73 78 85 57 70 58 68 23 67 97 61 104 38 67 6 37 86 75 61 65 87 64 20 70 76 37 76 48 29 40 18 80 69 43 79 71 103 72 26 71 64 28 49 58 46 75 100 90 34 42 73 90 66 48 58 78 64 65 75 52 75 82 59 58 74 42 54 57 82 81 75 111 47 25 35 61 66 59 50 76 58 88 89 74 55 61 52 7 58
+game beginners 4 Beta won60 14760 bids-made 4400 bids-total 6500 games 250
+scores 110 99 94 94 119 97 94 107 83 82 97 91 84 99 97 101 96 144 124 101 82 95 96 91 122 153 108 63 56 62 116 76 94 85 106 86 96 95 91 68 59 100 99 88 101 130 59 110 74 77 100 105 100 96 110 84 148 117 81 127 86 95 98 117 114 96 93 77 135 121 90 88 90 82 91 85 82 84 80 88 90 103 127 80 118 107 121 54 83 82 115 90 81 67 89 82 98 73 82 80 82 114 102 98 92 88 89 99 98 63 72 107 88 90 98 73 130 102 102 29 82 146 67 131 103 78 72 104 147 107 110 103 144 127 125 65 101 73 55 85 126 120 99 91 93 137 60 78 73 74 149 101 70 128 55 67 64 129 102 79 53 95 106 112 76 83 118 106 93 138 101 63 122 75 113 56 83 64 108 80 114 106 91 112 111 118 122 113 65 85 48 82 105 106 114 72 53 82 116 69 82 84 82 111 111 61 87 128 83 78 143 83 81 97 126 107 97 99 46 93 76 90 119 79 70 74 87 40 108 108 132 108 101 113 70 98 96 113 101 95 101 83 123 95 112 98 89 81 85 107
+game beginners 4 Gamma won60 14820 bids-made 4511 bids-total 6500 games 250
+scores 150 76 138 120 117 114 94 105 74 75 87 99 119 113 89 124 101 111 131 107 89 98 111 108 151 179 134 61 63 90 102 77 98 88 83 91 90 110 99 89 86 83 118 105 148 131 97 121 85 110 103 114 113 112 109 61 130 105 109 122 96 98 115 101 111 101 92 81 140 129 84 79 114 80 82 98 84 88 94 128 50 111 122 88 112 105 120 40 87 91 90 62 79 60 116 117 123 65 88 88 95 67 103 82 108 126 106 130 100 86 100 95 105 74 99 69 101 101 110 65 62 112 69 137 93 81 96 84 131 135 95 112 144 151 146 89 96 60 64 113 98 151 102 114 113 115 79 94 73 100 98 123 59 91 23 78 90 109 93 79 63 121 111 75 83 74 102 95 136 138 89 70 96 69 132 58 63 84 102 73 152 121 74 110 114 116 118 100 110 93 92 59 104 102 131 77 89 109 116 68 55 110 76 93 111 59 107 125 91 91 114 117 116 104 121 82 64 101 74 128 82 89 87 68 103 92 95 87 98 138 139 106 106 101 67 116 97 114 89 74 128 139 92 122 113 116 100 79 107 92
+game beginners 4 Delta won60 14880 bids-made 4498 bids-total 6500 games 250
+scores 151 115 132 119 92 114 123 88 90 75 97 115 129 126 97 124 97 144 107 109 104 99 99 108 131 172 133 78 63 98 60 77 97 99 112 135 103 136 84 57 101 81 136 105 130 116 90 86 78 84 111 88 92 76 109 77 131 118 83 123 114 78 99 100 121 88 103 88 137 102 84 114 98 80 88 115 103 93 81 126 70 119 120 90 107 106 117 50 80 85 98 55 94 51 116 106 124 72 107 75 108 112 120 97 84 111 96 113 96 62 100 95 110 73 109 79 121 101 99 47 43 141 70 108 102 80 88 100 148 122 80 121 143 127 125 71 81 86 73 100 107 120 100 107 94 117 72 103 73 99 113 104 79 90 55 53 103 136 93 88 73 120 114 83 75 56 111 103 144 140 100 70 120 60 124 57 60 75 94 79 109 105 100 106 134 131 112 124 90 84 82 65 104 80 132 77 79 92 108 84 74 120 69 93 95 68 107 91 81 116 124 127 98 103 105 91 81 80 54 127 92 90 102 76 99 111 80 88 108 111 138 116 106 94 65 117 97 129 81 80 109 127 88 133 96 118 106 70 76 100
+game beginners 5 Alpha won60 13020 bids-made 4595 bids-total 7250 games 250
+scores 69 80 102 94 87 101 58 103 109 82 91 96 95 69 48 89 82 134 46 82 101 120 102 124 80 90 75 66 137 89 98 52 134 68 106 96 119 104 145 126 105 132 79 19 92 69 98 81 106 82 102 79 105 107 107 86 88 55 111 82 96 41 93 118 84 47 91 81 115 116 91 71 89 79 68 56 125 85 132 94 116 93 51 89 131 79 40 115 90 86 94 37 84 95 79 125 60 110 82 36 70 117 57 89 74 100 85 92 73 59 41 96 76 82 88 63 135 96 68 117 95 131 89 94 114 96 84 101 103 74 67 79 96 106 99 89 83 114 74 95 80 77 62 100 76 66 68 64 97 81 97 112 104 115 95 124 99 76 102 132 73 101 63 93 78 63 92 111 109 114 110 100 97 88 41 109 123 108 113 115 73 90 99 101 109 73 84 70 86 121 67 89 79 114 102 102 101 53 112 95 79 128 57 135 59 79 113 86 100 97 29 74 101 99 73 47 111 85 81 106 47 84 63 103 89 115 126 93 85 75 106 125 83 66 126 46 108 100 86 82 88 79 106 93 89 91 119 61 94 84
+game beginners 5 Beta won60 14580 bids-made 5208 bids-total 7250 games 250
+scores 100 98 106 114 112 106 105 77 113 160 121 78 121 102 117 109 79 97 107 80 134 130 116 116 93 92 140 125 148 97 85 122 123 145 124 141 98 150 135 108 109 152 124 116 151 96 132 105 149 101 114 84 119 131 105 80 124 102 137 127 92 86 100 106 105 82 123 116 106 131 157 80 127 95 132 118 128 116 102 151 103 126 106 138 119 99 68 119 104 109 100 117 61 87 139 154 94 113 101 131 89 78 113 125 100 92 85 116 98 104 114 99 133 136 92 87 158 107 102 99 97 143 95 110 117 110 97 118 134 118 45 129 146 86 118 112 92 141 78 133 96 132 91 102 136 97 116 90 97 160 125 118 138 143 74 109 122 104 136 118 126 95 110 75 103 93 126 107 117 113 148 101 75 69 102 143 109 94 150 95 93 106 142 101 125 126 109 123 81 101 66 111 101 134 122 115 98 113 127 128 158 94 53 142 124 111 115 79 123 154 48 108 144 80 117 90 88 135 137 127 86 84 95 123 132 149 149 103 97 90 165 138 115 56 113 94 79 92 98 91 123 92 110 143 121 120 128 153 122 97
+game beginners 5 Gamma won60 14880 bids-made 5352 bids-total 7250 games 250
+scores 116 136 139 103 128 147 131 90 116 142 116 127 155 113 109 127 86 97 97 95 133 122 117 139 85 103 158 114 146 105 90 117 107 162 124 104 146 162 145 95 96 175 114 116 148 108 144 88 156 133 137 115 125 104 113 108 145 159 163 105 110 119 99 122 100 88 118 100 123 131 150 90 127 110 141 145 145 109 108 149 114 150 96 112 110 98 103 147 97 110 117 101 102 117 119 158 114 157 107 123 88 93 82 100 119 122 110 133 118 132 101 109 108 129 125 79 140 94 92 139 111 151 104 146 122 118 113 76 139 118 84 100 144 104 117 134 98 152 81 140 119 151 117 127 166 120 116 108 85 158 127 137 124 143 112 117 137 105 137 109 159 103 99 96 115 82 107 91 115 139 156 75 82 109 111 135 131 104 152 97 123 109 119 111 136 143 92 122 89 118 88 123 108 150 116 130 110 83 140 109 157 82 43 160 97 106 141 128 121 135 80 101 105 85 99 112 110 126 124 135 122 86 113 134 154 149 145 125 97 90 153 115 140 62 105 115 96 83 96 91 135 76 111 122 101 132 147 158 91 96
+game beginners 5 Delta won60 14880 bids-made 5346 bids-total 7250 games 250
+scores 116 130 158 93 122 154 125 99 111 143 128 95 137 88 83 137 87 101 107 98 140 154 99 138 114 92 161 145 146 112 90 131 82 163 134 130 126 155 139 74 96 149 114 118 144 89 105 127 148 109 128 126 132 120 121 125 135 144 164 105 110 104 90 113 105 95 146 118 122 139 151 89 127 86 141 142 134 122 116 124 115 151 100 119 95 105 86 140 104 116 104 114 108 112 123 160 126 137 100 115 93 85 122 126 123 136 109 116 135 99 101 105 133 129 124 80 158 76 119 127 153 145 104 146 104 111 113 85 126 127 60 100 131 69 118 133 84 127 70 139 133 123 134 118 161 137 131 85 98 159 123 108 132 132 108 117 137 130 151 100 159 121 92 90 115 92 127 115 117 137 155 85 83 109 103 151 126 127 170 113 109 116 127 105 123 140 91 103 104 100 89 99 128 166 139 131 120 86 147 101 174 99 63 118 107 112 149 117 139 126 70 110 156 86 117 95 110 135 126 144 123 77 112 107 155 138 146 131 114 87 127 140 135 55 105 84 95 75 129 110 135 93 110 117 106 149 129 114 97 91
+game beginners 6 Alpha won60 12750 bids-made 5457 bids-total 8000 games 250
+scores 94 81 135 137 109 118 125 88 88 87 108 121 123 117 101 117 82 51 131 110 122 99 109 110 88 120 109 86 126 138 98 102 103 129 87 140 136 99 106 102 94 135 111 109 118 66 125 158 117 81 89 88 61 140 147 150 97 102 87 104 71 95 86 127 87 127 110 106 102 138 129 104 100 120 99 129 129 132 112 119 97 90 128 117 65 110 131 79 71 97 117 91 80 98 108 106 145 148 101 137 107 123 143 117 112 67 115 127 140 103 80 139 92 158 120 136 97 121 133 129 69 130 89 103 103 113 72 96 147 122 93 100 118 138 127 115 114 87 120 93 116 80 159 85 131 68 98 123 93 108 127 149 125 110 42 122 117 130 106 114 88 106 139 105 71 133 124 124 103 126 128 109 114 124 126 101 103 99 114 114 93 143 91 88 125 91 91 146 95 120 139 97 101 122 135 101 108 116 173 101 116 131 112 99 136 130 103 95 103 90 90 106 128 114 128 101 135 117 123 124 118 126 102 127 92 142 95 78 78 109 133 103 106 105 100 140 98 113 99 94 91 104 131 136 110 144 130 79 105 153
+game beginners 6 Beta won60 14430 bids-made 6105 bids-total 8000 games 250
+scores 100 155 167 135 142 116 156 139 132 153 126 171 156 196 122 168 101 116 158 137 138 124 154 123 126 152 144 133 153 110 150 149 126 124 142 140 166 150 137 133 150 104 133 127 177 122 135 166 97 130 128 99 104 147 159 162 116 134 135 111 129 132 119 142 140 128 169 125 111 168 120 151 98 126 82 160 110 100 128 101 100 128 122 151 116 130 135 152 117 122 89 131 135 128 128 114 167 166 126 165 134 163 164 137 119 103 131 166 120 100 134 147 128 150 84 161 114 142 133 141 135 151 128 124 136 107 178 88 160 169 103 152 138 149 126 156 168 131 133 122 136 133 111 94 119 105 144 146 122 93 138 148 146 178 62 98 144 105 127 179 117 127 160 147 144 115 175 108 163 159 125 163 152 145 108 93 132 114 106 141 149 130 183 146 127 145 107 123 149 138 128 170 130 169 151 130 166 103 129 120 139 180 144 102 164 111 139 125 93 119 125 108 162 110 126 99 126 140 128 155 129 93 133 122 126 127 136 152 130 139 108 124 135 126 148 168 127 93 122 117 152 156 123 151 119 150 134 82 96 136
+game beginners 6 Gamma won60 14520 bids-made 6195 bids-total 8000 games 250
+scores 104 154 166 147 143 163 163 146 116 175 125 170 148 161 133 135 147 117 134 129 111 121 145 145 117 131 133 152 144 88 147 124 120 161 143 122 173 168 129 148 143 142 132 126 171 80 139 174 89 134 129 149 90 153 130 155 127 131 115 124 132 131 130 150 165 104 132 125 146 166 154 138 113 132 127 153 138 93 154 130 116 123 123 134 151 148 125 162 123 133 99 124 107 104 154 113 136 176 129 174 162 182 164 176 113 130 132 164 156 127 165 183 120 136 100 196 83 134 157 137 169 164 152 146 92 109 152 100 191 204 115 135 151 157 124 131 168 148 158 134 133 154 159 105 124 103 134 149 113 85 151 139 120 133 49 132 146 110 160 156 150 103 166 140 135 155 173 129 147 142 124 119 154 131 143 102 136 135 100 148 151 129 176 113 106 130 154 124 134 164 129 177 131 178 154 136 170 129 122 119 122 164 144 107 181 157 134 150 116 124 130 126 122 116 103 137 88 126 161 161 127 91 129 146 128 128 159 118 123 158 111 116 111 183 146 168 151 110 104 112 128 129 131 177 144 127 117 81 124 173
+game beginners 6 Delta won60 14520 bids-made 6222 bids-total 8000 games 250
+scores 114 145 151 141 138 163 170 163 132 158 142 153 129 165 123 156 164 116 134 139 133 127 138 164 112 174 135 146 118 102 146 165 99 119 119 131 167 150 129 149 151 142 133 156 170 81 147 172 89 131 122 108 97 142 142 138 142 148 107 129 131 137 148 150 140 128 122 126 145 159 157 158 90 190 105 135 133 99 129 140 100 114 142 133 132 151 124 167 128 132 107 131 108 115 161 131 149 158 124 170 149 169 179 188 119 91 137 150 156 107 158 179 121 144 104 196 99 126 157 155 151 170 170 140 125 117 170 87 191 180 122 135 145 147 133 133 176 122 168 117 125 140 124 106 140 114 115 155 112 113 152 147 153 183 61 150 145 111 142 180 147 110 166 123 157 137 191 129 162 159 149 157 156 137 111 100 154 135 88 143 159 136 154 131 125 119 147 130 117 164 129 170 132 187 176 136 172 129 129 128 146 164 145 99 178 114 150 144 116 102 123 134 140 116 103 137 143 105 141 161 129 92 128 156 144 144 158 136 131 158 108 125 126 184 164 180 151 85 112 112 123 129 125 161 163 135 131 99 122 146
+game mixed 2 Alpha won60 11610 bids-made 1903 bids-total 5000 games 250
+scores -6 37 26 -6 5 -3 17 110 46 16 62 -6 -28 44 83 16 64 -3 35 18 0 38 11 -14 65 71 23 35 44 53 17 28 18 13 43 39 42 52 46 63 10 21 23 4 10 77 51 31 55 64 21 -11 37 21 60 44 2 48 31 -14 83 22 -3 14 43 7 -10 52 16 71 20 23 -10 35 55 42 46 48 2 24 14 4 57 5 17 31 0 36 57 11 23 21 -5 44 48 32 15 18 -9 35 -23 14 26 27 76 55 66 24 61 57 81 10 27 51 19 50 24 5 29 20 18 19 14 18 24 51 35 3 60 51 50 20 39 -6 48 56 12 40 57 8 53 42 34 37 6 41 30 21 34 66 10 8 49 23 51 54 16 38 47 6 18 44 16 8 40 4 45 22 59 44 25 23 36 4 8 27 58 32 23 67 58 46 15 41 9 53 54 32 11 17 13 36 26 60 62 6 49 14 76 -7 5 17 9 -3 40 31 70 47 38 31 12 8 5 6 33 20 49 24 27 85 -13 28 12 25 -19 67 45 -26 27 67 33 39 52 27 30 46 30 17 24 47 -6 49 45 34 41 -7 24 32 41 23
+game mixed 2 Beta won60 14370 bids-made 2693 bids-total 5000 games 250
+scores 39 29 77 88 84 56 17 73 28 63 54 72 5 48 119 80 49 58 69 58 46 51 39 60 75 99 67 33 80 62 50 51 99 54 86 87 6 102 29 86 31 43 24 54 51 77 8 85 116 45 113 40 35 81 71 109 61 87 54 51 111 42 24 16 85 38 20 49 93 98 74 34 26 39 71 80 67 69 85 98 81 47 67 52 58 40 37 66 43 44 71 74 40 100 109 98 37 101 68 53 69 86 62 41 67 95 86 76 56 58 61 60 88 86 148 66 22 37 79 16 54 46 66 71 6 81 96 14 69 46 46 2 70 16 65 85 78 35 64 44 67 33 71 109 67 88 55 68 87 71 75 93 41 28 57 78 44 62 15 40 55 46 33 25 78 49 74 52 56 56 82 58 29 48 76 82 91 31 72 85 68 89 58 56 35 90 39 49 57 41 37 56 87 41 81 68 56 45 71 66 50 76 21 60 115 106 92 106 80 72 29 59 47 47 100 109 5 52 34 56 36 49 61 36 84 54 84 40 46 52 31 58 74 20 18 71 102 68 64 76 21 26 70 27 48 86 58 121 118 55
+game mixed 2 Gamma won60 14400 bids-made 2765 bids-total 5000 games 250
+scores 51 33 104 66 86 55 50 87 39 55 53 61 -1 59 126 85 54 40 77 43 34 60 38 69 73 91 73 22 78 62 40 52 88 47 97 85 13 93 23 105 41 43 34 60 32 80 41 85 97 64 92 41 42 62 72 84 71 87 64 74 101 41 31 32 78 57 17 94 52 98 100 24 -1 53 65 93 67 76 74 103 92 55 67 51 62 6 29 99 62 55 62 74 20 86 115 96 53 127 58 66 70 55 61 44 67 91 106 94 75 54 61 55 88 86 150 83 58 43 79 15 32 29 66 90 45 67 96 33 54 90 80 29 70 35 62 84 81 51 66 50 76 51 57 119 64 88 73 52 62 97 77 75 4 41 58 70 42 71 14 52 53 55 66 39 78 74 57 30 64 46 89 67 42 58 104 82 92 8 38 79 67 110 54 86 26 107 36 54 56 47 43 66 99 35 98 67 57 71 68 57 79 93 40 52 115 120 83 104 80 69 37 59 44 38 107 111 5 96 77 71 48 38 61 27 82 76 98 46 64 45 38 50 54 27 34 82 89 46 62 75 16 64 39 64 39 89 67 78 118 71
+game mixed 2 Delta won60 14700 bids-made 2790 bids-total 5000 games 250
+scores 45 41 96 70 96 64 32 67 46 62 53 72 15 57 126 91 73 60 77 61 53 58 38 62 73 82 73 42 84 61 39 52 89 54 98 85 34 110 16 105 49 42 34 54 61 77 33 85 115 54 111 41 50 80 70 84 77 87 56 54 101 42 23 25 92 47 11 48 71 95 100 41 11 35 101 79 60 76 74 103 113 55 65 51 47 25 29 106 62 36 77 72 38 70 98 96 61 115 39 57 79 55 41 45 76 91 98 94 75 70 61 60 89 84 150 85 56 44 79 14 35 49 67 91 52 67 113 23 53 71 53 31 70 35 62 105 83 50 50 50 76 51 57 119 53 88 72 51 79 97 76 66 27 41 58 61 62 80 13 59 55 56 73 43 85 67 82 36 55 49 81 68 84 57 104 82 70 30 56 66 65 96 65 72 25 106 53 57 56 49 43 65 99 45 98 67 47 65 68 84 59 86 28 67 115 120 85 104 80 51 45 59 44 15 97 102 23 69 74 66 47 51 51 32 85 76 98 50 70 47 31 53 65 27 44 82 89 45 63 76 5 87 39 50 39 90 67 79 118 70
+game mixed 3 Alpha won60 7800 bids-made 2249 bids-total 5750 games 250
+scores 30 -9 9 48 71 9 39 53 55 17 36 8 68 29 42 57 62 50 50 35 72 -11 55 75 26 48 55 49 42 50 2 51 76 59 9 0 66 49 67 37 45 -25 59 89 46 44 36 16 42 55 47 29 68 35 74 30 30 27 8 10 4 50 14 60 24 8 47 48 24 24 8 31 36 2 21 54 26 62 40 20 49 42 -9 35 51 22 66 25 23 46 -24 35 15 55 52 70 -1 18 54 -21 48 30 65 54 31 62 36 23 68 94 32 57 74 63 -5 55 16 52 46 48 41 37 33 9 6 77 10 44 34 39 41 57 20 -8 3 52 55 35 47 21 40 38 27 16 6 88 55 3 0 69 3 16 47 50 20 10 38 1 36 27 6 64 49 43 -7 30 16 67 27 31 38 32 31 73 69 45 40 22 55 44 39 55 20 82 65 -10 31 14 38 -5 68 52 19 38 63 51 13 41 30 54 67 41 36 16 3 47 46 31 -3 -8 28 64 -10 1 40 0 16 21 43 34 26 45 45 -4 57 35 49 43 56 -12 51 56 7 41 49 20 29 16 -12 52 36 20 51 39 62 66 40 22 17 26
+game mixed 3 Beta won60 13170 bids-made 3564 bids-total 5750 games 250
+scores 81 105 96 116 100 91 28 102 90 85 95 61 57 79 73 54 66 49 76 132 58 85 81 89 39 54 71 69 73 48 110 83 84 73 43 58 125 112 37 84 48 61 41 88 119 53 64 39 74 81 87 90 71 75 82 59 104 51 79 85 71 57 17 118 36 68 77 49 93 99 75 85 63 98 75 100 80 60 109 99 82 76 70 72 75 74 57 101 82 127 100 37 98 78 63 102 81 64 63 98 87 70 66 86 61 92 115 32 81 101 89 111 89 72 71 116 88 50 45 58 96 57 63 68 102 76 77 104 71 108 88 50 47 86 75 74 124 76 75 51 94 63 59 87 79 95 45 59 10 67 127 104 50 99 65 80 70 64 113 35 112 57 114 111 61 73 79 78 62 91 73 87 90 75 50 64 100 78 91 67 71 38 53 87 75 55 73 71 46 73 94 115 47 62 58 77 76 84 57 39 116 74 76 70 107 51 56 97 70 54 41 103 73 90 122 50 62 75 98 79 78 71 75 60 87 39 61 89 88 79 78 64 70 80 107 60 97 105 81 100 77 89 76 90 87 111 80 123 98 72
+game mixed 3 Gamma won60 13890 bids-made 3684 bids-total 5750 games 250
+scores 68 103 103 131 75 104 61 100 82 110 80 55 57 95 76 55 92 59 69 132 76 69 128 79 45 33 70 83 67 57 106 99 81 88 61 76 150 99 42 77 34 67 48 88 129 52 100 70 80 91 84 104 79 55 81 61 111 63 93 68 77 71 41 124 35 83 97 66 96 63 102 79 65 119 63 99 74 69 87 93 98 78 79 100 53 106 67 101 65 116 104 67 120 78 87 113 73 65 71 98 118 82 79 81 45 79 105 67 81 98 94 110 99 90 22 111 81 36 53 65 121 92 74 78 83 69 73 131 80 75 91 76 68 68 94 82 135 100 85 58 95 85 47 86 60 101 69 53 35 65 102 105 62 89 56 86 60 79 109 37 109 64 135 76 76 65 44 107 60 90 53 76 76 66 57 47 99 71 80 69 95 91 96 94 83 60 109 55 66 88 105 115 54 123 98 81 75 126 58 43 123 71 78 62 108 81 87 95 72 80 112 133 73 57 93 23 130 34 103 63 97 65 77 41 62 43 70 125 81 72 63 100 62 107 107 86 91 94 80 109 96 110 107 83 124 118 79 123 95 70
+game mixed 3 Delta won60 13710 bids-made 3712 bids-total 5750 games 250
+scores 59 130 89 136 73 114 56 91 92 109 85 45 59 115 75 60 92 50 68 139 89 77 129 99 43 57 70 57 84 59 116 106 88 81 45 75 119 123 60 78 27 86 41 79 110 43 113 48 95 88 121 105 71 62 91 59 78 82 80 81 76 71 39 117 27 59 96 71 77 73 92 84 57 115 100 81 61 78 87 69 98 112 59 117 55 119 55 102 80 123 103 51 129 65 79 78 85 66 70 76 134 82 79 104 61 78 112 45 107 107 100 111 138 89 58 106 109 48 44 75 107 91 70 81 102 67 74 118 64 75 96 74 75 70 103 82 125 108 84 56 75 60 49 110 98 118 42 69 35 66 86 103 72 97 58 120 65 69 109 45 120 64 119 99 69 57 52 107 71 84 107 83 86 58 52 54 99 111 78 76 55 76 77 85 81 64 89 75 67 81 87 115 54 91 88 79 92 132 57 25 109 69 92 75 91 68 69 73 71 72 96 103 58 90 87 81 122 70 114 63 92 67 78 43 64 22 68 125 87 80 62 93 68 92 107 93 96 91 98 102 76 110 107 81 107 98 69 129 91 71
+game mixed 4 Alpha won60 6090 bids-made 3393 bids-total 6500 games 250
+scores 52 55 80 73 45 81 47 58 79 73 29 83 62 86 56 74 108 63 83 128 60 92 24 73 61 29 93 17 72 68 29 86 101 45 107 59 89 90 62 38 -3 69 68 74 41 39 64 50 32 77 73 67 61 84 37 60 44 70 49 81 43 74 92 77 59 91 55 105 40 48 59 53 56 38 68 60 96 62 38 115 45 91 44 64 49 64 38 47 79 34 20 62 33 63 60 72 80 93 49 36 82 48 80 40 106 24 90 58 66 75 44 51 45 35 68 47 37 66 31 47 67 60 79 54 34 90 101 33 66 83 70 101 -12 75 37 23 64 83 41 57 57 59 63 81 67 80 53 66 83 64 60 97 91 30 31 31 29 41 52 49 97 104 79 20 25 89 78 84 66 59 95 21 88 93 26 86 81 79 -4 91 81 34 86 34 59 47 53 72 98 40 49 43 111 59 63 55 51 29 64 44 67 103 46 29 97 80 96 86 91 77 18 47 78 74 72 48 72 81 35 68 44 27 70 56 64 85 78 76 62 83 63 70 67 44 68 62 82 27 67 44 87 59 76 28 78 54 73 57 64 81
+game mixed 4 Beta won60 12360 bids-made 4422 bids-total 6500 games 250
+scores 79 113 84 94 88 59 90 86 86 105 135 100 90 94 120 93 99 116 95 153 117 147 75 116 63 95 89 93 67 74 65 88 78 76 103 84 121 108 141 80 73 73 107 105 93 90 113 86 78 122 92 110 62 73 74 88 60 110 120 75 87 86 122 120 95 79 120 82 121 86 97 126 96 74 107 83 76 111 67 90 91 109 72 133 70 75 127 124 84 94 83 88 86 132 95 67 70 105 105 78 99 55 117 89 93 101 69 122 121 72 155 84 98 88 96 68 92 74 46 82 125 102 97 106 32 101 99 42 76 102 110 87 82 76 76 106 101 86 109 85 94 105 91 67 96 66 72 135 95 35 116 105 112 68 110 67 89 73 127 89 110 91 140 80 121 91 98 124 93 104 114 113 63 101 38 73 125 80 59 76 105 121 70 90 124 117 98 119 142 116 47 74 122 107 106 130 115 54 92 106 126 123 72 100 104 99 116 138 82 126 69 91 93 97 73 104 98 104 100 115 92 96 103 82 102 96 122 91 127 88 90 109 117 99 82 110 113 125 115 87 125 129 111 124 86 64 70 101 110 47
+game mixed 4 Gamma won60 12690 bids-made 4526 bids-total 6500 games 250
+scores 71 112 111 101 92 102 91 112 102 109 152 91 139 104 59 77 102 129 86 137 126 155 69 117 62 89 126 125 69 93 64 96 56 86 121 73 113 124 156 109 73 86 121 119 116 90 106 82 81 130 101 94 80 79 94 82 67 126 105 60 93 108 105 100 94 98 105 103 97 95 129 145 109 74 133 100 89 108 88 115 110 125 98 131 68 138 107 113 113 81 98 98 87 114 97 73 103 91 107 90 129 36 115 104 92 119 97 146 94 73 154 91 103 59 114 97 116 70 58 108 125 118 100 107 57 110 93 101 77 118 116 86 92 109 93 67 103 128 96 82 59 128 90 78 103 98 80 132 123 82 109 117 139 59 88 67 54 50 132 87 156 90 133 88 125 89 99 124 106 104 111 116 45 96 100 101 117 90 80 34 94 95 82 90 122 116 114 118 132 145 48 83 85 119 102 122 111 72 98 95 98 122 100 89 109 100 115 154 123 100 66 84 101 96 115 67 97 126 89 123 116 118 104 78 112 97 117 93 155 80 85 106 114 100 71 72 117 112 87 89 109 141 109 103 88 83 86 84 103 71
+game mixed 4 Delta won60 13170 bids-made 4523 bids-total 6500 games 250
+scores 81 112 96 101 89 117 97 105 117 110 136 122 121 103 83 85 102 123 94 116 115 154 62 106 78 78 86 78 93 92 64 95 77 77 121 97 153 99 144 110 44 70 134 110 115 84 106 90 80 129 94 68 62 71 93 96 80 125 94 82 92 108 111 119 58 80 107 111 104 93 113 105 118 74 122 102 105 129 86 124 92 124 79 145 83 104 106 140 97 116 104 87 84 139 88 105 78 99 100 95 128 45 108 103 68 110 76 100 120 94 122 83 94 97 103 65 110 69 79 83 123 118 107 105 48 117 94 98 65 100 97 114 103 101 101 76 91 112 99 92 65 104 116 71 101 98 64 131 119 66 117 131 139 54 88 66 111 50 125 83 113 103 112 69 133 89 109 121 101 104 114 101 22 86 72 114 115 99 84 80 87 103 75 81 131 100 109 103 139 111 63 99 121 111 131 121 95 46 117 112 92 146 75 89 136 103 78 138 116 122 66 72 105 112 107 86 95 96 103 140 110 119 93 94 112 84 107 101 104 70 93 108 114 115 83 104 130 103 87 89 114 124 100 102 95 82 75 70 115 77
+game mixed 5 Alpha won60 6750 bids-made 4527 bids-total 7250 games 250
+scores 62 74 92 93 83 95 57 66 138 92 80 100 120 84 80 102 99 79 81 57 84 136 94 138 124 70 87 73 130 92 84 87 99 124 99 98 70 93 81 86 76 85 137 68 75 104 123 71 81 63 76 91 94 74 117 78 118 99 24 80 91 58 90 65 93 85 87 130 88 117 109 112 93 108 53 69 96 54 79 60 62 93 97 59 138 113 68 60 48 88 113 101 87 91 63 73 92 82 123 93 81 82 84 73 103 116 126 77 69 111 93 39 100 74 90 51 73 124 89 44 82 50 97 121 92 50 95 70 103 51 91 140 82 102 75 59 57 79 37 118 70 93 68 113 49 94 115 78 101 53 81 111 101 84 99 86 64 86 107 93 116 53 108 109 93 61 106 77 93 106 107 108 118 67 61 113 95 36 78 112 101 89 75 100 138 76 60 79 64 66 85 90 78 88 69 113 120 82 76 53 68 60 99 65 73 60 104 113 95 97 118 100 69 96 120 97 94 117 49 98 92 74 100 71 84 107 84 64 86 94 45 116 113 103 101 61 97 47 80 121 90 56 75 66 103 95 110 125 100 45
+game mixed 5 Beta won60 10860 bids-made 5192 bids-total 7250 games 250
+scores 120 96 146 98 105 132 102 137 141 130 118 93 106 98 150 125 102 106 92 104 96 119 108 126 105 122 136 105 167 83 78 102 103 125 104 121 83 121 138 83 104 138 122 146 110 122 136 139 94 112 94 91 125 104 110 87 124 123 116 109 127 107 91 103 149 114 85 95 126 148 110 93 137 80 121 135 145 83 117 69 99 100 109 111 124 115 102 108 103 94 138 86 76 119 120 84 130 93 134 121 80 109 149 144 113 131 87 124 108 74 129 65 117 73 118 104 107 165 118 45 140 79 108 162 138 109 82 111 125 78 65 128 86 116 86 136 118 144 96 113 108 94 95 136 107 83 126 148 101 94 146 126 103 102 105 141 99 121 118 112 117 87 80 97 128 61 142 124 110 124 108 111 171 92 117 118 97 93 104 139 106 103 80 82 109 137 92 103 109 71 155 87 129 105 65 126 91 122 141 114 148 94 98 117 118 104 126 130 136 123 112 102 83 110 125 128 160 110 110 120 107 82 142 138 93 115 118 136 119 141 87 98 141 103 118 73 112 114 63 135 120 118 86 138 121 128 160 91 142 112
+game mixed 5 Gamma won60 11820 bids-made 5318 bids-total 7250 games 250
+scores 116 117 119 131 143 127 145 134 129 130 124 81 124 98 149 129 118 108 90 132 91 120 136 148 139 113 129 123 154 98 77 99 112 128 129 102 76 127 92 75 121 124 154 139 112 145 137 125 86 155 103 122 132 101 131 124 122 107 176 125 136 103 90 80 130 130 91 110 127 147 110 95 104 111 121 119 152 77 81 95 115 135 143 106 100 96 112 108 111 100 141 119 91 129 122 75 143 123 153 120 118 135 147 143 150 129 121 129 104 99 89 96 129 86 104 94 119 148 134 65 127 87 107 138 163 105 74 106 151 79 57 134 120 83 88 100 109 137 88 118 94 121 87 144 123 92 133 146 119 117 145 128 121 140 128 167 143 106 97 139 158 84 90 124 96 58 159 113 123 133 117 102 155 85 111 88 106 98 131 130 107 109 93 70 127 144 93 133 141 117 160 100 142 130 80 123 95 111 121 129 145 81 113 101 125 126 105 132 109 141 114 102 86 100 101 134 122 124 93 137 121 117 140 128 100 125 146 113 154 113 70 125 137 122 102 113 130 139 119 103 103 86 112 137 151 161 125 93 148 62
+game mixed 5 Delta won60 12240 bids-made 5291 bids-total 7250 games 250
+scores 138 94 128 140 134 111 146 137 150 130 117 116 138 105 149 128 107 131 84 103 100 91 121 139 119 114 102 137 161 85 84 102 120 137 104 100 77 125 110 97 117 124 152 139 123 147 127 132 87 136 103 89 149 103 143 115 129 114 150 117 116 96 84 80 121 130 90 126 119 136 104 94 120 112 121 134 151 67 100 102 123 144 121 106 108 99 77 73 116 81 124 135 93 120 121 93 143 118 142 120 119 121 130 142 152 129 105 121 95 99 116 92 112 106 99 97 119 165 126 72 131 87 142 139 163 97 94 100 143 69 45 134 122 107 95 92 92 144 90 118 114 97 89 147 123 106 146 136 112 91 147 120 126 146 112 158 157 99 121 127 146 62 90 91 115 51 159 97 94 125 110 110 153 103 111 106 83 89 104 150 137 122 117 91 106 118 87 122 100 116 125 96 134 117 80 117 89 104 117 108 133 87 129 117 138 112 98 147 135 113 121 119 92 103 118 127 139 98 109 125 138 117 151 126 84 108 116 128 135 111 94 103 123 118 103 90 111 147 120 103 112 125 109 122 151 144 159 93 156 80
+game mixed 6 Alpha won60 5160 bids-made 5348 bids-total 8000 games 250
+scores 100 95 135 114 128 93 91 87 115 113 73 89 83 102 86 127 141 103 94 113 92 113 150 123 127 121 145 105 100 50 78 122 90 119 114 134 98 103 129 133 126 145 105 123 110 101 72 112 131 84 98 95 127 121 103 106 128 125 131 92 128 99 97 145 114 103 113 116 94 65 94 77 109 111 123 91 118 116 79 132 143 79 71 110 116 112 89 107 108 102 28 138 105 63 111 90 91 79 70 114 93 132 102 76 124 68 124 94 70 93 118 130 89 79 93 108 74 108 123 118 88 91 106 113 131 147 79 141 101 116 95 126 111 100 73 92 93 119 85 112 113 155 120 94 105 165 97 118 144 133 104 116 96 105 105 117 128 104 109 144 87 101 81 105 54 68 91 70 98 103 63 106 127 65 125 117 107 77 100 123 97 129 105 131 85 110 105 119 128 75 120 120 113 97 106 80 95 71 129 112 112 93 116 119 131 133 98 102 102 95 134 123 107 132 116 111 107 73 132 133 114 131 80 123 124 114 130 82 105 104 115 104 124 102 74 115 127 106 99 70 125 132 83 126 110 75 95 116 137 84
+game mixed 6 Beta won60 10470 bids-made 6009 bids-total 8000 games 250
+scores 131 122 122 128 136 120 120 105 143 149 113 153 83 139 114 153 165 150 103 139 114 151 109 114 124 174 173 129 124 126 119 143 143 144 122 150 126 109 133 122 130 153 126 151 168 129 152 130 129 116 164 139 111 133 146 101 150 139 107 164 162 91 136 141 138 129 147 143 126 92 149 113 128 166 107 89 135 132 129 162 142 134 110 122 134 141 116 152 135 143 93 144 126 133 106 177 128 179 95 133 101 143 123 119 144 146 128 142 124 88 155 135 129 124 132 115 82 92 128 116 102 133 152 135 116 136 106 99 93 167 158 124 160 112 118 125 105 134 138 126 112 162 121 131 121 135 132 147 175 112 133 195 146 156 120 136 152 150 137 116 112 116 101 128 137 76 106 131 138 118 126 89 128 110 160 142 157 107 98 92 111 149 141 130 127 133 114 126 148 142 133 86 100 173 140 118 144 92 144 113 154 160 134 159 136 154 162 121 151 108 150 132 143 142 144 133 135 108 120 118 75 130 127 121 112 163 139 92 117 104 139 156 155 112 135 126 133 143 96 141 151 157 127 168 95 125 100 124 181 128
+game mixed 6 Gamma won60 11850 bids-made 6165 bids-total 8000 games 250
+scores 129 122 131 117 159 114 96 137 139 167 109 153 106 140 110 123 157 116 103 112 124 151 101 135 138 147 155 123 114 169 126 126 192 142 131 157 133 99 154 123 133 177 124 160 128 135 174 145 131 110 166 160 117 132 115 134 159 154 105 147 163 134 154 161 156 145 141 152 112 116 122 127 143 145 114 95 125 138 162 174 142 152 102 147 145 172 111 151 145 130 133 125 112 165 117 134 121 198 81 152 101 150 115 129 145 161 125 165 150 108 172 137 128 124 116 98 98 132 134 159 103 152 142 131 143 130 138 109 140 150 156 119 163 118 122 134 131 118 131 125 136 181 170 147 126 171 130 165 173 137 117 195 152 157 119 160 137 138 168 172 94 126 126 135 156 104 115 132 145 158 161 131 191 102 148 146 171 107 126 99 103 149 141 147 127 142 108 98 172 141 139 84 135 151 158 118 158 107 140 98 162 142 153 139 120 133 137 162 119 110 125 154 159 174 150 111 146 107 159 122 138 162 142 153 123 162 146 117 131 136 124 150 136 109 146 117 164 162 109 123 145 157 151 178 115 124 98 169 156 150
+game mixed 6 Delta won60 12060 bids-made 6181 bids-total 8000 games 250
+scores 121 130 146 126 146 122 115 137 157 158 110 137 107 133 125 131 164 116 91 129 124 143 127 140 153 145 166 122 139 135 127 129 153 142 132 132 118 115 137 121 132 169 130 167 151 171 172 151 134 101 166 145 124 133 125 125 143 125 90 157 165 133 124 160 141 129 150 156 118 104 123 102 105 145 139 98 139 121 150 167 141 161 100 155 146 121 119 152 151 143 123 127 111 159 127 160 138 161 90 133 94 145 144 128 144 137 114 141 156 124 164 136 157 172 152 106 97 122 127 125 147 150 162 117 133 176 138 134 113 144 137 135 142 144 155 133 137 107 127 99 104 143 107 150 126 170 125 156 192 145 128 186 160 159 125 161 125 134 178 165 123 124 125 135 159 106 95 139 144 117 161 132 171 116 168 136 171 133 120 107 120 146 149 154 139 138 115 105 156 166 139 100 115 158 158 126 159 109 144 105 155 154 136 149 161 150 139 155 142 110 139 134 160 166 137 111 159 126 134 122 107 179 143 169 111 171 146 109 124 147 125 143 153 81 139 120 153 170 99 124 145 148 151 178 124 139 106 161 153 148
+game reckoner 2 Alpha won60 60 bids-made 538 bids-total 2000 games 100
+scores 13 -8 -34 -16 -28 -11 -22 22 -1 -32 22 7 2 -28 -20 -18 1 -11 1 -24 -26 20 -26 -13 5 -7 31 16 -19 7 -5 8 21 39 -22 -13 30 0 44 14 24 5 -29 9 48 -33 2 -2 -17 41 2 12 -33 -31 -5 5 22 -14 -2 8 32 13 -8 21 -2 -33 17 1 -18 4 54 -6 20 -20 27 -16 25 22 29 7 -6 10 6 -17 3 -4 24 11 42 6 18 0 13 -11 -40 -9 -21 -4 -20 -14
+game reckoner 2 Beta won60 3600 bids-made 904 bids-total 2000 games 100
+scores 83 67 39 -11 15 42 81 101 45 -7 53 26 62 67 34 42 42 21 45 76 23 43 39 45 58 59 49 17 15 20 84 87 39 60 22 55 80 67 62 31 19 39 60 71 54 16 10 50 56 71 19 1 -4 -8 94 90 25 6 46 16 79 78 -7 56 16 43 18 73 7 19 31 31 100 73 51 49 47 21 108 75 18 75 44 10 73 47 66 49 47 37 60 99 8 29 15 16 90 100 33 10
+game reckoner 2 Gamma won60 4080 bids-made 942 bids-total 2000 games 100
+scores 67 86 44 4 30 56 81 102 35 -10 24 40 80 54 35 55 32 29 43 61 25 42 36 55 57 50 74 30 17 64 64 77 56 57 32 39 79 76 72 17 9 60 55 93 57 27 29 24 78 83 38 8 -10 -6 96 85 35 21 46 14 96 80 -2 114 26 39 19 92 8 16 27 34 111 81 59 61 64 19 119 72 38 68 43 -3 65 68 81 58 53 26 59 108 57 50 -22 15 89 97 61 17
+game reckoner 2 Delta won60 3900 bids-made 946 bids-total 2000 games 100
+scores 68 54 -11 12 22 57 81 101 34 30 34 47 62 53 35 77 48 49 44 50 26 48 28 43 78 85 67 40 16 63 73 87 56 60 33 43 79 87 70 18 28 60 61 92 55 36 -18 17 52 71 30 19 0 2 88 97 74 29 46 16 105 85 -1 67 28 31 19 83 9 24 39 36 111 87 28 56 80 13 101 72 38 76 37 8 65 74 62 50 40 26 59 108 52 30 -15 10 66 104 68 15
+game reckoner 3 Alpha won60 30 bids-made 748 bids-total 2300 games 100
+scores -18 30 7 -11 23 21 11 13 26 48 7 34 39 56 11 38 27 14 24 32 50 37 32 -38 -6 43 19 13 18 32 48 18 22 24 46 17 23 14 -20 -1 39 6 17 12 49 21 36 52 28 23 15 10 43 1 -7 27 15 6 24 -9 16 54 0 53 44 -11 -11 31 12 13 43 -1 14 -22 10 9 16 31 3 29 23 35 1 33 17 19 11 12 19 17 -25 12 61 42 10 -5 40 -4 -1 8
+game reckoner 3 Beta won60 2550 bids-made 1401 bids-total 2300 games 100
+scores 60 76 66 82 75 -1 85 85 70 109 103 86 49 47 45 80 98 54 57 89 74 52 89 56 86 89 80 68 78 93 52 64 115 76 108 89 95 64 95 5 73 120 112 51 66 64 102 60 101 80 70 94 80 48 53 85 52 63 97 52 110 115 95 91 60 60 46 34 67 97 57 110 80 80 103 65 64 121 56 113 95 102 105 79 14 82 56 84 74 67 65 73 71 81 71 80 60 68 72 85
+game reckoner 3 Gamma won60 3240 bids-made 1437 bids-total 2300 games 100
+scores 72 71 75 75 73 20 112 116 77 103 79 131 62 74 51 80 107 61 97 85 78 58 78 41 87 77 98 70 77 91 67 28 85 68 78 137 99 64 78 72 98 80 58 85 62 69 111 42 107 88 86 86 91 102 53 71 72 29 87 48 146 104 73 80 111 71 25 33 95 80 77 77 83 49 125 64 113 95 53 65 80 79 99 113 60 71 90 119 84 93 95 71 79 36 82 94 84 114 83 118
+game reckoner 3 Delta won60 3330 bids-made 1430 bids-total 2300 games 100
+scores 90 79 84 65 72 3 102 124 54 69 105 98 40 87 29 79 112 48 81 91 69 41 67 65 78 77 83 62 81 121 58 39 91 98 79 138 77 71 85 90 82 84 94 78 55 84 111 47 120 120 77 78 92 103 47 81 46 67 114 60 110 106 71 68 106 65 36 41 69 108 76 95 76 77 112 66 79 79 57 82 77 84 93 85 86 67 73 131 83 75 72 92 75 61 67 80 67 89 53 76
+game reckoner 4 Alpha won60 0 bids-made 1243 bids-total 2600 games 100
+scores 66 79 55 75 46 29 52 43 25 73 46 53 60 41 59 61 3 59 39 25 67 29 52 61 56 52 40 70 79 33 42 45 -1 55 2 79 74 58 53 100 51 94 77 48 54 26 77 47 31 76 43 64 46 28 64 50 44 99 52 57 53 51 34 64 105 23 47 47 23 74 29 79 62 46 61 47 2 22 57 61 15 26 55 7 68 45 29 71 40 8 58 68 27 18 60 46 47 43 94 42
+game reckoner 4 Beta won60 1500 bids-made 1689 bids-total 2600 games 100
+scores 104 84 83 88 72 68 100 104 72 109 95 109 80 109 68 53 72 101 64 58 124 92 128 98 82 86 103 129 99 87 56 121 84 71 74 77 117 60 93 142 80 94 70 54 98 66 73 116 102 126 102 114 96 136 70 99 69 89 90 120 51 76 121 111 89 99 76 110 108 76 43 104 134 77 81 85 51 69 58 82 77 53 66 94 114 86 92 95 83 50 85 63 78 51 122 101 66 109 104 73
+game reckoner 4 Gamma won60 1800 bids-made 1748 bids-total 2600 games 100
+scores 95 107 99 129 119 44 103 118 106 115 108 117 76 93 74 73 110 90 78 79 138 98 109 82 78 94 86 109 127 95 75 109 106 93 89 93 131 69 129 105 98 99 79 62 121 102 80 83 141 94 89 94 75 89 98 89 128 70 89 80 82 86 100 101 111 89 66 103 134 100 77 98 120 76 96 107 62 102 90 83 97 62 86 116 110 47 86 122 90 79 100 61 92 82 124 100 63 99 74 74
+game reckoner 4 Delta won60 1890 bids-made 1746 bids-total 2600 games 100
+scores 82 124 85 101 92 62 110 86 83 106 131 90 107 108 81 78 77 124 109 70 123 75 111 82 87 85 86 96 123 104 51 133 88 87 89 99 137 50 127 100 78 81 92 104 105 74 108 114 131 103 75 85 94 114 64 109 126 74 86 91 103 48 104 119 129 103 90 106 131 109 73 71 120 86 87 92 63 77 121 96 106 68 102 132 94 80 70 83 81 62 115 80 76 63 62 105 68 96 97 104
+game reckoner 5 Alpha won60 180 bids-made 1759 bids-total 2900 games 100
+scores 114 87 104 88 103 90 89 109 50 56 120 110 91 69 67 65 47 147 81 117 95 93 95 101 86 69 77 73 76 44 100 79 90 56 73 81 117 98 51 86 80 73 74 97 62 58 49 85 88 73 69 93 70 85 31 63 51 72 61 86 103 152 89 73 110 62 110 121 90 77 77 70 95 57 80 91 44 65 63 32 37 55 73 116 72 63 67 78 66 83 94 85 89 52 72 115 107 94 69 63
+game reckoner 5 Beta won60 1680 bids-made 2047 bids-total 2900 games 100
+scores 144 142 97 87 147 137 113 110 137 112 105 117 123 78 77 87 100 127 88 115 108 124 60 104 116 126 128 96 119 106 158 136 98 103 115 144 119 50 93 81 89 96 118 142 93 111 62 131 84 117 90 118 93 102 91 86 94 137 98 91 83 124 101 62 154 121 115 127 127 97 133 96 133 103 76 114 126 87 107 38 66 88 95 140 80 57 158 91 77 106 141 71 92 142 142 99 159 86 127 132
+game reckoner 5 Gamma won60 1980 bids-made 2110 bids-total 2900 games 100
+scores 107 120 94 90 110 146 141 105 142 142 130 107 131 90 107 85 156 111 107 128 128 112 93 104 102 101 168 82 120 99 140 135 152 95 94 133 115 90 114 101 114 96 101 117 100 103 87 147 97 94 100 115 147 124 90 131 93 113 113 79 126 114 106 96 134 140 106 120 153 104 103 79 138 129 126 115 91 99 105 44 76 117 122 116 125 92 134 128 116 111 150 72 121 114 148 159 116 104 137 130
+game reckoner 5 Delta won60 1620 bids-made 2087 bids-total 2900 games 100
+scores 115 142 137 98 121 117 129 88 123 148 136 97 140 98 99 79 100 149 124 137 94 135 92 108 80 121 120 116 119 127 139 98 133 124 90 151 130 137 111 90 90 113 73 117 94 97 34 157 91 69 152 121 119 117 93 71 111 145 107 83 108 100 105 95 123 110 108 120 131 129 107 89 127 103 101 117 84 111 127 77 60 126 104 118 116 59 135 107 92 108 123 74 118 96 148 143 120 89 138 129
+game reckoner 6 Alpha won60 180 bids-made 2085 bids-total 3200 games 100
+scores 105 97 104 110 105 86 87 79 106 70 81 144 85 66 133 98 87 59 127 81 81 116 100 58 67 100 77 73 74 97 112 73 98 111 87 106 144 92 106 100 148 128 67 107 128 56 61 80 103 93 123 129 85 80 98 101 140 152 84 101 74 63 114 87 74 130 134 93 92 99 125 114 122 52 109 105 76 90 117 91 78 136 118 96 121 111 109 79 110 117 156 91 107 77 84 118 91 111 95 113
+game reckoner 6 Beta won60 1080 bids-made 2399 bids-total 3200 games 100
+scores 129 122 133 89 99 147 122 142 108 114 149 158 112 134 133 137 142 159 115 127 129 115 138 142 122 127 173 105 131 133 105 111 110 147 119 109 178 72 162 125 153 103 119 114 102 119 91 149 137 150 106 106 114 119 108 159 161 134 147 164 121 115 124 117 117 135 139 126 141 115 117 162 119 102 146 127 130 176 167 107 125 103 141 105 160 134 99 120 88 127 150 129 142 142 101 152 125 142 150 133
+game reckoner 6 Gamma won60 1950 bids-made 2451 bids-total 3200 games 100
+scores 152 130 133 124 133 159 121 142 143 118 127 133 86 120 97 132 126 140 120 112 162 144 140 141 109 166 187 99 131 146 114 112 127 142 136 108 180 108 157 153 130 156 132 106 137 97 109 131 148 122 157 95 130 158 133 140 170 157 126 150 102 149 160 112 132 128 124 123 156 110 90 139 185 156 136 106 98 152 140 126 134 119 166 96 192 162 124 130 112 151 144 143 154 164 116 164 91 152 138 138
+game reckoner 6 Delta won60 1680 bids-made 2423 bids-total 3200 games 100
+scores 106 112 143 121 135 146 134 167 136 125 120 128 109 152 134 156 71 132 127 121 132 148 156 106 106 140 155 91 146 130 140 95 108 114 105 134 196 117 126 129 99 110 136 117 145 106 123 150 127 113 154 87 149 142 98 145 169 141 138 130 111 107 158 117 128 118 143 119 157 100 109 152 143 155 134 152 104 170 116 123 134 118 126 113 172 153 95 118 101 182 132 143 155 133 133 127 85 142 151 165
+end

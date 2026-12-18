@@ -2,6 +2,10 @@
 
 #include <romanian_whist/strategies/common/CardMask.h>
 
+#include <cstdint>
+#include <optional>
+#include <vector>
+
 using namespace romanian_whist;
 using namespace romanian_whist::common;
 
@@ -81,4 +85,63 @@ TEST_CASE("CardMask: SUIT, ABOVE, BELOW, and BETWEEN masks", "[reckoner][cardmas
     REQUIRE((between & cardBit(tenHearts)) != 0);
     REQUIRE((between & cardBit(sevenHearts)) == 0);
     REQUIRE((between & cardBit(jackHearts)) == 0);
+}
+
+TEST_CASE("CardMask: voidsShownBy gives the voids a card proves", "[reckoner][cardmask]")
+{
+    constexpr std::uint8_t hearts = 1 << static_cast<unsigned int>(Suit::Hearts);
+    constexpr std::uint8_t spades = 1 << static_cast<unsigned int>(Suit::Spades);
+    constexpr std::uint8_t clubs = 1 << static_cast<unsigned int>(Suit::Clubs);
+
+    struct Row
+    {
+        const char* what;
+        Card card;
+        Suit leadSuit;
+        std::optional<Suit> trumpSuit;
+        std::uint8_t expected;
+    };
+
+    const std::vector<Row> rows = {
+        { "follows the suit led", { Rank::King, Suit::Hearts }, Suit::Hearts, Suit::Spades, 0 },
+        { "follows a trump led", { Rank::Ace, Suit::Spades }, Suit::Spades, Suit::Spades, 0 },
+        { "follows in a round without trump",
+          { Rank::Ace, Suit::Hearts },
+          Suit::Hearts,
+          std::nullopt,
+          0 },
+        { "ruffs", { Rank::King, Suit::Spades }, Suit::Hearts, Suit::Spades, hearts },
+        { "discards a non-trump",
+          { Rank::King, Suit::Clubs },
+          Suit::Hearts,
+          Suit::Spades,
+          hearts | spades },
+        { "discards when trump is led",
+          { Rank::King, Suit::Clubs },
+          Suit::Spades,
+          Suit::Spades,
+          spades },
+        { "discards in a round without trump",
+          { Rank::King, Suit::Clubs },
+          Suit::Hearts,
+          std::nullopt,
+          hearts },
+        { "discards the other way round",
+          { Rank::Ace, Suit::Hearts },
+          Suit::Clubs,
+          Suit::Spades,
+          clubs | spades },
+    };
+
+    for(unsigned int n = 2; n <= 6; ++n)
+    {
+        const unsigned int ranksPerSuit = getDeckProfile(n).ranksPerSuit;
+
+        for(const auto& row : rows)
+        {
+            INFO(n << " players, " << row.what);
+            CHECK(voidsShownBy(cardToId(row.card, n), row.leadSuit, row.trumpSuit, ranksPerSuit)
+                  == row.expected);
+        }
+    }
 }

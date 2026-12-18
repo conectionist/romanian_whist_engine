@@ -15,8 +15,10 @@ Ducking, beginners, and a mix):
 | 2. Bids of Gamma and Delta corrected | [2-bid-sharpening.txt](2-bid-sharpening.txt) | 63.5 | 85.4 | 89.4 | 89.2 |
 | 3. The card to beat counts when choosing a card | [3-winning-card.txt](3-winning-card.txt) | 65.0 | 87.3 | 91.3 | 91.1 |
 | 5. The opener plays its own first card in the simulated bids | [5-opener-first-card.txt](5-opener-first-card.txt) | 65.0 | 96.9 | 101.2 | 101.2 |
+| #87. The voids its own card proves count in the simulation | [87-own-void.txt](87-own-void.txt) | 65.0 | 96.9 | 101.2 | 101.2 |
 
-Step 4 made things worse and was taken back, so it has no result here.
+Steps 4 and 6 made things worse and were taken back, so they have no result here. The smaller faults listed in
+issue #81 are named by their issue number.
 
 Mistakes, which are the choices labelled "clearly wrong", "realistically wrong" or "probably bad", on the reviewed
 situations / on the random ones:
@@ -27,6 +29,7 @@ situations / on the random ones:
 | 2. Bids of Gamma and Delta corrected | 22.0% / 9.3% | 22.3% / 6.8% | 21.7% / 4.8% | 22.2% / 4.9% |
 | 3. The card to beat counts when choosing a card | 17.6% / 9.3% | 17.8% / 6.8% | 17.1% / 4.8% | 17.6% / 4.9% |
 | 5. The opener plays its own first card in the simulated bids | 17.6% / 9.3% | 8.1% / 1.7% | 7.3% / 0.8% | 7.5% / 0.8% |
+| #87. The voids its own card proves count in the simulation | 17.6% / 9.3% | 8.1% / 1.7% | 7.3% / 0.8% | 7.5% / 0.8% |
 | Target | at most 5% | at most 1% | 0% | 0% |
 
 The result files hold much more than this. `reckoner_check compare` shows it for two or three of them.
