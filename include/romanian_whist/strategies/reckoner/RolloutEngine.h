@@ -27,6 +27,12 @@ public:
                                   const ReckonerTracker& tracker, const ReckonerKnobs& knobs,
                                   std::mt19937& rng);
 
+    // The bid a player is guessed to make: the estimate rounded and kept between 0 and R. If
+    // that bid is forbidden, the allowed neighbour nearer the estimate, the lower one when
+    // both are equally near. R must be at least 2, so one neighbour is always allowed.
+    static unsigned int guessBid(float estimate, unsigned int R,
+                                 std::optional<unsigned int> forbidden);
+
 private:
     struct RolloutResult
     {

@@ -245,3 +245,38 @@ TEST_CASE("RolloutEngine: a bid that misses by one is not counted as made", "[re
                            Card{ Rank::Queen, Suit::Diamonds }, Card{ Rank::King, Suit::Clubs } },
                          5);
 }
+
+TEST_CASE("RolloutEngine::guessBid: a forbidden bid moves to the allowed bid nearer the estimate",
+          "[reckoner][bidding]")
+{
+    struct Row
+    {
+        float estimate;
+        unsigned int cards;
+        std::optional<unsigned int> forbidden;
+        unsigned int expected;
+    };
+
+    // clang-format off
+    const std::vector<Row> rows = {
+        // The estimate rounds to the forbidden bid; the guess goes to the neighbour nearer it.
+        { 1.7f,  3, 2,            1 },
+        { 1.2f,  3, 1,            2 },
+        // Both neighbours are equally near, so it goes down.
+        { 2.0f,  3, 2,            1 },
+        // The bid is at the top (3.4 rounds to 3) or at the bottom (-0.3 rounds to 0): the one
+        // neighbour inside 0 to 3 is taken.
+        { 3.4f,  3, 3,            2 },
+        { -0.3f, 3, 0,            1 },
+        // Nothing is forbidden, so the estimate is only rounded.
+        { 1.7f,  3, std::nullopt, 2 },
+    };
+    // clang-format on
+
+    for(const Row& row : rows)
+    {
+        INFO("estimate " << row.estimate << ", cards " << row.cards << ", forbidden "
+                         << (row.forbidden ? std::to_string(*row.forbidden) : "none"));
+        CHECK(RolloutEngine::guessBid(row.estimate, row.cards, row.forbidden) == row.expected);
+    }
+}

@@ -5,6 +5,11 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
 
 ## Unreleased
 
+### Added
+
+- **`RolloutEngine::guessBid(estimate, R, forbidden)`**: the bid guessed for a player from an
+  estimate of the hand, and the allowed bid nearer the estimate when the guess is forbidden.
+
 ### Fixed
 
 - **Gamma and Delta no longer bid far too high in rounds of two cards or more.** They scored each
@@ -40,6 +45,13 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
   change only where a bid does. In measured games Beta, Gamma and Delta each gain about 10 points a
   game, and their wrong bids on the reviewed situations fall from about 21% to under 3%
   (`docs/reckoner-measurements/`).
+- **Beta, Gamma and Delta no longer simulate the last bidder's forbidden bid on the wrong side.**
+  When they bid before the last player, the simulation behind the bid guesses that player's bid by
+  rounding an estimate of the hand. If the guess was the one bid the rules forbid, it was moved to
+  the neighbour farther from the estimate: 1.7 rounds to 2, and with 2 forbidden the player was
+  simulated bidding 3 instead of 1. The guess now moves to the nearer allowed bid, down when both
+  are equally near. This fix doesn't change Alpha, which does not simulate its bids, one-card
+  rounds, or the rules for card play at any level; the cards played change only where a bid does.
 
 ## 6.0.0
 

@@ -548,6 +548,24 @@ CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
     return chosen;
 }
 
+unsigned int RolloutEngine::guessBid(float estimate, unsigned int R,
+                                     std::optional<unsigned int> forbidden)
+{
+    const int bid = std::clamp(static_cast<int>(std::round(estimate)), 0, static_cast<int>(R));
+    if(!forbidden || std::cmp_not_equal(bid, *forbidden))
+        return static_cast<unsigned int>(bid);
+
+    const int down = bid - 1;
+    const int up = bid + 1;
+    const bool canDown = down >= 0;
+    const bool canUp = std::cmp_less_equal(up, R);
+    const bool goDown =
+        canDown
+        && (!canUp || estimate - static_cast<float>(down) <= static_cast<float>(up) - estimate);
+
+    return static_cast<unsigned int>(goDown ? down : up);
+}
+
 // NOLINTNEXTLINE(readability-function-cognitive-complexity): laid out like the Reckoner doc, §6
 unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
                                       std::optional<unsigned int> forbiddenBet,
@@ -686,24 +704,14 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
                         const Mask startHand = s.hands[cur];
                         const float eO = evalHand(startHand, cur, tracker.initialContext);
                         const float est = eO + tracker.opponentModels[cur].bias;
-                        int tgt = std::clamp(static_cast<int>(std::round(est)), 0,
-                                             static_cast<int>(R));
+                        std::optional<unsigned int> forbiddenGuess;
+                        if(cur == lastBidder && bidsSum <= R)
+                            forbiddenGuess = R - bidsSum;
 
-                        if(cur == lastBidder)
-                        {
-                            if(bidsSum + static_cast<unsigned int>(tgt) == R)
-                            {
-                                const float frac = est - std::floor(est);
-                                if(frac >= 0.5f)
-                                    tgt = std::cmp_less(tgt, R) ? (tgt + 1) : (tgt - 1);
-                                else
-                                    tgt = (tgt > 0) ? (tgt - 1) : (tgt + 1);
-                                tgt = std::clamp(tgt, 0, static_cast<int>(R));
-                            }
-                        }
+                        const unsigned int tgt = guessBid(est, R, forbiddenGuess);
 
-                        targets[cur] = tgt;
-                        bidsSum += static_cast<unsigned int>(tgt);
+                        targets[cur] = static_cast<int>(tgt);
+                        bidsSum += tgt;
                     }
                 }
                 cur = (cur + 1) % tracker.playerCount;

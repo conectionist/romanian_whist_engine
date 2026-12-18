@@ -522,8 +522,8 @@ chooseBid(R, hand, trumpCard, bidsSoFar, forbidden):
     for s in S:
         for each opponent o with bid[o] == UNBID, in seat order:
             tgt[o] = clamp(round(evalHand(startHand_o) + bias[o]), 0, R)
-            if o is the last bidder and the bids would sum to R: move tgt[o] one step (up if the
-                fractional part of the estimate was >= 0.5, else down; clamp to [0, R]).
+            if o is the last bidder and the bids would sum to R: move tgt[o] to the allowed bid
+                nearer the estimate, down when both are equally near (stay within [0, R]).
                 This depends on my own candidate b, so evaluate the last bidder's target per b.
         for b in 0..R:
             t_s[b] = tricks I take in rollout(s, none) from trick 1, opener leading, me playing the
