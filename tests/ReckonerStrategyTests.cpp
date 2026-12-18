@@ -68,9 +68,9 @@ TEST_CASE("ReckonerStrategy: full game integration across player counts and pres
     }
 }
 
-// These scores are pinned on Linux with GCC only, because the Reckoner's decimals differ on other
-// maths libraries. Re-pin them on a Linux/GCC build when a change to how the Reckoner decides moves
-// them.
+// Exact scores catch a change that keeps the Reckoner working but makes it play worse. They are
+// pinned on Linux with GCC only, because its decimals differ on other maths libraries: re-pin them
+// there when a change to how the Reckoner decides moves them.
 #if defined(WHIST_PIN_FLOAT_GOLDENS)
 TEST_CASE("ReckonerStrategy: pinned scores across every deck profile",
           "[reckoner][golden][fp-pinned]")
@@ -96,6 +96,8 @@ TEST_CASE("ReckonerStrategy: pinned scores across every deck profile",
         return finalScores(engine);
     };
 
+    // Every player count and both structures: the card masks depend on the player count, so a
+    // mistake in them can show up at one table size only.
     REQUIRE(run(2, GameStructure::S_181, 10) == std::vector<int>{ 115, -28 });
     REQUIRE(run(3, GameStructure::S_181, 11) == std::vector<int>{ 85, 39, 42 });
     REQUIRE(run(4, GameStructure::S_181, 12) == std::vector<int>{ 87, 68, 78, 63 });
