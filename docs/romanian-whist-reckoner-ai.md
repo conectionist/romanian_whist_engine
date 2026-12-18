@@ -425,7 +425,7 @@ policy's card is found with the same `sep`.
 ```
 rollout(sample s, my card c, or none):
     state = copy of: my hand, hands from s, current trick so far, won[], live, void[]
-    if c is given: play c for me
+    if c is given: play c for me, and record the voids it proves (§1.3), as for every card
     finish the trick: each remaining player q plays basePolicy(q, hand_q, target = bid[q])
                       using public info of `state` plus hand_q only
     resolve winner; winner leads; repeat until the round ends

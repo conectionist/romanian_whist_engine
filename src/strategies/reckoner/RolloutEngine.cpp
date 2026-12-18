@@ -171,10 +171,16 @@ RolloutEngine::RolloutResult RolloutEngine::rollout(const DealSample& sample,
             state.trick.bestCard = *myCard;
             state.trick.bestHolder = tracker.mySeat;
         }
-        else if(tracker.cardBeats(*myCard, state.trick.bestCard, *state.trick.leadSuit))
+        else
         {
-            state.trick.bestCard = *myCard;
-            state.trick.bestHolder = tracker.mySeat;
+            state.voidMask[tracker.mySeat] |= voidsShownBy(*myCard, *state.trick.leadSuit,
+                                                           tracker.trumpSuit, profile.ranksPerSuit);
+
+            if(tracker.cardBeats(*myCard, state.trick.bestCard, *state.trick.leadSuit))
+            {
+                state.trick.bestCard = *myCard;
+                state.trick.bestHolder = tracker.mySeat;
+            }
         }
 
         auto it = std::ranges::find(state.trick.playersYetToPlay, tracker.mySeat);
@@ -214,18 +220,8 @@ RolloutEngine::RolloutResult RolloutEngine::rollout(const DealSample& sample,
             continue;
         }
 
-        // Update void inferences
-        const unsigned int cSuit = cardSuit(c, profile.ranksPerSuit);
-        const unsigned int lSuit = static_cast<unsigned int>(*state.trick.leadSuit);
-        if(cSuit != lSuit)
-        {
-            state.voidMask[q] |= static_cast<std::uint8_t>(1 << lSuit);
-            if(tracker.trumpSuit && cSuit != static_cast<unsigned int>(*tracker.trumpSuit))
-            {
-                state.voidMask[q] |=
-                    static_cast<std::uint8_t>(1 << static_cast<unsigned int>(*tracker.trumpSuit));
-            }
-        }
+        state.voidMask[q] |= voidsShownBy(c, *state.trick.leadSuit, tracker.trumpSuit,
+                                          profile.ranksPerSuit);
 
         if(tracker.cardBeats(c, state.trick.bestCard, *state.trick.leadSuit))
         {
@@ -294,18 +290,8 @@ RolloutEngine::RolloutResult RolloutEngine::rollout(const DealSample& sample,
             if(state.handSize[q] > 0)
                 state.handSize[q]--;
 
-            const unsigned int cSuit = cardSuit(c, profile.ranksPerSuit);
-            const unsigned int lSuit = static_cast<unsigned int>(*state.trick.leadSuit);
-            if(cSuit != lSuit)
-            {
-                state.voidMask[q] |= static_cast<std::uint8_t>(1 << lSuit);
-                if(tracker.trumpSuit && cSuit != static_cast<unsigned int>(*tracker.trumpSuit))
-                {
-                    state.voidMask[q] |=
-                        static_cast<std::uint8_t>(1
-                                                  << static_cast<unsigned int>(*tracker.trumpSuit));
-                }
-            }
+            state.voidMask[q] |= voidsShownBy(c, *state.trick.leadSuit, tracker.trumpSuit,
+                                              profile.ranksPerSuit);
 
             if(tracker.cardBeats(c, state.trick.bestCard, *state.trick.leadSuit))
             {

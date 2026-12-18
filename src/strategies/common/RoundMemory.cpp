@@ -140,24 +140,9 @@ PrePlayState RoundMemory::recordCardPlayed(unsigned int seat, const Card& card)
         handSize[seat]--;
     }
 
-    // Hard void inferences: failing to follow proves a void in the lead suit,
-    // and discarding off-suit without trumping proves a void in trump too,
-    // because the must-trump rule would not have allowed the discard otherwise.
     if(before.leadSuit)
     {
-        const unsigned int cSuit = cardSuit(c, profile.ranksPerSuit);
-        const unsigned int lSuit = static_cast<unsigned int>(*before.leadSuit);
-
-        if(cSuit != lSuit)
-        {
-            voidMask[seat] |= static_cast<std::uint8_t>(1 << lSuit);
-
-            if(trumpSuit && cSuit != static_cast<unsigned int>(*trumpSuit))
-            {
-                voidMask[seat] |=
-                    static_cast<std::uint8_t>(1 << static_cast<unsigned int>(*trumpSuit));
-            }
-        }
+        voidMask[seat] |= voidsShownBy(c, *before.leadSuit, trumpSuit, profile.ranksPerSuit);
     }
 
     currentTrickCards.push_back(TrickCard{ seat, c });

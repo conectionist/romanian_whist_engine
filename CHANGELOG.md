@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
 
 ## Unreleased
 
+### Added
+
+- **`common::voidsShownBy()`** in `<romanian_whist/strategies/common/CardMask.h>`: the void bits
+  (bit s is `1 << s`, as in `voidMask`) that one card played into a trick proves. The Reckoner's
+  simulation and `RoundMemory` both use it.
+
 ### Fixed
 
 - **Gamma and Delta no longer bid far too high in rounds of two cards or more.** They scored each
@@ -40,6 +46,14 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
   change only where a bid does. In measured games Beta, Gamma and Delta each gain about 10 points a
   game, and their wrong bids on the reviewed situations fall from about 21% to under 3%
   (`docs/reckoner-measurements/`).
+- **The Reckoner's simulated players no longer think it may still hold a suit it has just shown it
+  lacks.** When Beta, Gamma or Delta compare the cards they could play, they simulate the rest of
+  the round for each one. If a card doesn't follow the suit led, everyone at the table knows from
+  then on that the Reckoner has none of that suit, and no trump either if the card isn't a trump.
+  The simulation recorded this for every other card, but not for the Reckoner's own, so the players
+  after it chose their cards as if it might still hold that suit or a trump. It is now recorded
+  for the Reckoner's card too. This fix doesn't change Alpha, which doesn't simulate, or bids. The
+  cards that change are the near-ties, where the guess about one suit tips the choice.
 
 ## 6.0.0
 
