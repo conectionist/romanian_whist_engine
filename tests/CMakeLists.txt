@@ -83,11 +83,13 @@ add_executable(romanian_whist_engine_tests
     CyborgTournamentTests.cpp
     CyborgMemoryTests.cpp
     EvaluatorTests.cpp
+    ChoiceLabelsTests.cpp
     ReckonerTrackerTests.cpp
     SamplerTests.cpp
     BasePolicyTests.cpp
     ReckonerBiddingTests.cpp
     ReckonerPlayTests.cpp
+    ReckonerChoiceTests.cpp
     ReckonerStrategyTests.cpp
     ReckonerTournamentTests.cpp
     ReckonerRobustnessTests.cpp

@@ -16,32 +16,29 @@ struct ReckonerKnobs
 {
     unsigned int K_play = 200;
     unsigned int K_bid = 250;
-    bool fullMemory = true;
-    float bidWeightingSigma = 1.2f;
     float rankGapConfScale = 1.0f;
     float lambdaDefault = 0.25f;
     float lambdaLeader = 0.5f;
     float margin = 0.15f;
-    unsigned int endgameN = 0;
-    float epsilon = 0.0f;
-    float bidNoise = 0.0f;
-    float hitSharpening = 0.9f;
+
+    // How often a choice is played that is arguable, reasonably good or the best one. They are
+    // weights of their sum, and a set that is all 0 plays the best.
+    float arguablePercent = 0.0f;
+    float reasonablyGoodPercent = 0.0f;
+    float bestPercent = 100.0f;
 
     static constexpr ReckonerKnobs alpha()
     {
         ReckonerKnobs k{};
-        k.K_play = 0;
-        k.K_bid = 0;
-        k.fullMemory = false;
-        k.bidWeightingSigma = 0.0f; // off
+        k.K_play = 60;
+        k.K_bid = 100;
         k.rankGapConfScale = 0.0f;
         k.lambdaDefault = 0.0f;
         k.lambdaLeader = 0.0f;
-        k.margin = 0.0f;
-        k.endgameN = 0;
-        k.epsilon = 0.15f;
-        k.bidNoise = 0.20f;
-        k.hitSharpening = 1.0f;
+        k.margin = 0.3f;
+        k.arguablePercent = 100.0f;
+        k.reasonablyGoodPercent = 0.0f;
+        k.bestPercent = 0.0f;
         return k;
     }
 
@@ -50,16 +47,13 @@ struct ReckonerKnobs
         ReckonerKnobs k{};
         k.K_play = 60;
         k.K_bid = 100;
-        k.fullMemory = true;
-        k.bidWeightingSigma = 1.5f;
         k.rankGapConfScale = 0.5f;
         k.lambdaDefault = 0.15f;
         k.lambdaLeader = 0.15f;
         k.margin = 0.3f;
-        k.endgameN = 0;
-        k.epsilon = 0.05f;
-        k.bidNoise = 0.05f;
-        k.hitSharpening = 1.0f;
+        k.arguablePercent = 5.0f;
+        k.reasonablyGoodPercent = 95.0f;
+        k.bestPercent = 0.0f;
         return k;
     }
 
@@ -68,16 +62,13 @@ struct ReckonerKnobs
         ReckonerKnobs k{};
         k.K_play = 200;
         k.K_bid = 250;
-        k.fullMemory = true;
-        k.bidWeightingSigma = 1.2f;
         k.rankGapConfScale = 1.0f;
         k.lambdaDefault = 0.25f;
         k.lambdaLeader = 0.50f;
         k.margin = 0.15f;
-        k.endgameN = 0;
-        k.epsilon = 0.0f;
-        k.bidNoise = 0.0f;
-        k.hitSharpening = 0.9f;
+        k.arguablePercent = 0.0f;
+        k.reasonablyGoodPercent = 0.0f;
+        k.bestPercent = 100.0f;
         return k;
     }
 
@@ -86,16 +77,13 @@ struct ReckonerKnobs
         ReckonerKnobs k{};
         k.K_play = 400;
         k.K_bid = 500;
-        k.fullMemory = true;
-        k.bidWeightingSigma = 1.0f;
         k.rankGapConfScale = 1.0f;
         k.lambdaDefault = 0.40f;
         k.lambdaLeader = 0.60f;
         k.margin = 0.10f;
-        k.endgameN = 2;
-        k.epsilon = 0.0f;
-        k.bidNoise = 0.0f;
-        k.hitSharpening = 0.85f;
+        k.arguablePercent = 0.0f;
+        k.reasonablyGoodPercent = 0.0f;
+        k.bestPercent = 100.0f;
         return k;
     }
 };

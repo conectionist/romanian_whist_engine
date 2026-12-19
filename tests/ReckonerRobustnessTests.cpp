@@ -52,9 +52,8 @@ TEST_CASE("ReckonerStrategy: an unregistered strategy refuses to decide", "[reck
 TEST_CASE("ReckonerStrategy: a stale tracker cannot produce an illegal card",
           "[reckoner][robustness]")
 {
-    // Alpha, because K_play = 0 keeps choosePlay() out of RolloutEngine::rollout().
-    // A tracker this inconsistent gives it INVALID_CARD_ID, which is undefined
-    // behaviour in cardBit() and, through cardSuit(), as an index into suitMasks.
+    // The hand has one card fewer than the tracker expects, so no deal fits it, and simulating
+    // would leave a seat without a card to play.
     ReckonerStrategy strategy(reckoner::ReckonerKnobs::alpha(), 7);
 
     // The tracker believes a trick is being led (no cards, no trump) while the
@@ -85,6 +84,35 @@ TEST_CASE("ReckonerStrategy: a stale tracker cannot produce an illegal card",
     const std::vector<Card> legal = validator.getLegalCards(hand, std::nullopt, Suit::Hearts);
 
     REQUIRE(std::find(legal.begin(), legal.end(), *chosen) != legal.end());
+}
+
+TEST_CASE("ReckonerStrategy: a missed round start still gets a legal card and bid",
+          "[reckoner][robustness]")
+{
+    ReckonerStrategy strategy(reckoner::ReckonerKnobs::alpha(), 11);
+
+    // A round of one card, seen to its end...
+    strategy.onRoundStart(2, 1, std::nullopt, 0, 0);
+    strategy.onBid(0, 1);
+    strategy.onBid(1, 1);
+    strategy.onCardPlayed(0, Card{ Rank::Ace, Suit::Hearts });
+    strategy.onCardPlayed(1, Card{ Rank::Jack, Suit::Hearts });
+    strategy.onTrickWon(0);
+
+    // ...and then a hand of two. The tracker has no trick left, and a simulation that counts down
+    // from there doesn't end.
+    const std::vector<Card> hand = { Card{ Rank::King, Suit::Hearts },
+                                     Card{ Rank::Queen, Suit::Clubs } };
+    const std::vector<Card> played;
+
+    const BetContext bet{ hand, std::nullopt, true, std::nullopt, RoundType::Normal };
+    REQUIRE(strategy.getBestBet(bet) <= hand.size());
+
+    const PlayContext play{ hand, played, std::nullopt, std::nullopt, 1, 0 };
+    const std::optional<Card> chosen = strategy.getBestChoice(play);
+
+    REQUIRE(chosen.has_value());
+    REQUIRE(std::find(hand.begin(), hand.end(), *chosen) != hand.end());
 }
 
 TEST_CASE("ReckonerStrategy: a hand its deck cannot encode still gets a legal answer",

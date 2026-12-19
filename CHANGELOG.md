@@ -5,25 +5,42 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
 
 ## Unreleased
 
+**The Reckoner's random moves and six of its `ReckonerKnobs` fields are gone, which breaks source
+compatibility for code that sets or reads them.** Each level now labels the cards or bids it can
+play from the deals it simulates, and plays the best choice or settles for a lesser one as often as
+its three new percentages say. It never plays a wrong or probably bad choice on purpose. Alpha now
+simulates deals too. See Changed and Removed, below, for what to write instead.
+
 ### Added
 
 - **`common::voidsShownBy()`** in `<romanian_whist/strategies/common/CardMask.h>`: the void bits
   (bit s is `1 << s`, as in `voidMask`) that one card played into a trick proves. The Reckoner's
   simulation and `RoundMemory` both use it.
+- **`ReckonerKnobs::arguablePercent`, `reasonablyGoodPercent` and `bestPercent`**: how often a
+  level plays an arguable, a reasonably good or the best choice. They are weights of their sum, so
+  5 and 95 mean the same as 50 and 950, and a set that is all 0 plays the best choice. The default
+  is 0, 0 and 100.
+- **`<romanian_whist/strategies/reckoner/ChoiceLabels.h>`**: the two steps the Reckoner uses for
+  every card and every bid, so a client can test or reuse them. `labelChoices()` gives each choice
+  one of six labels (`ChoiceLabel`: wrong, probably bad, arguable, reasonably good, best, always
+  right) from its `ChoiceEstimate`, which holds the points it scores, how often it makes the bid and
+  whether it makes it in every deal. `pickChoice()` plays one of them by the `LabelPercentages`.
+  `DealTally` adds up the deals a choice was simulated in.
+- **`ReckonerTracker::streakAtStake()`**: true when one more exact bid or one more miss would
+  complete a run of five. The labels count the streak bonus in only then.
 
 ### Fixed
 
 - **Gamma and Delta no longer bid far too high in rounds of two cards or more.** They scored each
-  bid as the points they expect for it times the chance of making it (`hitSharpening`). Those
-  points have the opponents' share taken off, so at a big table they are often below 0, and a
-  small chance moved them toward 0 and made an unlikely bid look better. The chance itself was
-  also counted from the sign of the score, so a bid that was made could count as missed. A bid
-  now counts as made when the simulated tricks equal the bid, and the chance scales the points
-  only when they are above 0. Anyone who sets `ReckonerKnobs::hitSharpening` themselves gets the
-  corrected formula too. This fix doesn't change Alpha or Beta, which do not use it, one-card
-  rounds, or the rules for card play at any level; the cards played change only where a bid does.
-  In measured games Gamma gains about 20 points a game and Delta about 42, and both are now a
-  little ahead of Beta (`docs/reckoner-measurements/`).
+  bid as the points they expect for it times the chance of making it. Those points have the
+  opponents' share taken off, so at a big table they are often below 0, and a small chance moved
+  them toward 0 and made an unlikely bid look better. The chance itself was also counted from the
+  sign of the score, so a bid that was made could count as missed. A bid now counts as made when
+  the simulated tricks equal the bid. The setting behind the chance, `ReckonerKnobs::hitSharpening`,
+  is removed (see Removed). This fix doesn't change one-card rounds or the rules for card play at
+  any level; the cards played change only where a bid does. In measured games Gamma gains about 20
+  points a game and Delta about 42, and both are now a little ahead of Beta
+  (`docs/reckoner-measurements/`).
 - **The Reckoner no longer loses a trick it needs while it holds the winning card.** When it
   follows, it keeps only one of two cards of a suit if no unplayed card lies between them, and
   plays the lower one. The card it has to beat is on the table, so it did not count as lying
@@ -33,29 +50,87 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
   but a game replayed from a seed can differ after the first trick this fix changes, because it can
   draw random numbers it did not draw before, which shifts every later draw. In measured games
   every level gains between 1.5 and 2 points a game (`docs/reckoner-measurements/`).
-- **Beta, Gamma and Delta no longer count the opener's first card as their own when they bid.**
-  When another player opened the round, the simulation behind the bid played that player's first
-  card for the Reckoner, and then let the opener play again. So the Reckoner was credited with a
-  trick it could not win, and it bid too high, most of all with two or three players and, at every
-  table, in rounds of 8 cards. With 2 players, 2 cards, the ace of hearts turned up and an opener
-  who bid 1, a Reckoner holding the jacks of clubs and diamonds bid 2 every time (Beta with its
-  random bids switched off); it now bids 0. In rounds of two cards or more where another player
-  opens, the three levels now simulate the round as it is played: the opener leads, and the Reckoner
-  plays in its turn. When the Reckoner opens, its bids do not change. This fix doesn't change Alpha,
-  which does not simulate its bids, or the rules for card play at any level; the cards played
-  change only where a bid does. In measured games Beta, Gamma and Delta each gain about 10 points a
-  game, and their wrong bids on the reviewed situations fall from about 21% to under 3%
+- **The Reckoner no longer counts the opener's first card as its own when it bids.** When another
+  player opened the round, the simulation behind the bid played that player's first card for the
+  Reckoner, and then let the opener play again. So the Reckoner was credited with a trick it could
+  not win, and it bid too high, most of all with two or three players and, at every table, in
+  rounds of 8 cards. With 2 players, 2 cards, the ace of hearts turned up and an opener who bid 1,
+  a Reckoner holding the jacks of clubs and diamonds bid 2 every time; it now bids 0. In rounds of
+  two cards or more where another player opens, the simulation now plays the round as it is played:
+  the opener leads, and the Reckoner plays in its turn. When the Reckoner opens, its bids do not
+  change. This fix doesn't change the rules for card play at any level; the cards played change
+  only where a bid does. In measured games Beta, Gamma and Delta each gain about 10 points a game,
+  and their wrong bids on the reviewed situations fall from about 21% to under 3%
   (`docs/reckoner-measurements/`).
 - **The Reckoner's simulated players no longer think it may still hold a suit it has just shown it
-  lacks.** When Beta, Gamma or Delta compare the cards they could play, they simulate the rest of
-  the round for each one. If a card doesn't follow the suit led, everyone at the table knows from
+  lacks.** When the Reckoner compares the cards it could play, it simulates the rest of the round
+  for each one. If a card doesn't follow the suit led, everyone at the table knows from
   then on that the Reckoner has none of that suit, and no trump either if the card isn't a trump.
   The simulation recorded this for every card it played out, the Reckoner's later cards included,
   but not for the card the Reckoner was weighing, so the players after it chose their cards as if
   it might still hold that suit or a trump. That card is now recorded too. This fix doesn't change
-  Alpha, which doesn't simulate, or bids, whose simulations have no card to weigh. In measured
-  games about 1 game in 25 to 30 plays differently, but the points and the choices on the reviewed
-  situations don't change beyond the margins (`docs/reckoner-measurements/`).
+  bids, whose simulations have no card to weigh. In measured games about 1 game in 25 to 30 plays
+  differently, but the points and the choices on the reviewed situations don't change beyond the
+  margins (`docs/reckoner-measurements/`).
+- **A Reckoner that missed the start of a round no longer hangs.** It simulated from what it had
+  tracked, even when that didn't fit the hand it was asked about. After a finished round the number
+  of tricks left went below 0, and the simulation practically never ended. A card or a bid is now
+  only simulated when the hand has as many cards as the tracked round has tricks left; otherwise the
+  rule-based policy or the hand's estimate answers. Games in which the Reckoner sees every event
+  don't change.
+
+### Changed
+
+- **Each level labels its cards and bids, and plays by the percentages.** The Reckoner plays out the
+  rest of the round over the deals it samples and labels every card or bid it could play:
+  - *always right* if it makes the bid in every deal that counts (and there is one);
+  - *wrong* if it makes the bid in under 2% of the deals while another choice makes it in 10% or
+    more;
+  - otherwise the one with the most points of those that are not wrong is *best*, and so is any
+    within `margin` of it; the rest by how far their points are behind, as a share of what a
+    missed bid costs: up to 15% is *reasonably good*, up to 40% *arguable*, and beyond that
+    *probably bad*, as is any choice that makes the bid less than 60% as often as the best one
+    does. That cost counts the streak bonus when a streak is at stake.
+  An always right choice is always played. Otherwise the level draws a label by its percentages and
+  plays the best choice with it; when no choice has the label, it plays one with the next better
+  label. A level whose arguable and reasonably good percentages are both 0 draws no random number for
+  this. One-card bids are labelled the same way. In measured games Alpha gains about 14 points a
+  game, because it no longer plays at random, and makes fewer than half as many bad choices on the
+  random situations. Beta loses about 7, because it now settles for less on purpose. Gamma gains
+  0.5 and Delta 1.1 (`docs/reckoner-measurements/`).
+- **Alpha simulates.** It samples 60 deals for a card and 100 for a bid, as Beta does, in place of
+  answering from the rule-based policy alone; its percentages are 100, 0 and 0, so it plays an
+  arguable choice whenever there is one. `K_play` or `K_bid` set to 0 still gives the policy's own
+  card or the bid from the hand's estimate, at any level.
+- **The presets set the percentages**: Alpha 100, 0 and 0, with `margin` 0.3; Beta 5, 95 and 0,
+  `margin` 0.3; Gamma and Delta 0, 0 and 100. Their other numbers are as before.
+- **A simulating level looks at every card.** It used to drop the cards that win the trick when it
+  needed no more tricks, and the cards that lose it when it needed every one left, before it
+  compared them. Such a card can now be labelled, so the level can tell it is bad. Cards that are
+  equal because nothing unplayed lies between them are still counted once.
+- **A bid counts only the Reckoner's own points.** The weights for the opponents' points,
+  `lambdaDefault` and `lambdaLeader`, now matter for the choice between cards only.
+- **`margin` is measured in the Reckoner's own points.** Among the choices with the label that is
+  played, those within `margin` of the one with the most points count as equal, and the one that is
+  best once the opponents' points are weighed is played. The base policy's card stays unless
+  another is ahead of it by `margin`.
+- **Games with a Reckoner in them play out differently.** The levels draw other random numbers,
+  and Alpha simulates, so a game replayed from a seed no longer matches one played before. The
+  Reckoner's pinned scores in `ReckonerStrategyTests.cpp` and the Cyborg table in
+  `docs/STRATEGIES.md` move with them.
+
+### Removed
+
+- **`ReckonerKnobs::epsilon` and `bidNoise` are removed.** They played a random legal card, or
+  moved a bid by 1, with that chance, so a level could play a choice it knew to be wrong. To have
+  a level play a lesser choice now and then, set the percentages: they play only arguable or
+  reasonably good choices. Delete the lines that set the two fields.
+- **`ReckonerKnobs::hitSharpening` is removed.** The labels now weigh how often a bid is made
+  against the points it scores. Delete the line that sets it.
+- **`ReckonerKnobs::fullMemory`, `bidWeightingSigma` and `endgameN` are removed, and so is the
+  declaration of `RolloutEngine::endgameSearch()`.** Nothing read them: every level already kept
+  the memory of the whole round, and none searched the endgame exactly. The function was never
+  defined. Delete the lines that set them.
 
 ## 6.0.0
 

@@ -82,6 +82,10 @@ public:
 
     [[nodiscard]] EvalContext makeCurrentEvalContext() const;
 
+    // One more exact bid, or one more miss, would complete a streak, and this round counts for
+    // streaks.
+    [[nodiscard]] bool streakAtStake() const;
+
 private:
     void applyRankGapInferences(unsigned int p, common::CardId c, common::CardId bestBefore,
                                 unsigned int bestHolderBefore, std::optional<Suit> leadSuit);

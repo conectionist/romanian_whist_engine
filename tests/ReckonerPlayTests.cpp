@@ -24,6 +24,13 @@ constexpr std::uint32_t seedCount = 10;
 
 ReckonerKnobs presetNamed(const std::string& name)
 {
+    if(name == "Alpha without a simulation")
+    {
+        ReckonerKnobs knobs = ReckonerKnobs::alpha();
+        knobs.K_play = 0;
+
+        return knobs;
+    }
     if(name == "Alpha")
         return ReckonerKnobs::alpha();
     if(name == "Beta")
@@ -41,10 +48,8 @@ struct LastSeat
 };
 
 // The other three bid 1 each, so none of the Reckoner's bids is forbidden.
-Card playLast(ReckonerKnobs knobs, int bid, std::uint32_t seed, const LastSeat& last)
+Card playLast(const ReckonerKnobs& knobs, int bid, std::uint32_t seed, const LastSeat& last)
 {
-    knobs.epsilon = 0.0f;
-
     ReckonerTracker tracker;
     tracker.rankGapConfScale = knobs.rankGapConfScale;
     tracker.initRound(playerCount, 2, 3, 0, Card{ Rank::King, Suit::Spades });
@@ -83,7 +88,8 @@ TEST_CASE("RolloutEngine: the winning card counts as a card between two held car
           "[reckoner][play]")
 {
     // The 10 is winning, so the 9 and the jack are not alike: one loses the trick and one wins it.
-    const std::string preset = GENERATE(as<std::string>{}, "Alpha", "Beta", "Gamma", "Delta");
+    const std::string preset = GENERATE(as<std::string>{}, "Alpha without a simulation", "Alpha",
+                                        "Beta", "Gamma", "Delta");
 
     const Card nine{ Rank::Nine, Suit::Hearts };
     const Card jack{ Rank::Jack, Suit::Hearts };
@@ -110,7 +116,8 @@ TEST_CASE("RolloutEngine: a trump that is winning counts as a card between two h
 {
     // Seat 2 had no heart and took the trick with the 10 of spades, a trump. The Reckoner has no
     // heart either, so both its trumps are legal, and the jack beats the 10 where the 9 does not.
-    const std::string preset = GENERATE(as<std::string>{}, "Alpha", "Beta", "Gamma", "Delta");
+    const std::string preset = GENERATE(as<std::string>{}, "Alpha without a simulation", "Alpha",
+                                        "Beta", "Gamma", "Delta");
 
     const Card nine{ Rank::Nine, Suit::Spades };
     const Card jack{ Rank::Jack, Suit::Spades };

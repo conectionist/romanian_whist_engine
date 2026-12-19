@@ -32,6 +32,12 @@ void ReckonerTracker::initRound(unsigned int n, unsigned int r, unsigned int myS
     initialContext.trumpSuit = trumpSuit;
 }
 
+bool ReckonerTracker::streakAtStake() const
+{
+    return countsForStreaks(roundTrickCount)
+        && (myConsecutiveWins + 1 == StreakLength || myConsecutiveLosses + 1 == StreakLength);
+}
+
 PrePlayState ReckonerTracker::recordCardPlayed(unsigned int seat, const Card& card)
 {
     if(seat >= playerCount)

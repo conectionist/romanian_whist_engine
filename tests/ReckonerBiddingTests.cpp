@@ -74,6 +74,8 @@ double averageOverbid(const ReckonerKnobs& knobs, unsigned int playerCount, unsi
 
 ReckonerKnobs presetNamed(const std::string& name)
 {
+    if(name == "Alpha")
+        return ReckonerKnobs::alpha();
     if(name == "Beta")
         return ReckonerKnobs::beta();
     if(name == "Gamma")
@@ -92,22 +94,17 @@ struct OpenedRound
     std::optional<unsigned int> forbiddenBet;
     unsigned int cards = 2;
     Card turnedUp{ Rank::Ace, Suit::Hearts };
-    bool openerLeadsScore = false;
 };
 
-unsigned int bidAfterOpener(ReckonerKnobs knobs, const OpenedRound& round,
+unsigned int bidAfterOpener(const ReckonerKnobs& knobs, const OpenedRound& round,
                             const std::vector<Card>& hand, std::uint32_t seed)
 {
-    knobs.bidNoise = 0.0f;
-
     const unsigned int opener = (round.mySeat + round.playerCount - 1) % round.playerCount;
 
     ReckonerTracker tracker;
     tracker.rankGapConfScale = knobs.rankGapConfScale;
     tracker.initRound(round.playerCount, round.cards, round.mySeat, opener, round.turnedUp);
     tracker.bids[opener] = static_cast<int>(round.openerBid);
-    if(round.openerLeadsScore)
-        tracker.scoreLeaderSeat = opener;
 
     std::mt19937 rng(seed);
 
@@ -131,27 +128,26 @@ TEST_CASE("RolloutEngine: a hand that takes every trick bids for every trick",
           "[reckoner][bidding]")
 {
     // The three top trumps, with the trump card itself out of every hand: nothing can beat them.
-    // The opponents' points count double, so a bid that is only unlikely must not look better.
+    // The bid for all three tricks is made in every deal, and every other bid in none.
     constexpr unsigned int playerCount = 6;
     const common::Mask hand = common::cardsToMask({ Card{ Rank::Ace, Suit::Spades },
                                                     Card{ Rank::King, Suit::Spades },
                                                     Card{ Rank::Queen, Suit::Spades } },
                                                   playerCount);
 
-    ReckonerKnobs knobs = ReckonerKnobs::delta();
-    knobs.lambdaDefault = 2.0f;
-    knobs.lambdaLeader = 2.0f;
+    const std::string preset = GENERATE(as<std::string>{}, "Alpha", "Beta", "Gamma", "Delta");
 
     for(std::uint32_t seed = 0; seed < 10; ++seed)
     {
-        CAPTURE(seed);
+        CAPTURE(preset, seed);
 
         ReckonerTracker tracker;
         tracker.initRound(playerCount, 3, 0, 0, Card{ Rank::Jack, Suit::Spades });
 
         std::mt19937 rng(seed);
 
-        REQUIRE(RolloutEngine::chooseBid(3, hand, std::nullopt, tracker, knobs, rng) == 3);
+        REQUIRE(RolloutEngine::chooseBid(3, hand, std::nullopt, tracker, presetNamed(preset), rng)
+                == 3);
     }
 }
 
@@ -185,7 +181,7 @@ TEST_CASE("RolloutEngine: bids stay near what the hands are worth", "[reckoner][
 TEST_CASE("RolloutEngine: a hand that cannot win a trick bids 0 when another seat opens",
           "[reckoner][bidding]")
 {
-    const std::string preset = GENERATE(as<std::string>{}, "Beta", "Gamma", "Delta");
+    const std::string preset = GENERATE(as<std::string>{}, "Alpha", "Beta", "Gamma", "Delta");
 
     SECTION("Two players: the opener bid 1, so 1 is forbidden")
     {
@@ -216,7 +212,7 @@ TEST_CASE("RolloutEngine: a hand that cannot win a trick bids 0 when another sea
 TEST_CASE("RolloutEngine: the two highest trumps bid for both tricks when another seat opens",
           "[reckoner][bidding]")
 {
-    const std::string preset = GENERATE(as<std::string>{}, "Beta", "Gamma", "Delta");
+    const std::string preset = GENERATE(as<std::string>{}, "Alpha", "Beta", "Gamma", "Delta");
 
     // The ace of hearts is turned up, so the king and the queen are the two highest trumps left.
     const OpenedRound round{ .playerCount = 2, .mySeat = 0, .openerBid = 1, .forbiddenBet = 1 };
@@ -226,18 +222,17 @@ TEST_CASE("RolloutEngine: the two highest trumps bid for both tricks when anothe
                          2);
 }
 
-TEST_CASE("RolloutEngine: a bid that misses by one is not counted as made", "[reckoner][bidding]")
+TEST_CASE("RolloutEngine: five near-certain tricks and one doubtful one bid for five",
+          "[reckoner][bidding]")
 {
     // Five tricks are close to certain (the hearts, and the ace and queen of the trump diamonds); the
-    // king of clubs wins a sixth only if the opponent lacks the ace. The opponent leads the score, so
-    // its missed 4 weighs enough that a bid of 6 taking 5 scores above 0, though it isn't made.
+    // king of clubs wins a sixth only if the opponent lacks the ace, so a 6 mostly misses by one.
     const OpenedRound round{ .playerCount = 2,
                              .mySeat = 1,
                              .openerBid = 4,
                              .forbiddenBet = 2,
                              .cards = 6,
-                             .turnedUp = Card{ Rank::Jack, Suit::Diamonds },
-                             .openerLeadsScore = true };
+                             .turnedUp = Card{ Rank::Jack, Suit::Diamonds } };
 
     requireEverySeedBids("Gamma", round,
                          { Card{ Rank::Ace, Suit::Hearts }, Card{ Rank::King, Suit::Hearts },

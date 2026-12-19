@@ -126,3 +126,40 @@ TEST_CASE("ReckonerTracker: a streak starts over once it pays, as the scoreboard
         }
     }
 }
+
+TEST_CASE("ReckonerTracker: a streak is at stake when one more result would complete it",
+          "[reckoner][tracker]")
+{
+    ReckonerTracker tracker;
+    tracker.playerCount = 2;
+    tracker.roundTrickCount = 3;
+
+    REQUIRE_FALSE(tracker.streakAtStake());
+
+    SECTION("four exact bids in a row")
+    {
+        tracker.myConsecutiveWins = 3;
+        REQUIRE_FALSE(tracker.streakAtStake());
+
+        tracker.myConsecutiveWins = 4;
+        REQUIRE(tracker.streakAtStake());
+    }
+
+    SECTION("four misses in a row")
+    {
+        tracker.myConsecutiveLosses = 3;
+        REQUIRE_FALSE(tracker.streakAtStake());
+
+        tracker.myConsecutiveLosses = 4;
+        REQUIRE(tracker.streakAtStake());
+    }
+
+    SECTION("a round of one card neither advances a streak nor breaks one")
+    {
+        tracker.roundTrickCount = 1;
+        tracker.myConsecutiveWins = 4;
+        tracker.myConsecutiveLosses = 4;
+
+        REQUIRE_FALSE(tracker.streakAtStake());
+    }
+}
