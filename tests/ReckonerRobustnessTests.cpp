@@ -1,5 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 
+#include "GameHarness.h"
+
 #include <romanian_whist/AiMoveProvider.h>
 #include <romanian_whist/CardValidator.h>
 #include <romanian_whist/GameEngine.h>
@@ -11,6 +13,7 @@
 #include <vector>
 
 using namespace romanian_whist;
+using namespace romanian_whist::test;
 
 // ReckonerStrategy decides from state that arrives through observer callbacks, not
 // from its arguments alone. These cases are about that state being absent or
@@ -148,6 +151,50 @@ TEST_CASE("ReckonerStrategy: a hand its deck cannot encode still gets a legal an
     unsigned int bid = 99;
     REQUIRE_NOTHROW(bid = strategy.getBestBet(bet));
     REQUIRE(bid <= hand.size());
+}
+
+TEST_CASE("ReckonerStrategy: a name or a seat the table doesn't have is fatal at start",
+          "[reckoner][robustness]")
+{
+    // Without a seat it would read another player's bids and hand sizes as its own.
+    ReckonerStrategy watcher(reckoner::ReckonerKnobs::alpha(), 5);
+
+    auto startTwoPlayers = [&watcher]
+    {
+        GameEngine engine;
+        engine.addObserver(&watcher);
+        engine.start(buildSetup(GameStructure::S_181, buildRoundRobinProviders(2), 9));
+    };
+
+    SECTION("no name at all")
+    {
+        REQUIRE_THROWS_AS(startTwoPlayers(), std::logic_error);
+    }
+
+    SECTION("a name nobody at the table has")
+    {
+        watcher.setPlayerName("Nobody");
+        REQUIRE_THROWS_AS(startTwoPlayers(), std::logic_error);
+    }
+
+    SECTION("a seat the table doesn't have")
+    {
+        watcher.setSeat(Seat{ 2 });
+        REQUIRE_THROWS_AS(startTwoPlayers(), std::logic_error);
+    }
+
+    SECTION("a second game without the name, whatever the first one found")
+    {
+        watcher.setPlayerName("P2");
+        playFullGame(GameStructure::S_181, buildRoundRobinProviders(3), 9, { &watcher });
+        REQUIRE_THROWS_AS(startTwoPlayers(), std::logic_error);
+    }
+
+    SECTION("a seat the table has needs no name")
+    {
+        watcher.setSeat(Seat{ 1 });
+        REQUIRE_NOTHROW(startTwoPlayers());
+    }
 }
 
 TEST_CASE("ReckonerTracker: a seat count past the array width is clamped", "[reckoner][robustness]")

@@ -2,6 +2,7 @@
 
 #include <romanian_whist/AiMoveProvider.h>
 #include <romanian_whist/CardValidator.h>
+#include <romanian_whist/detail/OwnSeat.h>
 #include <romanian_whist/strategies/TrickHeuristics.h>
 #include <romanian_whist/strategies/cyborg/Bidding.h>
 #include <romanian_whist/strategies/cyborg/Play.h>
@@ -20,7 +21,7 @@ CyborgStrategy::CyborgStrategy(cyborg::CyborgKnobs _knobs) : knobs(_knobs)
 void CyborgStrategy::setSeat(Seat seat)
 {
     mySeat = seat;
-    seatGiven = true;
+    givenSeat = seat;
     memory.mySeat = seat.index;
 }
 
@@ -345,36 +346,14 @@ std::optional<Card> CyborgStrategy::getBestChoice(const PlayContext& context)
 
 void CyborgStrategy::onGameStarted(const GameEngine& engine)
 {
-    // An explicit setSeat() wins, and is the escape hatch for a Cyborg watching
-    // a seat it does not occupy.
-    if(seatGiven)
-        return;
+    // The same Cyborg may have watched an earlier game, in another seat.
+    memory = common::RoundMemory{};
+    fallbacksTaken = 0;
 
-    // The same Cyborg may have sat elsewhere in an earlier game.
     mySeat.reset();
-
-    const unsigned int n = engine.getPlayerCount();
-
-    for(unsigned int i = 0; i < n; ++i)
-    {
-        if(engine.getPlayers().at(i).getName() == playerName)
-        {
-            mySeat = Seat{ i };
-            memory.mySeat = i;
-            return;
-        }
-    }
-
-    // ReckonerStrategy leaves the seat unset here and later plays as though it
-    // were seat 0, reading another player's bids and hand sizes as its own.
-    // Refuse instead. onGameStarted() is the last thing start() does, so this
-    // surfaces from the caller's start() before a card is dealt - which is the
-    // earliest anything can tell that the name and the table disagree.
-    throw std::logic_error(
-        "CyborgStrategy::onGameStarted: no seat at this table is named \"" + playerName
-        + "\", so this strategy cannot tell which bids and hand sizes are its own."
-          " Build the seat with makeCyborgSeat(), whose name argument is the seat name,"
-          " or call setSeat() before GameEngine::start().");
+    const Seat own = detail::ownSeat(engine, givenSeat, playerName, "Cyborg");
+    mySeat = own;
+    memory.mySeat = own.index;
 }
 
 void CyborgStrategy::onRoundStarted(const GameEngine& engine)

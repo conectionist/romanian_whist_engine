@@ -667,7 +667,7 @@ anybody: alone they typically fix a third of the unseen cards' locations by mid-
 | Dumb lead heuristic | Leads chosen by `pLed` from live cards and known voids, with trump-drawing and ruff-exposure logic (§4.4); MC picks among them by outcome |
 | No opponent modeling | Voids, must-trump voids, rank-gap constraints, bias calibration (§7) |
 | Never tries to make others fail | Sabotage term (§5.3): forced ruffs, feeding, denying — and someone *must* fail every round |
-| Fully predictable | Its plays fit the rank-gap rules (§1.4), and the Reckoner learns round by round how its bids relate to its hand (§1.5) |
+| Fully predictable | Most of its plays fit the rank-gap rules (§1.4), and the Reckoner learns round by round how its bids relate to its hand (§1.5) |
 
 Expected outcome of a 4-seat table with one Reckoner and three LowRisk: Reckoner's hit rate should
 be substantially higher and its average round score well above theirs; the gap should widen in

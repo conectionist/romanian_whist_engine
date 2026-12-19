@@ -226,7 +226,8 @@ If you build one by hand instead, all three steps are yours: `setPlayerName()`,
 `engine.addObserver()` before `engine.start()`, and keeping the engine and the seat
 together. Skip the registration and both decisions throw `std::logic_error` naming the
 omission — deliberately, because the alternative is a bot that plays legal, weak cards
-forever out of a memory it never received, with nothing anywhere to say why.
+forever out of a memory it never received, with nothing anywhere to say why. `start()` throws too
+if its name matches no seat at the table, or if `setSeat()` gave one the table doesn't have.
 
 A client that builds seats away from its engine — a GUI whose setup screen runs on another
 thread, say — has to carry the observer pointer to wherever the engine is constructed and

@@ -1,6 +1,7 @@
 #include <romanian_whist/strategies/ReckonerStrategy.h>
 #include <romanian_whist/AiMoveProvider.h>
 #include <romanian_whist/CardValidator.h>
+#include <romanian_whist/detail/OwnSeat.h>
 #include <romanian_whist/strategies/common/CardMask.h>
 #include <romanian_whist/strategies/reckoner/RolloutEngine.h>
 
@@ -41,7 +42,7 @@ ReckonerStrategy::ReckonerStrategy(reckoner::ReckonerPreset preset,
 void ReckonerStrategy::setSeat(Seat seat)
 {
     mySeat = seat;
-    seatGiven = true;
+    givenSeat = seat;
     tracker.mySeat = seat.index;
 }
 
@@ -184,20 +185,10 @@ void ReckonerStrategy::onGameStarted(const GameEngine& engine)
     tracker = reckoner::ReckonerTracker{};
     tracker.rankGapConfScale = knobs.rankGapConfScale;
 
-    if(!seatGiven)
-    {
-        mySeat.reset();
-        for(unsigned int i = 0; i < engine.getPlayerCount(); ++i)
-        {
-            if(engine.getPlayers().at(i).getName() == playerName)
-            {
-                mySeat = Seat{ i };
-                break;
-            }
-        }
-    }
-
-    tracker.mySeat = mySeat ? mySeat->index : 0;
+    mySeat.reset();
+    const Seat own = detail::ownSeat(engine, givenSeat, playerName, "Reckoner");
+    mySeat = own;
+    tracker.mySeat = own.index;
 }
 
 void ReckonerStrategy::onRoundStarted(const GameEngine& engine)
