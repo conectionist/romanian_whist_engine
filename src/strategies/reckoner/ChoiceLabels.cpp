@@ -14,6 +14,7 @@ constexpr float WrongBelow = 0.02f;
 constexpr float RivalAtLeast = 0.10f;
 
 // A choice that makes the bid under 60% as often as the best one is bad however close its points.
+// reckoner_check allows 40%: its labels come from far more deals, so they are more exact.
 constexpr float LeastMadeRatio = 0.6f;
 
 // The points a choice trails the best one by, as a share of what missing by one trick costs.

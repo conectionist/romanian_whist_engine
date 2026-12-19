@@ -190,7 +190,7 @@ for a choice that is not the best.
 
 For each card or bid it can play, the Reckoner plays out the rest of the round over the sampled
 deals and gives the choice a label from the results: wrong, probably bad, arguable, reasonably
-good, best, or always right. It never plays one of the first three on purpose. The knobs
+good, best, or always right. It never plays one of the first two on purpose. The knobs
 `arguablePercent`, `reasonablyGoodPercent` and `bestPercent` say how often a preset plays an
 arguable, a reasonably good or the best choice. When there is none with the label it drew, it
 plays the next better one.

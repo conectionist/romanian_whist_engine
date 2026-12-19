@@ -402,7 +402,7 @@ choosePlay():
            c1 ~ c2  iff same suit and (sep & BETWEEN(c1, c2)) == 0          // nothing live or winning between them
     if |cand| == 1: return it
     base = representative in cand of the class containing basePolicy(me)'s card
-    if K_play == 0: return base                                             // no simulation
+    if K_play == 0 or |myHand| ≠ tricks left: return base                   // no simulation
     S = drawSamples(K_play);  if S is empty: return base
     for c in cand: est[c] = Σ_s w_s · rollout(s, c) / Σ_s w_s               // SAME samples for every c
     labels = labelChoices(est, MARGIN)                                      // §5.5
@@ -506,6 +506,11 @@ The scale is what missing the bid by one trick costs: 6 + the bid (for a bid, th
 choice), plus the streak bonus, 10, when a streak is at stake, that is when the round counts for
 streaks and one more exact bid or one more miss would complete a run.
 
+`reckoner_check` uses the same limits except one: it calls a choice probably bad under 40%, not 60%.
+The difference is deliberate. A level labels its choices from a few hundred deals at most, the
+measuring tool from far more, and with 40% some of the choices a level takes for arguable are
+really bad.
+
 A level then plays the best choice of one label:
 
 ```
@@ -535,9 +540,10 @@ P2 a ♠Q/K/A. After trick 3 Reckoner has its one trick (DUCK mode) and leads ho
 ♥7 is a near-certain loser (nobody can duck under the lowest heart; it wins only if everyone is
 void in ♥ and out of trumps, which the Tracker checks against the live-card masks), and in every sample where P2 still
 holds a trump, P2 is *forced* to ruff and wins the trick unless someone overtrumps — busting a
-bid-0 player. The sabotage term picks ♥7 by a wide margin. ♣J is the human-looking "safe" lead,
-and it risks winning a trick outright if clubs are nearly exhausted. LowRisk would simply lead
-its weakest card by rank and never notice either effect.
+bid-0 player. ♣J is the human-looking "safe" lead, but it can win a trick outright if clubs are
+nearly exhausted, which would break the Reckoner's own bid, so ♥7 is ahead on own points. Where the
+two come within MARGIN of each other, `value` decides, and breaking P2's bid picks ♥7 again. LowRisk
+would simply lead its weakest card by rank and never notice either effect.
 
 ---
 
@@ -553,9 +559,10 @@ b then gets a label (§5.5), and the level plays one of the best.
 ```
 chooseBid(R, hand, trumpCard, bidsSoFar, forbidden):
     initialize Tracker for the round (nothing played; live = deck minus turn-up)
-    if K_bid == 0: return round(evalHand(hand)) clamped to 0..R, stepped to a legal value
+    if K_bid == 0, or the Tracker's round isn't this one:                   // no simulation
+        return round(evalHand(hand)) clamped to 0..R, stepped to a legal value
     S = drawSamples(K_bid)                       // weights use only the bids already declared
-    if S is empty: the same as for K_bid == 0
+    if S is empty: the same as without a simulation
     for s in S:
         for each opponent o with bid[o] == UNBID, in seat order:
             tgt[o] = clamp(round(evalHand(startHand_o) + bias[o]), 0, R)
@@ -627,7 +634,7 @@ Without a simulation the estimate `round(evalHand)` steps down by one, or up fro
 
 ### 6.4 Standings-aware risk (optional)
 
-Late in a game, if far behind, multiply the hit bonus for higher bids by (1 + RISK) so U prefers
+Late in a game, if far behind, multiply the hit bonus for higher bids by (1 + RISK), which favours
 higher-variance, higher-payoff bids; if far ahead, set RISK < 0. Default RISK = 0.
 
 ---
@@ -693,11 +700,12 @@ that is all 0 plays the best choice.
 Evaluator / base-policy constants, same at every level: `CATCH` 0.7, `RUFF_W` 0.4, `LONG_W` 0.5,
 `WASTE_BONUS` 0.4, `ESS_MIN` 0.25. Tune them by tournament, not by hand.
 
-The presets are a ladder. Alpha simulates few deals, ignores the rank-gap hints and the opponents'
-points, and often settles for an arguable choice. Beta simulates as many deals but takes the
-opponents' play into account and settles for a reasonably good choice. Gamma is the target "skilled
-human" setting and always plays the best choice. Delta samples more deals and weighs the
-opponents' points more. The presets carry neutral names rather than difficulty labels.
+The presets differ in how much they simulate and in how often they settle for less. Alpha simulates
+few deals, ignores the rank-gap hints and the opponents' points, and often settles for an arguable
+choice. Beta simulates as many deals but takes the opponents' play into account and settles for a
+reasonably good choice. Gamma is the target "skilled human" setting and always plays the best
+choice. Delta samples more deals and weighs the opponents' points more. The presets carry neutral
+names rather than difficulty labels.
 
 Tuning method: round-robin tournaments of ≥ 5,000 rounds per configuration, fixed RNG seeds,
 coordinate-descent on one knob at a time, metric = mean points per round at a mixed table
@@ -783,11 +791,12 @@ See [issue #17](https://github.com/conectionist/romanian_whist_engine/issues/17)
 255-bit shift) and, through `cardSuit()`, indexing `suitMasks[31]`. Both are undefined behaviour
 and UBSan reports them.
 
-It takes a sample degenerate enough to leave a simulated seat with nothing legal, which the
-observer callbacks do not produce on their own: the `[reckoner]` suite plays full games at Alpha,
-Gamma and Delta with zero UBSan errors. It matters because it is the layer *below* the guard
-above — `getBestChoice()` can contain a bad answer and can contain an exception, but it cannot
-contain undefined behaviour.
+Most of the ways to get there are closed: a card or bid is only simulated when the Reckoner's hand
+has as many cards as the Tracker has tricks left. What remains is a Tracker that agrees with its own
+hand but is wrong about another seat's. The observer callbacks do not produce that on their own: the
+`[reckoner]` suite plays full games at Alpha, Gamma and Delta with zero UBSan errors. It matters
+because it is the layer *below* the guard above — `getBestChoice()` can contain a bad answer and can
+contain an exception, but it cannot contain undefined behaviour.
 
 The fix is not just a null check: what a rollout should *do* with a dead seat (abandon the sample,
 pass, score the trick differently) biases the estimator differently in each case, and the only
@@ -796,7 +805,7 @@ red. See [issue #16](https://github.com/conectionist/romanian_whist_engine/issue
 
 ### What the suite does about them today
 
-`tests/ReckonerRobustnessTests.cpp` covers the drift cases with `K_play = 0` and `K_bid = 0`, so the
-base policy answers and the rollout is never entered. That keeps the suite UBSan-clean at the cost
-of real coverage: no test currently exercises drift *through* the rollout, which is the path every
-simulating level takes. That coverage returns with #16.
+`tests/ReckonerRobustnessTests.cpp` covers the drift cases at the Alpha preset: a hand that doesn't
+fit the Tracker, a round start it missed, and a deck that can't encode the hand. In all of them the
+simulation is skipped and the base policy or the legal-card fallback answers. No test exercises drift
+*through* the rollout, about another seat's cards. That coverage comes with #16.

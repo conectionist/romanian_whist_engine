@@ -65,14 +65,9 @@ struct LabelPercentages
 [[nodiscard]] std::vector<ChoiceLabel> labelChoices(std::span<const ChoiceEstimate> choices,
                                                     float margin, bool streakAtStake);
 
-// The index of the choice to play, given the labels labelChoices() made for the same choices. A
-// choice that is always right is always played. Otherwise a label is drawn by the percentages, and
-// the best choice with it is played. A set of percentages that allows only the best choice draws
-// no random number.
-//
-// Of the choices with the label, those within `margin` points of the most points compete on
-// value. `baseChoice` is the index of the base policy's card, if any: it is kept unless the
-// winner is ahead of it by `margin` or more.
+// The index of the choice to play: one that is always right, or the best with the label that the
+// percentages draw. `baseChoice`, the base policy's card, is kept among near equals. One label at
+// least must be arguable or better, as labelChoices() makes sure of when there is a choice.
 [[nodiscard]] std::size_t pickChoice(std::span<const ChoiceEstimate> choices,
                                      std::span<const ChoiceLabel> labels,
                                      const LabelPercentages& percentages, float margin,

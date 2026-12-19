@@ -31,20 +31,6 @@ const std::string kDirectory = WHIST_RECKONER_CHECK_DIR;
 constexpr std::uint32_t seedCount = 10;
 constexpr unsigned int triesPerSituation = 3;
 
-// What knobsOf() in the measuring tool gives: the preset of the level.
-ReckonerKnobs knobsOf(Level level)
-{
-    switch(level)
-    {
-    case Level::Alpha: return ReckonerKnobs::alpha();
-    case Level::Beta:  return ReckonerKnobs::beta();
-    case Level::Gamma: return ReckonerKnobs::gamma();
-    case Level::Delta: return ReckonerKnobs::delta();
-    }
-
-    return ReckonerKnobs::gamma();
-}
-
 bool hasLabel(const Situation& situation, Label label)
 {
     return std::ranges::any_of(situation.choices,
@@ -130,7 +116,7 @@ TEST_CASE("Reckoner levels: every level bids 1 in a round of one card when the c
     {
         CAPTURE(nameOf(level), seed);
 
-        REQUIRE(bidWith(knobsOf(level), 3, aceOfTrumps, std::nullopt, seed) == 1);
+        REQUIRE(bidWith(knobsFor(level), 3, aceOfTrumps, std::nullopt, seed) == 1);
     }
 }
 
@@ -145,7 +131,7 @@ TEST_CASE("Reckoner levels: the bid that is not allowed is never made", "[reckon
         {
             CAPTURE(nameOf(level), barred, seed);
 
-            const unsigned int bid = bidWith(knobsOf(level), 6, topTrumps, barred, seed);
+            const unsigned int bid = bidWith(knobsFor(level), 6, topTrumps, barred, seed);
 
             REQUIRE(bid <= 3);
             REQUIRE(bid != barred);
@@ -156,7 +142,7 @@ TEST_CASE("Reckoner levels: the bid that is not allowed is never made", "[reckon
     {
         CAPTURE(nameOf(level), barred);
 
-        REQUIRE(bidWith(knobsOf(level), 3, aceOfTrumps, barred, 0) == 1 - barred);
+        REQUIRE(bidWith(knobsFor(level), 3, aceOfTrumps, barred, 0) == 1 - barred);
     }
 }
 

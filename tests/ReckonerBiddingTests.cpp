@@ -94,7 +94,6 @@ struct OpenedRound
     std::optional<unsigned int> forbiddenBet;
     unsigned int cards = 2;
     Card turnedUp{ Rank::Ace, Suit::Hearts };
-    bool openerLeadsScore = false;
 };
 
 unsigned int bidAfterOpener(const ReckonerKnobs& knobs, const OpenedRound& round,
@@ -106,8 +105,6 @@ unsigned int bidAfterOpener(const ReckonerKnobs& knobs, const OpenedRound& round
     tracker.rankGapConfScale = knobs.rankGapConfScale;
     tracker.initRound(round.playerCount, round.cards, round.mySeat, opener, round.turnedUp);
     tracker.bids[opener] = static_cast<int>(round.openerBid);
-    if(round.openerLeadsScore)
-        tracker.scoreLeaderSeat = opener;
 
     std::mt19937 rng(seed);
 
@@ -225,18 +222,17 @@ TEST_CASE("RolloutEngine: the two highest trumps bid for both tricks when anothe
                          2);
 }
 
-TEST_CASE("RolloutEngine: a bid that misses by one is not counted as made", "[reckoner][bidding]")
+TEST_CASE("RolloutEngine: five near-certain tricks and one doubtful one bid for five",
+          "[reckoner][bidding]")
 {
     // Five tricks are close to certain (the hearts, and the ace and queen of the trump diamonds); the
-    // king of clubs wins a sixth only if the opponent lacks the ace. The opponent leads the score, so
-    // its missed 4 weighs enough that a bid of 6 taking 5 scores above 0, though it isn't made.
+    // king of clubs wins a sixth only if the opponent lacks the ace, so a 6 mostly misses by one.
     const OpenedRound round{ .playerCount = 2,
                              .mySeat = 1,
                              .openerBid = 4,
                              .forbiddenBet = 2,
                              .cards = 6,
-                             .turnedUp = Card{ Rank::Jack, Suit::Diamonds },
-                             .openerLeadsScore = true };
+                             .turnedUp = Card{ Rank::Jack, Suit::Diamonds } };
 
     requireEverySeedBids("Gamma", round,
                          { Card{ Rank::Ace, Suit::Hearts }, Card{ Rank::King, Suit::Hearts },
