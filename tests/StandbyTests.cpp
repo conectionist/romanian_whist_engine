@@ -629,7 +629,7 @@ TEST_CASE("A Cyborg standing in from the first decision plays the game a seated 
     }
 }
 
-// Alpha at every table size, and Beta, whose search reads the whole of the memory, at one.
+// Alpha at every table size, and Beta at one.
 TEST_CASE("A Reckoner standing in from the first decision plays the game a seated Reckoner plays",
           "[standby][reckoner]")
 {

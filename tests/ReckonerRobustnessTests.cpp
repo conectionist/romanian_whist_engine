@@ -12,6 +12,20 @@
 
 using namespace romanian_whist;
 
+namespace
+{
+// Alpha without its simulation: with no deals to play out, a decision never enters
+// RolloutEngine::rollout(), which is not made to meet a tracker that disagrees with the hand.
+reckoner::ReckonerKnobs withoutSimulation()
+{
+    reckoner::ReckonerKnobs knobs = reckoner::ReckonerKnobs::alpha();
+    knobs.K_play = 0;
+    knobs.K_bid = 0;
+
+    return knobs;
+}
+} // namespace
+
 // ReckonerStrategy decides from state that arrives through observer callbacks, not
 // from its arguments alone. These cases are about that state being absent or
 // disagreeing with the position, not about how well it plays.
@@ -21,7 +35,7 @@ TEST_CASE("ReckonerStrategy: an unregistered strategy refuses to decide", "[reck
     // Constructed on its own this strategy is inert until an engine feeds it, and
     // handing it to AiMoveProvider compiles anyway. Without the refusal it would
     // play four-handed at any table.
-    ReckonerStrategy strategy(reckoner::ReckonerKnobs::alpha(), 42);
+    ReckonerStrategy strategy(withoutSimulation(), 42);
 
     // JACK..ACE, because the deck a Reckoner encodes through depends on the seat
     // count: ranksPerSuit is 2n and the low rank is 1 + (6-n)*2, so a two-handed
@@ -52,10 +66,10 @@ TEST_CASE("ReckonerStrategy: an unregistered strategy refuses to decide", "[reck
 TEST_CASE("ReckonerStrategy: a stale tracker cannot produce an illegal card",
           "[reckoner][robustness]")
 {
-    // Alpha, because K_play = 0 keeps choosePlay() out of RolloutEngine::rollout().
-    // A tracker this inconsistent gives it INVALID_CARD_ID, which is undefined
+    // Without a simulation, because K_play = 0 keeps choosePlay() out of
+    // RolloutEngine::rollout(). A tracker this inconsistent gives it INVALID_CARD_ID, which is undefined
     // behaviour in cardBit() and, through cardSuit(), as an index into suitMasks.
-    ReckonerStrategy strategy(reckoner::ReckonerKnobs::alpha(), 7);
+    ReckonerStrategy strategy(withoutSimulation(), 7);
 
     // The tracker believes a trick is being led (no cards, no trump) while the
     // context says hearts were led and this hand holds one. Any drift like this
@@ -93,7 +107,7 @@ TEST_CASE("ReckonerStrategy: a hand its deck cannot encode still gets a legal an
     // The other direction of drift, which comparing the answer cannot catch: a
     // tracker that believes the table is smaller than it is meets a card it has
     // no id for, and cardToId() throws before any answer exists to validate.
-    ReckonerStrategy strategy(reckoner::ReckonerKnobs::alpha(), 3);
+    ReckonerStrategy strategy(withoutSimulation(), 3);
 
     // Told it is at a two-handed table...
     strategy.onRoundStart(2, 3, std::nullopt, 0, 0);

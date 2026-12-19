@@ -30,7 +30,8 @@ public:
 private:
     struct RolloutResult
     {
-        float utility;
+        float own;     // the Reckoner's own points, a streak bonus included
+        float utility; // own minus the opponents' share
         unsigned int myTricks;
     };
 
@@ -40,13 +41,9 @@ private:
                                  common::Mask myHand, const ReckonerTracker& tracker,
                                  const ReckonerKnobs& knobs, const std::array<int, 6>& targets);
 
-    static float scoreUtility(unsigned int myTricks, const std::array<unsigned int, 6>& won,
-                              int myBid, const std::array<int, 6>& bids,
-                              const ReckonerTracker& tracker, const ReckonerKnobs& knobs);
-
-    static float endgameSearch(const DealSample& sample, common::Mask myHand,
-                               const ReckonerTracker& tracker, const ReckonerKnobs& knobs,
-                               common::CardId candidate);
+    static RolloutResult scoreUtility(unsigned int myTricks, const std::array<unsigned int, 6>& won,
+                                      int myBid, const std::array<int, 6>& bids,
+                                      const ReckonerTracker& tracker, const ReckonerKnobs& knobs);
 };
 
 } // namespace romanian_whist::reckoner

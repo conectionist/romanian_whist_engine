@@ -1,6 +1,7 @@
 #include <romanian_whist/strategies/reckoner/RolloutEngine.h>
 #include <romanian_whist/Scoring.h>
 #include <romanian_whist/strategies/common/OneTrickThreshold.h>
+#include <romanian_whist/strategies/reckoner/ChoiceLabels.h>
 #include <romanian_whist/strategies/reckoner/ReckonerKnobs.h>
 
 #include <algorithm>
@@ -51,11 +52,45 @@ CardId findEquivalentRepresentative(CardId card, const std::vector<CardId>& cand
     return cand.empty() ? card : cand.front();
 }
 
+LabelPercentages percentagesOf(const ReckonerKnobs& knobs)
+{
+    return { knobs.arguablePercent, knobs.reasonablyGoodPercent, knobs.bestPercent };
+}
+
+// The cards that suit what the Reckoner needs from this trick: the ones that lose it when it
+// needs no more tricks, the ones that win it when it needs every trick left.
+std::vector<CardId> cardsFittingNeed(std::vector<CardId> candidates, int need, int rem,
+                                     std::optional<Suit> leadSuit, CardId bestCard,
+                                     const ReckonerTracker& tracker)
+{
+    if(!leadSuit || bestCard == INVALID_CARD_ID)
+        return candidates;
+
+    std::vector<CardId> winning;
+    std::vector<CardId> losing;
+    for(CardId c : candidates)
+    {
+        if(tracker.cardBeats(c, bestCard, *leadSuit))
+            winning.push_back(c);
+        else
+            losing.push_back(c);
+    }
+
+    if(need <= 0)
+        return losing.empty() ? candidates : losing;
+    if(need >= rem)
+        return winning.empty() ? candidates : winning;
+
+    return candidates;
+}
+
 } // namespace
 
-float RolloutEngine::scoreUtility(unsigned int myTricks, const std::array<unsigned int, 6>& won,
-                                  int myBid, const std::array<int, 6>& bids,
-                                  const ReckonerTracker& tracker, const ReckonerKnobs& knobs)
+RolloutEngine::RolloutResult RolloutEngine::scoreUtility(unsigned int myTricks,
+                                                         const std::array<unsigned int, 6>& won,
+                                                         int myBid, const std::array<int, 6>& bids,
+                                                         const ReckonerTracker& tracker,
+                                                         const ReckonerKnobs& knobs)
 {
     float own = static_cast<float>(scoreRound(static_cast<unsigned int>(myBid), myTricks));
 
@@ -88,7 +123,7 @@ float RolloutEngine::scoreUtility(unsigned int myTricks, const std::array<unsign
         }
     }
 
-    return own - sab;
+    return { own, own - sab, myTricks };
 }
 
 // NOLINTNEXTLINE(readability-function-cognitive-complexity): laid out like the Reckoner doc, §5.2
@@ -306,8 +341,7 @@ RolloutEngine::RolloutResult RolloutEngine::rollout(const DealSample& sample,
     }
 
     const unsigned int myTricks = state.won[tracker.mySeat];
-    return { scoreUtility(myTricks, state.won, targets[tracker.mySeat], targets, tracker, knobs),
-             myTricks };
+    return scoreUtility(myTricks, state.won, targets[tracker.mySeat], targets, tracker, knobs);
 }
 
 // NOLINTNEXTLINE(readability-function-cognitive-complexity): laid out like the Reckoner doc, §5
@@ -384,43 +418,12 @@ CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
         }
     }
 
-    // Mode pruning if following (§5.1)
+    if(candidates.size() == 1)
+        return candidates.front();
+
     const int bid = tracker.bids[tracker.mySeat];
     const int need = (bid != UNBID) ? (bid - static_cast<int>(tracker.won[tracker.mySeat])) : 0;
     const int rem = static_cast<int>(tracker.roundTrickCount - tracker.completedTricks.size());
-
-    enum class Mode
-    {
-        Duck,
-        Take,
-        Balance
-    };
-    Mode mode = Mode::Balance;
-    if(need <= 0)
-        mode = Mode::Duck;
-    else if(need >= rem)
-        mode = Mode::Take;
-
-    if(leadSuit && bestCard != INVALID_CARD_ID)
-    {
-        std::vector<CardId> W_cand;
-        std::vector<CardId> Lo_cand;
-        for(CardId c : candidates)
-        {
-            if(tracker.cardBeats(c, bestCard, *leadSuit))
-                W_cand.push_back(c);
-            else
-                Lo_cand.push_back(c);
-        }
-
-        if(mode == Mode::Duck && !Lo_cand.empty())
-            candidates = Lo_cand;
-        else if(mode == Mode::Take && !W_cand.empty())
-            candidates = W_cand;
-    }
-
-    if(candidates.size() == 1)
-        return candidates.front();
 
     // Prepare trick state for BasePolicy
     TrickState trickState{};
@@ -445,33 +448,24 @@ CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
                                                    tracker.won[tracker.mySeat], rem, trickState,
                                                    ctx);
 
-    const CardId baseRep = findEquivalentRepresentative(baseMove, candidates, separators, profile);
-
-    // If K_play == 0 (Alpha preset), use base policy move
-    if(knobs.K_play == 0)
+    // Without a simulation the base policy's card answers, from the candidates that suit what the
+    // Reckoner needs from the trick.
+    const auto baseAnswer = [&]
     {
-        if(knobs.epsilon > 0.0f)
-        {
-            std::uniform_real_distribution<float> uDist(0.0f, 1.0f);
-            if(uDist(rng) < knobs.epsilon)
-            {
-                std::vector<CardId> allLegal;
-                Mask remM = legal;
-                while(remM != 0)
-                {
-                    allLegal.push_back(static_cast<CardId>(std::countr_zero(remM)));
-                    remM &= remM - 1ULL;
-                }
-                std::uniform_int_distribution<std::size_t> iDist(0, allLegal.size() - 1);
-                return allLegal[iDist(rng)];
-            }
-        }
-        return baseRep;
-    }
+        const std::vector<CardId> fitting = cardsFittingNeed(candidates, need, rem, leadSuit,
+                                                             bestCard, tracker);
+        if(fitting.size() == 1)
+            return fitting.front();
+
+        return findEquivalentRepresentative(baseMove, fitting, separators, profile);
+    };
+
+    if(knobs.K_play == 0)
+        return baseAnswer();
 
     const auto samples = Sampler::drawSamples(knobs.K_play, tracker, myHand, rng);
     if(samples.empty())
-        return baseRep;
+        return baseAnswer();
 
     // Targets for rollouts: use bids if known, else guess
     std::array<int, 6> targets{};
@@ -480,58 +474,31 @@ CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
         targets[p] = (tracker.bids[p] != UNBID) ? tracker.bids[p] : 0;
     }
 
-    CardId bestCandidate = baseRep;
-    float maxVal = -100000.0f;
-    float baseVal = -100000.0f;
+    const CardId baseRep = findEquivalentRepresentative(baseMove, candidates, separators, profile);
+
+    std::vector<ChoiceEstimate> estimates;
+    std::optional<std::size_t> baseChoice;
 
     for(CardId c : candidates)
     {
-        float val = 0.0f;
-        float totalW = 0.0f;
+        DealTally tally;
         for(const auto& s : samples)
         {
-            const float score = rollout(s, c, myHand, tracker, knobs, targets).utility;
-            val += s.weight * score;
-            totalW += s.weight;
+            const RolloutResult result = rollout(s, c, myHand, tracker, knobs, targets);
+            tally.add(s.weight, result.own, result.utility,
+                      std::cmp_equal(result.myTricks, targets[tracker.mySeat]));
         }
-        if(totalW > 0.0f)
-            val /= totalW;
 
         if(c == baseRep)
-            baseVal = val;
-
-        if(val > maxVal)
-        {
-            maxVal = val;
-            bestCandidate = c;
-        }
+            baseChoice = estimates.size();
+        estimates.push_back(tally.estimate(std::max(bid, 0)));
     }
 
-    // Regularization (§5.4): if best candidate doesn't beat base policy by MARGIN, stick to base
-    CardId chosen = bestCandidate;
-    if(maxVal - baseVal < knobs.margin)
-    {
-        chosen = baseRep;
-    }
+    const std::vector<ChoiceLabel> labels = labelChoices(estimates, knobs.margin,
+                                                         tracker.streakAtStake());
 
-    if(knobs.epsilon > 0.0f)
-    {
-        std::uniform_real_distribution<float> uDist(0.0f, 1.0f);
-        if(uDist(rng) < knobs.epsilon)
-        {
-            std::vector<CardId> allLegal;
-            Mask remM = legal;
-            while(remM != 0)
-            {
-                allLegal.push_back(static_cast<CardId>(std::countr_zero(remM)));
-                remM &= remM - 1ULL;
-            }
-            std::uniform_int_distribution<std::size_t> iDist(0, allLegal.size() - 1);
-            return allLegal[iDist(rng)];
-        }
-    }
-
-    return chosen;
+    return candidates[pickChoice(estimates, labels, percentagesOf(knobs), knobs.margin, baseChoice,
+                                 rng)];
 }
 
 // NOLINTNEXTLINE(readability-function-cognitive-complexity): laid out like the Reckoner doc, §6
@@ -548,67 +515,88 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
         if(forbiddenBet && *forbiddenBet == 0)
             return 1;
 
-        // Estimate P(win) using samples
-        const unsigned int sampleCount = (knobs.K_bid > 0) ? 200 : 0;
-        if(sampleCount > 0)
+        // Without a simulation the hand's own estimate answers.
+        const auto bidByHand = [&]
         {
-            const auto samples = Sampler::drawSamples(sampleCount, tracker, myHand, rng);
+            const float e = evalHand(myHand, tracker.mySeat, tracker.initialContext);
+            return (e > common::THRESHOLD_ONE_TRICK) ? 1u : 0u;
+        };
 
-            // One card and one trick need no rollout: each sampled deal is played
-            // out directly. The samples are importance-weighted, so average them by
-            // weight; counting each once estimates the proposal, not the posterior.
-            float winWeight = 0.0f;
-            float totalWeight = 0.0f;
-            const CardId myCard = static_cast<CardId>(std::countr_zero(myHand));
-            const auto& profile = getDeckProfile(tracker.playerCount);
+        if(knobs.K_bid == 0)
+            return bidByHand();
 
-            for(const auto& s : samples)
+        // Estimate P(win) using samples
+        const auto samples = Sampler::drawSamples(200, tracker, myHand, rng);
+        if(samples.empty())
+            return bidByHand();
+
+        // One card and one trick need no rollout: each sampled deal is played
+        // out directly. The samples are importance-weighted, so average them by
+        // weight; counting each once estimates the proposal, not the posterior.
+        float winWeight = 0.0f;
+        float totalWeight = 0.0f;
+        bool wonADeal = false;
+        bool lostADeal = false;
+        const CardId myCard = static_cast<CardId>(std::countr_zero(myHand));
+        const auto& profile = getDeckProfile(tracker.playerCount);
+
+        for(const auto& s : samples)
+        {
+            TrickState trick{};
+
+            // Play in seat order from opener
+            unsigned int cur = tracker.opener;
+            for(unsigned int i = 0; i < tracker.playerCount; ++i)
             {
-                TrickState trick{};
-
-                // Play in seat order from opener
-                unsigned int cur = tracker.opener;
-                for(unsigned int i = 0; i < tracker.playerCount; ++i)
+                CardId card = (cur == tracker.mySeat)
+                                ? myCard
+                                : static_cast<CardId>(std::countr_zero(s.hands[cur]));
+                if(i == 0)
                 {
-                    CardId card = (cur == tracker.mySeat)
-                                    ? myCard
-                                    : static_cast<CardId>(std::countr_zero(s.hands[cur]));
-                    if(i == 0)
+                    trick.leadSuit = static_cast<Suit>(cardSuit(card, profile.ranksPerSuit));
+                    trick.bestCard = card;
+                    trick.bestHolder = cur;
+                }
+                else
+                {
+                    // NOLINTNEXTLINE(bugprone-unchecked-optional-access): i == 0 sets leadSuit
+                    if(tracker.cardBeats(card, trick.bestCard, *trick.leadSuit))
                     {
-                        trick.leadSuit = static_cast<Suit>(cardSuit(card, profile.ranksPerSuit));
                         trick.bestCard = card;
                         trick.bestHolder = cur;
                     }
-                    else
-                    {
-                        // NOLINTNEXTLINE(bugprone-unchecked-optional-access): i == 0 sets leadSuit
-                        if(tracker.cardBeats(card, trick.bestCard, *trick.leadSuit))
-                        {
-                            trick.bestCard = card;
-                            trick.bestHolder = cur;
-                        }
-                    }
-                    cur = (cur + 1) % tracker.playerCount;
                 }
-                totalWeight += s.weight;
-                if(trick.bestHolder == tracker.mySeat)
-                    winWeight += s.weight;
+                cur = (cur + 1) % tracker.playerCount;
             }
 
-            // Dividing by the weight actually accumulated also covers the
-            // degenerate draw: no samples means no weight, and the R >= 2 path
-            // guards the same expression the same way rather than testing
-            // samples.empty() separately.
-            const float p = (totalWeight > 0.0f) ? (winWeight / totalWeight) : 0.0f;
+            const bool iWin = trick.bestHolder == tracker.mySeat;
+            totalWeight += s.weight;
+            if(iWin)
+                winWeight += s.weight;
 
-            const unsigned int bid = (p > common::THRESHOLD_ONE_TRICK) ? 1 : 0;
-            return (forbiddenBet && *forbiddenBet == bid) ? (1 - bid) : bid;
+            if(s.weight > 0.0f)
+            {
+                if(iWin)
+                    wonADeal = true;
+                else
+                    lostADeal = true;
+            }
         }
 
-        // Base evaluation
-        const float e = evalHand(myHand, tracker.mySeat, tracker.initialContext);
-        const unsigned int bid = (e > common::THRESHOLD_ONE_TRICK) ? 1 : 0;
-        return (forbiddenBet && *forbiddenBet == bid) ? (1 - bid) : bid;
+        // The weights can all be 0, and then nothing was won.
+        const bool anyWeight = totalWeight > 0.0f;
+        const float p = anyWeight ? (winWeight / totalWeight) : 0.0f;
+
+        // Bid 0 earns 5 when another seat wins and -1 when I do; bid 1 earns 6 when I win and -1
+        // when I don't. A round of one card never counts for streaks.
+        const std::array<ChoiceEstimate, 2> estimates{
+            ChoiceEstimate{ 5.0f - 6.0f * p, 5.0f - 6.0f * p, 1.0f - p, anyWeight && !wonADeal, 0 },
+            ChoiceEstimate{ 7.0f * p - 1.0f, 7.0f * p - 1.0f, p, anyWeight && !lostADeal, 1 }
+        };
+        const std::vector<ChoiceLabel> labels = labelChoices(estimates, 0.0f, false);
+
+        return static_cast<unsigned int>(pickChoice(estimates, labels, percentagesOf(knobs), 0.0f,
+                                                    std::nullopt, rng));
     }
 
     // General rounds (R >= 2, §6.1)
@@ -636,18 +624,17 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
     const unsigned int lastBidder = (tracker.opener + tracker.playerCount - 1)
                                   % tracker.playerCount;
 
-    // Evaluate expected utility for each candidate b in 0..R
-    int bestBid = 0;
-    float maxU = -100000.0f;
+    // Estimate each candidate b in 0..R. The opponents' points do not count: a bid is judged by
+    // what it gives the Reckoner.
+    std::vector<ChoiceEstimate> estimates;
+    std::vector<unsigned int> bids;
 
     for(unsigned int b = 0; b <= R; ++b)
     {
         if(forbiddenBet && b == *forbiddenBet)
             continue;
 
-        float sumUtility = 0.0f;
-        float totalW = 0.0f;
-        float hitWeight = 0.0f;
+        DealTally tally;
 
         for(const auto& s : samples)
         {
@@ -696,50 +683,16 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
             }
 
             const RolloutResult result = rollout(s, std::nullopt, myHand, tracker, knobs, targets);
-            sumUtility += s.weight * result.utility;
-            totalW += s.weight;
-
-            if(result.myTricks == b)
-            {
-                hitWeight += s.weight;
-            }
+            tally.add(s.weight, result.own, result.own, result.myTricks == b);
         }
 
-        float u = (totalW > 0.0f) ? (sumUtility / totalW) : -100.0f;
-
-        // Only a gain is scaled down by the chance of meeting the bid. Scaling a loss
-        // would pull it toward 0 and make an unlikely bid look better.
-        if(knobs.hitSharpening != 1.0f && totalW > 0.0f && u > 0.0f)
-        {
-            const float pHit = hitWeight / totalW;
-            const float sharpened = std::pow(std::max(0.0f, pHit), knobs.hitSharpening);
-            u = u * sharpened;
-        }
-
-        if(u > maxU)
-        {
-            maxU = u;
-            bestBid = static_cast<int>(b);
-        }
+        estimates.push_back(tally.estimate(static_cast<int>(b)));
+        bids.push_back(b);
     }
 
-    // Bid noise (dumbing down for Alpha/Beta)
-    if(knobs.bidNoise > 0.0f)
-    {
-        std::uniform_real_distribution<float> uDist(0.0f, 1.0f);
-        if(uDist(rng) < knobs.bidNoise)
-        {
-            std::uniform_int_distribution<int> deltaDist(-1, 1);
-            int noisy = bestBid + deltaDist(rng);
-            noisy = std::clamp(noisy, 0, static_cast<int>(R));
-            if(!forbiddenBet || std::cmp_not_equal(noisy, *forbiddenBet))
-            {
-                bestBid = noisy;
-            }
-        }
-    }
+    const std::vector<ChoiceLabel> labels = labelChoices(estimates, 0.0f, tracker.streakAtStake());
 
-    return static_cast<unsigned int>(bestBid);
+    return bids[pickChoice(estimates, labels, percentagesOf(knobs), 0.0f, std::nullopt, rng)];
 }
 
 } // namespace romanian_whist::reckoner
