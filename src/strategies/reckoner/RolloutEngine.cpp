@@ -57,33 +57,6 @@ LabelPercentages percentagesOf(const ReckonerKnobs& knobs)
     return { knobs.arguablePercent, knobs.reasonablyGoodPercent, knobs.bestPercent };
 }
 
-// The cards that suit what the Reckoner needs from this trick: the ones that lose it when it
-// needs no more tricks, the ones that win it when it needs every trick left.
-std::vector<CardId> cardsFittingNeed(std::vector<CardId> candidates, int need, int rem,
-                                     std::optional<Suit> leadSuit, CardId bestCard,
-                                     const ReckonerTracker& tracker)
-{
-    if(!leadSuit || bestCard == INVALID_CARD_ID)
-        return candidates;
-
-    std::vector<CardId> winning;
-    std::vector<CardId> losing;
-    for(CardId c : candidates)
-    {
-        if(tracker.cardBeats(c, bestCard, *leadSuit))
-            winning.push_back(c);
-        else
-            losing.push_back(c);
-    }
-
-    if(need <= 0)
-        return losing.empty() ? candidates : losing;
-    if(need >= rem)
-        return winning.empty() ? candidates : winning;
-
-    return candidates;
-}
-
 } // namespace
 
 RolloutEngine::RolloutResult RolloutEngine::scoreUtility(unsigned int myTricks,
@@ -422,7 +395,6 @@ CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
         return candidates.front();
 
     const int bid = tracker.bids[tracker.mySeat];
-    const int need = (bid != UNBID) ? (bid - static_cast<int>(tracker.won[tracker.mySeat])) : 0;
     const int rem = static_cast<int>(tracker.roundTrickCount - tracker.completedTricks.size());
 
     // Prepare trick state for BasePolicy
@@ -448,24 +420,15 @@ CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
                                                    tracker.won[tracker.mySeat], rem, trickState,
                                                    ctx);
 
-    // Without a simulation the base policy's card answers, from the candidates that suit what the
-    // Reckoner needs from the trick.
-    const auto baseAnswer = [&]
-    {
-        const std::vector<CardId> fitting = cardsFittingNeed(candidates, need, rem, leadSuit,
-                                                             bestCard, tracker);
-        if(fitting.size() == 1)
-            return fitting.front();
+    const CardId baseRep = findEquivalentRepresentative(baseMove, candidates, separators, profile);
 
-        return findEquivalentRepresentative(baseMove, fitting, separators, profile);
-    };
-
+    // Without a simulation the base policy's card answers.
     if(knobs.K_play == 0)
-        return baseAnswer();
+        return baseRep;
 
     const auto samples = Sampler::drawSamples(knobs.K_play, tracker, myHand, rng);
     if(samples.empty())
-        return baseAnswer();
+        return baseRep;
 
     // Targets for rollouts: use bids if known, else guess
     std::array<int, 6> targets{};
@@ -473,8 +436,6 @@ CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
     {
         targets[p] = (tracker.bids[p] != UNBID) ? tracker.bids[p] : 0;
     }
-
-    const CardId baseRep = findEquivalentRepresentative(baseMove, candidates, separators, profile);
 
     std::vector<ChoiceEstimate> estimates;
     std::optional<std::size_t> baseChoice;

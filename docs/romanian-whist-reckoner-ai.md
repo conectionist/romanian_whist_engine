@@ -402,17 +402,11 @@ choosePlay():
            c1 ~ c2  iff same suit and (sep & BETWEEN(c1, c2)) == 0          // nothing live or winning between them
     if |cand| == 1: return it
     base = representative in cand of the class containing basePolicy(me)'s card
-    if K_play == 0: return baseAnswer(cand)                                 // below
-    S = drawSamples(K_play);  if S is empty: return baseAnswer(cand)
+    if K_play == 0: return base                                             // no simulation
+    S = drawSamples(K_play);  if S is empty: return base
     for c in cand: est[c] = Σ_s w_s · rollout(s, c) / Σ_s w_s               // SAME samples for every c
     labels = labelChoices(est, MARGIN)                                      // §5.5
     return cand[pickChoice(est, labels, percentages, MARGIN, base)]
-
-baseAnswer(cand):                                                           // no simulation
-    if following: if I need no more tricks, keep the candidates that lose the trick (if any);
-                  if I need every trick left, keep the ones that win it (if any)
-    if one candidate is left: return it
-    return the representative of basePolicy(me)'s card among the candidates left
 ```
 
 Equivalence classes matter: on the first trick of an 8-card hand you often have 8 legal cards
@@ -490,8 +484,7 @@ is how you make sure it is not you.
 can make. Among the cards with the label that is played, the ones within MARGIN of the most points
 count as equal, and the one with the highest `value` wins. The base policy's card is kept unless
 that winner is ahead of it by MARGIN or more in `value`. So noise cannot flip a decision away from
-the base policy's choice when the candidates are near-equal, and the MC layer is never worse than
-the base policy in a measurable way — useful when you tune. A bid has no base policy's choice and
+the base policy's choice when the candidates are near-equal. A bid has no base policy's choice and
 a margin of 0, and the opponents' points do not count for it at all.
 
 ### 5.5 Labels and percentages
@@ -728,7 +721,7 @@ Single-threaded, modern x86, C++ with bitmasks (all estimates; measure):
 | Sample (constrained deal + weights) | 3–5 µs |
 | Rollout (≤ 8 tricks × ≤ 6 players, hands shrinking) | 10–40 µs |
 | **Play decision**, worst case (trick 1 of an 8-card round, 6 players, 8 distinct candidates, K = 200 → 1,600 rollouts) | 20–60 ms |
-| **Play decision**, typical (later tricks, 2–4 candidates after equivalence/domination pruning) | 1–10 ms |
+| **Play decision**, typical (later tricks, 2–4 candidates after the equivalence classes) | 1–10 ms |
 | **Bid**, K = 250 × 9 targets = 2,250 rollouts | 30–80 ms, once per round |
 
 Samples are independent, so `K` splits across cores trivially (std::thread / OpenMP); with 4

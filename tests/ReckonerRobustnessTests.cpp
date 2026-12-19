@@ -67,8 +67,9 @@ TEST_CASE("ReckonerStrategy: a stale tracker cannot produce an illegal card",
           "[reckoner][robustness]")
 {
     // Without a simulation, because K_play = 0 keeps choosePlay() out of
-    // RolloutEngine::rollout(). A tracker this inconsistent gives it INVALID_CARD_ID, which is undefined
-    // behaviour in cardBit() and, through cardSuit(), as an index into suitMasks.
+    // RolloutEngine::rollout(). A tracker this inconsistent gives it INVALID_CARD_ID,
+    // which is undefined behaviour in cardBit() and, through cardSuit(), as an index
+    // into suitMasks.
     ReckonerStrategy strategy(withoutSimulation(), 7);
 
     // The tracker believes a trick is being led (no cards, no trump) while the
