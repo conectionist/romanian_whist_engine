@@ -96,6 +96,69 @@ struct LastSeat
     }
 };
 
+std::vector<Card> distinctCards(std::mt19937& dealer, unsigned int count, unsigned int playerCount)
+{
+    std::vector<common::CardId> ids;
+    while(ids.size() < count)
+    {
+        const auto id = static_cast<common::CardId>(dealer() % (8 * playerCount));
+        if(std::ranges::find(ids, id) == ids.end())
+            ids.push_back(id);
+    }
+
+    std::vector<Card> cards;
+    for(const common::CardId id : ids)
+        cards.push_back(common::idToCard(id, playerCount));
+
+    return cards;
+}
+
+// How many of 40 first leads change when the points of the player in the lead count much more than
+// the others'. The Reckoner is seat 2 of 4, and every seat bid 1.
+unsigned int leadsMovedByTheLeadersWeight(const std::optional<std::vector<int>>& totals)
+{
+    constexpr unsigned int playerCount = 4;
+    constexpr unsigned int cards = 3;
+
+    // With a wide margin more cards count as equal, so the weights decide more often.
+    ReckonerKnobs same = ReckonerKnobs::gamma();
+    same.K_play = 60;
+    same.margin = 1.0f;
+    same.lambdaLeader = same.lambdaDefault;
+
+    ReckonerKnobs heavier = same;
+    heavier.lambdaLeader = 5.0f;
+
+    std::mt19937 dealer(2026);
+    unsigned int moved = 0;
+
+    for(std::uint32_t deal = 0; deal < 40; ++deal)
+    {
+        const std::vector<Card> dealt = distinctCards(dealer, cards + 1, playerCount);
+        const common::Mask hand = common::cardsToMask({ dealt[0], dealt[1], dealt[2] },
+                                                      playerCount);
+
+        ReckonerTracker tracker;
+        if(totals)
+        {
+            tracker.initRound(playerCount, 1, 2, 2, std::nullopt);
+            tracker.recordRoundEnd({}, *totals);
+        }
+        tracker.initRound(playerCount, cards, 2, 2, dealt[cards]);
+        for(unsigned int seat = 0; seat < playerCount; ++seat)
+            tracker.bids[seat] = 1;
+
+        std::mt19937 first(deal);
+        std::mt19937 second(deal);
+
+        if(RolloutEngine::choosePlay(hand, tracker, same, first)
+           != RolloutEngine::choosePlay(hand, tracker, heavier, second))
+            ++moved;
+    }
+
+    return moved;
+}
+
 // What the sampler does to a generator, and nothing more.
 std::mt19937 afterSampling(unsigned int count, const ReckonerTracker& tracker, common::Mask hand,
                            std::uint32_t seed)
@@ -166,21 +229,13 @@ TEST_CASE("Reckoner levels: a bid is chosen by the Reckoner's own points, not th
 
     for(int hand = 0; hand < 12; ++hand)
     {
-        // Distinct cards: the hand, and then the trump card.
-        std::vector<common::CardId> ids;
-        while(ids.size() < cards + 1)
-        {
-            const auto id = static_cast<common::CardId>(dealer() % 32);
-            if(std::ranges::find(ids, id) == ids.end())
-                ids.push_back(id);
-        }
-
-        std::vector<Card> held;
-        for(unsigned int i = 0; i < cards; ++i)
-            held.push_back(common::idToCard(ids[i], playerCount));
+        // The hand, and then the trump card.
+        std::vector<Card> held = distinctCards(dealer, cards + 1, playerCount);
+        const Card trump = held.back();
+        held.pop_back();
 
         ReckonerTracker tracker;
-        tracker.initRound(playerCount, cards, 0, 0, common::idToCard(ids[cards], playerCount));
+        tracker.initRound(playerCount, cards, 0, 0, trump);
         const common::Mask mask = common::cardsToMask(held, playerCount);
 
         CAPTURE(hand);
@@ -190,6 +245,30 @@ TEST_CASE("Reckoner levels: a bid is chosen by the Reckoner's own points, not th
 
         REQUIRE(RolloutEngine::chooseBid(cards, mask, std::nullopt, tracker, nothing, first)
                 == RolloutEngine::chooseBid(cards, mask, std::nullopt, tracker, doubled, second));
+    }
+}
+
+TEST_CASE("Reckoner levels: the leader's weight counts only for a player strictly ahead",
+          "[reckoner][labels]")
+{
+    SECTION("before any round is scored, nobody leads")
+    {
+        CHECK(leadsMovedByTheLeadersWeight(std::nullopt) == 0);
+    }
+
+    SECTION("with the top score shared, nobody leads")
+    {
+        CHECK(leadsMovedByTheLeadersWeight(std::vector<int>{ 6, 6, 5, 5 }) == 0);
+    }
+
+    SECTION("with one player ahead, its points weigh more")
+    {
+        CHECK(leadsMovedByTheLeadersWeight(std::vector<int>{ 6, 5, 5, 5 }) > 0);
+    }
+
+    SECTION("the Reckoner's own lead gives no opponent more weight")
+    {
+        CHECK(leadsMovedByTheLeadersWeight(std::vector<int>{ 5, 5, 6, 5 }) == 0);
     }
 }
 

@@ -463,9 +463,10 @@ value(t, tricks[]):                                    // own points less the op
 Labels and bids use `points` alone. For a card, `value` only decides between cards whose points are
 equal within MARGIN (§5.4), so spoiling an opponent never costs the Reckoner a point of its own.
 
-`lambda[o]` = 0.25 by default; 0.5 for the current score leader (and/or the human seat). Because
-a hit is worth 5+ points to you and the sabotage term is scaled down, the AI never sacrifices its
-own bid to hurt someone — but whenever its own outcome is locked in (all remaining cards are sure
+`lambda[o]` = 0.25 by default; 0.5 for the score leader, the one player strictly ahead of all
+others. Before the first round is scored, and while the top score is shared, nobody leads. Because a
+hit is worth 5+ points to you and the sabotage term is scaled down, the AI never sacrifices its own
+bid to hurt someone — but whenever its own outcome is locked in (all remaining cards are sure
 losers, or sure winners) or already busted, the sabotage term is all that is left and the rollouts
 start actively wrecking other people's bids. Three things it discovers on its own:
 
@@ -649,7 +650,7 @@ higher-variance, higher-payoff bids; if far ahead, set RISK < 0. Default RISK = 
 | Declared bid of a deterministic AI (LowRisk, Ducking) | invert its bidding function: samples where it would not have bid that get weight 0.02 | nearly hard |
 | Which loser/winner was played, given the player's mode | rank-gap constraints (§1.4) | soft, conf 0.35–0.98 |
 | Bids and tricks of everyone | targets for simulated opponents, so rollouts predict who fights and who ducks | model |
-| Score standings | sabotage weights λ (leader/human) | policy |
+| Score standings | sabotage weights λ (default / leader) | policy |
 
 Note that the more predictable an opponent is, the more the Sampler knows. LowRisk is fully
 deterministic in both bidding and play, so against a table of LowRisk players the Sampler ends up

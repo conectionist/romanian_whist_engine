@@ -127,6 +127,62 @@ TEST_CASE("ReckonerTracker: a streak starts over once it pays, as the scoreboard
     }
 }
 
+TEST_CASE("ReckonerTracker: only a player strictly ahead leads the score", "[reckoner][tracker]")
+{
+    ReckonerTracker tracker;
+    tracker.initRound(3, 2, 1, 0, std::nullopt);
+
+    SECTION("nobody leads before a round is scored")
+    {
+        REQUIRE_FALSE(tracker.scoreLeaderSeat.has_value());
+    }
+
+    SECTION("the one player ahead leads, in any seat")
+    {
+        tracker.recordRoundEnd({}, { 7, 5, 6 });
+        REQUIRE(tracker.scoreLeaderSeat == 0u);
+
+        tracker.recordRoundEnd({}, { 7, 5, 12 });
+        REQUIRE(tracker.scoreLeaderSeat == 2u);
+    }
+
+    SECTION("a score below 0 can lead too")
+    {
+        tracker.recordRoundEnd({}, { -3, -1, -2 });
+        REQUIRE(tracker.scoreLeaderSeat == 1u);
+    }
+
+    SECTION("nobody leads while the top score is shared")
+    {
+        tracker.recordRoundEnd({}, { 7, 5, 7 });
+        REQUIRE_FALSE(tracker.scoreLeaderSeat.has_value());
+
+        tracker.recordRoundEnd({}, { 5, 7, 7 });
+        REQUIRE_FALSE(tracker.scoreLeaderSeat.has_value());
+
+        tracker.recordRoundEnd({}, { 6, 6, 6 });
+        REQUIRE_FALSE(tracker.scoreLeaderSeat.has_value());
+    }
+
+    SECTION("a tie lower down doesn't matter")
+    {
+        tracker.recordRoundEnd({}, { 5, 5, 8 });
+        REQUIRE(tracker.scoreLeaderSeat == 2u);
+    }
+
+    SECTION("a tie ends the lead, and the next player ahead takes it")
+    {
+        tracker.recordRoundEnd({}, { 9, 4, 4 });
+        REQUIRE(tracker.scoreLeaderSeat == 0u);
+
+        tracker.recordRoundEnd({}, { 9, 4, 9 });
+        REQUIRE_FALSE(tracker.scoreLeaderSeat.has_value());
+
+        tracker.recordRoundEnd({}, { 9, 15, 10 });
+        REQUIRE(tracker.scoreLeaderSeat == 1u);
+    }
+}
+
 TEST_CASE("ReckonerTracker: a streak is at stake when one more result would complete it",
           "[reckoner][tracker]")
 {

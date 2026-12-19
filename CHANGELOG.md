@@ -9,7 +9,8 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
 compatibility for code that sets or reads them.** Each level now labels the cards or bids it can
 play from the deals it simulates, and plays the best choice or settles for a lesser one as often as
 its three new percentages say. It never plays a wrong or probably bad choice on purpose. Alpha now
-simulates deals too. See Changed and Removed, below, for what to write instead.
+simulates deals too. `ReckonerTracker::scoreLeaderSeat` also has a new type, which can break code
+that reads it. See Changed and Removed, below, for what to write instead.
 
 ### Added
 
@@ -78,6 +79,11 @@ simulates deals too. See Changed and Removed, below, for what to write instead.
   only simulated when the hand has as many cards as the tracked round has tricks left; otherwise the
   rule-based policy or the hand's estimate answers. Games in which the Reckoner sees every event
   don't change.
+- **Gamma and Delta no longer take a player for the leader because of their seat.** They count the
+  points of the player in the lead more than the others'. Before the first round was scored, they
+  took seat 0 for the leader, and when players shared the top score, the one in the lowest seat. Now
+  a player leads only when strictly ahead, and otherwise every opponent counts the same. It changes
+  which of two nearly equal cards they play, and only now and then.
 
 ### Changed
 
@@ -110,6 +116,10 @@ simulates deals too. See Changed and Removed, below, for what to write instead.
   equal because nothing unplayed lies between them are still counted once.
 - **A bid counts only the Reckoner's own points.** The weights for the opponents' points,
   `lambdaDefault` and `lambdaLeader`, now matter for the choice between cards only.
+- **`ReckonerTracker::scoreLeaderSeat` is a `std::optional<unsigned int>`.** It is empty before a
+  round is scored and while the top score is shared. Code that reads the seat has to check for that
+  first. `if(tracker.scoreLeaderSeat)` still compiles, but it now asks whether anybody leads, where
+  it used to be false for seat 0.
 - **`margin` is measured in the Reckoner's own points.** Among the choices with the label that is
   played, those within `margin` of the one with the most points count as equal, and the one that is
   best once the opponents' points are weighed is played. The base policy's card stays unless
