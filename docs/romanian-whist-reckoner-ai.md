@@ -112,9 +112,8 @@ When `p` ruffs (`suit(c) == trumpSuit != L`) and another trump `T` is already th
 DUCK and c < T (undertrump): no trump in (rank(c), rank(T)); TAKE and c > T: no trump in
 (rank(T), rank(c)). Same confidences.
 
-Store each as `(p, excludedMask, conf)`. Against a deterministic AI opponent whose policy you
-ship (LowRisk, Ducking) use conf ≈ 0.98 — their plays are literally these rules, so the Sampler
-ends up knowing much of their hand.
+Store each as `(p, excludedMask, conf)`. The confidences are the same for every opponent: a name
+doesn't say how a player plays, so LowRisk and Ducking are read like anybody else.
 
 ### 1.5 End-of-round reconstruction and calibration (cross-round opponent model)
 
@@ -227,8 +226,7 @@ drawSamples(K):
     return samples
 
 bidLik(o, b, E):
-    generic (human):        exp(−(b − E − bias[o])² / (2·sigma[o]²))          // sigma default 1.2
-    known deterministic AI: (theirBidFunction(startHand, trumpCard, seat, bidsBefore) == b) ? 1 : 0.02
+    exp(−(b − E − bias[o])² / (2·sigma[o]²))          // sigma default 1.2
 ```
 
 `initialContext` is the round's starting state from `o`'s point of view (`live` = full deck minus
@@ -647,16 +645,13 @@ higher-variance, higher-payoff bids; if far ahead, set RISK < 0. Default RISK = 
 | Fails to follow suit | void in that suit | hard |
 | Discards a non-trump when unable to follow | void in trump too (must-trump rule) | hard |
 | Declared bid vs. Evaluator's estimate of a sampled hand | sample weight (Gaussian, per-opponent bias/σ learned from reconstructed hands, §1.5) | soft |
-| Declared bid of a deterministic AI (LowRisk, Ducking) | invert its bidding function: samples where it would not have bid that get weight 0.02 | nearly hard |
-| Which loser/winner was played, given the player's mode | rank-gap constraints (§1.4) | soft, conf 0.35–0.98 |
+| Which loser/winner was played, given the player's mode | rank-gap constraints (§1.4) | soft, conf 0.35–0.90 |
 | Bids and tricks of everyone | targets for simulated opponents, so rollouts predict who fights and who ducks | model |
 | Score standings | sabotage weights λ (default / leader) | policy |
 
-Note that the more predictable an opponent is, the more the Sampler knows. LowRisk is fully
-deterministic in both bidding and play, so against a table of LowRisk players the Sampler ends up
-with near-exact knowledge of their hands after two or three tricks, and the rollouts become
-close to perfect-information play. Against humans the inferences are softer but still large: the
-void inferences alone typically fix a third of the unseen cards' locations by mid-round.
+Note that the more predictable an opponent is, the more the Sampler learns. A steady bidder gets a
+smaller `sigma` round by round, so its bids weigh more. The void inferences are large against
+anybody: alone they typically fix a third of the unseen cards' locations by mid-round.
 
 ---
 
@@ -670,9 +665,9 @@ void inferences alone typically fix a third of the unseen cards' locations by mi
 | No memory of played cards | Bitmask Tracker (§1): sure winners/losers become exact; suit exhaustion and trump counts are known; the turn-up card is treated as dead |
 | "Win until met, then duck" | Modes + BALANCE alignment rule (§4.6) decide *which* tricks to take; rollouts (§5) do so with lookahead; it will hold an ace and duck, or cash early before a ruff |
 | Dumb lead heuristic | Leads chosen by `pLed` from live cards and known voids, with trump-drawing and ruff-exposure logic (§4.4); MC picks among them by outcome |
-| No opponent modeling | Voids, must-trump voids, rank-gap constraints, bid inversion, bias calibration (§7) |
+| No opponent modeling | Voids, must-trump voids, rank-gap constraints, bias calibration (§7) |
 | Never tries to make others fail | Sabotage term (§5.3): forced ruffs, feeding, denying — and someone *must* fail every round |
-| Fully predictable | Reckoner reads LowRisk's plays as near-certain evidence (conf 0.98) and its bids as an exact function of its hand |
+| Fully predictable | Most of its plays fit the rank-gap rules (§1.4), and the Reckoner learns round by round how its bids relate to its hand (§1.5) |
 
 Expected outcome of a 4-seat table with one Reckoner and three LowRisk: Reckoner's hit rate should
 be substantially higher and its average round score well above theirs; the gap should widen in

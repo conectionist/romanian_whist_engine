@@ -39,6 +39,7 @@ private:
     common::RoundMemory memory;
     cyborg::CyborgKnobs knobs;
     std::optional<Seat> mySeat;
+    std::optional<Seat> givenSeat; // by setSeat(); without it, every game looks the name up
     std::string playerName;
     std::optional<Card> plannedLead;
 
@@ -59,9 +60,9 @@ private:
 public:
     explicit CyborgStrategy(cyborg::CyborgKnobs knobs = {});
 
-    // Normally resolved from the player name inside onGameStarted(). Call this
-    // before GameEngine::start() to set it explicitly instead - which is also
-    // the way to register a Cyborg that is watching a seat it does not occupy.
+    // The seat to watch in every game, which needn't be the one this strategy plays. Without it,
+    // onGameStarted() looks the player's name up. GameEngine::start() throws std::logic_error when
+    // the table has no such seat.
     void setSeat(Seat seat);
     void setPlayerName(const std::string& name);
 

@@ -9,8 +9,9 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
 compatibility for code that sets or reads them.** Each level now labels the cards or bids it can
 play from the deals it simulates, and plays the best choice or settles for a lesser one as often as
 its three new percentages say. It never plays a wrong or probably bad choice on purpose. Alpha now
-simulates deals too. `ReckonerTracker::scoreLeaderSeat` also has a new type, which can break code
-that reads it. See Changed and Removed, below, for what to write instead.
+simulates deals too. `ReckonerTracker::scoreLeaderSeat` also has a new type, and
+`OpponentModel::isDeterministic` is gone, which can break code that reads them. See Changed and
+Removed, below, for what to write instead.
 
 ### Added
 
@@ -84,6 +85,21 @@ that reads it. See Changed and Removed, below, for what to write instead.
   took seat 0 for the leader, and when players shared the top score, the one in the lowest seat. Now
   a player leads only when strictly ahead, and otherwise every opponent counts the same. It changes
   which of two nearly equal cards they play, and only now and then.
+- **The Reckoner no longer judges players by their names.** It took any player whose name contains
+  "LowRisk" or "Ducking" for that computer player, whoever it was. It then read every bid by
+  LowRisk's rule, so a Ducking player's bid of 0 meant a hand without aces, and it didn't know that
+  LowRisk bids one less when its bid is forbidden. Every player is now judged by their bids and
+  cards alone. Games in which nobody has such a name don't change. The README used to advise servers
+  not to let a person take such a name. That is no longer needed, so a client that refuses these
+  names can stop.
+- **A Reckoner or Cyborg used for a second game keeps nothing from the first.** If the same strategy
+  object watched a second game, the Reckoner kept the first one's scores, leader, streaks and what
+  it had learned about each seat, the Cyborg kept its count of fallbacks, and both kept the seat
+  they had found by name, even if their player now sat elsewhere. Now all of that is cleared when a
+  game starts, and both look their name up again. A seat given with `setSeat()` stays. Only the
+  Reckoner's random numbers go on from where the first game left them, so with the same seed, a new
+  Reckoner can play the second game differently. A strategy built for one game, as
+  `makeReckonerSeat()` and `makeCyborgSeat()` do, plays as before.
 
 ### Changed
 
@@ -116,6 +132,14 @@ that reads it. See Changed and Removed, below, for what to write instead.
   equal because nothing unplayed lies between them are still counted once.
 - **A bid counts only the Reckoner's own points.** The weights for the opponents' points,
   `lambdaDefault` and `lambdaLeader`, now matter for the choice between cards only.
+- **`GameEngine::start()` throws `std::logic_error` when a Reckoner isn't at the table.** Before, a
+  Reckoner whose name matched no seat silently played as seat 0, reading that player's bids as its
+  own. The Cyborg refused such a name already. Both now also refuse a seat given with `setSeat()`
+  that the table doesn't have. `makeReckonerSeat()` and `makeCyborgSeat()` always give the right
+  name.
+- **Every game starts with a new `ReckonerTracker`.** A change made through
+  `ReckonerStrategy::getTracker()` before `GameEngine::start()` is lost. Make it after `start()`, or
+  set the knobs with `setKnobs()`.
 - **`ReckonerTracker::scoreLeaderSeat` is a `std::optional<unsigned int>`.** It is empty before a
   round is scored and while the top score is shared. Code that reads the seat has to check for that
   first. `if(tracker.scoreLeaderSeat)` still compiles, but it now asks whether anybody leads, where
@@ -141,6 +165,8 @@ that reads it. See Changed and Removed, below, for what to write instead.
   declaration of `RolloutEngine::endgameSearch()`.** Nothing read them: every level already kept
   the memory of the whole round, and none searched the endgame exactly. The function was never
   defined. Delete the lines that set them.
+- **`reckoner::OpponentModel::isDeterministic` is removed.** It marked a player recognised by name
+  (see Fixed). Delete the lines that read or set it.
 
 ## 6.0.0
 

@@ -17,6 +17,7 @@ add_library(romanian_whist_engine STATIC
     src/GameEngine.cpp
     src/Snapshot.cpp
     src/AiMoveProvider.cpp
+    src/detail/OwnSeat.cpp
     src/detail/RandomDraw.cpp
     src/strategies/FirstCardStrategy.cpp
     src/strategies/RandomCardStrategy.cpp

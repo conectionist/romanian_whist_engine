@@ -97,14 +97,11 @@ void ReckonerTracker::applyRankGapInferences(unsigned int p, CardId c, CardId be
         trumpSuit ? std::optional<unsigned int>(static_cast<unsigned int>(*trumpSuit))
                   : std::nullopt;
 
-    const bool isDeterministic = opponentModels[p].isDeterministic;
-    const float baseConfScale = isDeterministic ? 1.25f : rankGapConfScale;
-
     auto addConstraint = [&](Mask excluded, float conf)
     {
         if(excluded != 0)
         {
-            float finalConf = std::min(0.98f, conf * baseConfScale);
+            float finalConf = std::min(0.98f, conf * rankGapConfScale);
             constraints.push_back(SoftConstraint{ p, excluded, finalConf });
         }
     };
@@ -246,7 +243,7 @@ void ReckonerTracker::recordRoundEnd(const std::vector<int>& /*roundScores*/,
     // Cross-round calibration (§1.5)
     for(unsigned int o = 0; o < playerCount; ++o)
     {
-        if(o != mySeat && bids[o] != UNBID && !opponentModels[o].isDeterministic)
+        if(o != mySeat && bids[o] != UNBID)
         {
             const Mask startHand = playedBy[o];
             const float eO = evalHand(startHand, o, initialContext);

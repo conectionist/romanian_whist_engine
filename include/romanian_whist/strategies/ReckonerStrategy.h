@@ -22,6 +22,7 @@ private:
     reckoner::ReckonerKnobs knobs;
     std::mt19937 rng;
     std::optional<Seat> mySeat;
+    std::optional<Seat> givenSeat; // by setSeat(); without it, every game looks the name up
     std::string playerName;
 
 public:
@@ -31,12 +32,13 @@ public:
     explicit ReckonerStrategy(reckoner::ReckonerPreset preset,
                               std::optional<std::uint32_t> seed = std::nullopt);
 
-    // Normally resolved from the player name inside onGameStarted(). Call this before
-    // GameEngine::start() to set it explicitly instead - which is also the way to register a
-    // Reckoner that is watching a seat it does not occupy.
+    // The seat to watch in every game, which needn't be the one this strategy plays. Without it,
+    // onGameStarted() looks the player's name up. GameEngine::start() throws std::logic_error when
+    // the table has no such seat.
     void setSeat(Seat seat);
     void setPlayerName(const std::string& name);
     [[nodiscard]] const reckoner::ReckonerTracker& getTracker() const;
+    // Every game starts with a new tracker, so a change made before GameEngine::start() is lost.
     [[nodiscard]] reckoner::ReckonerTracker& getTracker();
     [[nodiscard]] const reckoner::ReckonerKnobs& getKnobs() const;
     void setKnobs(const reckoner::ReckonerKnobs& _knobs);

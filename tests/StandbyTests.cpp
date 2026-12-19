@@ -370,8 +370,7 @@ struct StandbyGame
 };
 
 // The seat is played by a seeded random player while `standIn` watches it, and the stand-in
-// takes it over at the chosen moment. The other seats are the round-robin strategies, whose P0..Pn
-// names keep clear of the Reckoner's "LowRisk" and "Ducking" name check.
+// takes it over at the chosen moment. The other seats are the round-robin strategies.
 template<typename Strategy>
 StandbyResult playWithStandby(Strategy& standIn, const common::RoundMemory& memory,
                               const StandbyGame& game,

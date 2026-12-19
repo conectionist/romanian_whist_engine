@@ -1,6 +1,7 @@
 #include <romanian_whist/strategies/ReckonerStrategy.h>
 #include <romanian_whist/AiMoveProvider.h>
 #include <romanian_whist/CardValidator.h>
+#include <romanian_whist/detail/OwnSeat.h>
 #include <romanian_whist/strategies/common/CardMask.h>
 #include <romanian_whist/strategies/reckoner/RolloutEngine.h>
 
@@ -41,6 +42,7 @@ ReckonerStrategy::ReckonerStrategy(reckoner::ReckonerPreset preset,
 void ReckonerStrategy::setSeat(Seat seat)
 {
     mySeat = seat;
+    givenSeat = seat;
     tracker.mySeat = seat.index;
 }
 
@@ -178,28 +180,15 @@ std::optional<Card> ReckonerStrategy::getBestChoice(const PlayContext& context)
 
 void ReckonerStrategy::onGameStarted(const GameEngine& engine)
 {
-    const unsigned int n = engine.getPlayerCount();
-    if(!mySeat && !playerName.empty())
-    {
-        for(unsigned int i = 0; i < n; ++i)
-        {
-            if(engine.getPlayers().at(i).getName() == playerName)
-            {
-                setSeat(Seat{ i });
-                break;
-            }
-        }
-    }
+    // The same Reckoner may have watched an earlier game. Its scores and what it learned about
+    // each seat don't hold for this one.
+    tracker = reckoner::ReckonerTracker{};
+    tracker.rankGapConfScale = knobs.rankGapConfScale;
 
-    // Detect known deterministic opponents (§1.4, §3)
-    for(unsigned int i = 0; i < n; ++i)
-    {
-        const std::string& name = engine.getPlayers().at(i).getName();
-        if(name.find("LowRisk") != std::string::npos || name.find("Ducking") != std::string::npos)
-        {
-            tracker.opponentModels[i].isDeterministic = true;
-        }
-    }
+    mySeat.reset();
+    const Seat own = detail::ownSeat(engine, givenSeat, playerName, "Reckoner");
+    mySeat = own;
+    tracker.mySeat = own.index;
 }
 
 void ReckonerStrategy::onRoundStarted(const GameEngine& engine)

@@ -1,4 +1,5 @@
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include "CardStringMaker.h"
 #include "GameHarness.h"
@@ -11,6 +12,7 @@
 
 #include <algorithm>
 #include <stdexcept>
+#include <utility>
 #include <vector>
 
 using namespace romanian_whist;
@@ -143,13 +145,8 @@ TEST_CASE("CyborgStrategy: a hand its deck cannot encode still gets a legal answ
 
 TEST_CASE("CyborgStrategy: a name that matches no seat is fatal at start", "[cyborg][robustness]")
 {
-    // THE ONE PLACE CYBORG DIVERGES FROM RECKONER. Reckoner leaves its seat
-    // unset here and later plays as though it were seat 0, reading another
-    // player's bids and hand sizes as its own. Cyborg refuses.
-    //
-    // onGameStarted() is the last thing start() does, so this surfaces before a
-    // card is dealt - the earliest anything could tell that the name and the
-    // table disagree.
+    // Without a seat it would read another player's bids and hand sizes as its own. This surfaces
+    // from start(), before a card is dealt.
 
     SECTION("a name nobody at the table has")
     {
@@ -207,6 +204,67 @@ TEST_CASE("CyborgStrategy: a name that matches no seat is fatal at start", "[cyb
         REQUIRE_NOTHROW(engine.run());
         REQUIRE(engine.getStatus() == GameStatus::Finished);
     }
+
+    SECTION("a seat the table doesn't have is refused too")
+    {
+        CyborgStrategy watcher;
+        watcher.setSeat(Seat{ 2 });
+
+        GameEngine engine;
+        engine.addObserver(&watcher);
+
+        REQUIRE_THROWS_AS(engine.start(buildSetup(GameStructure::S_181, buildRoundRobinProviders(2),
+                                                  9u)),
+                          std::logic_error);
+    }
+
+    SECTION("a second game without the name is refused, whatever the first one found")
+    {
+        CyborgStrategy watcher;
+        watcher.setPlayerName("P2");
+        playFullGame(GameStructure::S_181, buildRoundRobinProviders(3), 9, { &watcher });
+
+        GameEngine second;
+        second.addObserver(&watcher);
+
+        REQUIRE_THROWS_AS(second.start(buildSetup(GameStructure::S_181, buildRoundRobinProviders(2),
+                                                  9u)),
+                          std::logic_error);
+    }
+}
+
+TEST_CASE("CyborgStrategy: a second game starts with nothing from the first",
+          "[cyborg][robustness]")
+{
+    // It only watches, so one object can outlive both engines.
+    CyborgStrategy watcher;
+    watcher.setPlayerName("P2");
+
+    // A seat given with setSeat() stays, and one found by name follows the player.
+    const bool seatGiven = GENERATE(false, true);
+    CAPTURE(seatGiven);
+    if(seatGiven)
+        watcher.setSeat(Seat{ 1 });
+
+    playFullGame(GameStructure::S_181, buildRoundRobinProviders(4), 7, { &watcher });
+
+    // The finished game has no hand left, so this one doesn't fit the memory.
+    const std::vector<Card> hand = { Card{ Rank::Ace, Suit::Hearts } };
+    watcher.getBestChoice(PlayContext{ hand, {}, std::nullopt, std::nullopt, 0, 0 });
+    REQUIRE(watcher.getFallbacksTaken() == 1);
+    REQUIRE(watcher.getMemory().roundInitialised);
+
+    // P2 changes places with P0.
+    GameSetup setup = buildSetup(GameStructure::S_181, buildRoundRobinProviders(4), 8);
+    std::swap(setup.seats[0].name, setup.seats[2].name);
+
+    GameEngine second;
+    second.addObserver(&watcher);
+    second.start(std::move(setup));
+
+    CHECK(watcher.getMemory().mySeat == (seatGiven ? 1u : 0u));
+    CHECK_FALSE(watcher.getMemory().roundInitialised);
+    CHECK(watcher.getFallbacksTaken() == 0);
 }
 
 TEST_CASE("CyborgStrategy: a registered strategy still plays a whole legal game",

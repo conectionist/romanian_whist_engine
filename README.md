@@ -1017,10 +1017,6 @@ In every game:
 A stand-in that takes over at the seat's first decision plays exactly the game the same strategy
 plays when seated by `makeCyborgSeat()` or `makeReckonerSeat()`.
 
-One caveat: the Reckoner treats any seat whose name contains `LowRisk` or `Ducking` as a
-deterministic player, whoever sits in it, and `setSeat()` does not change that. A server should not
-let a human take such a name.
-
 ---
 
 ## Upgrading from 3.x

@@ -178,10 +178,10 @@ does *not* call `setSeat()` — it cannot, because a seat index does not exist u
 built the table. What it does is store a name, and `onGameStarted` matches that name against
 `engine.getPlayers()` to resolve the seat (`ReckonerStrategy::onGameStarted` in `src/strategies/ReckonerStrategy.cpp`).
 
-Copy that, with one change: **throw if the name matches nothing.** Reckoner silently leaves its
-seat disengaged and later behaves as though it were seat 0 in a four-player game, which is a
-worse failure than an exception — `onGameStarted` is the last thing `start()` does, so a throw
-there surfaces from the caller's `start()` before a card is dealt.
+Copy that, and **throw if the table has no such name or seat.** A strategy that went on without
+one would read another player's bids and hand sizes as its own. `onGameStarted` is the last thing
+`start()` does, so the throw surfaces from the caller's `start()` before a card is dealt.
+Both strategies get their seat from `detail::ownSeat()`.
 
 ---
 
