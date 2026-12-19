@@ -94,7 +94,10 @@ simulates deals too. See Changed and Removed, below, for what to write instead.
   An always right choice is always played. Otherwise the level draws a label by its percentages and
   plays the best choice with it; when no choice has the label, it plays one with the next better
   label. A level whose arguable and reasonably good percentages are both 0 draws no random number for
-  this. One-card bids are labelled the same way.
+  this. One-card bids are labelled the same way. In measured games Alpha gains about 14 points a
+  game, because it no longer plays at random, and makes fewer than half as many bad choices on the
+  random situations. Beta loses about 7, because it now settles for less on purpose. Gamma gains
+  0.5 and Delta 1.1 (`docs/reckoner-measurements/`).
 - **Alpha simulates.** It samples 60 deals for a card and 100 for a bid, as Beta does, in place of
   answering from the rule-based policy alone; its percentages are 100, 0 and 0, so it plays an
   arguable choice whenever there is one. `K_play` or `K_bid` set to 0 still gives the policy's own

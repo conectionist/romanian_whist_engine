@@ -16,9 +16,13 @@ Ducking, beginners, and a mix):
 | 3. The card to beat counts when choosing a card | [3-winning-card.txt](3-winning-card.txt) | 65.0 | 87.3 | 91.3 | 91.1 |
 | 5. The opener plays its own first card in the simulated bids | [5-opener-first-card.txt](5-opener-first-card.txt) | 65.0 | 96.9 | 101.2 | 101.2 |
 | #87. The voids its own card proves count in the simulation | [87-own-void.txt](87-own-void.txt) | 65.0 | 96.9 | 101.2 | 101.2 |
+| 7. The levels choose by labels and percentages | [7-labels.txt](7-labels.txt) | 79.4 | 90.3 | 101.7 | 102.3 |
 
 Steps 4 and 6 made things worse and were taken back, so they have no result here. The smaller faults listed in
 issue #81 are named by their issue number.
+
+Beta loses points in step 7 on purpose: it now settles for a reasonably good choice most of the time, where it used to
+try for its best one and play at random now and then. Alpha settles for less too, but its random moves cost it more.
 
 Mistakes, which are the choices labelled "clearly wrong", "realistically wrong" or "probably bad", on the reviewed
 situations / on the random ones:
@@ -30,6 +34,7 @@ situations / on the random ones:
 | 3. The card to beat counts when choosing a card | 17.6% / 9.3% | 17.8% / 6.8% | 17.1% / 4.8% | 17.6% / 4.9% |
 | 5. The opener plays its own first card in the simulated bids | 17.6% / 9.3% | 8.1% / 1.7% | 7.3% / 0.8% | 7.5% / 0.8% |
 | #87. The voids its own card proves count in the simulation | 17.6% / 9.3% | 8.1% / 1.7% | 7.3% / 0.8% | 7.5% / 0.8% |
+| 7. The levels choose by labels and percentages | 12.8% / 4.2% | 8.2% / 1.5% | 7.2% / 1.1% | 7.4% / 1.0% |
 | Target | at most 5% | at most 1% | 0% | 0% |
 
 The result files hold much more than this. `reckoner_check compare` shows it for two or three of them.
