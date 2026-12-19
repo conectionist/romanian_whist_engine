@@ -205,17 +205,20 @@ void ReckonerTracker::recordRoundEnd(const std::vector<int>& /*roundScores*/,
     if(runningTotals.size() >= playerCount)
     {
         int maxScore = -100000;
-        unsigned int bestSeat = 0;
+        scoreLeaderSeat.reset();
         for(unsigned int p = 0; p < playerCount; ++p)
         {
             totalScores[p] = runningTotals[p];
             if(totalScores[p] > maxScore)
             {
                 maxScore = totalScores[p];
-                bestSeat = p;
+                scoreLeaderSeat = p;
+            }
+            else if(totalScores[p] == maxScore)
+            {
+                scoreLeaderSeat.reset();
             }
         }
-        scoreLeaderSeat = bestSeat;
     }
 
     // Streak update for my seat

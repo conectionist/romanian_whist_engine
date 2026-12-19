@@ -463,9 +463,10 @@ value(t, tricks[]):                                    // own points less the op
 Labels and bids use `points` alone. For a card, `value` only decides between cards whose points are
 equal within MARGIN (§5.4), so spoiling an opponent never costs the Reckoner a point of its own.
 
-`lambda[o]` = 0.25 by default; 0.5 for the current score leader (and/or the human seat). Because
-a hit is worth 5+ points to you and the sabotage term is scaled down, the AI never sacrifices its
-own bid to hurt someone — but whenever its own outcome is locked in (all remaining cards are sure
+`lambda[o]` = 0.25 by default; 0.5 for the score leader, the one player strictly ahead of all
+others. Before the first round is scored, and while the top score is shared, nobody leads. Because a
+hit is worth 5+ points to you and the sabotage term is scaled down, the AI never sacrifices its own
+bid to hurt someone — but whenever its own outcome is locked in (all remaining cards are sure
 losers, or sure winners) or already busted, the sabotage term is all that is left and the rollouts
 start actively wrecking other people's bids. Three things it discovers on its own:
 

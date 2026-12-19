@@ -55,7 +55,11 @@ public:
     // `{}` is correct here, unlike the base's `bids`: zero is the right score
     // before a game has been scored, so there is nothing to distinguish from.
     std::array<int, MaxPlayers> totalScores{};
-    unsigned int scoreLeaderSeat = 0;
+
+    // The seat strictly ahead of every other. Empty before a round is scored and while the top score
+    // is shared, so that no player is favoured by their seat number.
+    std::optional<unsigned int> scoreLeaderSeat;
+
     unsigned int myConsecutiveWins = 0;
     unsigned int myConsecutiveLosses = 0;
 
