@@ -650,7 +650,7 @@ higher-variance, higher-payoff bids; if far ahead, set RISK < 0. Default RISK = 
 | Declared bid of a deterministic AI (LowRisk, Ducking) | invert its bidding function: samples where it would not have bid that get weight 0.02 | nearly hard |
 | Which loser/winner was played, given the player's mode | rank-gap constraints (§1.4) | soft, conf 0.35–0.98 |
 | Bids and tricks of everyone | targets for simulated opponents, so rollouts predict who fights and who ducks | model |
-| Score standings | sabotage weights λ (leader/human) | policy |
+| Score standings | sabotage weights λ (default / leader) | policy |
 
 Note that the more predictable an opponent is, the more the Sampler knows. LowRisk is fully
 deterministic in both bidding and play, so against a table of LowRisk players the Sampler ends up

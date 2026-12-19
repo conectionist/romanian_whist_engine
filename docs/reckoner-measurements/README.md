@@ -19,9 +19,10 @@ Ducking, beginners, and a mix):
 | 7. The levels choose by labels and percentages | [7-labels.txt](7-labels.txt) | 79.4 | 90.3 | 101.7 | 102.3 |
 
 Steps 4 and 6 made things worse and were taken back, so they have no result here. The smaller faults listed in issue #81
-are named by their issue number. #88 (nobody leads the score while the top is shared) has no row: it shows most in the
-first round of 8-1-8, and these games are all 1-8-1. In a trial with 8-1-8 it changed about 3% of Gamma's and Delta's
-games, and their points stayed the same within the margin.
+are named by their issue number. #88 (nobody leads the score while the top is shared) has no row, because it hardly
+shows in these 1-8-1 games: it changed 32 of Gamma's 6,250, and the average stayed at 101.7. It shows most in the first
+round of 8-1-8. In a trial with 8-1-8 it changed about 3% of Gamma's and Delta's games, and their points stayed the same
+within the margin.
 
 Beta loses points in step 7 on purpose: it now settles for a reasonably good choice most of the time, where it used to
 try for its best one and play at random now and then. Alpha settles for less too, but its random moves cost it more.
