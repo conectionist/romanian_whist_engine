@@ -15,7 +15,7 @@ Five components, layered:
 | **Evaluator** (§2) | Fast, round-shape-aware estimate of a hand's expected tricks | ~0.1–0.3 µs |
 | **Sampler** (§3) | Draws plausible full deals of the unseen cards consistent with the Tracker, weighted by bid plausibility and play consistency | ~3–5 µs per deal |
 | **Base policy** (§4) | Rule-based target-hitting player: DUCK / TAKE / BALANCE modes, sure-win logic, 1-ply "alignment" lookahead. Runs inside every simulation; also the fallback move | ~0.3–1 µs per decision |
-| **Decision layer** (§5, §6) | Bidding and card play by Monte-Carlo rollouts: for each candidate (bid or card), play out the rest of the round over many sampled deals with everyone using the base policy; pick the candidate maximizing expected score (own score + streak bonus − λ·opponents' scores) | 1–50 ms per play, 20–80 ms per bid |
+| **Decision layer** (§5, §6) | Bidding and card play by Monte-Carlo rollouts: for each candidate (bid or card), play out the rest of the round over many sampled deals with everyone using the base policy; label each candidate by its own expected score (streak bonus included) and how often it makes the bid, and play one of the best labels (§5.5) | 1–50 ms per play, 20–80 ms per bid |
 
 The base policy alone already beats LowRisk (memory, sure-win/sure-lose logic, and real
 exact-hit decisions). The MC layer adds lookahead and opponent modeling and is what makes it hard
@@ -23,8 +23,7 @@ for a human.
 
 The method is "determinization" (perfect-information Monte Carlo, as in Bridge and Skat programs).
 Its known bias — strategy fusion, i.e. acting as if you will know the deal later — is kept small by
-using an information-limited rollout policy instead of a double-dummy solver, and by never
-searching more than a few tricks deep exactly.
+using an information-limited rollout policy instead of a double-dummy solver.
 
 ---
 
@@ -401,17 +400,19 @@ choosePlay():
     sep  = unseen ∪ {card now winning the trick, if any}                    // can stand between two of my cards
     cand = one representative per equivalence class:
            c1 ~ c2  iff same suit and (sep & BETWEEN(c1, c2)) == 0          // nothing live or winning between them
-    if following:                                                       // W / Lo as in §4.3
-        if mode == DUCK and (cand ∩ Lo) not empty: cand = cand ∩ Lo     // winning is dominated: costs ≥ 1 point
-        if mode == TAKE and (cand ∩ W)  not empty: cand = cand ∩ W
     if |cand| == 1: return it
-    if rem <= ENDGAME_N: return endgameSolve(cand)                     // optional, §5.5
-    S = drawSamples(K_play)
     base = representative in cand of the class containing basePolicy(me)'s card
-    for c in cand: val[c] = Σ_s w_s · rollout(s, c) / Σ_s w_s        // SAME samples for every c
-    pick = argmax val
-    if val[pick] − val[base] < MARGIN: pick = base                     // §5.4
-    return pick
+    if K_play == 0: return baseAnswer(cand)                                 // below
+    S = drawSamples(K_play);  if S is empty: return baseAnswer(cand)
+    for c in cand: est[c] = Σ_s w_s · rollout(s, c) / Σ_s w_s               // SAME samples for every c
+    labels = labelChoices(est, MARGIN)                                      // §5.5
+    return cand[pickChoice(est, labels, percentages, MARGIN, base)]
+
+baseAnswer(cand):                                                           // no simulation
+    if following: if I need no more tricks, keep the candidates that lose the trick (if any);
+                  if I need every trick left, keep the ones that win it (if any)
+    if one candidate is left: return it
+    return the representative of basePolicy(me)'s card among the candidates left
 ```
 
 Equivalence classes matter: on the first trick of an 8-card hand you often have 8 legal cards
@@ -419,6 +420,10 @@ but only 3–4 distinct decisions. The card that is winning the trick separates 
 although it is on the table and no longer unseen: if ♥10 is winning, then ♥9 and ♥J are two
 different decisions, because one loses the trick and the other wins it. The class of the base
 policy's card is found with the same `sep`.
+
+When simulating, every class is a candidate, the ones that win the trick and the ones that lose it
+alike. A level can settle for a worse choice on purpose (§5.5), and the labels then say which of
+the choices are bad; dropping a candidate beforehand would hide one of them.
 
 ### 5.2 Rollouts
 
@@ -429,7 +434,7 @@ rollout(sample s, my card c, or none):
     finish the trick: each remaining player q plays basePolicy(q, hand_q, target = bid[q])
                       using public info of `state` plus hand_q only
     resolve winner; winner leads; repeat until the round ends
-    return utility(myTricks, tricks[])
+    return (own points, utility, myTricks)                // §5.3
 ```
 
 When choosing a card, c is the candidate. When bidding there is no c: nothing has been played, so
@@ -444,19 +449,25 @@ exactly when you debug.
 Inside rollouts the simulated players use `bid[q]` as targets. A simulated opponent who has already
 missed will duck or grab per §4.1, exactly like a real one.
 
-### 5.3 Utility: own score, streak, sabotage
+### 5.3 Own points, streak, sabotage
 
 ```
-utility(t, tricks[]):
+points(t, tricks[]):                                   // what the Reckoner earns
     own = (t == myBid) ? 5 + myBid : −|myBid − t|
     if R > 1:                                            // streak rule ignores 1-trick rounds
         own += (t == myBid) ? streakBonusIfHit : −streakPenaltyIfMiss
         // both supplied by the engine's streak logic for THIS round (10 when this round would
         // complete a run of 5, otherwise 0 — or whatever your exact rule pays)
+    return own
+
+value(t, tricks[]):                                    // own points less the opponents' share
     sab = 0
     for each opponent o: sab += lambda[o] · ((tricks[o] == bid[o]) ? 5 + bid[o] : −|bid[o] − tricks[o]|)
-    return own − sab
+    return points − sab
 ```
+
+Labels and bids use `points` alone. For a card, `value` only decides between cards whose points are
+equal within MARGIN (§5.4), so spoiling an opponent never costs the Reckoner a point of its own.
 
 `lambda[o]` = 0.25 by default; 0.5 for the current score leader (and/or the human seat). Because
 a hit is worth 5+ points to you and the sabotage term is scaled down, the AI never sacrifices its
@@ -475,20 +486,50 @@ is how you make sure it is not you.
 
 ### 5.4 Regularization
 
-`MARGIN` (≈ 0.15 points with K = 200) stops rollout noise from flipping a decision away from the
-base policy's choice when the candidates are near-equal. It also guarantees the MC layer is never
-worse than the base policy in a measurable way — useful when you tune.
+`MARGIN` (≈ 0.15 points with K = 200) is the size of a difference in own points that rollout noise
+can make. Among the cards with the label that is played, the ones within MARGIN of the most points
+count as equal, and the one with the highest `value` wins. The base policy's card is kept unless
+that winner is ahead of it by MARGIN or more in `value`. So noise cannot flip a decision away from
+the base policy's choice when the candidates are near-equal, and the MC layer is never worse than
+the base policy in a measurable way — useful when you tune. A bid has no base policy's choice and
+a margin of 0, and the opponents' points do not count for it at all.
 
-### 5.5 Optional endgame exact search (Delta preset only)
+### 5.5 Labels and percentages
 
-With `rem <= ENDGAME_N` tricks left, replace rollouts by an exact max-n search per sample: at
-each node the player to move picks the card maximizing their own `utility` (their score, minus
-their sabotage term); return my utility at the root; average over samples. Branching is tiny
-(each player holds `rem` cards), so for N ≤ 4 use `ENDGAME_N = 3` ((3!)^4 ≈ 1.3k leaves per
-sample), for N ≥ 5 use `ENDGAME_N = 2`. Caveat: max-n assumes opponents see the deal, which is
-optimistic about their precision; keep it to the last 2–3 tricks where humans really are that
-precise. Gamma and the presets below it can skip this entirely — the rollouts already get the endgame
-nearly right because the sampler has usually pinned the hands down by then.
+Each choice (a bid, or a card) gets one label, from three numbers the simulated deals give it:
+its average own points, the share of the deals (by weight) in which the bid is made, and whether
+the bid is made in every deal that has weight.
+
+| Label | Meaning |
+|---|---|
+| **always right** | The bid is made in every deal with weight above 0, and there is such a deal. |
+| **wrong** | Made in under 2% of the deals, while another choice is made in at least 10%. |
+| **best** | The most own points of the choices that are not wrong, or within MARGIN of them. |
+| **probably bad** | Makes the bid under 60% as often as the best choice, or is behind it by more than 40% of the scale. |
+| **arguable** | Behind the best choice by more than 15% of the scale, and by at most 40%. |
+| **reasonably good** | Behind the best choice by at most 15% of the scale. |
+
+The scale is what missing the bid by one trick costs: 6 + the bid (for a bid, the bid of the best
+choice), plus the streak bonus, 10, when a streak is at stake, that is when the round counts for
+streaks and one more exact bid or one more miss would complete a run.
+
+A level then plays the best choice of one label:
+
+```
+pickChoice(labels, percentages):
+    if some choice is always right: play the best of those
+    if only "best" has a share: label = best                         // no random number is drawn
+    else: draw label = arguable / reasonably good / best by the three percentages
+    while no choice has label, label = the next better one (up to best)
+    play the best choice with that label                             // §5.4 decides between near equals
+```
+
+The three percentages (`arguablePercent`, `reasonablyGoodPercent`, `bestPercent`) are weights of
+their sum, so a set that does not add up to 100 still works, and a set of zeros plays the best.
+Gamma and Delta play the best choice every time. Alpha and Beta settle for an arguable or a
+reasonably good choice as often as theirs say, but never for a probably bad or a wrong one, and
+never for anything else when a choice is always right. A weaker level then plays like a weaker
+player, not a careless one.
 
 ### 5.6 Worked example (why a human finds this unpleasant)
 
@@ -510,15 +551,18 @@ its weakest card by rank and never notice either effect.
 ## 6. Bidding
 
 The bid is chosen by asking, for every legal value b, "if I commit to b and then play toward it,
-how often do I hit it, and what does that score?" — over sampled deals, with the opponents
-playing toward their own bids (declared ones, or guessed ones for players who bid after me).
+how often do I make it, and what does that score?" — over sampled deals, with the opponents
+playing toward their own bids (declared ones, or guessed ones for players who bid after me). Each
+b then gets a label (§5.5), and the level plays one of the best.
 
 ### 6.1 General rounds (R ≥ 2)
 
 ```
 chooseBid(R, hand, trumpCard, bidsSoFar, forbidden):
     initialize Tracker for the round (nothing played; live = deck minus turn-up)
+    if K_bid == 0: return round(evalHand(hand)) clamped to 0..R, stepped to a legal value
     S = drawSamples(K_bid)                       // weights use only the bids already declared
+    if S is empty: the same as for K_bid == 0
     for s in S:
         for each opponent o with bid[o] == UNBID, in seat order:
             tgt[o] = clamp(round(evalHand(startHand_o) + bias[o]), 0, R)
@@ -529,66 +573,64 @@ chooseBid(R, hand, trumpCard, bidsSoFar, forbidden):
             t_s[b] = tricks I take in rollout(s, none) from trick 1, opener leading, me playing the
                      base policy with target b, opponents with targets tgt[]
     for b in 0..R with b != forbidden:
-        U[b] = Σ_s w_s · ( score(t_s[b], b) + streakTerm(t_s[b] == b) − sab_s[b] ) / Σ_s w_s
-               where score(t, b) = (t == b) ? 5 + b : −|b − t|
-               and sab_s[b] is the opponents' share of §5.3: their scores in rollout(s, none), against
-               their declared bids or tgt[], scaled by lambda
-        P[b] = Σ_s w_s · [t_s[b] == b] / Σ_s w_s        // the share of samples where I make my bid
-        if hitSharpening != 1 and U[b] > 0:
-            U[b] = U[b] · P[b]^hitSharpening
-    return argmax U[b]; ties → lower b
+        points[b] = Σ_s w_s · ( score(t_s[b], b) + streakTerm(t_s[b] == b) ) / Σ_s w_s
+                    where score(t, b) = (t == b) ? 5 + b : −|b − t|
+        made[b]   = Σ_s w_s · [t_s[b] == b] / Σ_s w_s        // the share of samples where I make my bid
+        always[b] = every sample with w_s > 0 has t_s[b] == b
+    labels = labelChoices(points, made, always, margin = 0)  // §5.5
+    return the b that pickChoice() plays
 ```
+
+The opponents' points do not count for a bid. A bid is judged by what it gives the Reckoner, and
+by how often it is made: a bid that is made in under 2% of the deals while another is made in at
+least 10% is wrong, whatever its points, and one made under 60% as often as the best bid is
+probably bad. Nothing is multiplied by the chance of making the bid.
 
 What this captures that LowRisk cannot:
 
 - **Table pressure.** If the players before me bid high (sum near or above R), the simulated
-  opponents fight for tricks, my rollouts take fewer, and U peaks lower — the classic "everyone
-  wants tricks, so bid low and let them collide". If they bid low, tricks get forced onto
-  someone and U peaks higher. No hand-crafted adjustment needed; it falls out of the rollouts.
+  opponents fight for tricks, my rollouts take fewer, and the points peak lower — the classic
+  "everyone wants tricks, so bid low and let them collide". If they bid low, tricks get forced onto
+  someone and the points peak higher. No hand-crafted adjustment needed; it falls out of the
+  rollouts.
 - **Trump length and control.** A long trump suit draws trumps in the rollout and then cashes
   side winners; a short one gets over-ruffed. The base policy plays both correctly, so the hit
   curve reflects it.
 - **Steerability, not just strength.** A hand of aces and deuces hits many targets; a hand of
-  all middle cards hits none reliably. U[b] measures P(hit b) *given that I steer toward b*,
+  all middle cards hits none reliably. `made[b]` measures P(hit b) *given that I steer toward b*,
   which is what the scoring rule pays for.
 - **Voids from round shape.** In short rounds the sampler deals opponents 2–3 cards each, so
   voids and ruffs dominate the rollouts and aces are discounted automatically.
 
 The rollouts use the base policy for me, which is weaker than the MC player that will actually
-play the hand, so U is slightly conservative. That bias is in the safe direction (it prefers
-bids with high simulated hit rate).
+play the hand, so the points are slightly conservative. That bias is in the safe direction (it
+prefers bids with a high simulated hit rate).
 
-`hitSharpening` (§9 lists the value of each level) pushes further the same way: a positive U is
-multiplied by `P(hit)^hitSharpening`, so a bid that is often missed gives up part of its value.
-Two rules apply:
-
-- A bid is met when the tricks I take equal the bid, not when the points are above 0. The points
-  have the opponents' share taken off, so they can be below 0 for a bid that was made.
-- Only a positive U is scaled. A negative U multiplied by a small `P(hit)` moves toward 0, so an
-  unlikely bid would look better, and a bid that is never met would be scaled to 0 and beat every
-  bid that loses. A U of 0 or below is left as it is.
-
-At 1 the sharpening is off.
+A bid is met when the tricks I take equal the bid, not when the points are above 0.
 
 ### 6.2 One-trick rounds
 
-Play is forced, so the only question is P(my card wins). Either compute it exactly (enumerate
-the leader's card if I do not lead, then `hyper0` for the remaining opponents) or just run the
-generic sampler with K = 2000 — rollouts are one card each. Then:
+Play is forced, so the only question is P(my card wins), which is p. Each sampled deal is played
+out directly, one card each, with K = 200 deals whatever `K_bid` is, unless `K_bid` is 0. The two
+bids score
 
 ```
-EU(bid 1) = 7p − 1,   EU(bid 0) = 5 − 6p     →   bid 1  iff  p > 6/13 ≈ 0.46
+points(bid 1) = 7p − 1,   points(bid 0) = 5 − 6p     →   bid 1 earns more iff p > 6/13 ≈ 0.46
 ```
 
-subject to `forbidden`. The last bidder in a 1-trick round is always fully forced, and the
-streak rule ignores these rounds, so nothing more is needed.
+and are labelled as in §5.5, with a margin of 0. Bid 1 is made in the share p of the deals and bid 0
+in the share 1 − p, and a card that wins in every deal makes bid 1 always right (one that wins in
+none, bid 0). The `forbidden` bid is removed first: the last bidder in a 1-trick round is always
+fully forced, and the streak rule ignores these rounds, so nothing more is needed. With `K_bid` = 0
+the bid is 1 iff `evalHand` is above the same 6/13.
 
 ### 6.3 The last-bidder restriction
 
 LowRisk steps down by one when its ideal is barred. Reckoner simply removes the barred value from
-the candidate set and takes the best of the rest, which picks up or down depending on whether the
-hand is easier to *push* (extra trumps, long suit, ruff potential) or to *shed* (few unavoidable
-winners). Frequently the barred value is not even the mode, in which case nothing changes.
+the candidate set and labels the rest, which picks up or down depending on whether the hand is
+easier to *push* (extra trumps, long suit, ruff potential) or to *shed* (few unavoidable
+winners). Frequently the barred value is not even the best one, in which case nothing changes.
+Without a simulation the estimate `round(evalHand)` steps down by one, or up from 0.
 
 ### 6.4 Standings-aware risk (optional)
 
@@ -643,26 +685,26 @@ constraints are not wired correctly.
 
 | Knob | Meaning | Alpha | Beta | Gamma | Delta |
 |---|---|---|---|---|---|
-| `K_play` | samples per play decision (0 = base policy only) | 0 | 60 | 200 | 400 |
-| `K_bid` | samples per bid (0 = bid `round(evalHand)` with the ±1 restriction fix) | 0 | 100 | 250 | 500 |
-| memory | Tracker scope | current trick only | full | full | full |
-| bid weighting `sigma` | width of bid plausibility (off = uniform) | off | 1.5 | 1.2 + calibration | 1.0 + calibration |
+| `K_play` | samples per play decision (0 = base policy only) | 60 | 60 | 200 | 400 |
+| `K_bid` | samples per bid (0 = bid `round(evalHand)` with the ±1 restriction fix) | 100 | 100 | 250 | 500 |
 | rank-gap `conf` scale | multiplier on §1.4 confidences | 0 | 0.5 | 1.0 | 1.0 |
 | `lambda` | sabotage weight (default / leader) | 0 | 0.15 / 0.15 | 0.25 / 0.5 | 0.4 / 0.6 |
-| `MARGIN` | stickiness to base-policy move | – | 0.3 | 0.15 | 0.1 |
-| `ENDGAME_N` | exact max-n depth | 0 | 0 | 0 | 2–3 |
-| `epsilon` | random legal card with this probability (dumbing-down) | 0.15 | 0.05 | 0 | 0 |
-| bid noise | add ±1 to the bid with this probability | 0.2 | 0.05 | 0 | 0 |
-| `hitSharpening` | P(hit) sharpening in bidding | 1 | 1 | 0.9 | 0.85 |
+| `margin` | how close to the best a card must be to count as equal (§5.4) | 0.3 | 0.3 | 0.15 | 0.1 |
+| `arguablePercent` | weight of playing an arguable choice (§5.5) | 100 | 5 | 0 | 0 |
+| `reasonablyGoodPercent` | weight of playing a reasonably good choice | 0 | 95 | 0 | 0 |
+| `bestPercent` | weight of playing the best choice | 0 | 0 | 100 | 100 |
+
+The three percentages are weights of their sum, so 5 and 95 mean the same as 50 and 950. A set
+that is all 0 plays the best choice.
 
 Evaluator / base-policy constants, same at every level: `CATCH` 0.7, `RUFF_W` 0.4, `LONG_W` 0.5,
 `WASTE_BONUS` 0.4, `ESS_MIN` 0.25. Tune them by tournament, not by hand.
 
-The presets were designed as a ladder: Alpha roughly LowRisk-with-memory, Beta already beating
-LowRisk clearly, Gamma the target "skilled human" setting, Delta adding the endgame solver and
-heavier sampling. In play Alpha is clearly the weakest, and Gamma and Delta are about equally strong,
-a little ahead of Beta. Delta gains nothing yet from searching more than Gamma, which is why the
-presets carry neutral names rather than difficulty labels.
+The presets are a ladder. Alpha simulates few deals, ignores the rank-gap hints and the opponents'
+points, and often settles for an arguable choice. Beta simulates as many deals but takes the
+opponents' play into account and settles for a reasonably good choice. Gamma is the target "skilled
+human" setting and always plays the best choice. Delta samples more deals and weighs the
+opponents' points more. The presets carry neutral names rather than difficulty labels.
 
 Tuning method: round-robin tournaments of ≥ 5,000 rounds per configuration, fixed RNG seeds,
 coordinate-descent on one knob at a time, metric = mean points per round at a mixed table
@@ -688,7 +730,6 @@ Single-threaded, modern x86, C++ with bitmasks (all estimates; measure):
 | **Play decision**, worst case (trick 1 of an 8-card round, 6 players, 8 distinct candidates, K = 200 → 1,600 rollouts) | 20–60 ms |
 | **Play decision**, typical (later tricks, 2–4 candidates after equivalence/domination pruning) | 1–10 ms |
 | **Bid**, K = 250 × 9 targets = 2,250 rollouts | 30–80 ms, once per round |
-| Endgame max-n, K = 100, N ≤ 4, `ENDGAME_N` = 3 | 10–50 ms |
 
 Samples are independent, so `K` splits across cores trivially (std::thread / OpenMP); with 4
 cores every decision lands under ~15 ms. If you want a hard real-time budget, make `K` adaptive:
@@ -706,12 +747,12 @@ Implementation notes:
 - Sanity assertions that catch rules bugs early: the sampler never needs the void-relaxation
   fallback; the sum of sampled hand sizes plus dead equals `|unseen|`; every rollout ends with
   `Σ tricks == R`.
-- Ablation harness: switch off memory, bid weighting, rank-gap constraints, sabotage, and the
-  alignment rule one at a time and check each costs points. That tells you which parts are
+- Ablation harness: switch off the rank-gap constraints, the sabotage weight and the alignment
+  rule one at a time and check each costs points. That tells you which parts are
   actually doing the work at your table sizes and is the fastest way to find a mis-wired
   inference.
 - Strategy-fusion check: if the AI starts making "hero" plays that only work when it knows the
-  deal, lower `K_play`'s reliance by raising `MARGIN`, or make sure the base policy inside
+  deal, lower `K_play`'s reliance by raising `margin`, or make sure the base policy inside
   rollouts is really information-limited (no peeking at sampled hands).
 
 ---
@@ -762,7 +803,7 @@ red. See [issue #16](https://github.com/conectionist/romanian_whist_engine/issue
 
 ### What the suite does about them today
 
-`tests/ReckonerRobustnessTests.cpp` covers the drift cases at the **Alpha** preset specifically,
-because `K_play = 0` means Alpha answers from the base policy and never enters the rollout. That
-keeps the suite UBSan-clean at the cost of real coverage: no test currently exercises drift
-*through* the rollout, which is the path Gamma and Delta take. That coverage returns with #16.
+`tests/ReckonerRobustnessTests.cpp` covers the drift cases with `K_play = 0` and `K_bid = 0`, so the
+base policy answers and the rollout is never entered. That keeps the suite UBSan-clean at the cost
+of real coverage: no test currently exercises drift *through* the rollout, which is the path every
+simulating level takes. That coverage returns with #16.

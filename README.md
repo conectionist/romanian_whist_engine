@@ -926,7 +926,7 @@ whatever you set up before the call, because nothing else will.
 | `LowRiskStrategy` | Bids the tricks its hand will take whether it wants them or not — usually 0 — then plays to that bid: takes tricks as cheaply as it can while it still owes some, and ducks every trick after that |
 | `DuckingStrategy` | Bids 0 come what may and never chases a trick, dumping its highest cards at the moments they cannot win |
 | `CyborgStrategy` | Counts every card played and prices each one exactly, then bids for the best expected score and plays to hit that bid. Rule-based and deterministic, with one strength; about half a microsecond a decision. **Needs registering as an observer — see below.** |
-| `ReckonerStrategy` | Counts every card played and searches imagined deals before each decision. Four presets, `Alpha` to `Delta`, from memoryless to solving the endgame exactly; the names are neutral because more search does not always mean stronger play: `Gamma` and `Delta` are about equally strong. **Needs registering as an observer — see below.** |
+| `ReckonerStrategy` | Counts every card played and searches imagined deals before each decision. Four presets, `Alpha` to `Delta`, that differ in how many deals they sample, how much they weigh the opponents' points and how often they settle for a choice that is not the best; the names are neutral, not a difficulty ladder. **Needs registering as an observer — see below.** |
 
 The two low-risk strategies share their judgement calls through
 `<romanian_whist/strategies/TrickHeuristics.h>`, which is public — reuse it rather than
@@ -1004,7 +1004,7 @@ The other four strategies decide from the context alone and need nothing.
 `tests/StandbyTests.cpp` holds the engine to this:
 
 - A stand-in takes a seat over at each kind of moment, early or late in the game, and plays the
-  game out. The Cyborg and Reckoner Alpha do this at every table size; the slower presets do it at
+  game out. The Cyborg and Reckoner Alpha do this at every table size; Beta, Gamma and Delta do it at
   fewer sizes.
 - In other games the seat is shared: the stand-in makes one decision in three.
 
@@ -1056,8 +1056,8 @@ include/romanian_whist/     public headers — this is the include root
 ├── strategies/             IStrategy + the six bundled strategies
 │   ├── common/             shared across strategies: round memory, card bitmasks
 │   ├── cyborg/             CyborgStrategy's internals: odds, bidding, plan, play, knobs
-│   └── reckoner/           ReckonerStrategy's internals: sampler, rollout, evaluator,
-│                           and the guessing half of its tracker
+│   └── reckoner/           ReckonerStrategy's internals: sampler, rollout, choice labels,
+│                           evaluator, and the guessing half of its tracker
 └── detail/                 internal; not part of the public contract
 src/                        implementation
 tests/                      Catch2 suite (see Running the tests)

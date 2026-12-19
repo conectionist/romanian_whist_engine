@@ -162,7 +162,7 @@ From the tournament tests in `tests/CyborgTournamentTests.cpp`, which pin these 
 | Table | Cyborg | Others |
 |---|---|---|
 | 1 Cyborg, 3 LowRisk (80 games) | **76.2** | LowRisk 61.0 |
-| 1 Cyborg, 1 Reckoner `beta()`, 2 LowRisk (15 games) | 67.7 | Reckoner **89.0**, LowRisk 57.4 |
+| 1 Cyborg, 1 Reckoner `beta()`, 2 LowRisk (15 games) | 74.6 | Reckoner **93.7**, LowRisk 59.5 |
 
 Against LowRisk it is ahead at every table size — by 17.2, 11.3, 15.1 and 10.9 points a game
 at 2, 3, 5 and 6 players, and by 7.2 in the 8-1-8 structure (smaller samples). The Reckoner is
@@ -184,21 +184,28 @@ void in which suit, what everyone bid — and searches over deals consistent wit
 each decision.
 
 Four presets, which differ only in the numbers behind them. Their names are deliberately
-neutral, not a difficulty ladder: each one searches more than the one before, but more search
-does not always make it stronger. `alpha()` is clearly the weakest, and `gamma()` and `delta()`
-are about equally strong, a little ahead of `beta()`.
+neutral, not a difficulty ladder. All four keep the model of the whole round. They differ in
+how many deals they sample, how much they weigh the opponents' points, and how often they settle
+for a choice that is not the best.
 
-| Preset | Memory | Deals sampled per card | Notable |
+For each card or bid it can play, the Reckoner plays out the rest of the round over the sampled
+deals and gives the choice a label from the results: wrong, probably bad, arguable, reasonably
+good, best, or always right. It never plays one of the first three on purpose. The knobs
+`arguablePercent`, `reasonablyGoodPercent` and `bestPercent` say how often a preset plays an
+arguable, a reasonably good or the best choice. When there is none with the label it drew, it
+plays the next better one.
+
+| Preset | Deals sampled per card | Deals sampled per bid | Notable |
 |---|---|---|---|
-| `ReckonerKnobs::alpha()` | the current trick only | none | Plays a random legal card 15% of the time |
-| `ReckonerKnobs::beta()` | the full round | 60 | Beats `LowRiskStrategy` clearly |
-| `ReckonerKnobs::gamma()` | the full round | 200 | Weighs breaking the score leader's bid at double |
-| `ReckonerKnobs::delta()` | the full round | 400 | Solves the last two tricks exactly |
+| `ReckonerKnobs::alpha()` | 60 | 100 | Plays an arguable choice when there is one; ignores the opponents' points |
+| `ReckonerKnobs::beta()` | 60 | 100 | Plays a reasonably good choice 95% of the time and an arguable one 5% |
+| `ReckonerKnobs::gamma()` | 200 | 250 | Plays the best choice; weighs breaking the score leader's bid at double |
+| `ReckonerKnobs::delta()` | 400 | 500 | Plays the best choice; weighs the opponents' points the most |
 
 Every knob behind them is tabulated in
-[romanian-whist-reckoner-ai.md](romanian-whist-reckoner-ai.md) §9. `alpha()` samples nothing,
-so it costs about what `LowRiskStrategy` costs; `delta()` is the only strategy here whose
-decisions are measurable in milliseconds rather than microseconds.
+[romanian-whist-reckoner-ai.md](romanian-whist-reckoner-ai.md) §9. A decision costs more the
+more deals are sampled: `delta()` is the one whose decisions are the slowest, measured in
+milliseconds rather than microseconds.
 
 ### It has to be registered as an observer
 
@@ -226,8 +233,8 @@ register it there. That is a real constraint on such clients and not merely a co
 
 ### Seeding
 
-Like `RandomCardStrategy`, it draws: the deal sampler, the `alpha()` preset's random-card roll
-and the bid noise all come from one `std::mt19937` seeded once at construction. Pass a seed
+Like `RandomCardStrategy`, it draws: the deal sampler and the draw between labels come from one
+`std::mt19937` seeded once at construction. Pass a seed
 for a reproducible game; without one it takes `std::random_device` once. Note that
 reproducibility holds for the same deal against the same opponents — the generator is
 consumed per decision, so a different card upstream shifts everything after it.
