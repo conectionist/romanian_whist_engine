@@ -9,8 +9,9 @@ This project follows [Semantic Versioning](https://semver.org/). The version liv
 compatibility for code that sets or reads them.** Each level now labels the cards or bids it can
 play from the deals it simulates, and plays the best choice or settles for a lesser one as often as
 its three new percentages say. It never plays a wrong or probably bad choice on purpose. Alpha now
-simulates deals too. `ReckonerTracker::scoreLeaderSeat` also has a new type, which can break code
-that reads it. See Changed and Removed, below, for what to write instead.
+simulates deals too. `ReckonerTracker::scoreLeaderSeat` also has a new type, and
+`OpponentModel::isDeterministic` is gone, which can break code that reads them. See Changed and
+Removed, below, for what to write instead.
 
 ### Added
 
@@ -84,6 +85,17 @@ that reads it. See Changed and Removed, below, for what to write instead.
   took seat 0 for the leader, and when players shared the top score, the one in the lowest seat. Now
   a player leads only when strictly ahead, and otherwise every opponent counts the same. It changes
   which of two nearly equal cards they play, and only now and then.
+- **The Reckoner no longer judges players by their names.** It took any player whose name contains
+  "LowRisk" or "Ducking" for that computer player, whoever it was. It then read every bid by
+  LowRisk's rule, so a Ducking player's bid of 0 meant a hand without aces, and it didn't know that
+  LowRisk bids one less when its bid is forbidden. Every player is now judged by their bids and
+  cards alone. Games in which nobody has such a name don't change.
+- **A Reckoner or Cyborg used for a second game starts it afresh.** If the same strategy object
+  watched a second game, the Reckoner kept the first one's scores, leader, streaks and what it had
+  learned about each seat, and both kept the seat they had found by name, even if their player now
+  sat elsewhere. Now the Reckoner clears all of it, and both look their name up again in every game.
+  A seat given with `setSeat()` stays. Building a new strategy for every game, as
+  `makeReckonerSeat()` and `makeCyborgSeat()` do, plays as before.
 
 ### Changed
 
@@ -141,6 +153,8 @@ that reads it. See Changed and Removed, below, for what to write instead.
   declaration of `RolloutEngine::endgameSearch()`.** Nothing read them: every level already kept
   the memory of the whole round, and none searched the endgame exactly. The function was never
   defined. Delete the lines that set them.
+- **`reckoner::OpponentModel::isDeterministic` is removed.** It marked a player recognised by name
+  (see Fixed). Delete the lines that read or set it.
 
 ## 6.0.0
 

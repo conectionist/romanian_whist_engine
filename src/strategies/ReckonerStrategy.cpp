@@ -41,6 +41,7 @@ ReckonerStrategy::ReckonerStrategy(reckoner::ReckonerPreset preset,
 void ReckonerStrategy::setSeat(Seat seat)
 {
     mySeat = seat;
+    seatGiven = true;
     tracker.mySeat = seat.index;
 }
 
@@ -178,28 +179,25 @@ std::optional<Card> ReckonerStrategy::getBestChoice(const PlayContext& context)
 
 void ReckonerStrategy::onGameStarted(const GameEngine& engine)
 {
-    const unsigned int n = engine.getPlayerCount();
-    if(!mySeat && !playerName.empty())
+    // The same Reckoner may have watched an earlier game. Its scores and what it learned about
+    // each seat don't hold for this one.
+    tracker = reckoner::ReckonerTracker{};
+    tracker.rankGapConfScale = knobs.rankGapConfScale;
+
+    if(!seatGiven)
     {
-        for(unsigned int i = 0; i < n; ++i)
+        mySeat.reset();
+        for(unsigned int i = 0; i < engine.getPlayerCount(); ++i)
         {
             if(engine.getPlayers().at(i).getName() == playerName)
             {
-                setSeat(Seat{ i });
+                mySeat = Seat{ i };
                 break;
             }
         }
     }
 
-    // Detect known deterministic opponents (§1.4, §3)
-    for(unsigned int i = 0; i < n; ++i)
-    {
-        const std::string& name = engine.getPlayers().at(i).getName();
-        if(name.find("LowRisk") != std::string::npos || name.find("Ducking") != std::string::npos)
-        {
-            tracker.opponentModels[i].isDeterministic = true;
-        }
-    }
+    tracker.mySeat = mySeat ? mySeat->index : 0;
 }
 
 void ReckonerStrategy::onRoundStarted(const GameEngine& engine)

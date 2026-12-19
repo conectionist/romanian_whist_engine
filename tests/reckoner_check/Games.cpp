@@ -174,8 +174,6 @@ GameResult playGame(Table table, unsigned int players, Level level, unsigned int
 
     for(unsigned int seat = 0; seat < players; ++seat)
     {
-        // Says nothing about who sits there: the Reckoner plays differently against a seat with
-        // LowRisk or Ducking in its name, and players don't give it that hint.
         const std::string name = "P" + std::to_string(seat);
 
         if(seat == measuredSeat)

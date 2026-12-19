@@ -26,7 +26,6 @@ struct OpponentModel
     unsigned int sampleCount = 0;
     float sumResiduals = 0.0f;
     float sumSqResiduals = 0.0f;
-    bool isDeterministic = false; // true if LowRisk or Ducking
 };
 
 // Round memory plus the two things only Reckoner does with it: soft "rank-gap"

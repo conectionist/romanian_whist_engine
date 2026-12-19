@@ -1,4 +1,5 @@
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include "CardStringMaker.h"
 #include "GameHarness.h"
@@ -11,6 +12,7 @@
 
 #include <algorithm>
 #include <stdexcept>
+#include <utility>
 #include <vector>
 
 using namespace romanian_whist;
@@ -207,6 +209,31 @@ TEST_CASE("CyborgStrategy: a name that matches no seat is fatal at start", "[cyb
         REQUIRE_NOTHROW(engine.run());
         REQUIRE(engine.getStatus() == GameStatus::Finished);
     }
+}
+
+TEST_CASE("CyborgStrategy: a second game finds its seat anew", "[cyborg][robustness]")
+{
+    // It only watches, so one object can outlive both engines.
+    CyborgStrategy watcher;
+    watcher.setPlayerName("P2");
+
+    // A seat given with setSeat() stays, and one found by name follows the player.
+    const bool seatGiven = GENERATE(false, true);
+    CAPTURE(seatGiven);
+    if(seatGiven)
+        watcher.setSeat(Seat{ 1 });
+
+    playFullGame(GameStructure::S_181, buildRoundRobinProviders(4), 7, { &watcher });
+
+    // P2 changes places with P0.
+    GameSetup setup = buildSetup(GameStructure::S_181, buildRoundRobinProviders(4), 8);
+    std::swap(setup.seats[0].name, setup.seats[2].name);
+
+    GameEngine second;
+    second.addObserver(&watcher);
+    second.start(std::move(setup));
+
+    CHECK(watcher.getMemory().mySeat == (seatGiven ? 1u : 0u));
 }
 
 TEST_CASE("CyborgStrategy: a registered strategy still plays a whole legal game",

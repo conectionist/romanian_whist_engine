@@ -3,65 +3,16 @@
 #include <algorithm>
 #include <cmath>
 #include <numeric>
-#include <utility>
 
 namespace romanian_whist::reckoner
 {
 
 using namespace common;
 
-namespace
-{
-
-unsigned int simulateLowRiskBid(Mask startHand, std::optional<Suit> trumpSuit,
-                                unsigned int playerCount)
-{
-    std::vector<Card> cards = maskToCards(startHand, playerCount);
-    std::optional<Card> trumpPlaceholder = std::nullopt;
-    if(trumpSuit)
-    {
-        // LowRisk only inspects trump.suit, so any rank in trumpSuit works
-        trumpPlaceholder = Card{ Rank::Ace, *trumpSuit };
-    }
-
-    unsigned int winners = 0;
-    unsigned int trumpLength = 0;
-
-    for(const Card& c : cards)
-    {
-        if(trumpPlaceholder && c.suit == trumpPlaceholder->suit)
-        {
-            trumpLength++;
-            if(c.rank == Rank::King || c.rank == Rank::Ace)
-                winners++;
-        }
-        else if(c.rank == Rank::Ace)
-        {
-            winners++;
-        }
-    }
-
-    if(trumpPlaceholder && trumpLength > 2)
-    {
-        winners += (trumpLength - 2);
-    }
-
-    return std::min<unsigned int>(winners, static_cast<unsigned int>(cards.size()));
-}
-
-} // namespace
-
 float Sampler::computeBidLikelihood(const ReckonerTracker& tracker, unsigned int opponent, int bid,
                                     Mask startHand, float sigmaMultiplier)
 {
     const auto& model = tracker.opponentModels[opponent];
-    if(model.isDeterministic)
-    {
-        const unsigned int simulated = simulateLowRiskBid(startHand, tracker.trumpSuit,
-                                                          tracker.playerCount);
-        return std::cmp_equal(simulated, bid) ? 1.0f : 0.02f;
-    }
-
     const float eO = evalHand(startHand, opponent, tracker.initialContext);
     const float diff = static_cast<float>(bid) - eO - model.bias;
     const float sig = std::max(0.2f, model.sigma * sigmaMultiplier);

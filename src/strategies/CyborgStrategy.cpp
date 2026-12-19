@@ -20,6 +20,7 @@ CyborgStrategy::CyborgStrategy(cyborg::CyborgKnobs _knobs) : knobs(_knobs)
 void CyborgStrategy::setSeat(Seat seat)
 {
     mySeat = seat;
+    seatGiven = true;
     memory.mySeat = seat.index;
 }
 
@@ -346,8 +347,11 @@ void CyborgStrategy::onGameStarted(const GameEngine& engine)
 {
     // An explicit setSeat() wins, and is the escape hatch for a Cyborg watching
     // a seat it does not occupy.
-    if(mySeat)
+    if(seatGiven)
         return;
+
+    // The same Cyborg may have sat elsewhere in an earlier game.
+    mySeat.reset();
 
     const unsigned int n = engine.getPlayerCount();
 
@@ -355,7 +359,8 @@ void CyborgStrategy::onGameStarted(const GameEngine& engine)
     {
         if(engine.getPlayers().at(i).getName() == playerName)
         {
-            setSeat(Seat{ i });
+            mySeat = Seat{ i };
+            memory.mySeat = i;
             return;
         }
     }
