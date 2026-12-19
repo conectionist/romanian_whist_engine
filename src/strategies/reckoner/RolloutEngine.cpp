@@ -422,8 +422,9 @@ CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
 
     const CardId baseRep = findEquivalentRepresentative(baseMove, candidates, separators, profile);
 
-    // Without a simulation the base policy's card answers.
-    if(knobs.K_play == 0)
+    // Without a simulation the base policy's card answers. A tracker that has missed events gets
+    // none: its deals would leave a simulated seat without a card, or play on past the last trick.
+    if(knobs.K_play == 0 || popcount(myHand) != rem)
         return baseRep;
 
     const auto samples = Sampler::drawSamples(knobs.K_play, tracker, myHand, rng);
@@ -468,6 +469,10 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
                                       const ReckonerTracker& tracker, const ReckonerKnobs& knobs,
                                       std::mt19937& rng)
 {
+    // A tracker that has missed the start of the round cannot deal it.
+    const bool canSimulate = knobs.K_bid > 0 && tracker.roundTrickCount == R
+                          && tracker.completedTricks.empty() && std::cmp_equal(popcount(myHand), R);
+
     // 1-trick rounds (§6.2)
     if(R == 1)
     {
@@ -483,7 +488,7 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
             return (e > common::THRESHOLD_ONE_TRICK) ? 1u : 0u;
         };
 
-        if(knobs.K_bid == 0)
+        if(!canSimulate)
             return bidByHand();
 
         // Estimate P(win) using samples
@@ -561,26 +566,21 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
     }
 
     // General rounds (R >= 2, §6.1)
-    if(knobs.K_bid == 0)
+    const auto bidByHand = [&]
     {
         const float e = evalHand(myHand, tracker.mySeat, tracker.initialContext);
         int b = std::clamp(static_cast<int>(std::round(e)), 0, static_cast<int>(R));
         if(forbiddenBet && std::cmp_equal(b, *forbiddenBet))
-        {
             b = (b == 0) ? 1 : b - 1;
-        }
         return static_cast<unsigned int>(b);
-    }
+    };
+
+    if(!canSimulate)
+        return bidByHand();
 
     const auto samples = Sampler::drawSamples(knobs.K_bid, tracker, myHand, rng);
     if(samples.empty())
-    {
-        const float e = evalHand(myHand, tracker.mySeat, tracker.initialContext);
-        int b = std::clamp(static_cast<int>(std::round(e)), 0, static_cast<int>(R));
-        if(forbiddenBet && std::cmp_equal(b, *forbiddenBet))
-            b = (b == 0) ? 1 : b - 1;
-        return static_cast<unsigned int>(b);
-    }
+        return bidByHand();
 
     const unsigned int lastBidder = (tracker.opener + tracker.playerCount - 1)
                                   % tracker.playerCount;

@@ -72,6 +72,12 @@ simulates deals too. See Changed and Removed, below, for what to write instead.
   bids, whose simulations have no card to weigh. In measured games about 1 game in 25 to 30 plays
   differently, but the points and the choices on the reviewed situations don't change beyond the
   margins (`docs/reckoner-measurements/`).
+- **A Reckoner that missed the start of a round no longer hangs.** It simulated from what it had
+  tracked, even when that didn't fit the hand it was asked about. After a finished round the number
+  of tricks left went below 0, and the simulation practically never ended. A card or a bid is now
+  only simulated when the hand has as many cards as the tracked round has tricks left; otherwise the
+  rule-based policy or the hand's estimate answers. Games in which the Reckoner sees every event
+  don't change.
 
 ### Changed
 
