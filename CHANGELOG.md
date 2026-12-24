@@ -130,10 +130,12 @@ Removed, below, for what to write instead.
   hand closest to the tricks it still needs. The Reckoner's own cards change too: it plays this
   card when it can't simulate the rest of the round, and prefers it when another card scores only a
   hair better. A player weighing whether to win or lose a trick also no longer counts the card it
-  plays as one an opponent might hold. Four of the situations Gamma and Delta got wrong are now right, and
-  in a trial Gamma and Delta gained about 2.8 points a game, Beta 1.7 and Alpha 0.8. Games with a
-  Reckoner play out differently, so Beta's pinned scores in `ReckonerStrategyTests.cpp` and the
-  Reckoner's line in `docs/STRATEGIES.md` move.
+  plays as one an opponent might hold. Every level gains points: Alpha 1.4 a game, Beta 2.4, Gamma
+  2.9 and Delta 3.3 in 1-8-1, and 2.3 to 5.8 in 8-1-8. Gamma and Delta get four more situations
+  right and one more wrong, a bid of 6 where 4 is best: the hand estimate counts a card as a likely
+  winner even when its owner never gets to lead its suit. Games with a Reckoner play out
+  differently, so Beta's pinned scores in `ReckonerStrategyTests.cpp` and the Reckoner's line in
+  `docs/STRATEGIES.md` move.
 
 ### Changed
 
