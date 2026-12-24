@@ -57,7 +57,8 @@ public:
 
     // Direct standalone hooks (§1.6)
     void onRoundStart(unsigned int n, unsigned int r, std::optional<Card> trump,
-                      unsigned int openerSeat, unsigned int mySeatIdx);
+                      unsigned int openerSeat, unsigned int mySeatIdx,
+                      RoundType type = RoundType::Normal);
     void onBid(unsigned int seat, unsigned int value);
     void onCardPlayed(unsigned int seat, const Card& card);
     void onTrickWon(unsigned int winner);

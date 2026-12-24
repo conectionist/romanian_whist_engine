@@ -138,6 +138,7 @@ Result measure(const RunOptions& options, const ProgressFunction& progress)
         settings.reckonerGames = 0;
         settings.tables.clear();
         settings.players.clear();
+        settings.rules = {};
     }
     else
     {
@@ -230,7 +231,7 @@ Result measure(const RunOptions& options, const ProgressFunction& progress)
         const GameJob& job = gameJobs[i];
         const ComboResult& combo = result.games[job.combo];
         played[job.combo][job.game] = playGame(combo.table, combo.players, combo.level, job.game,
-                                               settings.seed);
+                                               settings.seed, settings.rules);
     }, [&](std::size_t done) { gameProgress.update(done); });
 
     for(std::size_t c = 0; c < result.games.size(); ++c)

@@ -254,6 +254,10 @@ The full run takes over an hour on the two threads it uses by default, and the s
 share of each level's choices that has each label next to its target, and the average points by
 table and by number of players. `reckoner_check --help` lists the other options.
 
+The games are 1-8-1 and end with a Forehead and a Hidden round, as the engine plays them by
+default. `--structure 818` plays 8-1-8 instead, and `--forehead-ones` plays every one-card round
+Forehead, as the desktop's "Play every one-card round forehead" does. The result file records both.
+
 To see what a change did, run it again and compare the files, oldest first:
 
 ```bash

@@ -41,6 +41,7 @@ struct Settings
     // Empty when only the situations were measured.
     std::vector<Table> tables{ kAllTables.begin(), kAllTables.end() };
     std::vector<unsigned int> players{ 2, 3, 4, 5, 6 };
+    GameRules rules;
 
     bool operator==(const Settings&) const = default;
 

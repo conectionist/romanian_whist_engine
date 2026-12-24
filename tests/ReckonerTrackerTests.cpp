@@ -1,8 +1,11 @@
 #include <catch2/catch_test_macros.hpp>
 
+#include <romanian_whist/RoundType.h>
 #include <romanian_whist/strategies/common/CardMask.h>
 #include <romanian_whist/strategies/reckoner/ReckonerTracker.h>
 
+#include <array>
+#include <optional>
 #include <vector>
 
 using namespace romanian_whist;
@@ -218,4 +221,141 @@ TEST_CASE("ReckonerTracker: a streak is at stake when one more result would comp
 
         REQUIRE_FALSE(tracker.streakAtStake());
     }
+}
+
+namespace
+{
+// Three seats, one card and no trump, the tracker in seat 0, which opens. Seats 0 and 1 bid 1, so
+// no bid is forbidden to seat 2, which bids 0; seat 1 wins with the ace of hearts.
+void playOneCardRound(ReckonerTracker& tracker, RoundType type)
+{
+    tracker.initRound(3, 1, 0, 0, std::nullopt, type);
+    tracker.recordBid(0, 1);
+    tracker.recordBid(1, 1);
+    tracker.recordBid(2, 0);
+    tracker.recordCardPlayed(0, Card{ Rank::Ten, Suit::Hearts });
+    tracker.recordCardPlayed(1, Card{ Rank::Ace, Suit::Hearts });
+    tracker.recordCardPlayed(2, Card{ Rank::Nine, Suit::Clubs });
+    tracker.recordTrickWon(1);
+    tracker.recordRoundEnd({}, { 5, 10, 5 });
+}
+
+// Three seats, two cards, spades trumps, the tracker in seat 0, which opens. Seat 2 bids last and
+// holds the ace and king of spades, a hand worth two tricks, and takes both.
+void playTwoCardRound(ReckonerTracker& tracker, std::array<unsigned int, 3> bids)
+{
+    tracker.initRound(3, 2, 0, 0, Card{ Rank::Nine, Suit::Spades });
+
+    for(unsigned int seat = 0; seat < 3; ++seat)
+        tracker.recordBid(seat, bids[seat]);
+
+    tracker.recordCardPlayed(0, Card{ Rank::Ten, Suit::Hearts });
+    tracker.recordCardPlayed(1, Card{ Rank::Jack, Suit::Hearts });
+    tracker.recordCardPlayed(2, Card{ Rank::Ace, Suit::Spades });
+    tracker.recordTrickWon(2);
+    tracker.recordCardPlayed(2, Card{ Rank::King, Suit::Spades });
+    tracker.recordCardPlayed(0, Card{ Rank::King, Suit::Hearts });
+    tracker.recordCardPlayed(1, Card{ Rank::Queen, Suit::Hearts });
+    tracker.recordTrickWon(2);
+    tracker.recordRoundEnd({}, { 5, 5, 10 });
+}
+
+unsigned int samplesOf(const ReckonerTracker& tracker, unsigned int seat)
+{
+    return tracker.opponentModels[seat].sampleCount;
+}
+} // namespace
+
+TEST_CASE("ReckonerTracker: a bid made without seeing the own card teaches no bias",
+          "[reckoner][tracker]")
+{
+    ReckonerTracker tracker;
+
+    SECTION("a Normal round teaches it about both others")
+    {
+        playOneCardRound(tracker, RoundType::Normal);
+
+        CHECK(samplesOf(tracker, 0) == 0);
+        CHECK(samplesOf(tracker, 1) == 1);
+        CHECK(samplesOf(tracker, 2) == 1);
+    }
+
+    for(const RoundType type : { RoundType::Forehead, RoundType::Hidden })
+    {
+        DYNAMIC_SECTION("round type " << static_cast<int>(type))
+        {
+            playOneCardRound(tracker, type);
+
+            for(const OpponentModel& model : tracker.opponentModels)
+            {
+                CHECK(model.sampleCount == 0);
+                CHECK(model.bias == 0.0f);
+            }
+
+            // The scores are still kept.
+            CHECK(tracker.totalScores[1] == 10);
+            CHECK(tracker.scoreLeaderSeat == 1u);
+
+            // A Normal round after it teaches again.
+            playOneCardRound(tracker, RoundType::Normal);
+            CHECK(samplesOf(tracker, 1) == 1);
+            CHECK(samplesOf(tracker, 2) == 1);
+        }
+    }
+}
+
+TEST_CASE("ReckonerTracker: a last bidder pushed off the forbidden bid teaches no bias",
+          "[reckoner][tracker]")
+{
+    ReckonerTracker tracker;
+
+    SECTION("the forbidden 2 fits the hand better than the 1 it bid")
+    {
+        playTwoCardRound(tracker, { 0, 0, 1 });
+
+        CHECK(samplesOf(tracker, 1) == 1);
+        CHECK(samplesOf(tracker, 2) == 0);
+    }
+
+    SECTION("the 2 it bid fits better than the forbidden 1")
+    {
+        playTwoCardRound(tracker, { 1, 0, 2 });
+        CHECK(samplesOf(tracker, 2) == 1);
+    }
+
+    SECTION("a bid two away from the forbidden one was not pushed off it")
+    {
+        // The forbidden 2 fits the hand better, but a player pushed off it would have bid 1 or 3.
+        playTwoCardRound(tracker, { 0, 0, 0 });
+        CHECK(samplesOf(tracker, 2) == 1);
+    }
+
+    SECTION("no bid was forbidden, because the others bid more than the tricks")
+    {
+        playTwoCardRound(tracker, { 2, 1, 1 });
+        CHECK(samplesOf(tracker, 2) == 1);
+    }
+
+    SECTION("what it learned counts: a player known to bid low was not pushed off 2")
+    {
+        tracker.opponentModels[2].bias = -1.5f;
+        playTwoCardRound(tracker, { 0, 0, 1 });
+        CHECK(samplesOf(tracker, 2) == 1);
+    }
+}
+
+TEST_CASE("ReckonerTracker: a round end after a refused start learns nothing",
+          "[reckoner][tracker]")
+{
+    ReckonerTracker tracker;
+    tracker.initRound(3, 1, 0, 0, std::nullopt, RoundType::Forehead);
+
+    // Driven without an engine, a client may go on after initRound() refused an empty table.
+    REQUIRE_THROWS(tracker.initRound(0, 1, 0, 0, std::nullopt));
+    CHECK(tracker.roundType == RoundType::Normal);
+
+    tracker.recordRoundEnd({}, {});
+
+    for(const OpponentModel& model : tracker.opponentModels)
+        CHECK(model.sampleCount == 0);
 }

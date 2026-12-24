@@ -814,6 +814,14 @@ TEST_CASE("Reckoner check: results that cannot be compared are refused, with the
     other.build.os = "Windows AMD64";
     refusedFor(other, "the operating systems differ");
 
+    other = base;
+    other.settings.rules.structure = GameStructure::S_818;
+    refusedFor(other, "the structures differ (181 and 818)");
+
+    other = base;
+    other.settings.rules.foreheadOnes = true;
+    refusedFor(other, "the Forehead one-card rounds differ (off and on)");
+
     // The seed, the commit and the engine version may differ: they are shown instead.
     other = base;
     other.settings.seed = 99;
@@ -855,6 +863,26 @@ TEST_CASE("Reckoner check: a result written and read back is the same result", "
     CHECK_THAT(text, ContainsSubstring("scores 10 10 10 10\n"));
 }
 
+TEST_CASE("Reckoner check: the rules of the games are kept in the result file", "[reckoner][check]")
+{
+    Result result = exampleResult(true);
+    const std::string plain = writeResult(result);
+    CHECK_THAT(plain, ContainsSubstring("reckoner-games 4\nstructure 181\nforehead-ones no\n"));
+
+    result.settings.rules = { GameStructure::S_818, true };
+    const std::string text = writeResult(result);
+    CHECK_THAT(text, ContainsSubstring("structure 818\nforehead-ones yes\n"));
+    CHECK(parseResult(text, "result.txt") == result);
+    CHECK_THAT(reportOne(result, "result.txt"),
+               ContainsSubstring("8-1-8, every one-card round Forehead"));
+
+    // A file from before the two lines existed was 1-8-1 without Forehead one-card rounds.
+    std::string old = plain;
+    const std::string lines = "structure 181\nforehead-ones no\n";
+    old.erase(old.find(lines), lines.size());
+    CHECK(parseResult(old, "old.txt") == exampleResult(true));
+}
+
 TEST_CASE("Reckoner check: a broken result file is refused with its line", "[reckoner][check]")
 {
     const std::string good = writeResult(exampleResult(true));
@@ -882,6 +910,8 @@ TEST_CASE("Reckoner check: a broken result file is refused with its line", "[rec
     refusedAt("reckoner-check-result 1", "reckoner-check-result 2", "reads format 1");
     refusedAt("levels Alpha Beta", "levels Alpha Omega", "'Omega' is not a level");
     refusedAt("random-tries 4", "random-tries many", "'many' is not a number");
+    refusedAt("structure 181", "structure 811", "'811' is not a structure");
+    refusedAt("forehead-ones no", "forehead-ones maybe", "yes or no, not 'maybe'");
     refusedAt("labels clearly-wrong realistically-best", "labels clearly-wrong great",
               "'great' is not a label");
     refusedAt("Alpha 0 4\n", "Alpha 0 3\n", "do not add up to the 4 tries");
@@ -964,16 +994,42 @@ TEST_CASE("Reckoner check: every kind of table plays every size, in any seat", "
     }
 }
 
+TEST_CASE("Reckoner check: the rules reach the game", "[reckoner][check]")
+{
+    // The same cards dealt into other rounds give other scores, in at least one of a few games.
+    const auto differs = [](const GameRules& rules)
+    {
+        for(unsigned int game = 0; game < 4; ++game)
+        {
+            const GameResult plain = playGame(Table::LowRisk, 3, Level::Alpha, game, 5);
+            const GameResult other = playGame(Table::LowRisk, 3, Level::Alpha, game, 5, rules);
+
+            if(plain.score != other.score || plain.bidsMade != other.bidsMade)
+                return true;
+        }
+
+        return false;
+    };
+
+    CHECK(differs({ GameStructure::S_818, false }));
+    CHECK(differs({ GameStructure::S_181, true }));
+    CHECK_FALSE(differs({}));
+}
+
 TEST_CASE("Reckoner check: only the situations", "[reckoner][check]")
 {
     RunOptions options = tinyOptions(2);
     options.situationsOnly = true;
     options.settings.games = 250;
+    options.settings.rules = { GameStructure::S_818, true };
 
     const Result result = measure(options);
     CHECK(result.games.empty());
     CHECK(result.settings.games == 0);
     CHECK(result.settings.tables.empty());
+
+    // No game was played by them, so they can't keep it from being compared with another run.
+    CHECK(result.settings.rules == GameRules{});
     CHECK(parseResult(writeResult(result), "situations.txt") == result);
     CHECK_THAT(reportOne(result, "situations.txt"), ContainsSubstring("not measured"));
 }

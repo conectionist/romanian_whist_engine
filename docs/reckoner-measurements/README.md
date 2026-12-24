@@ -17,6 +17,7 @@ Ducking, beginners, and a mix):
 | 5. The opener plays its own first card in the simulated bids | [5-opener-first-card.txt](5-opener-first-card.txt) | 65.0 | 96.9 | 101.2 | 101.2 |
 | #87. The voids its own card proves count in the simulation | [87-own-void.txt](87-own-void.txt) | 65.0 | 96.9 | 101.2 | 101.2 |
 | 7. The levels choose by labels and percentages | [7-labels.txt](7-labels.txt) | 79.4 | 90.3 | 101.7 | 102.3 |
+| #89. It learns only from bids that show how a player judges a hand | [89-learn-from-seen-bids.txt](89-learn-from-seen-bids.txt) | 79.3 | 90.8 | 101.7 | 102.0 |
 
 Steps 4 and 6 made things worse and were taken back, so they have no result here. The smaller faults listed in issue #81
 are named by their issue number. #88 (nobody leads the score while the top is shared) has no row, because it hardly
@@ -24,6 +25,13 @@ shows in these 1-8-1 games: it changed 32 of Gamma's 6,250, and the average stay
 round of 8-1-8. In a trial with 8-1-8 it changed about 3% of Gamma's and Delta's games, and their points stayed the same
 within the margin. #90 (the Reckoner no longer judges players by their names) has none either: the seats here are called
 P0, P1 and so on, so no game changes.
+
+#89 (it learns only from bids that show how a player judges a hand) has two parts. Skipping a last bidder pushed off the
+forbidden bid changes ordinary games, and its row above changes no level beyond the margin; it is compared with step 7,
+so it also holds #88's small change. Not learning from Forehead and Hidden rounds shows only when such a round comes
+before rounds of two cards or more, so it was measured with `--forehead-ones`, which plays every one-card round
+Forehead, 40 games per combination before and after: Alpha +1.1 ± 1.3 points a game, Beta +0.1 ± 1.3, Gamma −0.3 ± 0.9
+and Delta −0.2 ± 0.8 (95% margins). No situation changed.
 
 Beta loses points in step 7 on purpose: it now settles for a reasonably good choice most of the time, where it used to
 try for its best one and play at random now and then. Alpha settles for less too, but its random moves cost it more.
@@ -39,6 +47,7 @@ situations / on the random ones:
 | 5. The opener plays its own first card in the simulated bids | 17.6% / 9.3% | 8.1% / 1.7% | 7.3% / 0.8% | 7.5% / 0.8% |
 | #87. The voids its own card proves count in the simulation | 17.6% / 9.3% | 8.1% / 1.7% | 7.3% / 0.8% | 7.5% / 0.8% |
 | 7. The levels choose by labels and percentages | 12.8% / 4.2% | 8.2% / 1.5% | 7.2% / 1.1% | 7.4% / 1.0% |
+| #89. It learns only from bids that show how a player judges a hand | 12.8% / 4.2% | 8.2% / 1.5% | 7.2% / 1.1% | 7.4% / 1.0% |
 | Target | at most 5% | at most 1% | 0% | 0% |
 
 The result files hold much more than this. `reckoner_check compare` shows it for two or three of them.

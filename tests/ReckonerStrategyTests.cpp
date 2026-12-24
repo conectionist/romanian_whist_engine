@@ -4,13 +4,18 @@
 
 #include <romanian_whist/AiMoveProvider.h>
 #include <romanian_whist/GameEngine.h>
+#include <romanian_whist/IGameObserver.h>
+#include <romanian_whist/RoundType.h>
 #include <romanian_whist/strategies/DuckingStrategy.h>
 #include <romanian_whist/strategies/FirstCardStrategy.h>
 #include <romanian_whist/strategies/LowRiskStrategy.h>
 #include <romanian_whist/strategies/ReckonerStrategy.h>
 
+#include <cstddef>
+#include <optional>
 #include <string>
 #include <utility>
+#include <vector>
 
 using namespace romanian_whist;
 using namespace romanian_whist::test;
@@ -101,12 +106,12 @@ TEST_CASE("ReckonerStrategy: pinned scores across every deck profile",
 
     // Every player count and both structures: the card masks depend on the player count, so a
     // mistake in them can show up at one table size only.
-    REQUIRE(run(2, GameStructure::S_181, 10) == std::vector<int>{ 97, -9 });
-    REQUIRE(run(3, GameStructure::S_181, 11) == std::vector<int>{ 56, 41, 54 });
-    REQUIRE(run(4, GameStructure::S_181, 12) == std::vector<int>{ 60, 53, 60, 55 });
-    REQUIRE(run(4, GameStructure::S_818, 13) == std::vector<int>{ 101, 54, 83, 28 });
-    REQUIRE(run(5, GameStructure::S_181, 14) == std::vector<int>{ 117, 119, 82, 92, 70 });
-    REQUIRE(run(6, GameStructure::S_818, 15) == std::vector<int>{ 161, 94, 98, 77, 96, 101 });
+    REQUIRE(run(2, GameStructure::S_181, 10) == std::vector<int>{ 81, -8 });
+    REQUIRE(run(3, GameStructure::S_181, 11) == std::vector<int>{ 21, 48, 29 });
+    REQUIRE(run(4, GameStructure::S_181, 12) == std::vector<int>{ 69, 60, 83, 56 });
+    REQUIRE(run(4, GameStructure::S_818, 13) == std::vector<int>{ 98, 30, 83, 31 });
+    REQUIRE(run(5, GameStructure::S_181, 14) == std::vector<int>{ 105, 112, 108, 89, 76 });
+    REQUIRE(run(6, GameStructure::S_818, 15) == std::vector<int>{ 154, 94, 91, 84, 97, 101 });
 }
 #endif
 
@@ -232,4 +237,85 @@ TEST_CASE("ReckonerStrategy: a second game starts with nothing from the first", 
         startSecondGame(second);
         CHECK(tracker.mySeat == 1);
     }
+}
+
+TEST_CASE("ReckonerStrategy: Forehead one-card rounds teach it nothing about the bidders",
+          "[reckoner]")
+{
+    // It only watches, so the game is the same whatever it learns.
+    ReckonerStrategy watcher(reckoner::ReckonerKnobs::beta(), 1);
+    watcher.setSeat(Seat{ 0 });
+
+    struct Round
+    {
+        unsigned int tricks = 0;
+        RoundType type = RoundType::Normal;
+        unsigned int samples = 0;
+    };
+
+    struct Probe : IGameObserver
+    {
+        const reckoner::ReckonerTracker* tracker = nullptr;
+        std::vector<Round> rounds;
+
+        void onRoundStarted(const GameEngine& engine) override
+        {
+            rounds.push_back({ engine.getCurrentRoundTrickCount(), engine.getCurrentRoundType() });
+        }
+
+        // After the round is scored, so the watcher has learned from it whatever it will.
+        void onRoundComplete(const GameEngine& /*engine*/) override
+        {
+            for(const reckoner::OpponentModel& model : tracker->opponentModels)
+                rounds.back().samples += model.sampleCount;
+        }
+    } probe;
+
+    probe.tracker = &watcher.getTracker();
+
+    GameEngine engine;
+    engine.addObserver(&watcher);
+    engine.addObserver(&probe);
+
+    GameSetup setup = buildSetup(GameStructure::S_181, buildRoundRobinProviders(4), 8);
+    setup.all1GamesAreForehead = true;
+    engine.start(std::move(setup));
+    engine.run();
+
+    // 1-8-1 at four seats opens with four one-card rounds, here all Forehead.
+    REQUIRE(probe.rounds.size() > 5);
+
+    for(std::size_t i = 0; i < 4; ++i)
+    {
+        CAPTURE(i);
+        REQUIRE(probe.rounds[i].tricks == 1);
+        REQUIRE(probe.rounds[i].type == RoundType::Forehead);
+        CHECK(probe.rounds[i].samples == 0);
+    }
+
+    // From the first round of two cards on, every Normal round teaches it about the three others,
+    // or two when the last bidder was pushed off the forbidden bid, and no other round teaches it.
+    REQUIRE(probe.rounds[4].tricks == 2);
+
+    for(std::size_t i = 4; i < probe.rounds.size(); ++i)
+    {
+        CAPTURE(i, probe.rounds[i].tricks);
+        const unsigned int learned = probe.rounds[i].samples - probe.rounds[i - 1].samples;
+
+        if(probe.rounds[i].type == RoundType::Normal)
+            CHECK((learned == 2 || learned == 3));
+        else
+            CHECK(learned == 0);
+    }
+}
+
+TEST_CASE("ReckonerStrategy: the engine-free round hook passes on the round type", "[reckoner]")
+{
+    ReckonerStrategy strategy(reckoner::ReckonerKnobs::beta(), 1);
+
+    strategy.onRoundStart(3, 1, std::nullopt, 0, 0, RoundType::Hidden);
+    CHECK(strategy.getTracker().roundType == RoundType::Hidden);
+
+    strategy.onRoundStart(3, 2, std::nullopt, 0, 0);
+    CHECK(strategy.getTracker().roundType == RoundType::Normal);
 }

@@ -100,6 +100,25 @@ Removed, below, for what to write instead.
   Reckoner's random numbers go on from where the first game left them, so with the same seed, a new
   Reckoner can play the second game differently. A strategy built for one game, as
   `makeReckonerSeat()` and `makeCyborgSeat()` do, plays as before.
+- **The Reckoner no longer learns how a player bids from a Forehead or Hidden round.** The bidders
+  can't see their own card there, yet it took each bid as the player's reading of the hand they
+  held. Most bids in such a round are low, so it concluded that the players bid below their hands
+  and expected lower bids from them in the rounds after. Now it learns nothing from those rounds.
+  This matters only when one comes before rounds of two cards or more, as it does when every
+  one-card round is played Forehead (`GameSetup::all1GamesAreForehead`). With four players and
+  Cyborg opponents, what it had learned before the first round of two cards averaged −0.32 tricks
+  there, against −0.16 with normal one-card rounds. Games whose only Forehead and Hidden rounds are
+  the last two play as before.
+- **The Reckoner no longer takes a bid the last bidder was pushed into for their own reading of the
+  hand.** The last bidder may not make the bids add up to the number of tricks. A player who wanted
+  exactly that bid has to bid another, and LowRisk, for one, then bids one less, which the Reckoner
+  learned as bidding below the hand. Now it skips the last bidder when the forbidden bid is next to
+  the bid they made and nearer than it to what it expects from their hand, counting what it has
+  learned about them. In a trial what it learned came closer to what it learns when it never uses
+  such a bid, against every kind of opponent: by 7% against Ducking, 28% at a mixed table, and about
+  43% against LowRisk, Cyborg and Reckoner players. Games with a Reckoner and rounds of two cards or
+  more play out differently, so Beta's pinned scores in `ReckonerStrategyTests.cpp` and the
+  Reckoner's line in `docs/STRATEGIES.md` move.
 
 ### Changed
 
@@ -148,6 +167,11 @@ Removed, below, for what to write instead.
   played, those within `margin` of the one with the most points count as equal, and the one that is
   best once the opponents' points are weighed is played. The base policy's card stays unless
   another is ahead of it by `margin`.
+- **`ReckonerTracker::initRound()` and `ReckonerStrategy::onRoundStart()` take the round type** as
+  their last argument, `RoundType::Normal` when it is left out, and the tracker keeps it in
+  `ReckonerTracker::roundType`. A client that calls `onRoundStart()` itself, without an engine,
+  should pass it for Forehead and Hidden rounds, or the Reckoner learns from them as before. Calls
+  without it still compile.
 - **Games with a Reckoner in them play out differently.** The levels draw other random numbers,
   and Alpha simulates, so a game replayed from a seed no longer matches one played before. The
   Reckoner's pinned scores in `ReckonerStrategyTests.cpp` and the Cyborg table in

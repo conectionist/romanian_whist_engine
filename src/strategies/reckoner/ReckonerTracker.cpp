@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <optional>
 #include <utility>
 
 namespace romanian_whist::reckoner
@@ -11,12 +12,46 @@ namespace romanian_whist::reckoner
 
 using namespace common;
 
+namespace
+{
+// The bid that would have made the bids add up to the tricks, which the last bidder may not make.
+// Below 0 when no bid was forbidden.
+int forbiddenBid(const RoundMemory& round, unsigned int lastBidder)
+{
+    int forbidden = static_cast<int>(round.roundTrickCount);
+
+    for(unsigned int p = 0; p < round.playerCount; ++p)
+    {
+        if(p == lastBidder)
+            continue;
+
+        if(round.bids[p] == UNBID)
+            return -1;
+
+        forbidden -= round.bids[p];
+    }
+
+    return forbidden;
+}
+
+// A player pushed off the forbidden bid moves one away from it. When it is next to theirs and nearer
+// than theirs to what their hand leads us to expect, they were probably pushed, and their bid is no
+// reading of the hand.
+bool pushedOff(int bid, int forbidden, float expected)
+{
+    return forbidden >= 0 && std::abs(bid - forbidden) == 1
+        && std::abs(static_cast<float>(forbidden) - expected)
+               < std::abs(static_cast<float>(bid) - expected);
+}
+} // namespace
+
 void ReckonerTracker::initRound(unsigned int n, unsigned int r, unsigned int mySeatIdx,
-                                unsigned int openerSeat, std::optional<Card> trump)
+                                unsigned int openerSeat, std::optional<Card> trump, RoundType type)
 {
     // The base clamps the seat count to the array width, resets every slot
     // rather than only the seats in play, and raises roundInitialised: these
     // are properties of the memory, not of Reckoner's reading of it.
+    roundType = type;
     common::RoundMemory::initRound(n, r, mySeatIdx, openerSeat, trump);
 
     constraints.clear();
@@ -240,7 +275,20 @@ void ReckonerTracker::recordRoundEnd(const std::vector<int>& /*roundScores*/,
         }
     }
 
-    // Cross-round calibration (§1.5)
+    // A Forehead or Hidden bid was made without seeing the own card, so it is no reading of a hand.
+    if(roundType == RoundType::Normal)
+        learnHowOpponentsBid();
+}
+
+void ReckonerTracker::learnHowOpponentsBid()
+{
+    // initRound() leaves 0 seats when it refuses an empty table, and the last bidder needs one.
+    if(playerCount < 2)
+        return;
+
+    const unsigned int lastBidder = (opener + playerCount - 1) % playerCount;
+    const int forbidden = forbiddenBid(*this, lastBidder);
+
     for(unsigned int o = 0; o < playerCount; ++o)
     {
         if(o != mySeat && bids[o] != UNBID)
@@ -250,6 +298,10 @@ void ReckonerTracker::recordRoundEnd(const std::vector<int>& /*roundScores*/,
             const float rO = static_cast<float>(bids[o]) - eO;
 
             auto& model = opponentModels[o];
+
+            if(o == lastBidder && pushedOff(bids[o], forbidden, eO + model.bias))
+                continue;
+
             model.sampleCount++;
             model.sumResiduals += rO;
             model.sumSqResiduals += rO * rO;

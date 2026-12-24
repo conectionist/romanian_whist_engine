@@ -199,7 +199,7 @@ void ReckonerStrategy::onRoundStarted(const GameEngine& engine)
     const unsigned int opener = engine.getRoundLeaderSeat().index;
     const std::optional<Card> trump = engine.getCurrentTrumpCard();
 
-    tracker.initRound(n, r, myIdx, opener, trump);
+    tracker.initRound(n, r, myIdx, opener, trump, engine.getCurrentRoundType());
 }
 
 void ReckonerStrategy::onBetPlaced(const GameEngine& /*engine*/, Seat seat, unsigned int bet)
@@ -235,9 +235,9 @@ void ReckonerStrategy::onRoundScored(const GameEngine& engine)
 }
 
 void ReckonerStrategy::onRoundStart(unsigned int n, unsigned int r, std::optional<Card> trump,
-                                    unsigned int openerSeat, unsigned int mySeatIdx)
+                                    unsigned int openerSeat, unsigned int mySeatIdx, RoundType type)
 {
-    tracker.initRound(n, r, mySeatIdx, openerSeat, trump);
+    tracker.initRound(n, r, mySeatIdx, openerSeat, trump, type);
 }
 
 void ReckonerStrategy::onBid(unsigned int seat, unsigned int value)

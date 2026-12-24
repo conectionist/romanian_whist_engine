@@ -1,6 +1,7 @@
 #ifndef ROMANIAN_WHIST_RECKONER_TRACKER_H
 #define ROMANIAN_WHIST_RECKONER_TRACKER_H
 
+#include <romanian_whist/RoundType.h>
 #include <romanian_whist/strategies/common/CardMask.h>
 #include <romanian_whist/strategies/common/RoundMemory.h>
 #include <romanian_whist/strategies/reckoner/Evaluator.h>
@@ -59,6 +60,9 @@ public:
     // is shared, so that no player is favoured by their seat number.
     std::optional<unsigned int> scoreLeaderSeat;
 
+    // Of the round in play, as initRound() was told.
+    RoundType roundType = RoundType::Normal;
+
     unsigned int myConsecutiveWins = 0;
     unsigned int myConsecutiveLosses = 0;
 
@@ -76,7 +80,7 @@ public:
 
     // NOLINTNEXTLINE(bugprone-derived-method-shadowing-base-method): extends the base's version
     void initRound(unsigned int n, unsigned int r, unsigned int mySeatIdx, unsigned int openerSeat,
-                   std::optional<Card> trump);
+                   std::optional<Card> trump, RoundType type = RoundType::Normal);
 
     // NOLINTNEXTLINE(bugprone-derived-method-shadowing-base-method): extends the base's version
     common::PrePlayState recordCardPlayed(unsigned int seat, const Card& card);
@@ -90,6 +94,9 @@ public:
     [[nodiscard]] bool streakAtStake() const;
 
 private:
+    // Cross-round calibration (§1.5): how far each opponent bid from what their hand was worth.
+    void learnHowOpponentsBid();
+
     void applyRankGapInferences(unsigned int p, common::CardId c, common::CardId bestBefore,
                                 unsigned int bestHolderBefore, std::optional<Suit> leadSuit);
 };

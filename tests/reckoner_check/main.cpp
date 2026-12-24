@@ -36,6 +36,8 @@ constexpr const char* kUsage =
     "  --reviewed-tries N   times each reviewed situation is asked (default 50)\n"
     "  --random-tries N     times each random situation is asked (default 10)\n"
     "  --seed N             the seed of the measured Reckoner's own random numbers (default 2026)\n"
+    "  --structure S        181 or 818: the rounds of a game (default 181)\n"
+    "  --forehead-ones      every one-card round is a Forehead round\n"
     "  --situations-only    leave out the games\n";
 
 struct UsageError : std::runtime_error
@@ -96,6 +98,20 @@ RunOptions runOptions(const std::vector<std::string>& args)
 
             options.settings.seed = *seed;
         }
+        else if(arg == "--structure")
+        {
+            if(i + 1 >= args.size())
+                throw UsageError("--structure needs 181 or 818");
+
+            const std::optional<GameStructure> structure = structureFromKey(args[++i]);
+
+            if(!structure)
+                throw UsageError("--structure needs 181 or 818, not '" + args[i] + "'");
+
+            options.settings.rules.structure = *structure;
+        }
+        else if(arg == "--forehead-ones")
+            options.settings.rules.foreheadOnes = true;
         else if(arg == "--situations-only")
             options.situationsOnly = true;
         else
