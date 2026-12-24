@@ -121,13 +121,16 @@ Removed, below, for what to write instead.
   43% against LowRisk, Cyborg and Reckoner players. Games with a Reckoner and rounds of two cards or
   more play out differently, so Beta's pinned scores in `ReckonerStrategyTests.cpp` and the
   Reckoner's line in `docs/STRATEGIES.md` move.
-- **The players the Reckoner simulates no longer throw away the winners they still need.** A
-  player who needs some of the tricks left but can't win the current one threw the card most likely
-  to win later, as a player who wants no more tricks does. So the Reckoner expected other players
-  to give up their aces, and long bids looked safer than they are: at a table of six, with the ace,
-  king, queen and 5 of diamonds, the ace and 8 of spades and the king and 10 of clubs, Gamma and
-  Delta bid all 8 tricks. Such a player now keeps the cards that leave the rest of its hand closest
-  to the tricks it still needs. Four of the situations Gamma and Delta got wrong are now right, and
+- **The Reckoner and the players it simulates no longer throw away the winners they still need.**
+  A player who needs some of the tricks left but can't win the current one threw the card most
+  likely to win later, as a player who wants no more tricks does. So the Reckoner expected other
+  players to give up their aces, and long bids looked safer than they are: at a table of six, with
+  the ace, king, queen and 5 of diamonds, the ace and 8 of spades and the king and 10 of clubs,
+  Gamma and Delta bid all 8 tricks. Such a player now keeps the cards that leave the rest of its
+  hand closest to the tricks it still needs. The Reckoner's own cards change too: it plays this
+  card when it can't simulate the rest of the round, and prefers it when another card scores only a
+  hair better. A player weighing whether to win or lose a trick also no longer counts the card it
+  plays as one an opponent might hold. Four of the situations Gamma and Delta got wrong are now right, and
   in a trial Gamma and Delta gained about 2.8 points a game, Beta 1.7 and Alpha 0.8. Games with a
   Reckoner play out differently, so Beta's pinned scores in `ReckonerStrategyTests.cpp` and the
   Reckoner's line in `docs/STRATEGIES.md` move.

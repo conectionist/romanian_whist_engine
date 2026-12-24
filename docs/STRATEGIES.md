@@ -156,13 +156,13 @@ difficulty dial — Cyborg ships as one strength. The design document's §9 list
 
 ### How it scores
 
-From the tournament tests in `tests/CyborgTournamentTests.cpp`, which pin these standings
-(points a game, the Cyborg rotated through every seat):
+From the tournament tests in `tests/CyborgTournamentTests.cpp` (points a game, the Cyborg rotated
+through every seat). The tests check the order of the players, not these figures:
 
 | Table | Cyborg | Others |
 |---|---|---|
 | 1 Cyborg, 3 LowRisk (80 games) | **76.2** | LowRisk 61.0 |
-| 1 Cyborg, 1 Reckoner `beta()`, 2 LowRisk (15 games) | 70.6 | Reckoner **86.2**, LowRisk 60.9 |
+| 1 Cyborg, 1 Reckoner `beta()`, 2 LowRisk (15 games) | 64.9 | Reckoner **85.2**, LowRisk 60.0 |
 
 Against LowRisk it is ahead at every table size — by 17.2, 11.3, 15.1 and 10.9 points a game
 at 2, 3, 5 and 6 players, and by 7.2 in the 8-1-8 structure (smaller samples). The Reckoner is

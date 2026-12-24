@@ -106,12 +106,12 @@ TEST_CASE("ReckonerStrategy: pinned scores across every deck profile",
 
     // Every player count and both structures: the card masks depend on the player count, so a
     // mistake in them can show up at one table size only.
-    REQUIRE(run(2, GameStructure::S_181, 10) == std::vector<int>{ 93, -30 });
-    REQUIRE(run(3, GameStructure::S_181, 11) == std::vector<int>{ 80, 32, 44 });
-    REQUIRE(run(4, GameStructure::S_181, 12) == std::vector<int>{ 79, 66, 44, 72 });
-    REQUIRE(run(4, GameStructure::S_818, 13) == std::vector<int>{ 98, 68, 81, 55 });
-    REQUIRE(run(5, GameStructure::S_181, 14) == std::vector<int>{ 104, 111, 117, 84, 70 });
-    REQUIRE(run(6, GameStructure::S_818, 15) == std::vector<int>{ 138, 94, 111, 70, 96, 128 });
+    REQUIRE(run(2, GameStructure::S_181, 10) == std::vector<int>{ 79, -33 });
+    REQUIRE(run(3, GameStructure::S_181, 11) == std::vector<int>{ 82, 43, 53 });
+    REQUIRE(run(4, GameStructure::S_181, 12) == std::vector<int>{ 86, 66, 52, 73 });
+    REQUIRE(run(4, GameStructure::S_818, 13) == std::vector<int>{ 83, 52, 102, 31 });
+    REQUIRE(run(5, GameStructure::S_181, 14) == std::vector<int>{ 80, 119, 109, 89, 75 });
+    REQUIRE(run(6, GameStructure::S_818, 15) == std::vector<int>{ 156, 117, 125, 55, 102, 85 });
 }
 #endif
 
