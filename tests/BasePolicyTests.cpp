@@ -63,3 +63,63 @@ TEST_CASE("BasePolicy: shed in DUCK mode sheds most dangerous loser", "[reckoner
                                            /*trumpSuit=*/std::nullopt, profile);
     REQUIRE(chosen == cJ);
 }
+
+TEST_CASE("BasePolicy: a player who cannot win the trick keeps the cards it still needs",
+          "[reckoner][basepolicy]")
+{
+    const unsigned int n = 4;
+    const auto& profile = getDeckProfile(n);
+    const auto id = [&](Rank r, Suit s)
+    {
+        return cardToId(Card{ r, s }, n);
+    };
+
+    // No trump. Seat 1 led the king of clubs, and nothing seat 2 holds beats it.
+    TrickState trick{};
+    trick.leadSuit = Suit::Clubs;
+    trick.bestCard = id(Rank::King, Suit::Clubs);
+    trick.bestHolder = 1;
+    trick.playersYetToPlay = { 3, 0 };
+
+    EvalContext ctx{};
+    ctx.playerCount = n;
+    ctx.live = profile.fullDeckMask & ~cardBit(trick.bestCard);
+    const auto setTricksLeft = [&](unsigned int rem)
+    {
+        for(unsigned int p = 0; p < n; ++p)
+            ctx.handSize[p] = rem;
+        ctx.handSize[1] = rem - 1;
+    };
+
+    SECTION("it needs one more trick, so it keeps the ace")
+    {
+        setTricksLeft(2);
+        const Mask hand = cardBit(id(Rank::Ace, Suit::Diamonds))
+                        | cardBit(id(Rank::Seven, Suit::Spades));
+
+        const CardId played = BasePolicy::chooseCard(hand, 2, 1, 0, 2, trick, ctx);
+        REQUIRE(played == id(Rank::Seven, Suit::Spades));
+    }
+
+    SECTION("with two aces and one more trick needed, it gives up an ace")
+    {
+        setTricksLeft(3);
+        const Mask hand = cardBit(id(Rank::Ace, Suit::Diamonds))
+                        | cardBit(id(Rank::Ace, Suit::Spades))
+                        | cardBit(id(Rank::Seven, Suit::Hearts));
+
+        const CardId played = BasePolicy::chooseCard(hand, 2, 1, 0, 3, trick, ctx);
+        REQUIRE(played != id(Rank::Seven, Suit::Hearts));
+    }
+
+    SECTION("following suit and needing two more tricks, it keeps the queen")
+    {
+        setTricksLeft(3);
+        const Mask hand = cardBit(id(Rank::Queen, Suit::Clubs))
+                        | cardBit(id(Rank::Seven, Suit::Clubs))
+                        | cardBit(id(Rank::Ace, Suit::Diamonds));
+
+        const CardId played = BasePolicy::chooseCard(hand, 2, 2, 0, 3, trick, ctx);
+        REQUIRE(played == id(Rank::Seven, Suit::Clubs));
+    }
+}

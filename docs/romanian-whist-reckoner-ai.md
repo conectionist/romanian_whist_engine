@@ -14,7 +14,7 @@ Five components, layered:
 | **Tracker** (§1) | Bitmask memory of the round: cards played and by whom, the turned-up trump card (dead), known voids (incl. trump voids implied by the must-trump rule), bids/tricks, and soft "rank-gap" constraints inferred from how each opponent played | O(1) per observed card |
 | **Evaluator** (§2) | Fast, round-shape-aware estimate of a hand's expected tricks | ~0.1–0.3 µs |
 | **Sampler** (§3) | Draws plausible full deals of the unseen cards consistent with the Tracker, weighted by bid plausibility and play consistency | ~3–5 µs per deal |
-| **Base policy** (§4) | Rule-based target-hitting player: DUCK / TAKE / BALANCE modes, sure-win logic, 1-ply "alignment" lookahead. Runs inside every simulation; also the fallback move | ~0.3–1 µs per decision |
+| **Base policy** (§4) | Rule-based target-hitting player: DUCK / TAKE / BALANCE modes, sure-win logic, 1-ply "alignment" lookahead. Runs inside every simulation; also the fallback move | ~0.3–2.5 µs per decision |
 | **Decision layer** (§5, §6) | Bidding and card play by Monte-Carlo rollouts: for each candidate (bid or card), play out the rest of the round over many sampled deals with everyone using the base policy; label each candidate by its own expected score (streak bonus included) and how often it makes the bid, and play one of the best labels (§5.5) | 1–50 ms per play, 20–80 ms per bid |
 
 The base policy alone already beats LowRisk (memory, sure-win/sure-lose logic, and real
@@ -378,7 +378,10 @@ what your remaining cards will naturally produce.
 ```
 balanceDecide():
     cW = the card §4.3/§4.4 would play under WANT_WIN;  cL = under WANT_LOSE
-    if following: if W empty → WANT_LOSE;  if Lo empty → WANT_WIN
+    if following and W empty:          // this trick is lost whatever is played
+        play fitToNeed(Lo) = argmin over c in Lo of |need − evalHand(H \ c)|,
+             equal gaps to the lower danger(c)
+    if following and Lo empty → WANT_WIN
     pW = following ? (cW in sureW ? 1.0 : pHoldsUp(cW)) : pLed(cW)
          // pHoldsUp: the pLed formula of §4.4 restricted to the players still to play in this trick
     pL = following ? 1.0 : 1 − pLed(cL)
@@ -389,6 +392,13 @@ balanceDecide():
         scoreW += WASTE_BONUS          // a top card in a suit that is running out: use it or lose it to a ruff (≈ 0.4)
     return scoreW >= scoreL ? WANT_WIN : WANT_LOSE
 ```
+
+When no card can win the trick, the duck rule's "shed the most dangerous card" is wrong for a
+player who still needs tricks: it throws the ace it needs later. Keeping the rest of the hand as
+close as possible to `need` keeps that ace, and still throws a winner when the hand holds more than
+it needs. There, and for `E_W` and `E_L`, the card played leaves `live` before the rest of the hand
+is rated: counted as unseen, it would sit in an opponent's hand and make the lower cards of its
+suit look weaker.
 
 This is a genuine 1-ply lookahead with a state evaluation, which LowRisk lacks entirely: it will
 duck with an ace in hand when it needs only one more trick and the ace is still safe, and it will
@@ -730,7 +740,7 @@ Single-threaded, modern x86, C++ with bitmasks (all estimates; measure):
 |---|---|
 | Tracker update | < 0.1 µs |
 | `evalHand` (≤ 8 cards, ≤ 5 opponents, hypergeometric via 8-step products or a lookup table) | 0.1–0.3 µs |
-| Base-policy decision (incl. two `evalHand` calls in BALANCE) | 0.3–1 µs |
+| Base-policy decision (incl. up to one `evalHand` call per card in BALANCE) | 0.3–2.5 µs |
 | Sample (constrained deal + weights) | 3–5 µs |
 | Rollout (≤ 8 tricks × ≤ 6 players, hands shrinking) | 10–40 µs |
 | **Play decision**, worst case (trick 1 of an 8-card round, 6 players, 8 distinct candidates, K = 200 → 1,600 rollouts) | 20–60 ms |

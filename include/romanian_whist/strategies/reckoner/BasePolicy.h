@@ -55,6 +55,11 @@ public:
                                bool isFollowingSuit, std::optional<Suit> trumpSuit,
                                const common::DeckProfile& profile);
 
+    // The card of Lo whose loss leaves evalHand() of the rest closest to need.
+    static common::CardId fitToNeed(common::Mask Lo, common::Mask hand, unsigned int seat, int need,
+                                    common::Mask unseen, const EvalContext& ctx,
+                                    const common::DeckProfile& profile);
+
     static PlayIntent balanceDecide(common::CardId cW, common::CardId cL, common::Mask hand,
                                     unsigned int seat, int need, bool isFollowing, bool cWInSureW,
                                     const TrickState& trick, const EvalContext& ctx,

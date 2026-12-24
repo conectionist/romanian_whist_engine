@@ -30,6 +30,8 @@ Removed, below, for what to write instead.
   `DealTally` adds up the deals a choice was simulated in.
 - **`ReckonerTracker::streakAtStake()`**: true when one more exact bid or one more miss would
   complete a run of five. The labels count the streak bonus in only then.
+- **`BasePolicy::fitToNeed()`**: of the cards that can't win the trick, the one whose loss leaves
+  the rest of the hand worth closest to the tricks still needed.
 
 ### Fixed
 
@@ -119,6 +121,21 @@ Removed, below, for what to write instead.
   43% against LowRisk, Cyborg and Reckoner players. Games with a Reckoner and rounds of two cards or
   more play out differently, so Beta's pinned scores in `ReckonerStrategyTests.cpp` and the
   Reckoner's line in `docs/STRATEGIES.md` move.
+- **The Reckoner and the players it simulates no longer throw away the winners they still need.**
+  A player who needs some of the tricks left but can't win the current one threw the card most
+  likely to win later, as a player who wants no more tricks does. So the Reckoner expected other
+  players to give up their aces, and long bids looked safer than they are: at a table of six, with
+  the ace, king, queen and 5 of diamonds, the ace and 8 of spades and the king and 10 of clubs,
+  Gamma and Delta bid all 8 tricks. Such a player now keeps the cards that leave the rest of its
+  hand closest to the tricks it still needs. The Reckoner's own cards change too: it plays this
+  card when it can't simulate the rest of the round, and prefers it when another card scores only a
+  hair better. A player weighing whether to win or lose a trick also no longer counts the card it
+  plays as one an opponent might hold. Every level gains points: Alpha 1.4 a game, Beta 2.4, Gamma
+  2.9 and Delta 3.3 in 1-8-1, and 2.3 to 5.8 in 8-1-8. Gamma and Delta get four more situations
+  right and one more wrong, a bid of 6 where 4 is best: the hand estimate counts a card as a likely
+  winner even when its owner never gets to lead its suit. Games with a Reckoner play out
+  differently, so Beta's pinned scores in `ReckonerStrategyTests.cpp` and the Reckoner's line in
+  `docs/STRATEGIES.md` move.
 
 ### Changed
 

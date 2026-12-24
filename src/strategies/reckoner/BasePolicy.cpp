@@ -32,6 +32,15 @@ CardId highestCardInMask(Mask m, const DeckProfile& profile)
     return bestC;
 }
 
+// A played card is out of the deal. Left in ctx.live, it would count as an opponent's card and
+// make the cards below it in its suit look weaker.
+float evalAfterPlaying(Mask hand, CardId c, unsigned int seat, const EvalContext& ctx)
+{
+    EvalContext after = ctx;
+    after.live &= ~cardBit(c);
+    return evalHand(hand & ~cardBit(c), seat, after);
+}
+
 CardId lowestCardInMask(Mask m, const DeckProfile& profile)
 {
     CardId bestC = INVALID_CARD_ID;
@@ -344,6 +353,41 @@ CardId BasePolicy::keep(Mask Lo, Mask hand, Mask unseen, bool isFollowingSuit,
     return (bestC != INVALID_CARD_ID) ? bestC : lowestCardInMask(Lo, profile);
 }
 
+CardId BasePolicy::fitToNeed(Mask Lo, Mask hand, unsigned int seat, int need, Mask unseen,
+                             const EvalContext& ctx, const DeckProfile& profile)
+{
+    CardId bestC = INVALID_CARD_ID;
+    float bestGap = 0.0f;
+    float bestDanger = 0.0f;
+
+    Mask rem = Lo;
+    while(rem != 0)
+    {
+        const CardId c = static_cast<CardId>(std::countr_zero(rem));
+        rem &= rem - 1ULL;
+
+        const float gap = std::abs(static_cast<float>(need) - evalAfterPlaying(hand, c, seat, ctx));
+        const float d = danger(c, unseen, profile);
+
+        if(bestC == INVALID_CARD_ID || gap < bestGap - 1e-4f)
+        {
+            bestC = c;
+            bestGap = gap;
+            bestDanger = d;
+        }
+        // Of two cards that leave the hand equally close, give up the one less likely to win.
+        // The smaller gap is kept, so a run of near-ties can't drift away from the best one.
+        else if(std::abs(gap - bestGap) <= 1e-4f && d < bestDanger)
+        {
+            bestC = c;
+            bestGap = std::min(bestGap, gap);
+            bestDanger = d;
+        }
+    }
+
+    return (bestC != INVALID_CARD_ID) ? bestC : lowestCardInMask(Lo, profile);
+}
+
 PlayIntent BasePolicy::balanceDecide(CardId cW, CardId cL, Mask hand, unsigned int seat, int need,
                                      bool isFollowing, bool cWInSureW, const TrickState& trick,
                                      const EvalContext& ctx, const DeckProfile& profile)
@@ -368,11 +412,8 @@ PlayIntent BasePolicy::balanceDecide(CardId cW, CardId cL, Mask hand, unsigned i
         pL = 1.0f - pLed(cL, unseen, ctx, profile);
     }
 
-    const Mask handAfterW = hand & ~cardBit(cW);
-    const Mask handAfterL = hand & ~cardBit(cL);
-
-    const float eW = evalHand(handAfterW, seat, ctx);
-    const float eL = evalHand(handAfterL, seat, ctx);
+    const float eW = evalAfterPlaying(hand, cW, seat, ctx);
+    const float eL = evalAfterPlaying(hand, cL, seat, ctx);
 
     float scoreW = pW * (-std::abs(static_cast<float>(need - 1) - eW))
                  + (1.0f - pW) * (-std::abs(static_cast<float>(need) - eW));
@@ -689,8 +730,10 @@ CardId BasePolicy::chooseCard(Mask hand, unsigned int seat, int target, unsigned
         return computeFollowingCard(PlayIntent::WantWin);
 
     // BALANCE (§4.6)
+    // No card can win this trick, so only the hand that is left matters: a player who still needs
+    // tricks keeps the cards that can win them.
     if(W == 0)
-        return computeFollowingCard(PlayIntent::WantLose);
+        return fitToNeed(Lo, hand, seat, need, unseen, ctx, profile);
     if(Lo == 0)
         return computeFollowingCard(PlayIntent::WantWin);
 

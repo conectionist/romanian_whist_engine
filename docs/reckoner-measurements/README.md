@@ -18,6 +18,7 @@ Ducking, beginners, and a mix):
 | #87. The voids its own card proves count in the simulation | [87-own-void.txt](87-own-void.txt) | 65.0 | 96.9 | 101.2 | 101.2 |
 | 7. The levels choose by labels and percentages | [7-labels.txt](7-labels.txt) | 79.4 | 90.3 | 101.7 | 102.3 |
 | #89. It learns only from bids that show how a player judges a hand | [89-learn-from-seen-bids.txt](89-learn-from-seen-bids.txt) | 79.3 | 90.8 | 101.7 | 102.0 |
+| 8a. Simulated players keep the winners they still need | [8a-keep-winners.txt](8a-keep-winners.txt) | 80.7 | 93.2 | 104.5 | 105.4 |
 
 Steps 4 and 6 made things worse and were taken back, so they have no result here. The smaller faults listed in issue #81
 are named by their issue number. #88 (nobody leads the score while the top is shared) has no row, because it hardly
@@ -32,6 +33,15 @@ so it also holds #88's small change. Not learning from Forehead and Hidden round
 before rounds of two cards or more, so it was measured with `--forehead-ones`, which plays every one-card round
 Forehead, 40 games per combination before and after: Alpha +1.1 ± 1.3 points a game, Beta +0.1 ± 1.3, Gamma −0.3 ± 0.9
 and Delta −0.2 ± 0.8 (95% margins). No situation changed.
+
+Step 8 is several fixes, 8a, 8b and so on, each measured on its own. Each also gets a short run of 8-1-8, 40 games per
+combination, on the same games before and after; its result file ends in `-818`. 8a (a player who can't win the trick
+keeps the cards it still needs) gains at every level beyond the margin: Alpha +1.4 points a game, Beta +2.4, Gamma +2.9
+and Delta +3.3 against #89, with margins of 0.6 to 0.8. In 8-1-8 against #89's code it gains Alpha +2.3 ± 1.7, Beta
++3.3 ± 1.7, Gamma +5.8 ± 1.4 and Delta +5.5 ± 1.3 (95% margins). For Gamma and Delta it fixes reviewed situations 23
+and 30 and random 103 and 278. Random 151 gets worse: they bid 6 there, which is probably bad, where they bid the best
+4 before. Random 117 stays clearly wrong. Both come from the hand estimate, which counts a card as a likely winner even
+when its owner never gets to lead its suit.
 
 Beta loses points in step 7 on purpose: it now settles for a reasonably good choice most of the time, where it used to
 try for its best one and play at random now and then. Alpha settles for less too, but its random moves cost it more.
@@ -48,6 +58,7 @@ situations / on the random ones:
 | #87. The voids its own card proves count in the simulation | 17.6% / 9.3% | 8.1% / 1.7% | 7.3% / 0.8% | 7.5% / 0.8% |
 | 7. The levels choose by labels and percentages | 12.8% / 4.2% | 8.2% / 1.5% | 7.2% / 1.1% | 7.4% / 1.0% |
 | #89. It learns only from bids that show how a player judges a hand | 12.8% / 4.2% | 8.2% / 1.5% | 7.2% / 1.1% | 7.4% / 1.0% |
+| 8a. Simulated players keep the winners they still need | 9.3% / 2.7% | 5.4% / 1.0% | 4.5% / 1.0% | 4.5% / 1.0% |
 | Target | at most 5% | at most 1% | 0% | 0% |
 
 The result files hold much more than this. `reckoner_check compare` shows it for two or three of them.

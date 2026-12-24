@@ -1,0 +1,3588 @@
+reckoner-check-result 1
+engine-version 6.0.0
+commit d749f48b7625-dirty
+compiler GNU 13.3.0
+build-type Release
+os Linux x86_64
+seed 2026
+reviewed-tries 1
+random-tries 1
+games 40
+reckoner-games 1
+structure 818
+forehead-ones no
+levels Alpha Beta Gamma Delta
+tables cyborg lowrisk ducking beginners mixed reckoner
+players 2 3 4 5 6
+list reviewed fingerprint 3b9f4fd13ffa15da situations 66
+situation 1 bid
+title A king against one opponent
+choices 0 1
+labels arguable realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 2 bid
+title A king, but you don't lead
+choices 0 1
+labels realistically-best probably-bad
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 3 bid
+title The highest trump
+choices 0 1
+labels clearly-wrong clearly-correct
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 4 bid
+title A low card against four opponents
+choices 0 1
+labels realistically-best probably-bad
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 5 bid
+title Someone already wants both tricks
+choices 0 1 2
+labels realistically-best probably-bad realistically-wrong
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 6 bid
+title The bid you can't make is 1
+choices 0 2 3
+labels clearly-wrong realistically-best probably-bad
+Alpha 0 1 0
+Beta 0 1 0
+Gamma 0 1 0
+Delta 0 1 0
+situation 7 bid
+title Nothing worth much
+choices 0 1 2 3
+labels realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 1 0 0 0
+Beta 1 0 0 0
+Gamma 1 0 0 0
+Delta 1 0 0 0
+situation 8 bid
+title The bid you can't make is 2
+choices 0 1 3 4 5 6
+labels clearly-wrong realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0
+Beta 0 1 0 0 0 0
+Gamma 0 1 0 0 0 0
+Delta 0 1 0 0 0 0
+situation 9 bid
+title No aces and no kings
+choices 0 1 2 3 4 5 6 7 8
+labels realistically-best arguable arguable probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0 0 0
+Delta 1 0 0 0 0 0 0 0 0
+situation 10 card
+title You need both of the last two tricks
+choices QS 10S
+labels clearly-correct clearly-wrong
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 11 card
+title Which card could still win a trick?
+choices QH JS 9S
+labels clearly-correct arguable probably-bad
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 12 card
+title The 10 or the king of spades
+choices KS 10S
+labels probably-bad realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 13 card
+title Beat the king, or save the ace?
+choices AH QH
+labels realistically-best probably-bad
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 14 card
+title Stay under the queen
+choices KS 9S
+labels clearly-wrong clearly-correct
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 15 card
+title You need all three of the last tricks
+choices AC KC 10C
+labels clearly-correct clearly-correct clearly-wrong
+Alpha 0 1 0
+Beta 0 1 0
+Gamma 0 1 0
+Delta 0 1 0
+situation 16 card
+title Stay under the jack
+choices QD 9D
+labels probably-bad realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 17 bid
+title A middling trump at a full table
+choices 0 1
+labels reasonably-good reasonably-good
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 18 bid
+title The ace of trumps is face up
+choices 0 1 2
+labels clearly-wrong clearly-wrong clearly-correct
+Alpha 0 0 1
+Beta 0 0 1
+Gamma 0 0 1
+Delta 0 0 1
+situation 19 bid
+title Two aces, and you bid first
+choices 0 1 2 3 4
+labels clearly-wrong realistically-best arguable arguable arguable
+Alpha 0 1 0 0 0
+Beta 0 1 0 0 0
+Gamma 0 1 0 0 0
+Delta 0 1 0 0 0
+situation 20 bid
+title The highest trump and a second ace
+choices 0 1 2 3 4 5
+labels clearly-wrong realistically-best reasonably-good probably-bad realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0
+Beta 0 1 0 0 0 0
+Gamma 0 1 0 0 0 0
+Delta 0 1 0 0 0 0
+situation 21 bid
+title A strong hand with one trump
+choices 0 1 2 3 4 5 7
+labels clearly-wrong realistically-wrong probably-bad reasonably-good reasonably-good reasonably-good probably-bad
+Alpha 0 0 0 0 0 1 0
+Beta 0 0 0 0 0 1 0
+Gamma 0 0 0 0 0 1 0
+Delta 0 0 0 0 0 1 0
+situation 22 bid
+title Three certain tricks, and maybe more
+choices 0 1 2 3 4 5 6 7
+labels clearly-wrong clearly-wrong clearly-wrong probably-bad realistically-best reasonably-good arguable arguable
+Alpha 0 0 0 0 0 1 0 0
+Beta 0 0 0 0 0 0 1 0
+Gamma 0 0 0 0 0 0 1 0
+Delta 0 0 0 0 0 0 1 0
+situation 23 bid
+title Three high diamonds and another ace
+choices 0 1 2 3 4 6 7 8
+labels probably-bad probably-bad probably-bad reasonably-good realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 0 0 1 0 0 0
+Beta 0 0 0 0 1 0 0 0
+Gamma 0 0 0 0 1 0 0 0
+Delta 0 0 0 0 1 0 0 0
+situation 24 bid
+title The ace and king of one suit
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad probably-bad realistically-best reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0 0 0
+Beta 0 0 1 0 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0 0
+situation 25 bid
+title One ace in a weak hand
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0 0 0
+Delta 0 1 0 0 0 0 0 0 0
+situation 26 card
+title One discard makes your bid safe
+choices AH KH QH QS
+labels probably-bad probably-bad probably-bad clearly-correct
+Alpha 0 0 0 1
+Beta 0 0 0 1
+Gamma 0 0 0 1
+Delta 0 0 0 1
+situation 27 card
+title The 10 or the queen of diamonds
+choices QD 10D
+labels reasonably-good reasonably-good
+Alpha 1 0
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 28 card
+title One trick needed, three trumps in hand
+choices AC JC 9C
+labels clearly-wrong clearly-correct clearly-wrong
+Alpha 0 1 0
+Beta 0 1 0
+Gamma 0 1 0
+Delta 0 1 0
+situation 29 card
+title Your bid is lost: limit the damage
+choices KC JC
+labels probably-bad realistically-best
+Alpha 1 0
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 30 card
+title You need half of the tricks left
+choices AD 9D
+labels realistically-best realistically-wrong
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 31 card
+title The 10 or the ace of hearts
+choices AH 10H
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 32 card
+title Which of your last two cards can still lose?
+choices 9D QS
+labels probably-bad realistically-best
+Alpha 0 1
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 33 card
+title Lead the queen or the small trump?
+choices 7H QC
+labels probably-bad realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 34 card
+title Lead the 8 or the ace?
+choices AD 8D
+labels probably-bad realistically-best
+Alpha 1 0
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 35 card
+title You must trump: the 7 or the king?
+choices KS 7S
+labels realistically-best probably-bad
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 36 card
+title Too many trumps for a bid of 1
+choices AC JC 4C 3C
+labels clearly-wrong clearly-correct clearly-wrong clearly-wrong
+Alpha 0 1 0 0
+Beta 0 1 0 0
+Gamma 0 1 0 0
+Delta 0 1 0 0
+situation 37 card
+title A free discard
+choices KH QS 3S
+labels realistically-best probably-bad probably-bad
+Alpha 0 1 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 38 card
+title What to lead when you need two more
+choices JH 7H 5H 3H QD AC KC
+labels arguable reasonably-good reasonably-good reasonably-good realistically-best reasonably-good reasonably-good
+Alpha 0 0 0 1 0 0 0
+Beta 0 0 0 0 1 0 0
+Gamma 0 0 0 0 1 0 0
+Delta 0 0 0 0 1 0 0
+situation 39 card
+title The 3 or the king of trumps
+choices KC 3C
+labels probably-bad realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 40 bid
+title An ace that can be trumped
+choices 0 1
+labels reasonably-good reasonably-good
+Alpha 0 1
+Beta 0 1
+Gamma 1 0
+Delta 1 0
+situation 41 bid
+title An ace and a king, but no trump
+choices 0 1 2
+labels reasonably-good arguable probably-bad
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 42 bid
+title Three kings
+choices 0 1 2 3
+labels probably-bad reasonably-good reasonably-good reasonably-good
+Alpha 0 0 0 1
+Beta 0 0 0 1
+Gamma 0 0 1 0
+Delta 0 0 1 0
+situation 43 bid
+title One good trump and two spades
+choices 0 1 2 3
+labels probably-bad realistically-best arguable probably-bad
+Alpha 0 1 0 0
+Beta 0 1 0 0
+Gamma 0 1 0 0
+Delta 0 1 0 0
+situation 44 bid
+title One middling trump among six players
+choices 0 1 2 3
+labels probably-bad realistically-best probably-bad realistically-wrong
+Alpha 0 1 0 0
+Beta 0 1 0 0
+Gamma 0 1 0 0
+Delta 0 1 0 0
+situation 45 bid
+title A small trump and a king
+choices 0 1 2 4
+labels arguable realistically-best probably-bad realistically-wrong
+Alpha 0 1 0 0
+Beta 0 1 0 0
+Gamma 0 1 0 0
+Delta 0 1 0 0
+situation 46 bid
+title The bid you can't make is 5
+choices 0 1 2 3 4 6
+labels clearly-wrong realistically-wrong probably-bad arguable realistically-best probably-bad
+Alpha 0 0 0 0 1 0
+Beta 0 0 0 0 1 0
+Gamma 0 0 0 0 1 0
+Delta 0 0 0 0 1 0
+situation 47 bid
+title Four trumps, with ace and king of spades
+choices 0 1 2 3 4 5 6
+labels clearly-wrong realistically-wrong probably-bad arguable reasonably-good realistically-best arguable
+Alpha 0 0 0 0 1 0 0
+Beta 0 0 0 0 0 1 0
+Gamma 0 0 0 0 0 1 0
+Delta 0 0 0 0 1 0 0
+situation 48 bid
+title Two trumps against one opponent
+choices 0 1 2 3 4 5 6 7
+labels clearly-wrong probably-bad probably-bad reasonably-good reasonably-good reasonably-good probably-bad realistically-wrong
+Alpha 0 0 0 1 0 0 0 0
+Beta 0 0 0 0 1 0 0 0
+Gamma 0 0 0 0 1 0 0 0
+Delta 0 0 0 0 1 0 0 0
+situation 49 bid
+title Choosing between 0 and 2
+choices 0 2 3 4 5 6 7
+labels arguable realistically-best probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0
+Beta 0 1 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0
+Delta 0 1 0 0 0 0 0
+situation 50 bid
+title You can work out every card, bidding
+choices 0 1 2 3 4 6 7 8
+labels clearly-wrong realistically-wrong realistically-wrong realistically-wrong realistically-wrong realistically-wrong realistically-best clearly-wrong
+Alpha 0 0 0 0 0 0 1 0
+Beta 0 0 0 0 0 0 1 0
+Gamma 0 0 0 0 0 0 1 0
+Delta 0 0 0 0 0 0 1 0
+situation 51 bid
+title Two aces and two queens, bidding last
+choices 0 1 2 3 4 5 7 8
+labels realistically-wrong probably-bad reasonably-good reasonably-good arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 0 0 1 0 0 0
+Beta 0 0 0 1 0 0 0 0
+Gamma 0 0 0 1 0 0 0 0
+Delta 0 0 0 1 0 0 0 0
+situation 52 card
+title A strong hand for a bid of 3
+choices KH JH AD QD JS AC KC
+labels probably-bad realistically-best probably-bad probably-bad reasonably-good probably-bad probably-bad
+Alpha 1 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0
+Delta 0 0 1 0 0 0 0
+situation 53 card
+title You can work out every card, card play
+choices QH AD KD AS JS
+labels realistically-wrong realistically-wrong realistically-wrong realistically-best realistically-wrong
+Alpha 1 0 0 0 0
+Beta 1 0 0 0 0
+Gamma 1 0 0 0 0
+Delta 1 0 0 0 0
+situation 54 card
+title Throw away your most dangerous card
+choices QH JH QD 10D 9D AS 10S
+labels reasonably-good reasonably-good probably-bad probably-bad probably-bad reasonably-good probably-bad
+Alpha 0 1 0 0 0 0 0
+Beta 0 1 0 0 0 0 0
+Gamma 0 0 0 0 0 1 0
+Delta 0 0 0 0 0 1 0
+situation 55 card
+title One more trick, with two aces in hand
+choices AH 10S AC
+labels probably-bad probably-bad realistically-best
+Alpha 0 0 1
+Beta 0 0 1
+Gamma 0 0 1
+Delta 0 0 1
+situation 56 card
+title An ace, a trump or a small card?
+choices AH 9H JS
+labels reasonably-good probably-bad reasonably-good
+Alpha 0 0 1
+Beta 0 0 1
+Gamma 0 0 1
+Delta 0 0 1
+situation 57 card
+title What to throw away
+choices AH 9H KD 9D
+labels probably-bad probably-bad probably-bad clearly-correct
+Alpha 0 0 0 1
+Beta 0 0 0 1
+Gamma 0 0 0 1
+Delta 0 0 0 1
+situation 58 card
+title Use the ace now, or wait?
+choices AD 9D
+labels realistically-best probably-bad
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 59 card
+title You must trump: the 9 or the ace?
+choices AC 9C
+labels clearly-correct clearly-wrong
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 60 card
+title The safest lead with a bid of 0
+choices AD 4D 10S 4C
+labels probably-bad probably-bad realistically-best probably-bad
+Alpha 0 0 1 0
+Beta 0 0 1 0
+Gamma 0 0 1 0
+Delta 0 0 1 0
+situation 61 card
+title One opponent wants both tricks
+choices QD 9D
+labels arguable realistically-best
+Alpha 1 0
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 62 bid
+title The hand from situation 28: the bid
+choices 0 1 2 3 4 5 6 7
+labels clearly-wrong probably-bad arguable realistically-best reasonably-good probably-bad probably-bad realistically-wrong
+Alpha 0 0 0 1 0 0 0 0
+Beta 0 0 0 1 0 0 0 0
+Gamma 0 0 0 0 1 0 0 0
+Delta 0 0 0 0 1 0 0 0
+situation 63 bid
+title The hand from situation 36: the bid
+choices 0 1 2 3 4 5 6
+labels clearly-wrong probably-bad reasonably-good realistically-best reasonably-good probably-bad realistically-wrong
+Alpha 0 0 1 0 0 0 0
+Beta 0 0 0 1 0 0 0
+Gamma 0 0 0 1 0 0 0
+Delta 0 0 0 1 0 0 0
+situation 64 bid
+title The hand from situation 54: the bid
+choices 0 2 3 4 5 6 7 8
+labels arguable realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0 0
+Delta 0 1 0 0 0 0 0 0
+situation 65 bid
+title The hand from situation 55: the bid
+choices 0 1 2 3 4 6 7 8
+labels clearly-wrong probably-bad probably-bad probably-bad arguable reasonably-good realistically-best arguable
+Alpha 0 0 0 0 1 0 0 0
+Beta 0 0 0 0 0 1 0 0
+Gamma 0 0 0 0 0 0 0 1
+Delta 0 0 0 0 0 0 0 1
+situation 66 bid
+title The hand from situation 60: the bid
+choices 0 1 2 3 4
+labels reasonably-good reasonably-good probably-bad realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0
+Beta 0 1 0 0 0
+Gamma 0 1 0 0 0
+Delta 0 1 0 0 0
+list random fingerprint 02bfacbfbe824b13 situations 400
+situation 1 bid
+choices 0 1 2 3 4 5 6 7
+labels clearly-wrong realistically-wrong probably-bad arguable realistically-best reasonably-good arguable probably-bad
+Alpha 0 0 0 0 0 1 0 0
+Beta 0 0 0 0 0 1 0 0
+Gamma 0 0 0 0 0 1 0 0
+Delta 0 0 0 0 0 1 0 0
+situation 2 bid
+choices 0 2 3
+labels realistically-best arguable realistically-wrong
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 0 1 0
+Delta 0 1 0
+situation 3 bid
+choices 0 2
+labels probably-bad realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 4 bid
+choices 0 1 3 4 5 6 7 8
+labels realistically-best reasonably-good probably-bad probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0 0
+Delta 1 0 0 0 0 0 0 0
+situation 5 bid
+choices 0 1 2 3
+labels probably-bad reasonably-good realistically-best probably-bad
+Alpha 0 0 1 0
+Beta 0 0 1 0
+Gamma 0 0 1 0
+Delta 0 0 1 0
+situation 6 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad probably-bad arguable reasonably-good realistically-best reasonably-good arguable probably-bad probably-bad
+Alpha 0 0 0 0 0 0 1 0 0
+Beta 0 0 0 0 0 1 0 0 0
+Gamma 0 0 0 0 0 1 0 0 0
+Delta 0 0 0 0 0 1 0 0 0
+situation 7 bid
+choices 0 1 2 3 4 5 6 7
+labels clearly-wrong realistically-best probably-bad probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0 0
+Delta 0 1 0 0 0 0 0 0
+situation 8 card
+choices KC 7C
+labels clearly-correct probably-bad
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 9 card
+choices 9D 7D 6D
+labels clearly-correct reasonably-good reasonably-good
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 10 card
+choices AS 9C
+labels realistically-best reasonably-good
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 11 bid
+choices 0 1 2 3 4 6 7 8
+labels probably-bad arguable reasonably-good realistically-best arguable realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0 0
+Beta 0 0 1 0 0 0 0 0
+Gamma 0 0 0 1 0 0 0 0
+Delta 0 0 0 1 0 0 0 0
+situation 12 bid
+choices 0 1 2 3 4 5 6 7
+labels clearly-wrong realistically-best reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0 0
+Beta 0 0 1 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0 0
+Delta 0 1 0 0 0 0 0 0
+situation 13 bid
+choices 0 1 2 3
+labels realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 1 0 0 0
+Beta 1 0 0 0
+Gamma 1 0 0 0
+Delta 1 0 0 0
+situation 14 bid
+choices 0 1 2 3
+labels realistically-best arguable probably-bad realistically-wrong
+Alpha 1 0 0 0
+Beta 1 0 0 0
+Gamma 0 1 0 0
+Delta 0 1 0 0
+situation 15 bid
+choices 0 1 2 3 5 6 7 8
+labels arguable reasonably-good realistically-best arguable probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0
+situation 16 bid
+choices 0 1 2 3 4 6 7 8
+labels probably-bad realistically-best arguable probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0 0
+Delta 0 1 0 0 0 0 0 0
+situation 17 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable realistically-best reasonably-good arguable probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0 0
+Beta 0 0 1 0 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0 0
+Delta 0 0 0 1 0 0 0 0 0
+situation 18 bid
+choices 0 1
+labels probably-bad realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 19 bid
+choices 0 1 2 3 4 5 6
+labels probably-bad arguable realistically-best reasonably-good probably-bad probably-bad realistically-wrong
+Alpha 0 0 1 0 0 0 0
+Beta 0 0 0 1 0 0 0
+Gamma 0 0 0 1 0 0 0
+Delta 0 0 0 1 0 0 0
+situation 20 bid
+choices 0 1 2 3 4
+labels clearly-wrong probably-bad arguable reasonably-good realistically-best
+Alpha 0 0 0 0 1
+Beta 0 0 0 0 1
+Gamma 0 0 0 0 1
+Delta 0 0 0 0 1
+situation 21 card
+choices QS 8S 7S
+labels realistically-best reasonably-good reasonably-good
+Alpha 0 0 1
+Beta 0 0 1
+Gamma 1 0 0
+Delta 1 0 0
+situation 22 bid
+choices 0 1 2
+labels realistically-best arguable realistically-wrong
+Alpha 0 1 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 23 bid
+choices 0 1 2 3 5 6
+labels probably-bad realistically-best probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0
+Beta 0 1 0 0 0 0
+Gamma 0 1 0 0 0 0
+Delta 0 1 0 0 0 0
+situation 24 card
+choices QH JH QC JC
+labels reasonably-good realistically-best reasonably-good reasonably-good
+Alpha 0 0 0 1
+Beta 0 0 0 1
+Gamma 0 1 0 0
+Delta 0 1 0 0
+situation 25 card
+choices AD KD
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 26 bid
+choices 0 1
+labels clearly-correct clearly-wrong
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 27 bid
+choices 0 1 3 4 5 6 7 8
+labels probably-bad probably-bad reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong
+Alpha 0 1 0 0 0 0 0 0
+Beta 0 0 0 1 0 0 0 0
+Gamma 0 0 0 1 0 0 0 0
+Delta 0 0 0 1 0 0 0 0
+situation 28 bid
+choices 0 1 2 3 4 5 6 7 8
+labels realistically-best arguable probably-bad probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0 0 0
+Delta 1 0 0 0 0 0 0 0 0
+situation 29 card
+choices KH 8H 6H 5H 3H AD
+labels arguable reasonably-good reasonably-good realistically-best arguable probably-bad
+Alpha 0 1 0 0 0 0
+Beta 0 1 0 0 0 0
+Gamma 0 1 0 0 0 0
+Delta 0 0 0 1 0 0
+situation 30 card
+choices QS 9S 7S JC 10C 8C 7C
+labels realistically-best reasonably-good reasonably-good reasonably-good reasonably-good reasonably-good reasonably-good
+Alpha 1 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0
+Delta 1 0 0 0 0 0 0
+situation 31 card
+choices AH AD 8D
+labels probably-bad probably-bad realistically-best
+Alpha 0 0 1
+Beta 0 0 1
+Gamma 0 0 1
+Delta 0 0 1
+situation 32 bid
+choices 0 1 2 3
+labels arguable arguable realistically-best arguable
+Alpha 0 0 1 0
+Beta 0 0 1 0
+Gamma 0 0 1 0
+Delta 0 0 1 0
+situation 33 card
+choices AD 3D 7S 5S
+labels realistically-best probably-bad arguable arguable
+Alpha 1 0 0 0
+Beta 0 0 1 0
+Gamma 1 0 0 0
+Delta 1 0 0 0
+situation 34 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good realistically-best reasonably-good reasonably-good arguable arguable probably-bad probably-bad realistically-wrong
+Alpha 1 0 0 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0 0 0
+Gamma 0 0 0 0 0 1 0 0 0
+Delta 0 0 0 0 1 0 0 0 0
+situation 35 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good realistically-best reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0 0
+Beta 0 0 1 0 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0 0
+situation 36 card
+choices QH JH AC
+labels reasonably-good reasonably-good realistically-best
+Alpha 0 0 1
+Beta 0 0 1
+Gamma 0 0 1
+Delta 0 0 1
+situation 37 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good realistically-best reasonably-good arguable arguable probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0 0 0
+Delta 1 0 0 0 0 0 0 0 0
+situation 38 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0 0 0
+Delta 1 0 0 0 0 0 0 0 0
+situation 39 card
+choices 10S 9S 8S
+labels clearly-correct clearly-correct clearly-correct
+Alpha 0 0 1
+Beta 0 0 1
+Gamma 0 0 1
+Delta 0 0 1
+situation 40 card
+choices AC 7C 3C
+labels realistically-best reasonably-good reasonably-good
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 41 bid
+choices 0 1 2 3 4 5 6 7 8
+labels realistically-best reasonably-good arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0 0 0
+Delta 1 0 0 0 0 0 0 0 0
+situation 42 bid
+choices 0 1 2 3 4 5
+labels probably-bad realistically-best probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0
+Beta 0 1 0 0 0 0
+Gamma 0 1 0 0 0 0
+Delta 0 1 0 0 0 0
+situation 43 card
+choices JD 8D 7D
+labels realistically-best reasonably-good reasonably-good
+Alpha 0 0 1
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 44 card
+choices 7D AC
+labels arguable realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 45 card
+choices QH QS
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 46 card
+choices QD JC
+labels probably-bad realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 47 card
+choices QS JS
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 48 card
+choices AC KC
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 49 bid
+choices 0 1 3 4 5
+labels realistically-best probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0
+Beta 1 0 0 0 0
+Gamma 1 0 0 0 0
+Delta 1 0 0 0 0
+situation 50 card
+choices JH 7C
+labels realistically-best reasonably-good
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 51 bid
+choices 0 1 2 4 5 6 7
+labels arguable reasonably-good realistically-best probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0
+Delta 0 0 1 0 0 0 0
+situation 52 bid
+choices 0 1 2 3
+labels probably-bad realistically-best probably-bad probably-bad
+Alpha 0 1 0 0
+Beta 0 1 0 0
+Gamma 0 1 0 0
+Delta 0 1 0 0
+situation 53 card
+choices QH JH 10S
+labels clearly-correct clearly-correct clearly-correct
+Alpha 0 0 1
+Beta 0 0 1
+Gamma 0 0 1
+Delta 0 0 1
+situation 54 bid
+choices 0 1 2 3 4
+labels realistically-best reasonably-good probably-bad realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0
+Beta 0 1 0 0 0
+Gamma 1 0 0 0 0
+Delta 1 0 0 0 0
+situation 55 card
+choices 10C 8C
+labels arguable realistically-best
+Alpha 1 0
+Beta 1 0
+Gamma 0 1
+Delta 0 1
+situation 56 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable reasonably-good reasonably-good realistically-best reasonably-good arguable probably-bad realistically-wrong
+Alpha 0 0 1 0 0 0 0 0 0
+Beta 0 0 0 1 0 0 0 0 0
+Gamma 0 0 0 0 0 1 0 0 0
+Delta 0 0 0 0 0 1 0 0 0
+situation 57 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad reasonably-good realistically-best reasonably-good reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 0 0 1 0 0 0 0
+Beta 0 0 0 1 0 0 0 0 0
+Gamma 0 0 0 0 1 0 0 0 0
+Delta 0 0 0 1 0 0 0 0 0
+situation 58 card
+choices AH 10H 8H 7H 5S
+labels clearly-wrong arguable reasonably-good reasonably-good realistically-best
+Alpha 0 1 0 0 0
+Beta 0 1 0 0 0
+Gamma 0 0 0 1 0
+Delta 0 0 0 1 0
+situation 59 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable realistically-best reasonably-good arguable probably-bad probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0 0
+Beta 0 0 1 0 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0 0
+situation 60 bid
+choices 0 1 2 3 4 5 6
+labels probably-bad reasonably-good realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0
+Beta 0 1 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0
+Delta 0 0 1 0 0 0 0
+situation 61 bid
+choices 0 1 2 3 4 6 7 8
+labels arguable reasonably-good realistically-best reasonably-good reasonably-good probably-bad probably-bad realistically-wrong
+Alpha 1 0 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0
+situation 62 card
+choices QH 9H 9D 7D 10S 9S KC 10C
+labels reasonably-good reasonably-good reasonably-good reasonably-good reasonably-good realistically-best reasonably-good reasonably-good
+Alpha 0 0 0 1 0 0 0 0
+Beta 0 0 1 0 0 0 0 0
+Gamma 0 0 0 0 0 1 0 0
+Delta 0 0 0 0 0 0 1 0
+situation 63 bid
+choices 0 1 2 3
+labels realistically-best arguable probably-bad probably-bad
+Alpha 1 0 0 0
+Beta 1 0 0 0
+Gamma 1 0 0 0
+Delta 1 0 0 0
+situation 64 card
+choices JC 7C
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 65 card
+choices AH KH JH
+labels reasonably-good realistically-best clearly-wrong
+Alpha 0 1 0
+Beta 0 1 0
+Gamma 0 1 0
+Delta 0 1 0
+situation 66 bid
+choices 0 1 2 3 5 6 7
+labels probably-bad realistically-best arguable probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0
+Beta 0 1 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0
+Delta 0 1 0 0 0 0 0
+situation 67 card
+choices 10H 5H AD 10D KS JS 8S
+labels reasonably-good reasonably-good reasonably-good realistically-best arguable reasonably-good reasonably-good
+Alpha 0 0 1 0 0 0 0
+Beta 1 0 0 0 0 0 0
+Gamma 0 0 0 1 0 0 0
+Delta 0 0 0 1 0 0 0
+situation 68 bid
+choices 0 1
+labels realistically-best arguable
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 1 0
+situation 69 card
+choices 5S 8C 4C
+labels reasonably-good realistically-best reasonably-good
+Alpha 0 1 0
+Beta 0 1 0
+Gamma 0 1 0
+Delta 1 0 0
+situation 70 bid
+choices 0 1 2
+labels realistically-best probably-bad realistically-wrong
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 71 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable realistically-best reasonably-good arguable probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0 0
+situation 72 bid
+choices 0 1 2 3 4 5 6
+labels realistically-best reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0
+Beta 1 0 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0
+Delta 1 0 0 0 0 0 0
+situation 73 bid
+choices 0 1
+labels clearly-wrong clearly-correct
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 74 bid
+choices 0 1 2
+labels realistically-best probably-bad probably-bad
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 75 card
+choices QH 7H KC
+labels arguable reasonably-good realistically-best
+Alpha 1 0 0
+Beta 0 0 1
+Gamma 0 0 1
+Delta 0 0 1
+situation 76 card
+choices AH JH JC
+labels realistically-best probably-bad arguable
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 77 bid
+choices 0 1 3 4 5 6 7
+labels arguable reasonably-good realistically-best probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0
+Beta 0 1 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0
+Delta 0 0 1 0 0 0 0
+situation 78 bid
+choices 0 1
+labels probably-bad realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 79 bid
+choices 0 1 2 3 4
+labels realistically-wrong arguable realistically-best arguable probably-bad
+Alpha 0 0 1 0 0
+Beta 0 0 1 0 0
+Gamma 0 0 0 1 0
+Delta 0 0 0 1 0
+situation 80 card
+choices AH KH 10H KC
+labels reasonably-good realistically-best reasonably-good reasonably-good
+Alpha 0 0 1 0
+Beta 0 0 0 1
+Gamma 0 1 0 0
+Delta 0 1 0 0
+situation 81 card
+choices AH 9H 8H KS 10S 7S
+labels probably-bad reasonably-good reasonably-good reasonably-good reasonably-good realistically-best
+Alpha 0 0 0 0 0 1
+Beta 0 0 0 0 0 1
+Gamma 0 0 0 0 0 1
+Delta 0 0 0 0 0 1
+situation 82 bid
+choices 0 1 2 3 4 6 7 8
+labels probably-bad arguable reasonably-good realistically-best arguable arguable probably-bad realistically-wrong
+Alpha 0 0 1 0 0 0 0 0
+Beta 0 0 0 1 0 0 0 0
+Gamma 0 0 0 1 0 0 0 0
+Delta 0 0 0 1 0 0 0 0
+situation 83 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good realistically-best reasonably-good arguable probably-bad probably-bad probably-bad realistically-wrong
+Alpha 1 0 0 0 0 0 0 0 0
+Beta 0 0 0 1 0 0 0 0 0
+Gamma 0 0 0 0 1 0 0 0 0
+Delta 0 0 0 0 1 0 0 0 0
+situation 84 card
+choices 7C 3C
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 85 card
+choices KC QC
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 86 card
+choices QH AD 10D
+labels realistically-best reasonably-good reasonably-good
+Alpha 0 0 1
+Beta 0 0 1
+Gamma 1 0 0
+Delta 1 0 0
+situation 87 bid
+choices 0 1
+labels arguable realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 88 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0 0 0
+Beta 0 0 1 0 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0 0
+situation 89 bid
+choices 0 2 3 4 5 6 7 8
+labels reasonably-good realistically-best probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0 0
+Delta 0 1 0 0 0 0 0 0
+situation 90 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad probably-bad arguable realistically-best reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0 0 0
+Beta 0 0 0 0 1 0 0 0 0
+Gamma 0 0 0 1 0 0 0 0 0
+Delta 0 0 0 1 0 0 0 0 0
+situation 91 bid
+choices 0 1 2 3 5 6 7 8
+labels arguable realistically-best reasonably-good probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0 0
+Delta 0 1 0 0 0 0 0 0
+situation 92 bid
+choices 0 1 2 3 4
+labels realistically-best probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0
+Beta 1 0 0 0 0
+Gamma 1 0 0 0 0
+Delta 1 0 0 0 0
+situation 93 bid
+choices 1 2 3 4 5
+labels realistically-best probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0
+Beta 1 0 0 0 0
+Gamma 1 0 0 0 0
+Delta 1 0 0 0 0
+situation 94 bid
+choices 0 1 2
+labels arguable realistically-best probably-bad
+Alpha 0 1 0
+Beta 0 1 0
+Gamma 0 1 0
+Delta 0 1 0
+situation 95 bid
+choices 0 1 2 3 5 6 7 8
+labels probably-bad reasonably-good realistically-best arguable probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0 0
+Beta 0 0 1 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0
+situation 96 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0 0
+Beta 0 0 1 0 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0 0
+situation 97 bid
+choices 0 1 2 3 4 5 6
+labels probably-bad realistically-best reasonably-good probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0
+Beta 0 0 1 0 0 0 0
+Gamma 0 0 1 0 0 0 0
+Delta 0 0 1 0 0 0 0
+situation 98 card
+choices 6D QC
+labels probably-bad realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 99 card
+choices QH 9H 5H 9D JS
+labels reasonably-good reasonably-good reasonably-good reasonably-good realistically-best
+Alpha 0 0 1 0 0
+Beta 0 0 0 1 0
+Gamma 0 1 0 0 0
+Delta 0 1 0 0 0
+situation 100 bid
+choices 0 2 3
+labels realistically-best probably-bad realistically-wrong
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 101 card
+choices AH QH
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 102 card
+choices JD JC
+labels realistically-best reasonably-good
+Alpha 0 1
+Beta 0 1
+Gamma 1 0
+Delta 0 1
+situation 103 bid
+choices 0 1 2 3 4 6 7 8
+labels arguable reasonably-good realistically-best reasonably-good arguable probably-bad probably-bad probably-bad
+Alpha 0 0 1 0 0 0 0 0
+Beta 0 0 0 0 0 0 0 1
+Gamma 0 0 0 0 1 0 0 0
+Delta 0 0 0 0 1 0 0 0
+situation 104 card
+choices AD QS 9S 8S JC
+labels realistically-best arguable arguable arguable reasonably-good
+Alpha 0 0 0 0 1
+Beta 0 0 0 0 1
+Gamma 1 0 0 0 0
+Delta 1 0 0 0 0
+situation 105 card
+choices JH KD AC
+labels realistically-best reasonably-good probably-bad
+Alpha 0 1 0
+Beta 0 1 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 106 card
+choices AC 9C
+labels clearly-correct arguable
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 107 card
+choices QS KC JC 9C
+labels reasonably-good arguable realistically-best reasonably-good
+Alpha 0 0 0 1
+Beta 1 0 0 0
+Gamma 0 0 1 0
+Delta 0 0 1 0
+situation 108 bid
+choices 0 1 2
+labels probably-bad realistically-best reasonably-good
+Alpha 0 1 0
+Beta 0 0 1
+Gamma 0 1 0
+Delta 0 1 0
+situation 109 card
+choices AH JC
+labels realistically-best arguable
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 110 card
+choices 9H 8H
+labels clearly-correct clearly-correct
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 111 card
+choices JD KC QC JC
+labels realistically-wrong reasonably-good reasonably-good realistically-best
+Alpha 0 0 0 1
+Beta 0 0 0 1
+Gamma 0 0 0 1
+Delta 0 0 0 1
+situation 112 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good reasonably-good realistically-best reasonably-good arguable probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0 0 0
+Delta 0 1 0 0 0 0 0 0 0
+situation 113 bid
+choices 0 1 2 3
+labels probably-bad realistically-best arguable probably-bad
+Alpha 0 1 0 0
+Beta 0 0 1 0
+Gamma 0 0 1 0
+Delta 0 0 1 0
+situation 114 bid
+choices 0 1 2
+labels arguable realistically-best arguable
+Alpha 0 1 0
+Beta 0 1 0
+Gamma 0 1 0
+Delta 0 1 0
+situation 115 bid
+choices 0 1
+labels arguable realistically-best
+Alpha 1 0
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 116 card
+choices KS QS 10C
+labels reasonably-good realistically-best reasonably-good
+Alpha 0 0 1
+Beta 0 0 1
+Gamma 0 0 1
+Delta 0 0 1
+situation 117 card
+choices KH JD AC
+labels clearly-correct clearly-wrong clearly-wrong
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 0 1 0
+Delta 0 1 0
+situation 118 card
+choices QS KC
+labels realistically-best probably-bad
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 119 card
+choices KD 10C 8C
+labels clearly-wrong reasonably-good realistically-best
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 120 bid
+choices 0 1
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 1 0
+Delta 0 1
+situation 121 bid
+choices 0 1 3 4 5 6 7
+labels arguable realistically-best realistically-wrong realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0
+Delta 0 1 0 0 0 0 0
+situation 122 card
+choices KD QD JD AS QS
+labels reasonably-good reasonably-good reasonably-good clearly-wrong realistically-best
+Alpha 0 0 0 0 1
+Beta 0 0 0 0 1
+Gamma 0 0 1 0 0
+Delta 0 0 1 0 0
+situation 123 bid
+choices 0 1 2 3 4
+labels realistically-best probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0
+Beta 1 0 0 0 0
+Gamma 1 0 0 0 0
+Delta 1 0 0 0 0
+situation 124 card
+choices AH KH QH
+labels clearly-correct clearly-correct clearly-correct
+Alpha 0 0 1
+Beta 0 0 1
+Gamma 0 0 1
+Delta 0 0 1
+situation 125 card
+choices 7D 8S 6S KC 6C
+labels realistically-best reasonably-good reasonably-good probably-bad reasonably-good
+Alpha 0 0 1 0 0
+Beta 0 0 1 0 0
+Gamma 0 1 0 0 0
+Delta 0 1 0 0 0
+situation 126 bid
+choices 0 1 2 4 5 6 7 8
+labels probably-bad arguable reasonably-good realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0
+Beta 0 0 0 1 0 0 0 0
+Gamma 0 0 0 1 0 0 0 0
+Delta 0 0 0 1 0 0 0 0
+situation 127 bid
+choices 0 1 2 3 4 5 6
+labels clearly-wrong probably-bad probably-bad arguable reasonably-good realistically-best reasonably-good
+Alpha 0 0 0 0 1 0 0
+Beta 0 0 0 0 1 0 0
+Gamma 0 0 0 0 0 1 0
+Delta 0 0 0 0 1 0 0
+situation 128 bid
+choices 0 1 2 3 4
+labels clearly-wrong reasonably-good realistically-best probably-bad realistically-wrong
+Alpha 0 0 1 0 0
+Beta 0 0 1 0 0
+Gamma 0 1 0 0 0
+Delta 0 1 0 0 0
+situation 129 bid
+choices 0 1 2 3 4 5 6 7 8
+labels realistically-best reasonably-good reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0 0 0
+Delta 1 0 0 0 0 0 0 0 0
+situation 130 card
+choices AD KD AS
+labels reasonably-good realistically-best probably-bad
+Alpha 0 1 0
+Beta 0 1 0
+Gamma 0 1 0
+Delta 0 1 0
+situation 131 bid
+choices 0 1 2 3 4 5 6 7
+labels clearly-wrong probably-bad arguable realistically-best reasonably-good arguable probably-bad realistically-wrong
+Alpha 0 0 0 0 1 0 0 0
+Beta 0 0 0 1 0 0 0 0
+Gamma 0 0 0 1 0 0 0 0
+Delta 0 0 0 1 0 0 0 0
+situation 132 bid
+choices 0 1 2 3 4 5 6
+labels clearly-wrong arguable realistically-best probably-bad probably-bad probably-bad realistically-wrong
+Alpha 0 1 0 0 0 0 0
+Beta 0 0 1 0 0 0 0
+Gamma 0 0 1 0 0 0 0
+Delta 0 0 1 0 0 0 0
+situation 133 card
+choices JH AD 8C
+labels probably-bad clearly-correct probably-bad
+Alpha 0 1 0
+Beta 0 1 0
+Gamma 0 1 0
+Delta 0 1 0
+situation 134 bid
+choices 0 1 2 3 4 5 6 7
+labels clearly-wrong clearly-wrong clearly-wrong probably-bad reasonably-good realistically-best probably-bad realistically-wrong
+Alpha 0 0 0 0 1 0 0 0
+Beta 0 0 0 0 0 1 0 0
+Gamma 0 0 0 0 0 1 0 0
+Delta 0 0 0 0 0 1 0 0
+situation 135 bid
+choices 0 1 2 3 4 5 6 7
+labels probably-bad realistically-best probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0 0
+Delta 0 1 0 0 0 0 0 0
+situation 136 card
+choices AD KD 9D 6D
+labels reasonably-good realistically-best reasonably-good reasonably-good
+Alpha 0 0 1 0
+Beta 0 0 0 1
+Gamma 0 1 0 0
+Delta 0 1 0 0
+situation 137 card
+choices KH QD AC KC
+labels reasonably-good realistically-best arguable arguable
+Alpha 1 0 0 0
+Beta 1 0 0 0
+Gamma 0 1 0 0
+Delta 0 1 0 0
+situation 138 bid
+choices 0 1 2 3 4 5
+labels probably-bad arguable realistically-best probably-bad probably-bad realistically-wrong
+Alpha 0 0 1 0 0 0
+Beta 0 0 1 0 0 0
+Gamma 0 0 1 0 0 0
+Delta 0 0 1 0 0 0
+situation 139 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable realistically-best probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0 0
+Beta 0 0 1 0 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0 0
+situation 140 bid
+choices 0 1 2 3 4 6
+labels realistically-wrong probably-bad arguable realistically-best reasonably-good realistically-wrong
+Alpha 0 0 0 0 1 0
+Beta 0 0 0 0 1 0
+Gamma 0 0 0 0 1 0
+Delta 0 0 0 0 1 0
+situation 141 bid
+choices 0 1 2 3 4 5 7
+labels realistically-wrong arguable realistically-best reasonably-good probably-bad probably-bad realistically-wrong
+Alpha 0 0 0 1 0 0 0
+Beta 0 0 1 0 0 0 0
+Gamma 0 0 1 0 0 0 0
+Delta 0 0 1 0 0 0 0
+situation 142 card
+choices QH AD QD JD KS QC
+labels arguable arguable arguable arguable realistically-best reasonably-good
+Alpha 0 0 0 0 0 1
+Beta 1 0 0 0 0 0
+Gamma 1 0 0 0 0 0
+Delta 1 0 0 0 0 0
+situation 143 card
+choices QH 7H
+labels arguable realistically-best
+Alpha 1 0
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 144 card
+choices KH KS JS 10S JC
+labels realistically-best probably-bad probably-bad probably-bad arguable
+Alpha 1 0 0 0 0
+Beta 1 0 0 0 0
+Gamma 1 0 0 0 0
+Delta 1 0 0 0 0
+situation 145 bid
+choices 0 1 2
+labels realistically-best realistically-wrong realistically-wrong
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 146 card
+choices AS 10S 8S
+labels reasonably-good reasonably-good realistically-best
+Alpha 0 0 1
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 147 bid
+choices 0 1 2 3
+labels realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 1 0 0 0
+Beta 1 0 0 0
+Gamma 1 0 0 0
+Delta 1 0 0 0
+situation 148 card
+choices QC 10C
+labels realistically-best arguable
+Alpha 0 1
+Beta 0 1
+Gamma 1 0
+Delta 1 0
+situation 149 card
+choices JH QD QS
+labels realistically-best reasonably-good reasonably-good
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 0 0 1
+situation 150 card
+choices 8D 3D
+labels realistically-best reasonably-good
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 151 bid
+choices 0 1 2 3 4 6 7 8
+labels probably-bad probably-bad arguable arguable realistically-best probably-bad probably-bad realistically-wrong
+Alpha 0 0 0 1 0 0 0 0
+Beta 0 0 0 0 1 0 0 0
+Gamma 0 0 0 0 0 1 0 0
+Delta 0 0 0 0 0 1 0 0
+situation 152 card
+choices 5C 3C
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 153 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good reasonably-good reasonably-good realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0 0 0
+Beta 0 0 1 0 0 0 0 0 0
+Gamma 0 0 0 1 0 0 0 0 0
+Delta 0 0 0 1 0 0 0 0 0
+situation 154 bid
+choices 0 1 2 3 4
+labels arguable realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0
+Beta 1 0 0 0 0
+Gamma 0 1 0 0 0
+Delta 0 1 0 0 0
+situation 155 bid
+choices 0 1 2 3 4 5 6 7
+labels realistically-best reasonably-good probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0 0
+Delta 0 1 0 0 0 0 0 0
+situation 156 bid
+choices 0 1 2 3 5 6 7 8
+labels probably-bad arguable reasonably-good realistically-best probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0 0
+Beta 0 0 1 0 0 0 0 0
+Gamma 0 0 0 1 0 0 0 0
+Delta 0 0 0 1 0 0 0 0
+situation 157 card
+choices QH JC
+labels realistically-best reasonably-good
+Alpha 1 0
+Beta 1 0
+Gamma 0 1
+Delta 1 0
+situation 158 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad probably-bad arguable reasonably-good realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0 0 0
+Beta 0 0 0 1 0 0 0 0 0
+Gamma 0 0 0 0 1 0 0 0 0
+Delta 0 0 0 0 1 0 0 0 0
+situation 159 bid
+choices 0 1 2 3 4 5
+labels clearly-wrong arguable realistically-best reasonably-good arguable realistically-wrong
+Alpha 0 0 0 1 0 0
+Beta 0 0 1 0 0 0
+Gamma 0 0 0 1 0 0
+Delta 0 0 0 1 0 0
+situation 160 bid
+choices 0 1 2 3 4 5
+labels arguable realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0
+Beta 0 1 0 0 0 0
+Gamma 0 1 0 0 0 0
+Delta 0 1 0 0 0 0
+situation 161 card
+choices KD 7D KC
+labels clearly-wrong realistically-best probably-bad
+Alpha 0 1 0
+Beta 0 1 0
+Gamma 0 1 0
+Delta 0 1 0
+situation 162 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad reasonably-good realistically-best reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 0 1 0 0 0 0 0
+Beta 0 0 0 1 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0 0
+situation 163 card
+choices AC QC JC
+labels realistically-best arguable arguable
+Alpha 0 0 1
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 164 card
+choices QC 10C
+labels realistically-best reasonably-good
+Alpha 0 1
+Beta 0 1
+Gamma 1 0
+Delta 1 0
+situation 165 bid
+choices 0 1 2 3 4
+labels reasonably-good realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0
+Beta 1 0 0 0 0
+Gamma 0 1 0 0 0
+Delta 0 1 0 0 0
+situation 166 bid
+choices 0 1 2 3 4 5 6 7
+labels probably-bad arguable realistically-best arguable probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0 0
+Beta 0 0 0 1 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0
+situation 167 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable reasonably-good realistically-best reasonably-good arguable probably-bad probably-bad realistically-wrong
+Alpha 0 1 0 0 0 0 0 0 0
+Beta 0 0 0 1 0 0 0 0 0
+Gamma 0 0 0 1 0 0 0 0 0
+Delta 0 0 0 1 0 0 0 0 0
+situation 168 card
+choices 10H 10D 10S 9S
+labels realistically-best reasonably-good reasonably-good reasonably-good
+Alpha 1 0 0 0
+Beta 1 0 0 0
+Gamma 1 0 0 0
+Delta 0 1 0 0
+situation 169 bid
+choices 0 1 2 3 4 5 6
+labels clearly-wrong clearly-wrong probably-bad realistically-best arguable probably-bad probably-bad
+Alpha 0 0 0 0 1 0 0
+Beta 0 0 0 1 0 0 0
+Gamma 0 0 0 1 0 0 0
+Delta 0 0 0 1 0 0 0
+situation 170 card
+choices JH QD 9D JC 10C
+labels reasonably-good reasonably-good reasonably-good reasonably-good realistically-best
+Alpha 1 0 0 0 0
+Beta 0 0 1 0 0
+Gamma 1 0 0 0 0
+Delta 1 0 0 0 0
+situation 171 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable realistically-best reasonably-good arguable probably-bad probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0 0 0
+Delta 0 1 0 0 0 0 0 0 0
+situation 172 card
+choices AH AD KD QS
+labels probably-bad reasonably-good reasonably-good realistically-best
+Alpha 0 0 1 0
+Beta 0 0 0 1
+Gamma 0 0 0 1
+Delta 0 0 0 1
+situation 173 card
+choices 9D 9C
+labels clearly-correct clearly-correct
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 174 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good realistically-best reasonably-good reasonably-good arguable probably-bad probably-bad probably-bad realistically-wrong
+Alpha 1 0 0 0 0 0 0 0 0
+Beta 0 0 0 0 1 0 0 0 0
+Gamma 0 0 0 0 1 0 0 0 0
+Delta 0 0 0 0 1 0 0 0 0
+situation 175 card
+choices 9C 8C
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 176 bid
+choices 0 1 2 3 4 5 6 7 8
+labels realistically-best arguable probably-bad probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0 0 0
+Delta 1 0 0 0 0 0 0 0 0
+situation 177 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad probably-bad probably-bad arguable reasonably-good realistically-best arguable probably-bad arguable
+Alpha 0 0 0 0 0 1 0 0 0
+Beta 0 0 0 0 0 0 1 0 0
+Gamma 0 0 0 0 0 0 1 0 0
+Delta 0 0 0 0 0 0 1 0 0
+situation 178 card
+choices KD 7D
+labels realistically-best reasonably-good
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 179 bid
+choices 0 1 2
+labels realistically-best probably-bad realistically-wrong
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 180 bid
+choices 0 1 2
+labels realistically-best probably-bad realistically-wrong
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 181 card
+choices QH 9H QD 8S
+labels reasonably-good reasonably-good realistically-best reasonably-good
+Alpha 1 0 0 0
+Beta 0 0 1 0
+Gamma 0 1 0 0
+Delta 0 0 1 0
+situation 182 bid
+choices 0 1
+labels realistically-best probably-bad
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 183 card
+choices JH 9H
+labels reasonably-good realistically-best
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 0 1
+situation 184 card
+choices 10H 9H 10D 9D JS
+labels reasonably-good reasonably-good reasonably-good realistically-best probably-bad
+Alpha 0 0 0 1 0
+Beta 0 0 0 1 0
+Gamma 0 1 0 0 0
+Delta 0 1 0 0 0
+situation 185 card
+choices AC 9C 5C
+labels realistically-best reasonably-good reasonably-good
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 186 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good realistically-best reasonably-good arguable probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0 0
+situation 187 card
+choices AS KS
+labels clearly-correct clearly-correct
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 188 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable reasonably-good realistically-best reasonably-good arguable probably-bad probably-bad realistically-wrong
+Alpha 0 1 0 0 0 0 0 0 0
+Beta 0 0 0 0 1 0 0 0 0
+Gamma 0 0 0 0 1 0 0 0 0
+Delta 0 0 0 0 1 0 0 0 0
+situation 189 card
+choices 9S 8S
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 190 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good realistically-best reasonably-good probably-bad probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0 0
+situation 191 bid
+choices 0 1 2 3 4 6 7 8
+labels probably-bad arguable realistically-best reasonably-good arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0
+Beta 0 0 1 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0
+situation 192 card
+choices AH KH
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 193 card
+choices AS 9S
+labels clearly-wrong clearly-correct
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 194 bid
+choices 0 1 2
+labels realistically-best probably-bad realistically-wrong
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 195 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good realistically-best arguable probably-bad probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0 0 0
+Delta 0 1 0 0 0 0 0 0 0
+situation 196 bid
+choices 0 1 2 4 5
+labels reasonably-good realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0
+Beta 0 1 0 0 0
+Gamma 0 1 0 0 0
+Delta 0 1 0 0 0
+situation 197 bid
+choices 0 1 2 3 4 5 6
+labels clearly-wrong clearly-wrong arguable realistically-best arguable probably-bad realistically-wrong
+Alpha 0 0 0 0 1 0 0
+Beta 0 0 0 1 0 0 0
+Gamma 0 0 0 1 0 0 0
+Delta 0 0 0 1 0 0 0
+situation 198 card
+choices KD 4D
+labels realistically-best arguable
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 199 bid
+choices 0 1 2 3 4 5
+labels arguable realistically-best arguable probably-bad probably-bad realistically-wrong
+Alpha 1 0 0 0 0 0
+Beta 1 0 0 0 0 0
+Gamma 0 0 1 0 0 0
+Delta 0 0 1 0 0 0
+situation 200 card
+choices AD JD
+labels reasonably-good realistically-best
+Alpha 1 0
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 201 bid
+choices 0 1 2 3 4
+labels realistically-best reasonably-good probably-bad realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0
+Beta 1 0 0 0 0
+Gamma 1 0 0 0 0
+Delta 1 0 0 0 0
+situation 202 bid
+choices 0 1 2 3 5 6 7
+labels probably-bad arguable realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0
+Beta 0 0 1 0 0 0 0
+Gamma 0 1 0 0 0 0 0
+Delta 0 0 1 0 0 0 0
+situation 203 bid
+choices 0 1 2 4 5
+labels reasonably-good realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0
+Beta 0 1 0 0 0
+Gamma 0 1 0 0 0
+Delta 0 1 0 0 0
+situation 204 bid
+choices 0 1 2
+labels realistically-best probably-bad realistically-wrong
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 205 card
+choices 10H 10D 7D 6D KS 5S
+labels reasonably-good reasonably-good reasonably-good reasonably-good realistically-best probably-bad
+Alpha 0 0 0 0 1 0
+Beta 0 0 0 1 0 0
+Gamma 0 0 0 0 1 0
+Delta 0 0 0 0 1 0
+situation 206 bid
+choices 0 1 2 3 4 5 6 7
+labels realistically-best reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0 0
+Delta 1 0 0 0 0 0 0 0
+situation 207 bid
+choices 0 1 2 3 4 6 7
+labels probably-bad arguable realistically-best reasonably-good probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0
+Beta 0 0 0 1 0 0 0
+Gamma 0 0 1 0 0 0 0
+Delta 0 0 0 1 0 0 0
+situation 208 card
+choices 10H AD 10D AS 9S QC
+labels reasonably-good arguable reasonably-good reasonably-good reasonably-good realistically-best
+Alpha 0 0 0 0 0 1
+Beta 0 0 0 0 1 0
+Gamma 0 0 0 0 1 0
+Delta 0 0 0 0 1 0
+situation 209 bid
+choices 0 1 2 4 5
+labels clearly-wrong realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0
+Beta 0 1 0 0 0
+Gamma 0 1 0 0 0
+Delta 0 1 0 0 0
+situation 210 card
+choices QS JS
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 211 bid
+choices 0 1 3 4 5 6 7 8
+labels arguable arguable reasonably-good reasonably-good realistically-best reasonably-good arguable probably-bad
+Alpha 1 0 0 0 0 0 0 0
+Beta 0 0 0 1 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0
+situation 212 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable realistically-best reasonably-good arguable probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0 0
+situation 213 card
+choices KH AD JD 10C 9C
+labels realistically-best arguable arguable reasonably-good reasonably-good
+Alpha 0 0 1 0 0
+Beta 0 0 0 0 1
+Gamma 0 0 0 0 1
+Delta 0 0 0 0 1
+situation 214 bid
+choices 0 1 2 3 4 5 6
+labels probably-bad reasonably-good realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0
+Beta 0 0 1 0 0 0 0
+Gamma 0 0 1 0 0 0 0
+Delta 0 0 1 0 0 0 0
+situation 215 card
+choices AD QD
+labels realistically-best reasonably-good
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 216 bid
+choices 0 1 2 3 4 5 6
+labels clearly-wrong probably-bad reasonably-good realistically-best reasonably-good reasonably-good probably-bad
+Alpha 0 0 1 0 0 0 0
+Beta 0 0 1 0 0 0 0
+Gamma 0 0 0 0 1 0 0
+Delta 0 0 0 0 1 0 0
+situation 217 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable realistically-best arguable probably-bad probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 0 1 0 0 0 0 0
+Beta 0 0 0 1 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0 0
+situation 218 bid
+choices 0 1
+labels realistically-best probably-bad
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 219 bid
+choices 0 1 2 3 4 5
+labels probably-bad realistically-best reasonably-good probably-bad probably-bad probably-bad
+Alpha 0 0 1 0 0 0
+Beta 0 0 1 0 0 0
+Gamma 0 1 0 0 0 0
+Delta 0 1 0 0 0 0
+situation 220 bid
+choices 0 1 2 3 4
+labels probably-bad realistically-best reasonably-good probably-bad realistically-wrong
+Alpha 0 1 0 0 0
+Beta 0 1 0 0 0
+Gamma 0 0 1 0 0
+Delta 0 0 1 0 0
+situation 221 bid
+choices 0 1 2 3 4 5
+labels clearly-wrong realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0
+Beta 0 1 0 0 0 0
+Gamma 0 1 0 0 0 0
+Delta 0 1 0 0 0 0
+situation 222 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable realistically-best reasonably-good reasonably-good arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 0 0 1 0 0 0 0
+Beta 0 0 1 0 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0 0
+situation 223 bid
+choices 0 1 2 3 4 5 6 7 8
+labels realistically-best probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0 0 0
+Delta 1 0 0 0 0 0 0 0 0
+situation 224 card
+choices 10S AC 10C 9C
+labels reasonably-good clearly-correct probably-bad probably-bad
+Alpha 0 1 0 0
+Beta 0 1 0 0
+Gamma 0 1 0 0
+Delta 0 1 0 0
+situation 225 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0 0 0
+Delta 1 0 0 0 0 0 0 0 0
+situation 226 card
+choices QH JH 9H
+labels clearly-correct clearly-correct clearly-correct
+Alpha 0 0 1
+Beta 0 0 1
+Gamma 0 0 1
+Delta 0 0 1
+situation 227 card
+choices KH JH 6H
+labels reasonably-good realistically-best reasonably-good
+Alpha 0 0 1
+Beta 0 1 0
+Gamma 0 1 0
+Delta 0 1 0
+situation 228 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good realistically-best arguable probably-bad probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0 0 0
+Delta 0 1 0 0 0 0 0 0 0
+situation 229 bid
+choices 0 1 2 3
+labels realistically-best probably-bad probably-bad realistically-wrong
+Alpha 1 0 0 0
+Beta 1 0 0 0
+Gamma 1 0 0 0
+Delta 1 0 0 0
+situation 230 bid
+choices 0 1 2 3 4 5 6
+labels probably-bad realistically-best arguable probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0
+Delta 0 1 0 0 0 0 0
+situation 231 card
+choices KH 9S
+labels arguable realistically-best
+Alpha 1 0
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 232 card
+choices AH JC
+labels realistically-best reasonably-good
+Alpha 0 1
+Beta 0 1
+Gamma 1 0
+Delta 1 0
+situation 233 card
+choices KH 4H JS
+labels realistically-wrong probably-bad realistically-best
+Alpha 0 0 1
+Beta 0 0 1
+Gamma 0 0 1
+Delta 0 0 1
+situation 234 card
+choices QH JH 4H
+labels reasonably-good realistically-best arguable
+Alpha 0 0 1
+Beta 0 1 0
+Gamma 0 1 0
+Delta 0 1 0
+situation 235 card
+choices JH 6H 5S
+labels reasonably-good reasonably-good realistically-best
+Alpha 0 1 0
+Beta 0 1 0
+Gamma 0 0 1
+Delta 0 0 1
+situation 236 bid
+choices 0 1 2
+labels clearly-wrong realistically-best probably-bad
+Alpha 0 1 0
+Beta 0 1 0
+Gamma 0 1 0
+Delta 0 1 0
+situation 237 card
+choices JH JD KS AC QC 10C
+labels arguable reasonably-good realistically-best reasonably-good reasonably-good arguable
+Alpha 0 0 0 0 1 0
+Beta 0 0 0 1 0 0
+Gamma 0 1 0 0 0 0
+Delta 0 1 0 0 0 0
+situation 238 card
+choices QD 7D
+labels realistically-best arguable
+Alpha 1 0
+Beta 0 1
+Gamma 1 0
+Delta 1 0
+situation 239 card
+choices QD JC
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 1 0
+Gamma 0 1
+Delta 0 1
+situation 240 bid
+choices 0 1 3 4 5 6
+labels realistically-best reasonably-good realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0
+Beta 0 1 0 0 0 0
+Gamma 0 1 0 0 0 0
+Delta 0 1 0 0 0 0
+situation 241 bid
+choices 0 1 2 3 4 5 6 7
+labels realistically-wrong probably-bad arguable realistically-best probably-bad arguable probably-bad clearly-wrong
+Alpha 1 0 0 0 0 0 0 0
+Beta 0 0 0 1 0 0 0 0
+Gamma 0 0 0 1 0 0 0 0
+Delta 0 0 1 0 0 0 0 0
+situation 242 bid
+choices 0 1
+labels clearly-wrong clearly-correct
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 243 card
+choices KH 9H 9D 8D AS
+labels arguable realistically-best reasonably-good reasonably-good reasonably-good
+Alpha 1 0 0 0 0
+Beta 0 0 0 0 1
+Gamma 0 1 0 0 0
+Delta 0 0 0 1 0
+situation 244 bid
+choices 0 1 2 3 5 6 7 8
+labels probably-bad arguable reasonably-good realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0
+Beta 0 0 1 0 0 0 0 0
+Gamma 0 0 0 0 1 0 0 0
+Delta 0 0 0 1 0 0 0 0
+situation 245 card
+choices KC 10C
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 1 0
+Gamma 0 1
+Delta 0 1
+situation 246 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad reasonably-good realistically-best reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0 0
+Beta 0 0 0 1 0 0 0 0 0
+Gamma 0 0 0 1 0 0 0 0 0
+Delta 0 0 0 1 0 0 0 0 0
+situation 247 card
+choices 8H 6H 5H
+labels reasonably-good reasonably-good realistically-best
+Alpha 0 0 1
+Beta 0 0 1
+Gamma 0 0 1
+Delta 0 0 1
+situation 248 bid
+choices 0 1 2 3 4 5 6 7
+labels clearly-wrong reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0
+Delta 0 1 0 0 0 0 0 0
+situation 249 card
+choices KC 8C 7C
+labels reasonably-good reasonably-good realistically-best
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 0 0 1
+Delta 0 0 1
+situation 250 card
+choices QD 9S QC JC
+labels realistically-best probably-bad probably-bad probably-bad
+Alpha 1 0 0 0
+Beta 1 0 0 0
+Gamma 1 0 0 0
+Delta 1 0 0 0
+situation 251 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad probably-bad arguable reasonably-good realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0 0 0
+Beta 0 0 0 1 0 0 0 0 0
+Gamma 0 0 0 0 1 0 0 0 0
+Delta 0 0 0 0 1 0 0 0 0
+situation 252 card
+choices QC JC 7C
+labels probably-bad probably-bad realistically-best
+Alpha 0 0 1
+Beta 0 0 1
+Gamma 0 0 1
+Delta 0 0 1
+situation 253 bid
+choices 0 1 2
+labels realistically-best realistically-wrong realistically-wrong
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 254 card
+choices KD 7D
+labels realistically-best probably-bad
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 255 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good realistically-best reasonably-good arguable probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0 0
+Beta 0 0 0 1 0 0 0 0 0
+Gamma 0 0 0 1 0 0 0 0 0
+Delta 0 0 0 1 0 0 0 0 0
+situation 256 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0 0 0
+Beta 0 0 0 1 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0 0
+situation 257 card
+choices KS 6S AC 10C 9C 5C
+labels reasonably-good reasonably-good realistically-best arguable arguable probably-bad
+Alpha 0 1 0 0 0 0
+Beta 0 0 1 0 0 0
+Gamma 0 0 1 0 0 0
+Delta 0 0 1 0 0 0
+situation 258 card
+choices 7S 5S
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 259 bid
+choices 0 1 2 3 4 6 7
+labels probably-bad arguable reasonably-good realistically-best arguable realistically-wrong realistically-wrong
+Alpha 0 0 0 1 0 0 0
+Beta 0 0 0 1 0 0 0
+Gamma 0 0 1 0 0 0 0
+Delta 0 0 1 0 0 0 0
+situation 260 bid
+choices 0 1 2 3 4 5 6 7 8
+labels realistically-wrong probably-bad arguable realistically-best reasonably-good arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 0 0 1 0 0 0 0
+Beta 0 0 0 0 1 0 0 0 0
+Gamma 0 0 0 0 1 0 0 0 0
+Delta 0 0 0 0 1 0 0 0 0
+situation 261 bid
+choices 0 1 2 3
+labels realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 1 0 0 0
+Beta 1 0 0 0
+Gamma 1 0 0 0
+Delta 1 0 0 0
+situation 262 card
+choices KS 7S
+labels arguable realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 263 card
+choices JS 6S
+labels clearly-correct clearly-correct
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 264 card
+choices AH JH
+labels arguable realistically-best
+Alpha 1 0
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 265 card
+choices 10C 7C
+labels realistically-best probably-bad
+Alpha 0 1
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 266 card
+choices KH JS 9S 8S
+labels realistically-best probably-bad probably-bad probably-bad
+Alpha 1 0 0 0
+Beta 1 0 0 0
+Gamma 1 0 0 0
+Delta 1 0 0 0
+situation 267 bid
+choices 0 1 2 4 5 6
+labels probably-bad realistically-best arguable realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0
+Beta 0 0 1 0 0 0
+Gamma 0 0 1 0 0 0
+Delta 0 0 1 0 0 0
+situation 268 card
+choices JS 10S
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 269 bid
+choices 0 1 2 3
+labels clearly-wrong probably-bad arguable realistically-best
+Alpha 0 0 1 0
+Beta 0 0 1 0
+Gamma 0 0 0 1
+Delta 0 0 0 1
+situation 270 bid
+choices 0 1 2 3 4 5 6 7 8
+labels realistically-wrong probably-bad probably-bad arguable realistically-best reasonably-good probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 0 1 0 0 0 0 0
+Beta 0 0 0 0 1 0 0 0 0
+Gamma 0 0 0 0 1 0 0 0 0
+Delta 0 0 0 0 1 0 0 0 0
+situation 271 card
+choices QS 10S 9C 8C
+labels reasonably-good realistically-best arguable arguable
+Alpha 0 1 0 0
+Beta 0 1 0 0
+Gamma 0 1 0 0
+Delta 0 1 0 0
+situation 272 bid
+choices 0 1 2 3 4 5 6
+labels probably-bad realistically-best arguable probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0
+Beta 0 1 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0
+Delta 0 1 0 0 0 0 0
+situation 273 card
+choices KH AD 10D AS 9S
+labels realistically-best arguable arguable arguable reasonably-good
+Alpha 1 0 0 0 0
+Beta 0 0 1 0 0
+Gamma 0 0 0 0 1
+Delta 0 0 1 0 0
+situation 274 card
+choices 9H QD 9D 5D JS 4S 3C
+labels reasonably-good arguable reasonably-good reasonably-good reasonably-good reasonably-good realistically-best
+Alpha 0 0 0 0 0 1 0
+Beta 0 1 0 0 0 0 0
+Gamma 0 0 0 0 0 0 1
+Delta 0 0 0 0 0 0 1
+situation 275 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad probably-bad arguable realistically-best reasonably-good arguable probably-bad probably-bad realistically-wrong
+Alpha 0 0 0 0 1 0 0 0 0
+Beta 0 0 0 1 0 0 0 0 0
+Gamma 0 0 0 1 0 0 0 0 0
+Delta 0 0 0 1 0 0 0 0 0
+situation 276 card
+choices 10C 7C
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 277 bid
+choices 0 2 3 4 5 6 7 8
+labels realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0 0
+Delta 1 0 0 0 0 0 0 0
+situation 278 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad probably-bad arguable reasonably-good reasonably-good reasonably-good realistically-best arguable probably-bad
+Alpha 0 0 0 1 0 0 0 0 0
+Beta 0 0 0 0 0 1 0 0 0
+Gamma 0 0 0 0 0 1 0 0 0
+Delta 0 0 0 0 0 1 0 0 0
+situation 279 card
+choices AH QH 8S 9C
+labels arguable reasonably-good realistically-best reasonably-good
+Alpha 0 0 1 0
+Beta 0 0 1 0
+Gamma 0 0 1 0
+Delta 0 0 1 0
+situation 280 card
+choices KH 6D AS QS 6S
+labels realistically-best arguable arguable arguable arguable
+Alpha 0 0 0 1 0
+Beta 0 0 0 1 0
+Gamma 0 0 1 0 0
+Delta 0 0 1 0 0
+situation 281 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good realistically-best arguable arguable probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0 0
+situation 282 card
+choices JH 8C 7C
+labels clearly-correct arguable arguable
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 283 card
+choices AH AD 9C
+labels clearly-correct clearly-wrong clearly-wrong
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 284 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good reasonably-good realistically-best arguable probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0 0 0
+Delta 1 0 0 0 0 0 0 0 0
+situation 285 card
+choices 10D 5D 6S QC 9C
+labels reasonably-good realistically-best reasonably-good arguable reasonably-good
+Alpha 0 0 0 1 0
+Beta 0 0 0 1 0
+Gamma 0 0 1 0 0
+Delta 1 0 0 0 0
+situation 286 bid
+choices 0 1 2 3 4
+labels realistically-best probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0
+Beta 1 0 0 0 0
+Gamma 1 0 0 0 0
+Delta 1 0 0 0 0
+situation 287 bid
+choices 0 1 2 3 4 5 6
+labels clearly-wrong realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0
+Beta 0 1 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0
+Delta 0 1 0 0 0 0 0
+situation 288 bid
+choices 0 1 2
+labels realistically-best probably-bad realistically-wrong
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 289 card
+choices 7S 7C
+labels realistically-best reasonably-good
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 0 1
+situation 290 card
+choices 10H 8H 7D 8S
+labels reasonably-good reasonably-good realistically-best reasonably-good
+Alpha 0 1 0 0
+Beta 0 1 0 0
+Gamma 0 1 0 0
+Delta 0 0 1 0
+situation 291 bid
+choices 0 2 3 4 5 6 7
+labels realistically-best realistically-wrong realistically-wrong realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0
+Delta 1 0 0 0 0 0 0
+situation 292 bid
+choices 0 1 2 3 4
+labels probably-bad realistically-best arguable probably-bad realistically-wrong
+Alpha 0 0 1 0 0
+Beta 0 0 1 0 0
+Gamma 0 1 0 0 0
+Delta 0 1 0 0 0
+situation 293 bid
+choices 0 1 2 3
+labels probably-bad realistically-best probably-bad probably-bad
+Alpha 0 1 0 0
+Beta 0 1 0 0
+Gamma 0 1 0 0
+Delta 0 1 0 0
+situation 294 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad probably-bad arguable realistically-best reasonably-good reasonably-good arguable probably-bad realistically-wrong
+Alpha 0 0 0 0 0 1 0 0 0
+Beta 0 0 0 0 1 0 0 0 0
+Gamma 0 0 0 1 0 0 0 0 0
+Delta 0 0 0 0 1 0 0 0 0
+situation 295 card
+choices KS 6S
+labels probably-bad realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 296 bid
+choices 0 1 3 4 5 6 7 8
+labels arguable realistically-best reasonably-good arguable probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0 0
+Delta 1 0 0 0 0 0 0 0
+situation 297 card
+choices 7H 10D 7D
+labels realistically-best reasonably-good reasonably-good
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 0 0 1
+Delta 1 0 0
+situation 298 card
+choices AS QC
+labels reasonably-good realistically-best
+Alpha 1 0
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 299 card
+choices AH QH JC
+labels reasonably-good realistically-best arguable
+Alpha 0 1 0
+Beta 0 1 0
+Gamma 0 1 0
+Delta 0 1 0
+situation 300 card
+choices KC 10C
+labels arguable realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 301 card
+choices AS KS QS 9S
+labels reasonably-good reasonably-good realistically-best reasonably-good
+Alpha 0 0 0 1
+Beta 0 0 0 1
+Gamma 0 0 1 0
+Delta 0 0 1 0
+situation 302 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0 0
+Beta 0 0 0 0 1 0 0 0 0
+Gamma 0 0 0 1 0 0 0 0 0
+Delta 0 0 0 1 0 0 0 0 0
+situation 303 bid
+choices 0 1 2 3 4 5 6 7
+labels realistically-wrong probably-bad arguable reasonably-good realistically-best arguable probably-bad clearly-wrong
+Alpha 0 1 0 0 0 0 0 0
+Beta 0 0 0 1 0 0 0 0
+Gamma 0 0 0 1 0 0 0 0
+Delta 0 0 0 1 0 0 0 0
+situation 304 card
+choices 9H JC
+labels clearly-correct clearly-correct
+Alpha 0 1
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 305 card
+choices JC 9C
+labels realistically-wrong realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 306 card
+choices AH QH
+labels reasonably-good realistically-best
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 307 bid
+choices 0 1 2 3 4 5
+labels probably-bad reasonably-good realistically-best arguable probably-bad realistically-wrong
+Alpha 0 0 1 0 0 0
+Beta 0 0 1 0 0 0
+Gamma 0 0 1 0 0 0
+Delta 0 0 1 0 0 0
+situation 308 bid
+choices 0 1 2 3 4
+labels probably-bad realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0
+Beta 0 1 0 0 0
+Gamma 0 1 0 0 0
+Delta 0 1 0 0 0
+situation 309 bid
+choices 0 1 2 3 4 5
+labels probably-bad realistically-best reasonably-good arguable probably-bad probably-bad
+Alpha 0 0 0 0 1 0
+Beta 0 0 0 1 0 0
+Gamma 0 1 0 0 0 0
+Delta 0 1 0 0 0 0
+situation 310 card
+choices 8D 4D 9C
+labels reasonably-good reasonably-good realistically-best
+Alpha 0 1 0
+Beta 1 0 0
+Gamma 0 0 1
+Delta 0 0 1
+situation 311 card
+choices 10S 9S
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 312 card
+choices KH 6H
+labels realistically-best reasonably-good
+Alpha 1 0
+Beta 0 1
+Gamma 0 1
+Delta 1 0
+situation 313 card
+choices JD 9D
+labels reasonably-good realistically-best
+Alpha 1 0
+Beta 1 0
+Gamma 0 1
+Delta 0 1
+situation 314 bid
+choices 0 1 2 3 4 5 6 7 8
+labels realistically-best arguable reasonably-good reasonably-good reasonably-good reasonably-good probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0 0 0
+Beta 0 0 0 1 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0 0 0
+Delta 0 0 0 0 1 0 0 0 0
+situation 315 bid
+choices 0 1
+labels arguable realistically-best
+Alpha 0 1
+Beta 1 0
+Gamma 0 1
+Delta 0 1
+situation 316 card
+choices KS QS 10S
+labels reasonably-good realistically-best reasonably-good
+Alpha 0 1 0
+Beta 0 1 0
+Gamma 0 0 1
+Delta 0 0 1
+situation 317 card
+choices 10H 3H KD AS 5S 3S 6C
+labels reasonably-good reasonably-good realistically-best arguable reasonably-good arguable reasonably-good
+Alpha 0 0 0 0 0 0 1
+Beta 0 0 0 0 0 0 1
+Gamma 0 0 1 0 0 0 0
+Delta 1 0 0 0 0 0 0
+situation 318 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 0 1 0 0 0 0 0
+Beta 0 0 0 1 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0 0 0
+Delta 0 0 0 1 0 0 0 0 0
+situation 319 bid
+choices 0 1 2 3 4 6 7
+labels probably-bad arguable realistically-best arguable probably-bad probably-bad realistically-wrong
+Alpha 0 0 1 0 0 0 0
+Beta 0 0 1 0 0 0 0
+Gamma 0 0 1 0 0 0 0
+Delta 0 0 1 0 0 0 0
+situation 320 bid
+choices 0 1 2 3 4 5
+labels probably-bad realistically-best reasonably-good probably-bad arguable probably-bad
+Alpha 0 0 0 0 1 0
+Beta 0 0 0 0 1 0
+Gamma 0 0 0 0 1 0
+Delta 0 0 0 0 1 0
+situation 321 bid
+choices 0 1 2 3
+labels clearly-wrong arguable reasonably-good realistically-best
+Alpha 0 1 0 0
+Beta 0 0 0 1
+Gamma 0 0 0 1
+Delta 0 0 0 1
+situation 322 card
+choices 10H 9H JC 10C 7C
+labels reasonably-good realistically-best reasonably-good reasonably-good reasonably-good
+Alpha 0 0 0 0 1
+Beta 0 0 0 1 0
+Gamma 0 1 0 0 0
+Delta 0 1 0 0 0
+situation 323 bid
+choices 0 1 2 3 4 5 6 7 8
+labels reasonably-good realistically-best reasonably-good arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0 0 0
+Gamma 1 0 0 0 0 0 0 0 0
+Delta 1 0 0 0 0 0 0 0 0
+situation 324 card
+choices AC QC JC 7C
+labels probably-bad reasonably-good realistically-best arguable
+Alpha 0 0 1 0
+Beta 0 0 1 0
+Gamma 0 0 1 0
+Delta 0 0 1 0
+situation 325 bid
+choices 0 1 2 3 4 5
+labels realistically-best probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0
+Beta 1 0 0 0 0 0
+Gamma 1 0 0 0 0 0
+Delta 1 0 0 0 0 0
+situation 326 card
+choices KD QD 10D
+labels reasonably-good realistically-best reasonably-good
+Alpha 0 0 1
+Beta 0 0 1
+Gamma 0 1 0
+Delta 0 1 0
+situation 327 card
+choices KH QH
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 328 card
+choices AH 10D 7C
+labels realistically-best probably-bad realistically-wrong
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 329 bid
+choices 0 1 2
+labels realistically-best probably-bad probably-bad
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 330 card
+choices KH 9H
+labels clearly-correct reasonably-good
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 331 bid
+choices 0 1 2 3 4 5 6 7
+labels arguable realistically-best arguable probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0 0
+Delta 0 1 0 0 0 0 0 0
+situation 332 bid
+choices 0 1 2 3 4
+labels clearly-wrong realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0
+Beta 0 1 0 0 0
+Gamma 0 1 0 0 0
+Delta 0 1 0 0 0
+situation 333 bid
+choices 0 1 2 3 4 6
+labels realistically-wrong probably-bad reasonably-good realistically-best reasonably-good realistically-wrong
+Alpha 0 0 0 1 0 0
+Beta 0 0 0 0 1 0
+Gamma 0 0 0 1 0 0
+Delta 0 0 0 1 0 0
+situation 334 card
+choices KH 9S
+labels clearly-correct clearly-correct
+Alpha 0 1
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 335 bid
+choices 0 1 2 3
+labels realistically-best probably-bad probably-bad realistically-wrong
+Alpha 1 0 0 0
+Beta 1 0 0 0
+Gamma 1 0 0 0
+Delta 1 0 0 0
+situation 336 card
+choices AH KH
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 337 card
+choices QH QS
+labels reasonably-good realistically-best
+Alpha 1 0
+Beta 1 0
+Gamma 0 1
+Delta 1 0
+situation 338 card
+choices 6D 5C
+labels realistically-best reasonably-good
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 339 card
+choices 10D 7D
+labels realistically-best probably-bad
+Alpha 0 1
+Beta 0 1
+Gamma 1 0
+Delta 1 0
+situation 340 bid
+choices 0 2
+labels realistically-best realistically-wrong
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 341 card
+choices KH 10D KS JS AC KC QC
+labels reasonably-good realistically-best reasonably-good reasonably-good reasonably-good reasonably-good reasonably-good
+Alpha 0 0 0 1 0 0 0
+Beta 0 0 0 0 0 0 1
+Gamma 0 1 0 0 0 0 0
+Delta 0 1 0 0 0 0 0
+situation 342 bid
+choices 0 1 2 3 4 5 6 7
+labels realistically-wrong probably-bad arguable realistically-best reasonably-good probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0 0
+Beta 0 0 0 0 1 0 0 0
+Gamma 0 0 0 1 0 0 0 0
+Delta 0 0 0 1 0 0 0 0
+situation 343 bid
+choices 0 1
+labels probably-bad realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 344 bid
+choices 0 1 2 3 5 6 7 8
+labels probably-bad probably-bad realistically-best probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0
+Beta 0 0 1 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0
+situation 345 card
+choices 9D 7D
+labels realistically-best reasonably-good
+Alpha 0 1
+Beta 0 1
+Gamma 1 0
+Delta 0 1
+situation 346 card
+choices QD 6D
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 347 bid
+choices 0 1 2
+labels realistically-best probably-bad probably-bad
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 348 card
+choices KC QC
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 349 bid
+choices 0 1 2 3 4 5 6
+labels clearly-wrong clearly-wrong probably-bad realistically-best probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 0 1 0 0 0
+Beta 0 0 0 1 0 0 0
+Gamma 0 0 0 1 0 0 0
+Delta 0 0 0 1 0 0 0
+situation 350 card
+choices 9S 8S
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 351 bid
+choices 0 1 2
+labels realistically-best reasonably-good probably-bad
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 352 bid
+choices 0 2 3
+labels realistically-best probably-bad realistically-wrong
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 353 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0 0 0
+Delta 0 1 0 0 0 0 0 0 0
+situation 354 bid
+choices 0 1
+labels probably-bad realistically-best
+Alpha 0 1
+Beta 1 0
+Gamma 0 1
+Delta 0 1
+situation 355 bid
+choices 0 1
+labels realistically-best probably-bad
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 356 card
+choices QH JD
+labels reasonably-good realistically-best
+Alpha 1 0
+Beta 1 0
+Gamma 0 1
+Delta 0 1
+situation 357 card
+choices QC 7C
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 358 card
+choices AD AS
+labels clearly-correct arguable
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 359 card
+choices 5H 3H 5C 4C
+labels reasonably-good realistically-best reasonably-good reasonably-good
+Alpha 0 0 0 1
+Beta 0 0 0 1
+Gamma 0 1 0 0
+Delta 0 1 0 0
+situation 360 card
+choices JH 8H
+labels realistically-best reasonably-good
+Alpha 0 1
+Beta 0 1
+Gamma 1 0
+Delta 1 0
+situation 361 card
+choices QD 4S
+labels clearly-correct clearly-correct
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 362 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0 0 0
+Beta 1 0 0 0 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0 0
+situation 363 card
+choices AD QC
+labels realistically-best reasonably-good
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 364 bid
+choices 0 1 2 3 4 5 6
+labels arguable realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0
+Beta 0 1 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0
+Delta 0 1 0 0 0 0 0
+situation 365 card
+choices KD 9D
+labels realistically-best reasonably-good
+Alpha 1 0
+Beta 0 1
+Gamma 1 0
+Delta 1 0
+situation 366 card
+choices QD 7D 5D
+labels realistically-best reasonably-good reasonably-good
+Alpha 0 1 0
+Beta 1 0 0
+Gamma 1 0 0
+Delta 1 0 0
+situation 367 bid
+choices 0 1 2 3 4 5 7
+labels probably-bad realistically-best arguable probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0
+Beta 0 1 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0
+Delta 0 1 0 0 0 0 0
+situation 368 bid
+choices 0 1 2 3 4 5 6
+labels clearly-wrong probably-bad arguable realistically-best arguable probably-bad realistically-wrong
+Alpha 0 0 0 1 0 0 0
+Beta 0 0 0 0 1 0 0
+Gamma 0 0 0 0 1 0 0
+Delta 0 0 0 0 1 0 0
+situation 369 bid
+choices 0 1 2 3 4 5 6
+labels clearly-wrong probably-bad reasonably-good realistically-best arguable probably-bad realistically-wrong
+Alpha 0 0 1 0 0 0 0
+Beta 0 0 0 0 1 0 0
+Gamma 0 0 0 1 0 0 0
+Delta 0 0 0 1 0 0 0
+situation 370 card
+choices 10D AS 7S 9C
+labels reasonably-good realistically-best probably-bad arguable
+Alpha 1 0 0 0
+Beta 0 1 0 0
+Gamma 0 1 0 0
+Delta 0 1 0 0
+situation 371 card
+choices AC 10C
+labels realistically-best reasonably-good
+Alpha 0 1
+Beta 1 0
+Gamma 0 1
+Delta 1 0
+situation 372 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable realistically-best reasonably-good probably-bad probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0 0
+Beta 0 0 0 1 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0 0
+situation 373 bid
+choices 0 1 2 3 4 6
+labels probably-bad realistically-best arguable probably-bad realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0
+Beta 0 1 0 0 0 0
+Gamma 0 1 0 0 0 0
+Delta 0 1 0 0 0 0
+situation 374 card
+choices 7H AS KS 5S
+labels reasonably-good reasonably-good realistically-best arguable
+Alpha 1 0 0 0
+Beta 1 0 0 0
+Gamma 0 0 0 1
+Delta 0 0 1 0
+situation 375 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad probably-bad arguable arguable arguable realistically-best arguable probably-bad realistically-wrong
+Alpha 0 0 0 0 1 0 0 0 0
+Beta 0 0 0 0 0 1 0 0 0
+Gamma 0 0 0 0 0 1 0 0 0
+Delta 0 0 0 0 0 1 0 0 0
+situation 376 bid
+choices 0 1
+labels realistically-best probably-bad
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 377 card
+choices 9H AS
+labels clearly-correct clearly-correct
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 378 card
+choices KS QS
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 379 card
+choices KC 5C
+labels realistically-best reasonably-good
+Alpha 0 1
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 380 card
+choices QC JC
+labels reasonably-good realistically-best
+Alpha 0 1
+Beta 0 1
+Gamma 0 1
+Delta 0 1
+situation 381 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable reasonably-good realistically-best reasonably-good arguable probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0 0
+situation 382 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad reasonably-good realistically-best arguable probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0 0
+Delta 0 1 0 0 0 0 0 0 0
+situation 383 bid
+choices 0 1 2 3 4 5 6 7
+labels probably-bad realistically-best probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0 0 0 0
+Beta 0 1 0 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0 0
+Delta 0 1 0 0 0 0 0 0
+situation 384 card
+choices KS 10S
+labels realistically-best reasonably-good
+Alpha 0 1
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 385 card
+choices AH QH JH 10H 9H 10C
+labels arguable reasonably-good reasonably-good reasonably-good reasonably-good realistically-best
+Alpha 0 0 0 0 0 1
+Beta 0 0 0 0 0 1
+Gamma 0 0 0 0 0 1
+Delta 0 0 0 0 0 1
+situation 386 bid
+choices 0 1
+labels realistically-best probably-bad
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 387 bid
+choices 0 1 2 3 4
+labels probably-bad realistically-best arguable realistically-wrong realistically-wrong
+Alpha 0 0 1 0 0
+Beta 0 0 1 0 0
+Gamma 0 1 0 0 0
+Delta 0 1 0 0 0
+situation 388 bid
+choices 0 1 2 3 4 5 6 7 8
+labels probably-bad arguable realistically-best arguable arguable probably-bad probably-bad realistically-wrong realistically-wrong
+Alpha 0 0 0 1 0 0 0 0 0
+Beta 0 0 0 1 0 0 0 0 0
+Gamma 0 0 1 0 0 0 0 0 0
+Delta 0 0 1 0 0 0 0 0 0
+situation 389 card
+choices AH JH
+labels realistically-best reasonably-good
+Alpha 0 1
+Beta 0 1
+Gamma 1 0
+Delta 1 0
+situation 390 card
+choices 9H 5H
+labels clearly-correct reasonably-good
+Alpha 1 0
+Beta 1 0
+Gamma 1 0
+Delta 1 0
+situation 391 card
+choices 6H 3S KC 9C
+labels realistically-best reasonably-good probably-bad arguable
+Alpha 0 1 0 0
+Beta 0 1 0 0
+Gamma 0 1 0 0
+Delta 0 1 0 0
+situation 392 card
+choices KD 10D 3D
+labels reasonably-good realistically-best reasonably-good
+Alpha 0 0 1
+Beta 1 0 0
+Gamma 0 0 1
+Delta 0 0 1
+situation 393 bid
+choices 0 1 2 3 4 5
+labels arguable realistically-best probably-bad realistically-wrong realistically-wrong realistically-wrong
+Alpha 1 0 0 0 0 0
+Beta 1 0 0 0 0 0
+Gamma 0 1 0 0 0 0
+Delta 0 1 0 0 0 0
+situation 394 card
+choices KH 10H 9H
+labels arguable reasonably-good realistically-best
+Alpha 1 0 0
+Beta 1 0 0
+Gamma 0 0 1
+Delta 0 0 1
+situation 395 card
+choices JD 9D KS QS 8S
+labels reasonably-good realistically-best reasonably-good reasonably-good arguable
+Alpha 0 0 0 0 1
+Beta 0 1 0 0 0
+Gamma 0 0 0 1 0
+Delta 0 0 0 1 0
+situation 396 bid
+choices 0 1 2 3 4 5 6
+labels realistically-wrong realistically-wrong probably-bad arguable realistically-wrong realistically-best probably-bad
+Alpha 0 0 0 0 0 1 0
+Beta 0 0 0 0 0 1 0
+Gamma 0 0 0 0 0 0 1
+Delta 0 0 0 0 0 0 1
+situation 397 bid
+choices 0 1 2 3 4 5 6 7 8
+labels arguable realistically-best reasonably-good probably-bad probably-bad realistically-wrong realistically-wrong realistically-wrong realistically-wrong
+Alpha 0 1 0 0 0 0 0 0 0
+Beta 0 0 1 0 0 0 0 0 0
+Gamma 0 1 0 0 0 0 0 0 0
+Delta 0 1 0 0 0 0 0 0 0
+situation 398 bid
+choices 0 1 2 3 4 6
+labels clearly-wrong realistically-wrong arguable reasonably-good realistically-best probably-bad
+Alpha 0 0 0 0 1 0
+Beta 0 0 0 1 0 0
+Gamma 0 0 0 0 1 0
+Delta 0 0 0 0 1 0
+situation 399 bid
+choices 0 1 2 3
+labels realistically-best probably-bad probably-bad probably-bad
+Alpha 1 0 0 0
+Beta 1 0 0 0
+Gamma 1 0 0 0
+Delta 1 0 0 0
+situation 400 bid
+choices 0 1 2 3
+labels realistically-best reasonably-good probably-bad probably-bad
+Alpha 1 0 0 0
+Beta 1 0 0 0
+Gamma 1 0 0 0
+Delta 1 0 0 0
+games-played 120
+game cyborg 2 Alpha won60 1860 bids-made 373 bids-total 800 games 40
+scores 23 28 56 72 96 66 72 35 55 -4 35 87 47 89 59 40 34 38 68 46 42 51 68 35 34 17 93 11 38 30 93 46 27 9 96 25 45 46 31 91
+game cyborg 2 Beta won60 2160 bids-made 398 bids-total 800 games 40
+scores 48 36 41 88 89 36 73 23 66 -9 52 67 99 73 62 68 65 61 59 54 54 48 53 19 83 47 70 25 62 54 118 43 30 33 77 31 42 66 108 86
+game cyborg 2 Gamma won60 2220 bids-made 420 bids-total 800 games 40
+scores 58 28 45 113 120 59 61 47 75 6 48 70 102 102 69 69 31 55 86 63 63 52 59 34 53 54 78 51 10 91 118 55 22 70 85 54 45 65 90 126
+game cyborg 2 Delta won60 2160 bids-made 423 bids-total 800 games 40
+scores 57 36 45 112 120 59 61 55 68 -3 70 70 102 102 69 80 31 71 67 63 63 53 58 34 40 70 77 51 10 86 118 56 30 70 65 73 72 62 90 119
+game cyborg 3 Alpha won60 1170 bids-made 533 bids-total 920 games 40
+scores 86 77 60 92 18 81 79 58 58 95 62 65 64 50 82 74 42 79 88 58 67 50 23 58 69 68 62 106 56 90 50 44 111 77 47 66 63 75 44 74
+game cyborg 3 Beta won60 1590 bids-made 555 bids-total 920 games 40
+scores 50 75 82 98 10 66 73 72 72 69 79 76 89 46 106 63 63 79 128 48 73 77 65 85 74 94 123 49 75 90 68 100 146 81 65 101 19 71 119 56
+game cyborg 3 Gamma won60 1980 bids-made 604 bids-total 920 games 40
+scores 85 78 79 123 54 93 113 86 91 88 94 62 74 78 87 108 88 100 139 100 70 80 103 77 80 106 133 104 66 102 86 65 130 94 67 94 98 92 124 100
+game cyborg 3 Delta won60 2070 bids-made 606 bids-total 920 games 40
+scores 93 77 88 123 78 90 69 86 76 68 79 43 75 76 115 102 76 127 146 94 79 90 94 69 47 112 136 92 77 95 78 100 137 110 84 103 90 90 152 93
+game cyborg 4 Alpha won60 420 bids-made 589 bids-total 1040 games 40
+scores 63 63 42 75 100 63 81 70 60 56 56 84 62 130 75 63 29 30 47 68 66 87 77 69 60 64 44 46 53 114 68 114 87 73 80 88 62 88 34 71
+game cyborg 4 Beta won60 1140 bids-made 644 bids-total 1040 games 40
+scores 92 76 100 66 135 103 76 71 56 59 112 72 93 104 115 109 50 74 120 105 74 92 109 105 141 74 90 76 45 111 55 100 37 77 72 111 108 73 61 80
+game cyborg 4 Gamma won60 1620 bids-made 711 bids-total 1040 games 40
+scores 74 121 94 102 131 142 119 121 104 45 140 124 110 167 142 135 60 87 76 109 70 120 143 125 95 110 97 119 102 166 75 144 73 99 78 108 132 126 100 74
+game cyborg 4 Delta won60 1740 bids-made 717 bids-total 1040 games 40
+scores 101 93 103 91 131 135 124 121 105 37 134 141 133 123 121 134 54 105 67 116 79 115 124 110 109 143 135 116 88 135 109 136 80 87 80 117 122 137 95 81
+game cyborg 5 Alpha won60 360 bids-made 707 bids-total 1160 games 40
+scores 55 140 67 92 112 84 114 93 99 90 85 70 119 108 104 83 116 63 92 71 62 103 89 63 77 87 98 76 69 68 91 109 78 61 45 82 86 85 74 82
+game cyborg 5 Beta won60 1200 bids-made 784 bids-total 1160 games 40
+scores 98 128 136 138 133 105 104 147 124 110 120 113 140 105 136 126 104 131 109 65 74 132 118 103 35 97 138 135 96 114 125 106 79 116 130 101 70 105 103 96
+game cyborg 5 Gamma won60 1860 bids-made 857 bids-total 1160 games 40
+scores 106 182 149 136 133 138 172 154 178 133 116 128 152 128 141 144 168 126 120 128 86 137 128 132 89 110 148 155 141 136 106 123 90 127 108 140 90 117 115 134
+game cyborg 5 Delta won60 1710 bids-made 847 bids-total 1160 games 40
+scores 123 182 158 122 126 109 115 155 184 136 106 121 96 126 132 117 152 164 134 133 92 129 135 116 113 127 147 154 123 106 130 129 114 124 102 159 92 117 131 135
+game cyborg 6 Alpha won60 480 bids-made 846 bids-total 1280 games 40
+scores 139 49 96 138 87 132 80 94 109 125 101 100 105 102 77 75 119 91 101 133 124 109 98 151 86 163 158 104 106 102 115 124 91 119 117 117 93 152 97 140
+game cyborg 6 Beta won60 1020 bids-made 916 bids-total 1280 games 40
+scores 160 109 164 112 118 115 113 99 133 124 170 98 152 125 117 132 147 133 130 119 120 150 145 120 133 148 141 158 121 150 143 124 103 121 108 119 144 127 109 136
+game cyborg 6 Gamma won60 1740 bids-made 977 bids-total 1280 games 40
+scores 193 140 127 152 140 154 80 170 131 127 174 131 131 146 133 164 138 120 148 145 150 153 194 149 137 191 173 129 151 172 133 154 197 148 174 114 127 202 146 154
+game cyborg 6 Delta won60 1890 bids-made 992 bids-total 1280 games 40
+scores 168 172 151 117 149 131 71 170 130 141 159 148 148 168 142 167 158 101 174 143 142 155 178 144 132 191 192 125 152 188 155 169 184 169 184 116 127 193 150 152
+game lowrisk 2 Alpha won60 2190 bids-made 364 bids-total 800 games 40
+scores 39 62 4 6 41 44 49 23 53 19 51 61 8 60 71 0 35 31 34 30 -5 89 41 6 95 35 41 38 16 50 85 23 15 54 41 56 65 91 12 36
+game lowrisk 2 Beta won60 2130 bids-made 386 bids-total 800 games 40
+scores 77 69 32 33 47 44 69 38 74 50 65 48 26 66 51 -10 50 3 -1 45 38 106 74 52 97 33 9 31 23 63 85 37 31 66 14 86 77 75 30 5
+game lowrisk 2 Gamma won60 2340 bids-made 414 bids-total 800 games 40
+scores 62 68 45 56 58 59 60 22 89 65 77 50 34 59 35 28 83 50 72 63 46 83 121 56 80 26 24 31 83 51 79 72 16 67 45 96 59 77 82 57
+game lowrisk 2 Delta won60 2400 bids-made 421 bids-total 800 games 40
+scores 61 67 44 64 70 57 60 34 89 65 67 64 33 51 54 35 83 40 78 75 46 83 121 58 79 43 31 32 83 51 73 72 16 67 45 96 67 71 81 57
+game lowrisk 3 Alpha won60 1800 bids-made 527 bids-total 920 games 40
+scores 69 38 47 71 71 145 69 41 44 76 115 48 41 56 83 79 84 79 75 105 68 41 51 63 94 66 77 97 78 76 35 56 76 44 70 17 77 57 75 58
+game lowrisk 3 Beta won60 1830 bids-made 535 bids-total 920 games 40
+scores 69 59 88 104 72 93 87 79 52 50 68 94 85 85 55 116 93 30 78 84 65 34 60 75 104 78 80 56 119 69 41 77 79 48 107 56 71 68 50 29
+game lowrisk 3 Gamma won60 2010 bids-made 566 bids-total 920 games 40
+scores 104 59 113 98 98 63 84 49 59 92 114 109 86 101 88 104 100 63 89 106 101 49 91 74 79 62 78 74 92 52 67 74 78 74 134 59 87 71 102 31
+game lowrisk 3 Delta won60 2160 bids-made 566 bids-total 920 games 40
+scores 117 50 105 111 106 77 80 49 60 104 115 79 89 111 65 97 100 54 92 75 99 51 73 77 112 66 81 77 93 63 59 100 55 74 114 72 71 26 103 74
+game lowrisk 4 Alpha won60 1260 bids-made 623 bids-total 1040 games 40
+scores 67 36 79 60 106 60 61 116 83 55 97 96 70 75 36 75 57 102 56 100 89 38 91 60 67 32 68 88 89 80 83 75 106 86 49 106 104 109 101 115
+game lowrisk 4 Beta won60 1740 bids-made 696 bids-total 1040 games 40
+scores 54 106 76 78 107 93 114 62 87 78 122 119 120 120 92 58 105 110 108 110 130 124 80 113 67 74 83 111 117 90 115 118 86 106 78 126 89 135 85 130
+game lowrisk 4 Gamma won60 1980 bids-made 712 bids-total 1040 games 40
+scores 57 87 133 103 131 86 116 90 88 100 106 134 120 146 123 75 97 122 97 82 124 118 89 146 48 57 107 134 124 123 102 159 95 115 95 130 148 113 106 123
+game lowrisk 4 Delta won60 2010 bids-made 727 bids-total 1040 games 40
+scores 100 87 133 113 131 78 137 117 76 91 125 127 113 146 97 90 88 124 130 111 104 155 90 152 64 67 93 139 99 127 103 151 120 134 80 92 139 138 131 96
+game lowrisk 5 Alpha won60 840 bids-made 730 bids-total 1160 games 40
+scores 112 115 102 101 81 126 76 98 99 73 91 79 110 101 128 68 88 99 96 78 102 68 134 131 22 58 93 61 78 105 132 56 66 130 98 115 63 114 74 77
+game lowrisk 5 Beta won60 1170 bids-made 763 bids-total 1160 games 40
+scores 82 119 95 100 109 90 92 91 131 93 129 102 96 95 105 91 109 81 91 72 99 114 75 101 64 86 113 130 126 134 200 75 146 121 112 128 118 130 46 70
+game lowrisk 5 Gamma won60 1680 bids-made 835 bids-total 1160 games 40
+scores 131 129 156 169 158 97 114 146 83 102 144 118 105 104 102 113 110 98 142 93 151 127 86 114 114 127 144 144 155 138 142 91 170 132 111 129 106 163 120 143
+game lowrisk 5 Delta won60 1620 bids-made 837 bids-total 1160 games 40
+scores 115 123 165 161 167 116 92 135 93 114 144 144 129 84 128 98 117 81 142 99 143 149 99 131 103 127 159 163 144 150 164 108 122 135 110 171 115 154 111 118
+game lowrisk 6 Alpha won60 600 bids-made 815 bids-total 1280 games 40
+scores 108 119 63 132 112 83 100 81 95 138 83 82 143 155 98 105 61 94 130 125 90 147 76 92 87 101 114 78 110 82 72 111 110 113 106 113 97 43 103 135
+game lowrisk 6 Beta won60 1050 bids-made 885 bids-total 1280 games 40
+scores 81 114 126 166 139 146 101 123 68 140 108 110 153 162 150 90 155 151 145 136 70 127 101 150 93 135 135 139 124 121 120 114 146 120 157 96 129 59 136 141
+game lowrisk 6 Gamma won60 1620 bids-made 968 bids-total 1280 games 40
+scores 142 151 132 132 148 162 137 128 118 174 124 149 131 186 112 99 140 154 148 130 142 165 125 176 126 152 179 216 153 144 99 187 132 152 169 182 130 118 152 196
+game lowrisk 6 Delta won60 1620 bids-made 968 bids-total 1280 games 40
+scores 127 150 132 154 134 169 161 144 115 188 137 142 134 192 110 125 176 153 158 143 136 184 131 156 119 140 147 134 154 164 118 186 154 138 172 184 133 104 165 170
+game ducking 2 Alpha won60 2400 bids-made 467 bids-total 800 games 40
+scores 83 43 73 74 130 76 71 96 46 50 90 67 50 70 52 115 114 52 115 78 32 95 87 74 142 71 53 13 37 43 94 38 136 115 46 104 86 56 99 84
+game ducking 2 Beta won60 2400 bids-made 469 bids-total 800 games 40
+scores 90 62 76 61 104 62 92 104 60 48 99 77 86 102 37 95 93 87 128 92 31 61 88 54 89 80 63 50 75 87 79 49 143 91 39 110 58 83 63 93
+game ducking 2 Gamma won60 2400 bids-made 504 bids-total 800 games 40
+scores 93 60 87 75 130 90 94 98 94 78 129 114 83 79 64 81 79 107 83 92 83 153 85 97 123 48 113 85 81 92 70 35 117 123 64 127 69 126 80 116
+game ducking 2 Delta won60 2400 bids-made 501 bids-total 800 games 40
+scores 93 69 96 75 130 90 95 98 94 86 129 95 83 69 62 90 79 102 83 85 76 153 85 57 123 45 115 84 101 92 72 36 97 134 64 126 63 126 87 115
+game ducking 3 Alpha won60 2340 bids-made 538 bids-total 920 games 40
+scores 86 80 33 99 83 58 96 61 70 28 104 76 99 32 69 55 57 106 40 86 53 59 81 79 41 86 71 49 91 112 112 87 54 39 74 62 62 75 119 66
+game ducking 3 Beta won60 2400 bids-made 568 bids-total 920 games 40
+scores 115 83 84 97 83 68 119 77 121 95 103 110 89 92 89 97 79 57 37 78 61 96 86 60 61 99 83 88 74 90 136 70 99 70 99 65 42 103 105 62
+game ducking 3 Gamma won60 2400 bids-made 626 bids-total 920 games 40
+scores 158 59 82 102 138 110 111 100 84 103 145 101 117 140 118 121 82 78 70 73 105 79 96 129 113 117 127 103 113 49 155 94 87 92 77 114 79 92 151 119
+game ducking 3 Delta won60 2400 bids-made 633 bids-total 920 games 40
+scores 176 57 73 98 134 84 101 95 108 95 134 92 118 122 119 130 89 85 50 114 104 79 119 101 131 110 124 87 113 61 153 105 77 114 98 127 79 109 158 111
+game ducking 4 Alpha won60 2100 bids-made 627 bids-total 1040 games 40
+scores 98 93 64 80 105 39 53 135 81 93 68 98 87 103 94 81 34 15 114 77 89 80 50 70 64 69 98 99 146 37 117 86 107 45 61 88 83 71 69 55
+game ducking 4 Beta won60 2400 bids-made 679 bids-total 1040 games 40
+scores 69 81 77 74 94 90 77 121 125 140 118 106 111 94 124 55 77 37 150 62 128 46 71 102 104 133 88 111 143 94 134 115 142 64 91 117 79 103 87 103
+game ducking 4 Gamma won60 2400 bids-made 740 bids-total 1040 games 40
+scores 42 84 92 109 130 112 58 141 125 144 130 117 127 90 195 77 108 55 102 132 142 105 141 113 125 117 108 146 152 136 170 113 161 110 125 158 98 92 119 113
+game ducking 4 Delta won60 2400 bids-made 745 bids-total 1040 games 40
+scores 80 93 80 106 110 132 92 106 122 144 106 123 124 121 168 91 101 74 87 112 142 104 117 123 125 112 120 156 174 87 158 121 161 117 144 120 124 106 126 92
+game ducking 5 Alpha won60 2100 bids-made 713 bids-total 1160 games 40
+scores 119 77 105 56 98 57 18 48 111 122 74 95 88 78 94 100 81 136 89 71 89 33 114 93 107 91 69 121 98 30 96 74 84 97 123 96 76 106 22 91
+game ducking 5 Beta won60 2280 bids-made 808 bids-total 1160 games 40
+scores 127 85 101 121 173 139 107 146 150 118 123 155 117 109 134 106 100 86 109 99 118 79 95 103 124 134 125 142 154 101 120 110 83 59 153 69 137 118 64 105
+game ducking 5 Gamma won60 2400 bids-made 885 bids-total 1160 games 40
+scores 147 138 133 124 142 145 165 128 165 189 136 143 150 120 107 129 121 147 196 137 154 119 124 140 143 108 152 161 179 107 146 143 113 108 173 129 186 117 107 137
+game ducking 5 Delta won60 2400 bids-made 879 bids-total 1160 games 40
+scores 167 131 152 149 141 191 115 137 176 147 137 137 135 128 129 102 147 154 187 161 124 104 118 110 135 92 143 135 147 93 139 141 122 129 157 162 185 124 121 115
+game ducking 6 Alpha won60 1830 bids-made 802 bids-total 1280 games 40
+scores 96 87 106 101 104 129 113 142 53 80 78 105 116 81 111 128 98 124 123 105 96 122 76 89 134 134 120 88 98 54 92 97 58 69 106 63 89 91 99 100
+game ducking 6 Beta won60 2220 bids-made 880 bids-total 1280 games 40
+scores 108 126 124 194 111 142 93 169 97 123 125 137 126 119 148 145 140 135 111 110 93 171 96 115 91 138 173 162 130 130 152 87 112 131 124 132 122 82 46 128
+game ducking 6 Gamma won60 2340 bids-made 1001 bids-total 1280 games 40
+scores 182 176 158 161 166 174 161 155 133 161 124 183 170 113 164 163 149 196 189 146 143 175 180 184 135 200 178 174 154 142 179 81 140 109 132 158 170 118 170 167
+game ducking 6 Delta won60 2400 bids-made 986 bids-total 1280 games 40
+scores 166 160 179 146 165 174 140 156 137 143 114 192 159 128 156 164 153 181 167 113 151 162 151 161 107 171 190 129 157 143 169 106 165 107 122 134 135 146 154 177
+game beginners 2 Alpha won60 2400 bids-made 403 bids-total 800 games 40
+scores 89 73 80 34 88 43 75 47 96 25 46 49 20 9 39 75 66 49 45 62 71 47 39 48 36 66 85 49 -11 38 99 55 57 49 53 48 72 69 68 74
+game beginners 2 Beta won60 2340 bids-made 434 bids-total 800 games 40
+scores 84 96 96 45 123 86 99 9 86 22 50 66 28 50 55 81 67 68 65 97 68 15 92 55 42 93 69 73 55 43 126 89 49 51 30 73 53 56 55 81
+game beginners 2 Gamma won60 2400 bids-made 447 bids-total 800 games 40
+scores 97 62 53 26 133 81 107 60 85 81 52 72 30 54 73 78 108 62 78 69 67 63 105 72 39 74 81 72 26 66 119 60 73 65 69 77 54 61 70 73
+game beginners 2 Delta won60 2400 bids-made 439 bids-total 800 games 40
+scores 97 69 61 35 115 83 109 52 85 81 44 72 30 47 79 62 63 69 83 69 59 45 92 72 39 62 80 64 43 66 102 69 73 65 68 78 64 68 44 72
+game beginners 3 Alpha won60 2400 bids-made 485 bids-total 920 games 40
+scores 87 72 87 69 61 66 47 100 69 2 40 25 110 75 98 75 29 40 42 25 57 53 70 13 76 78 58 71 82 72 48 98 108 64 29 82 26 26 48 -1
+game beginners 3 Beta won60 2400 bids-made 523 bids-total 920 games 40
+scores 85 64 45 93 72 110 81 93 79 35 80 40 72 41 79 77 40 54 49 92 34 79 64 84 100 51 65 76 65 104 55 57 119 71 29 93 85 60 91 32
+game beginners 3 Gamma won60 2400 bids-made 587 bids-total 920 games 40
+scores 112 95 83 128 109 106 115 86 80 85 117 49 92 68 82 108 78 80 70 81 76 92 114 90 71 58 73 83 90 141 63 123 72 75 81 112 90 99 78 87
+game beginners 3 Delta won60 2340 bids-made 575 bids-total 920 games 40
+scores 103 103 89 134 111 106 83 91 80 84 74 50 78 88 90 91 66 82 71 85 91 99 93 71 103 45 94 82 73 98 57 105 63 59 80 140 75 112 92 72
+game beginners 4 Alpha won60 2280 bids-made 553 bids-total 1040 games 40
+scores 41 83 45 48 50 62 53 87 42 27 72 57 58 78 69 34 28 83 45 105 31 68 58 38 48 93 75 101 70 27 88 102 42 66 79 71 44 75 71 42
+game beginners 4 Beta won60 2400 bids-made 655 bids-total 1040 games 40
+scores 110 52 75 66 96 83 101 87 77 115 112 39 92 106 93 90 53 97 77 91 115 123 94 117 15 91 150 96 92 74 89 125 65 104 112 90 66 101 46 89
+game beginners 4 Gamma won60 2400 bids-made 716 bids-total 1040 games 40
+scores 120 79 85 124 90 109 154 105 111 85 143 90 87 112 76 69 111 153 85 124 78 158 83 116 65 138 146 111 72 136 132 109 119 112 153 93 69 138 83 111
+game beginners 4 Delta won60 2400 bids-made 725 bids-total 1040 games 40
+scores 141 88 106 141 104 85 140 112 102 51 138 89 112 131 104 67 110 170 86 137 73 123 90 90 84 141 161 89 80 136 132 109 139 119 143 133 58 123 84 98
+game beginners 5 Alpha won60 2340 bids-made 728 bids-total 1160 games 40
+scores 112 112 89 65 90 83 59 84 71 27 92 105 57 79 113 68 91 80 73 101 90 87 81 106 119 89 86 87 118 139 143 98 95 102 91 67 73 106 87 56
+game beginners 5 Beta won60 2400 bids-made 802 bids-total 1160 games 40
+scores 99 128 113 87 119 131 118 89 135 97 98 121 80 127 147 119 89 107 110 82 102 154 105 121 90 108 116 102 133 113 124 130 144 78 109 95 91 127 134 74
+game beginners 5 Gamma won60 2400 bids-made 875 bids-total 1160 games 40
+scores 130 121 153 133 129 104 175 135 154 144 97 130 106 129 145 124 123 131 173 123 130 122 95 116 119 134 116 163 173 149 119 152 191 140 133 138 141 114 72 90
+game beginners 5 Delta won60 2400 bids-made 880 bids-total 1160 games 40
+scores 111 115 145 129 119 120 174 133 171 131 98 139 104 129 127 133 111 141 168 165 128 140 86 101 90 140 161 188 145 143 123 150 192 128 152 163 125 131 127 80
+game beginners 6 Alpha won60 2160 bids-made 804 bids-total 1280 games 40
+scores 120 125 81 90 74 124 104 81 67 130 91 91 101 112 92 75 112 62 80 76 66 109 97 139 121 125 99 103 86 75 101 66 91 74 104 111 88 145 96 119
+game beginners 6 Beta won60 2400 bids-made 897 bids-total 1280 games 40
+scores 116 95 95 117 130 137 125 106 112 149 115 108 136 188 127 121 140 124 100 95 106 124 128 108 153 128 109 144 93 143 115 149 134 110 108 122 109 141 121 114
+game beginners 6 Gamma won60 2340 bids-made 988 bids-total 1280 games 40
+scores 146 139 182 126 133 142 169 141 147 168 131 131 159 166 143 168 151 132 143 119 97 138 154 94 215 191 125 192 145 170 160 142 144 146 153 130 127 156 136 169
+game beginners 6 Delta won60 2400 bids-made 983 bids-total 1280 games 40
+scores 176 165 130 154 114 129 160 144 105 166 140 165 166 168 159 169 132 105 133 104 96 99 156 147 216 159 96 214 168 154 185 97 148 146 161 131 141 131 138 171
+game mixed 2 Alpha won60 2340 bids-made 408 bids-total 800 games 40
+scores 66 46 70 51 79 110 43 69 56 83 18 87 46 39 -6 36 52 39 4 53 74 61 43 82 69 115 67 73 58 58 25 45 17 42 57 52 38 97 39 53
+game mixed 2 Beta won60 2340 bids-made 430 bids-total 800 games 40
+scores 82 62 54 66 91 83 17 65 57 68 76 59 57 51 45 53 46 70 37 56 82 80 57 63 43 109 68 107 71 78 50 73 6 21 39 93 60 82 51 49
+game mixed 2 Gamma won60 2340 bids-made 445 bids-total 800 games 40
+scores 109 74 72 50 97 104 30 92 68 88 74 62 41 65 38 49 74 92 43 60 102 112 33 51 82 94 104 109 53 66 42 74 -1 63 70 77 47 128 19 61
+game mixed 2 Delta won60 2220 bids-made 441 bids-total 800 games 40
+scores 90 56 73 47 114 97 30 80 68 88 74 61 26 38 44 49 74 92 51 49 101 111 32 51 82 115 95 109 53 56 50 75 -1 82 61 77 47 88 41 79
+game mixed 3 Alpha won60 2040 bids-made 496 bids-total 920 games 40
+scores -2 54 76 44 7 63 61 60 67 54 47 25 77 93 82 78 41 47 53 76 49 33 88 76 45 61 53 40 78 56 65 22 65 48 97 70 86 72 56 72
+game mixed 3 Beta won60 2190 bids-made 557 bids-total 920 games 40
+scores 34 88 119 58 81 92 69 109 60 58 58 60 74 91 80 109 85 110 80 74 96 87 61 107 48 85 73 26 112 66 76 91 119 75 91 78 76 77 90 80
+game mixed 3 Gamma won60 2280 bids-made 592 bids-total 920 games 40
+scores 69 88 112 81 55 88 96 69 116 86 78 72 89 105 144 79 103 110 93 89 65 63 103 92 88 74 97 30 117 113 61 103 99 120 123 105 103 122 93 91
+game mixed 3 Delta won60 2280 bids-made 604 bids-total 920 games 40
+scores 72 92 70 93 79 73 90 68 123 83 86 73 124 86 141 75 98 102 99 101 88 96 110 102 88 85 92 47 145 76 59 122 107 89 152 101 93 121 76 90
+game mixed 4 Alpha won60 1350 bids-made 610 bids-total 1040 games 40
+scores 72 83 58 58 52 55 105 42 136 20 76 82 64 33 54 40 96 66 49 16 83 115 120 110 96 76 103 113 50 101 104 79 50 80 58 76 117 81 78 75
+game mixed 4 Beta won60 1980 bids-made 656 bids-total 1040 games 40
+scores 115 76 102 108 41 72 76 97 95 91 57 89 87 104 93 73 130 104 113 54 99 93 109 93 116 91 112 104 75 97 72 69 47 84 85 90 123 109 81 99
+game mixed 4 Gamma won60 2100 bids-made 722 bids-total 1040 games 40
+scores 123 98 102 91 70 72 96 122 131 85 96 86 132 109 128 88 147 140 98 86 99 132 151 110 120 123 134 111 113 127 79 82 108 115 116 132 118 78 139 115
+game mixed 4 Delta won60 2040 bids-made 715 bids-total 1040 games 40
+scores 90 115 93 108 39 51 97 113 106 111 81 105 136 84 123 86 139 165 100 85 96 134 140 105 118 130 135 118 128 117 76 68 108 118 94 139 118 68 128 121
+game mixed 5 Alpha won60 1020 bids-made 700 bids-total 1160 games 40
+scores 91 62 90 116 80 57 85 91 149 96 117 89 67 106 105 85 67 62 82 62 90 87 73 125 59 84 98 103 83 106 52 73 102 41 21 81 36 105 88 81
+game mixed 5 Beta won60 1470 bids-made 778 bids-total 1160 games 40
+scores 155 107 121 98 118 87 85 144 154 122 87 123 93 131 83 96 96 87 96 83 107 97 116 136 75 117 122 98 135 117 81 139 101 121 73 73 88 90 92 123
+game mixed 5 Gamma won60 2160 bids-made 856 bids-total 1160 games 40
+scores 148 126 140 155 108 129 160 112 146 139 125 119 182 108 117 153 139 91 93 151 159 103 118 117 107 132 156 151 130 156 126 165 134 111 92 135 97 122 138 122
+game mixed 5 Delta won60 2220 bids-made 863 bids-total 1160 games 40
+scores 149 157 124 127 110 112 135 117 148 166 134 136 162 94 132 170 138 70 100 151 159 140 125 124 102 150 175 155 132 119 131 185 138 126 106 124 97 103 148 112
+game mixed 6 Alpha won60 780 bids-made 798 bids-total 1280 games 40
+scores 108 158 104 94 52 80 87 167 101 54 107 69 85 106 109 108 41 88 122 112 132 88 100 101 143 82 118 50 103 143 105 113 130 112 115 95 60 81 46 84
+game mixed 6 Beta won60 1680 bids-made 876 bids-total 1280 games 40
+scores 114 109 130 102 112 112 131 177 98 91 121 100 145 135 129 165 115 170 144 130 117 95 114 83 112 96 125 45 161 167 154 92 136 147 139 131 129 79 81 107
+game mixed 6 Gamma won60 2010 bids-made 995 bids-total 1280 games 40
+scores 170 134 183 164 121 160 142 170 177 155 142 149 175 141 168 202 168 180 148 143 186 116 112 149 184 159 158 127 202 168 164 155 161 137 135 166 111 98 130 140
+game mixed 6 Delta won60 2160 bids-made 988 bids-total 1280 games 40
+scores 140 149 182 122 141 161 158 157 170 135 138 159 157 134 175 189 186 197 170 143 179 115 112 154 176 177 157 138 186 135 154 156 161 139 153 149 111 118 96 153
+game reckoner 2 Alpha won60 60 bids-made 9 bids-total 20 games 1
+scores 49
+game reckoner 2 Beta won60 60 bids-made 9 bids-total 20 games 1
+scores 42
+game reckoner 2 Gamma won60 60 bids-made 11 bids-total 20 games 1
+scores 71
+game reckoner 2 Delta won60 60 bids-made 10 bids-total 20 games 1
+scores 61
+game reckoner 3 Alpha won60 0 bids-made 13 bids-total 23 games 1
+scores 57
+game reckoner 3 Beta won60 0 bids-made 11 bids-total 23 games 1
+scores 52
+game reckoner 3 Gamma won60 60 bids-made 15 bids-total 23 games 1
+scores 83
+game reckoner 3 Delta won60 0 bids-made 12 bids-total 23 games 1
+scores 62
+game reckoner 4 Alpha won60 0 bids-made 14 bids-total 26 games 1
+scores 62
+game reckoner 4 Beta won60 60 bids-made 20 bids-total 26 games 1
+scores 129
+game reckoner 4 Gamma won60 0 bids-made 18 bids-total 26 games 1
+scores 100
+game reckoner 4 Delta won60 60 bids-made 19 bids-total 26 games 1
+scores 121
+game reckoner 5 Alpha won60 0 bids-made 17 bids-total 29 games 1
+scores 65
+game reckoner 5 Beta won60 0 bids-made 17 bids-total 29 games 1
+scores 75
+game reckoner 5 Gamma won60 60 bids-made 24 bids-total 29 games 1
+scores 155
+game reckoner 5 Delta won60 0 bids-made 21 bids-total 29 games 1
+scores 114
+game reckoner 6 Alpha won60 0 bids-made 18 bids-total 32 games 1
+scores 79
+game reckoner 6 Beta won60 0 bids-made 27 bids-total 32 games 1
+scores 167
+game reckoner 6 Gamma won60 60 bids-made 25 bids-total 32 games 1
+scores 154
+game reckoner 6 Delta won60 60 bids-made 29 bids-total 32 games 1
+scores 195
+end
