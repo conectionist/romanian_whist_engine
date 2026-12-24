@@ -129,12 +129,20 @@ update running mean bias[o] and std sigma[o] with a prior (bias 0, sigma 1.2, ps
 `bias[o]` ("this human under-bids by 0.6") and `sigma[o]` ("this one is erratic") sharpen the
 bid-plausibility weights next round (§3). Keep them across the whole game.
 
+Learn only from bids that show how a player judges a hand. After a Forehead or Hidden round, learn
+nothing: the bidders could not see their own card, so their bids are not a reading of it. Skip the
+last bidder too when the bid forbidden to them (the one that would make the bids add up to `R`) is
+nearer than the bid they made to `E_o + bias[o]`, what the hand and what is known of them lead you
+to expect. They were probably pushed off it: LowRisk, for one, bids one less. When the bid they made
+is as near or nearer, learn from it as from any other.
+
 ### 1.6 Hooks you need to plumb
 
 The play interface only shows the current trick, so cards played *after* your card in a trick
 would never be seen. You need:
 
-- `onRoundStart(N, R, trumpCard, seatOrder, opener)` — also tells the AI the deck composition.
+- `onRoundStart(N, R, trumpCard, seatOrder, opener, roundType)` — also tells the AI the deck
+  composition, and whether the bidders see their own cards (§1.5).
 - `onBid(seat, value)` for every player, and its own streak counters (hits/misses in a row,
   excluding 1-trick rounds).
 - `onCardPlayed(seat, card)` or at minimum `onTrickComplete(leaderSeat, cards[])`.

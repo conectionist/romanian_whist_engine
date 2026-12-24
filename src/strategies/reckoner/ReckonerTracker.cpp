@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <optional>
 #include <utility>
 
 namespace romanian_whist::reckoner
@@ -11,8 +12,40 @@ namespace romanian_whist::reckoner
 
 using namespace common;
 
+namespace
+{
+// The bid that would have made the bids add up to the tricks, which the last bidder may not make.
+// Below 0 when no bid was forbidden.
+int forbiddenBid(const RoundMemory& round, unsigned int lastBidder)
+{
+    int forbidden = static_cast<int>(round.roundTrickCount);
+
+    for(unsigned int p = 0; p < round.playerCount; ++p)
+    {
+        if(p == lastBidder)
+            continue;
+
+        if(round.bids[p] == UNBID)
+            return -1;
+
+        forbidden -= round.bids[p];
+    }
+
+    return forbidden;
+}
+
+// When the forbidden bid is nearer than their own to what their hand leads us to expect, the last
+// bidder was probably pushed off it, and their bid is no reading of the hand.
+bool pushedOff(int bid, int forbidden, float expected)
+{
+    return forbidden >= 0
+        && std::abs(static_cast<float>(forbidden) - expected)
+               < std::abs(static_cast<float>(bid) - expected);
+}
+} // namespace
+
 void ReckonerTracker::initRound(unsigned int n, unsigned int r, unsigned int mySeatIdx,
-                                unsigned int openerSeat, std::optional<Card> trump)
+                                unsigned int openerSeat, std::optional<Card> trump, RoundType type)
 {
     // The base clamps the seat count to the array width, resets every slot
     // rather than only the seats in play, and raises roundInitialised: these
@@ -20,6 +53,7 @@ void ReckonerTracker::initRound(unsigned int n, unsigned int r, unsigned int myS
     common::RoundMemory::initRound(n, r, mySeatIdx, openerSeat, trump);
 
     constraints.clear();
+    roundType = type;
 
     // Compute initial context for o's starting hand evaluation
     initialContext.playerCount = playerCount;
@@ -240,7 +274,15 @@ void ReckonerTracker::recordRoundEnd(const std::vector<int>& /*roundScores*/,
         }
     }
 
-    // Cross-round calibration (§1.5)
+    if(roundType == RoundType::Normal)
+        learnHowOpponentsBid();
+}
+
+void ReckonerTracker::learnHowOpponentsBid()
+{
+    const unsigned int lastBidder = (opener + playerCount - 1) % playerCount;
+    const int forbidden = forbiddenBid(*this, lastBidder);
+
     for(unsigned int o = 0; o < playerCount; ++o)
     {
         if(o != mySeat && bids[o] != UNBID)
@@ -250,6 +292,10 @@ void ReckonerTracker::recordRoundEnd(const std::vector<int>& /*roundScores*/,
             const float rO = static_cast<float>(bids[o]) - eO;
 
             auto& model = opponentModels[o];
+
+            if(o == lastBidder && pushedOff(bids[o], forbidden, eO + model.bias))
+                continue;
+
             model.sampleCount++;
             model.sumResiduals += rO;
             model.sumSqResiduals += rO * rO;
