@@ -30,6 +30,8 @@ Removed, below, for what to write instead.
   `DealTally` adds up the deals a choice was simulated in.
 - **`ReckonerTracker::streakAtStake()`**: true when one more exact bid or one more miss would
   complete a run of five. The labels count the streak bonus in only then.
+- **`BasePolicy::fitToNeed()`**: of the cards that can't win the trick, the one whose loss leaves
+  the rest of the hand worth closest to the tricks still needed.
 
 ### Fixed
 
@@ -118,6 +120,16 @@ Removed, below, for what to write instead.
   such a bid, against every kind of opponent: by 7% against Ducking, 28% at a mixed table, and about
   43% against LowRisk, Cyborg and Reckoner players. Games with a Reckoner and rounds of two cards or
   more play out differently, so Beta's pinned scores in `ReckonerStrategyTests.cpp` and the
+  Reckoner's line in `docs/STRATEGIES.md` move.
+- **The players the Reckoner simulates no longer throw away the winners they still need.** A
+  player who needs some of the tricks left but can't win the current one threw the card most likely
+  to win later, as a player who wants no more tricks does. So the Reckoner expected other players
+  to give up their aces, and long bids looked safer than they are: at a table of six, with the ace,
+  king, queen and 5 of diamonds, the ace and 8 of spades and the king and 10 of clubs, Gamma and
+  Delta bid all 8 tricks. Such a player now keeps the cards that leave the rest of its hand closest
+  to the tricks it still needs. Four of the situations Gamma and Delta got wrong are now right, and
+  in a trial Gamma and Delta gained about 2.8 points a game, Beta 1.7 and Alpha 0.8. Games with a
+  Reckoner play out differently, so Beta's pinned scores in `ReckonerStrategyTests.cpp` and the
   Reckoner's line in `docs/STRATEGIES.md` move.
 
 ### Changed

@@ -378,7 +378,10 @@ what your remaining cards will naturally produce.
 ```
 balanceDecide():
     cW = the card §4.3/§4.4 would play under WANT_WIN;  cL = under WANT_LOSE
-    if following: if W empty → WANT_LOSE;  if Lo empty → WANT_WIN
+    if following and W empty:          // this trick is lost whatever is played
+        play fitToNeed(Lo) = argmin over c in Lo of |need − evalHand(H \ c)|,
+             equal gaps to the lower danger(c)
+    if following and Lo empty → WANT_WIN
     pW = following ? (cW in sureW ? 1.0 : pHoldsUp(cW)) : pLed(cW)
          // pHoldsUp: the pLed formula of §4.4 restricted to the players still to play in this trick
     pL = following ? 1.0 : 1 − pLed(cL)
@@ -389,6 +392,11 @@ balanceDecide():
         scoreW += WASTE_BONUS          // a top card in a suit that is running out: use it or lose it to a ruff (≈ 0.4)
     return scoreW >= scoreL ? WANT_WIN : WANT_LOSE
 ```
+
+When no card can win the trick, the duck rule's "shed the most dangerous card" is wrong for a
+player who still needs tricks: it throws the ace it needs later. Keeping the rest of the hand as
+close as possible to `need` keeps that ace, and still throws a winner when the hand holds more than
+it needs.
 
 This is a genuine 1-ply lookahead with a state evaluation, which LowRisk lacks entirely: it will
 duck with an ace in hand when it needs only one more trick and the ace is still safe, and it will

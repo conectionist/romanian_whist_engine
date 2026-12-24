@@ -63,3 +63,49 @@ TEST_CASE("BasePolicy: shed in DUCK mode sheds most dangerous loser", "[reckoner
                                            /*trumpSuit=*/std::nullopt, profile);
     REQUIRE(chosen == cJ);
 }
+
+TEST_CASE("BasePolicy: a player who cannot win the trick keeps the cards it still needs",
+          "[reckoner][basepolicy]")
+{
+    const unsigned int n = 4;
+    const auto& profile = getDeckProfile(n);
+    const auto id = [&](Rank r, Suit s)
+    {
+        return cardToId(Card{ r, s }, n);
+    };
+
+    // No trump. Seat 1 led the king of clubs, and seat 2 has no clubs, so nothing it plays wins.
+    TrickState trick{};
+    trick.leadSuit = Suit::Clubs;
+    trick.bestCard = id(Rank::King, Suit::Clubs);
+    trick.bestHolder = 1;
+    trick.playersYetToPlay = { 3, 0 };
+
+    EvalContext ctx{};
+    ctx.playerCount = n;
+    ctx.live = profile.fullDeckMask & ~cardBit(trick.bestCard);
+    for(unsigned int p = 0; p < n; ++p)
+        ctx.handSize[p] = 2;
+    ctx.handSize[1] = 1;
+
+    SECTION("it needs one more trick, so it keeps the ace")
+    {
+        const Mask hand = cardBit(id(Rank::Ace, Suit::Diamonds))
+                        | cardBit(id(Rank::Seven, Suit::Spades));
+        ctx.voidMask[2] = static_cast<std::uint8_t>(1U << static_cast<unsigned int>(Suit::Clubs));
+
+        const CardId played = BasePolicy::chooseCard(hand, 2, 1, 0, 2, trick, ctx);
+        REQUIRE(played == id(Rank::Seven, Suit::Spades));
+    }
+
+    SECTION("with two aces and one trick to go, it gives up an ace")
+    {
+        ctx.handSize[2] = 3;
+        const Mask hand = cardBit(id(Rank::Ace, Suit::Diamonds))
+                        | cardBit(id(Rank::Ace, Suit::Spades))
+                        | cardBit(id(Rank::Seven, Suit::Hearts));
+
+        const CardId played = BasePolicy::chooseCard(hand, 2, 1, 0, 3, trick, ctx);
+        REQUIRE(played != id(Rank::Seven, Suit::Hearts));
+    }
+}

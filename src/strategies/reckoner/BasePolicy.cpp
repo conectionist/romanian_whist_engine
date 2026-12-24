@@ -344,6 +344,36 @@ CardId BasePolicy::keep(Mask Lo, Mask hand, Mask unseen, bool isFollowingSuit,
     return (bestC != INVALID_CARD_ID) ? bestC : lowestCardInMask(Lo, profile);
 }
 
+CardId BasePolicy::fitToNeed(Mask Lo, Mask hand, unsigned int seat, int need, Mask unseen,
+                             const EvalContext& ctx, const DeckProfile& profile)
+{
+    CardId bestC = INVALID_CARD_ID;
+    float bestGap = 0.0f;
+    float bestDanger = 0.0f;
+
+    Mask rem = Lo;
+    while(rem != 0)
+    {
+        const CardId c = static_cast<CardId>(std::countr_zero(rem));
+        rem &= rem - 1ULL;
+
+        const float gap = std::abs(static_cast<float>(need)
+                                   - evalHand(hand & ~cardBit(c), seat, ctx));
+        const float d = danger(c, unseen, profile);
+
+        // Of two cards that leave the hand equally close, give up the one less likely to win.
+        if(bestC == INVALID_CARD_ID || gap < bestGap - 1e-4f
+           || (std::abs(gap - bestGap) <= 1e-4f && d < bestDanger))
+        {
+            bestC = c;
+            bestGap = gap;
+            bestDanger = d;
+        }
+    }
+
+    return (bestC != INVALID_CARD_ID) ? bestC : lowestCardInMask(Lo, profile);
+}
+
 PlayIntent BasePolicy::balanceDecide(CardId cW, CardId cL, Mask hand, unsigned int seat, int need,
                                      bool isFollowing, bool cWInSureW, const TrickState& trick,
                                      const EvalContext& ctx, const DeckProfile& profile)
@@ -689,8 +719,10 @@ CardId BasePolicy::chooseCard(Mask hand, unsigned int seat, int target, unsigned
         return computeFollowingCard(PlayIntent::WantWin);
 
     // BALANCE (§4.6)
+    // No card can win this trick, so only the hand that is left matters. The duck rule would give
+    // up the card most likely to win later, which a player who still needs tricks has to keep.
     if(W == 0)
-        return computeFollowingCard(PlayIntent::WantLose);
+        return fitToNeed(Lo, hand, seat, need, unseen, ctx, profile);
     if(Lo == 0)
         return computeFollowingCard(PlayIntent::WantWin);
 
