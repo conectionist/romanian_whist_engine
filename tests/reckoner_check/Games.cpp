@@ -163,8 +163,24 @@ std::optional<Table> tableFromKey(std::string_view key)
     return std::nullopt;
 }
 
+std::string_view structureKey(GameStructure structure)
+{
+    return structure == GameStructure::S_818 ? "818" : "181";
+}
+
+std::optional<GameStructure> structureFromKey(std::string_view key)
+{
+    if(key == "181")
+        return GameStructure::S_181;
+
+    if(key == "818")
+        return GameStructure::S_818;
+
+    return std::nullopt;
+}
+
 GameResult playGame(Table table, unsigned int players, Level level, unsigned int game,
-                    std::uint64_t seed)
+                    std::uint64_t seed, const GameRules& rules)
 {
     const std::uint64_t tableIndex = static_cast<std::uint64_t>(table);
     const unsigned int measuredSeat = game % players;
@@ -193,6 +209,8 @@ GameResult playGame(Table table, unsigned int players, Level level, unsigned int
     }
 
     setup.shuffleSeed = deriveSeed(kDealBase, { tableIndex, players, game });
+    setup.structure = rules.structure;
+    setup.all1GamesAreForehead = rules.foreheadOnes;
 
     BidTally tally{ Seat{ measuredSeat } };
     engine.addObserver(&tally);

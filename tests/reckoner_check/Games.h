@@ -3,6 +3,8 @@
 
 #include "Common.h"
 
+#include <romanian_whist/Scoreboard.h>
+
 #include <array>
 #include <cstdint>
 #include <optional>
@@ -30,6 +32,20 @@ std::string_view tableKey(Table table);
 std::string_view tableTitle(Table table);
 std::optional<Table> tableFromKey(std::string_view key);
 
+// How the games are played. The defaults are the engine's own, and what every result file written
+// before these could be chosen was measured with.
+struct GameRules
+{
+    GameStructure structure = GameStructure::S_181;
+    bool foreheadOnes = false;
+
+    bool operator==(const GameRules&) const = default;
+};
+
+// The name in a result file and on the command line: 181 or 818.
+std::string_view structureKey(GameStructure structure);
+std::optional<GameStructure> structureFromKey(std::string_view key);
+
 // What one game gave the seat that was measured. A shared first place is 60 / k sixtieths of a
 // win, which keeps the sum of many games exact.
 struct GameResult
@@ -46,7 +62,7 @@ struct GameResult
 // opponents there are the other three levels, and they change when the Reckoner does. `seed` reaches
 // only the measured Reckoner.
 GameResult playGame(Table table, unsigned int players, Level level, unsigned int game,
-                    std::uint64_t seed);
+                    std::uint64_t seed, const GameRules& rules = {});
 
 } // namespace romanian_whist::check
 

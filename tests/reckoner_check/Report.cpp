@@ -441,6 +441,8 @@ std::string writeResult(const Result& result)
     out += lineOf("random-tries", std::to_string(settings.randomTries));
     out += lineOf("games", std::to_string(settings.games));
     out += lineOf("reckoner-games", std::to_string(settings.reckonerGames));
+    out += lineOf("structure", std::string(structureKey(settings.rules.structure)));
+    out += lineOf("forehead-ones", settings.rules.foreheadOnes ? "yes" : "no");
 
     std::vector<std::string> words;
 
@@ -507,6 +509,28 @@ Result parseResult(const std::string& text, const std::string& fileName)
     settings.randomTries = reader.smallValue("random-tries");
     settings.games = reader.smallValue("games");
     settings.reckonerGames = reader.smallValue("reckoner-games");
+
+    // Files written before these two lines existed were all 1-8-1 without Forehead one-card rounds.
+    if(reader.peeks("structure"))
+    {
+        const std::string word = reader.take("structure");
+        const std::optional<GameStructure> structure = structureFromKey(word);
+
+        if(!structure)
+            reader.fail("'" + word + "' is not a structure");
+
+        settings.rules.structure = *structure;
+    }
+
+    if(reader.peeks("forehead-ones"))
+    {
+        const std::string word = reader.take("forehead-ones");
+
+        if(word != "yes" && word != "no")
+            reader.fail("forehead-ones is yes or no, not '" + word + "'");
+
+        settings.rules.foreheadOnes = word == "yes";
+    }
 
     settings.levels.clear();
 
@@ -762,6 +786,14 @@ std::vector<std::string> incompatibilities(const Result& before, const Result& a
     numbers("the games per combination", a.games, b.games);
     numbers("the games per combination at the Reckoner table", a.reckonerGames, b.reckonerGames);
 
+    if(a.rules.structure != b.rules.structure)
+        differs("the structures", std::string(structureKey(a.rules.structure)),
+                std::string(structureKey(b.rules.structure)));
+
+    if(a.rules.foreheadOnes != b.rules.foreheadOnes)
+        differs("the Forehead one-card rounds", a.rules.foreheadOnes ? "on" : "off",
+                b.rules.foreheadOnes ? "on" : "off");
+
     const auto names = [](const auto& items, auto name)
     {
         std::vector<std::string> words;
@@ -881,8 +913,12 @@ std::string describe(const Result& result)
     if(settings.tables.empty())
         text += "  games: not measured\n";
     else
+    {
         text += "  games per combination: " + std::to_string(settings.games) + ", and "
-              + std::to_string(settings.reckonerGames) + " at the Reckoner table\n";
+              + std::to_string(settings.reckonerGames) + " at the Reckoner table; "
+              + (settings.rules.structure == GameStructure::S_818 ? "8-1-8" : "1-8-1")
+              + (settings.rules.foreheadOnes ? ", every one-card round Forehead" : "") + "\n";
+    }
 
     text += "  situation files: reviewed " + result.reviewed.fingerprint + " ("
           + std::to_string(result.reviewed.situations.size()) + "), random "
