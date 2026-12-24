@@ -114,10 +114,11 @@ Removed, below, for what to write instead.
   exactly that bid has to bid another, and LowRisk, for one, then bids one less, which the Reckoner
   learned as bidding below the hand. Now it skips the last bidder when the forbidden bid is next to
   the bid they made and nearer than it to what it expects from their hand, counting what it has
-  learned about them. In a trial what it learned came about twice as close to what it learns when it never uses
-  such a bid. Games with a Reckoner and rounds of two cards or more play out differently, so Beta's
-  pinned scores in `ReckonerStrategyTests.cpp` and the Reckoner's line in `docs/STRATEGIES.md`
-  move.
+  learned about them. In a trial what it learned came closer to what it learns when it never uses
+  such a bid, against every kind of opponent: by 7% against Ducking, 28% at a mixed table, and about
+  43% against LowRisk, Cyborg and Reckoner players. Games with a Reckoner and rounds of two cards or
+  more play out differently, so Beta's pinned scores in `ReckonerStrategyTests.cpp` and the
+  Reckoner's line in `docs/STRATEGIES.md` move.
 
 ### Changed
 
