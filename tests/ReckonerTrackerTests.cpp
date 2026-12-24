@@ -296,7 +296,7 @@ TEST_CASE("ReckonerTracker: a bid made without seeing the own card teaches no bi
             CHECK(tracker.totalScores[1] == 10);
             CHECK(tracker.scoreLeaderSeat == 1u);
 
-            // The next round is Normal unless it says otherwise, and teaches again.
+            // A Normal round after it teaches again.
             playOneCardRound(tracker, RoundType::Normal);
             CHECK(samplesOf(tracker, 1) == 1);
             CHECK(samplesOf(tracker, 2) == 1);
@@ -323,6 +323,13 @@ TEST_CASE("ReckonerTracker: a last bidder pushed off the forbidden bid teaches n
         CHECK(samplesOf(tracker, 2) == 1);
     }
 
+    SECTION("a bid two away from the forbidden one was not pushed off it")
+    {
+        // The forbidden 2 fits the hand better, but a player pushed off it would have bid 1 or 3.
+        playTwoCardRound(tracker, { 0, 0, 0 });
+        CHECK(samplesOf(tracker, 2) == 1);
+    }
+
     SECTION("no bid was forbidden, because the others bid more than the tricks")
     {
         playTwoCardRound(tracker, { 2, 1, 1 });
@@ -335,4 +342,20 @@ TEST_CASE("ReckonerTracker: a last bidder pushed off the forbidden bid teaches n
         playTwoCardRound(tracker, { 0, 0, 1 });
         CHECK(samplesOf(tracker, 2) == 1);
     }
+}
+
+TEST_CASE("ReckonerTracker: a round end after a refused start learns nothing",
+          "[reckoner][tracker]")
+{
+    ReckonerTracker tracker;
+    tracker.initRound(3, 1, 0, 0, std::nullopt, RoundType::Forehead);
+
+    // Driven without an engine, a client may go on after initRound() refused an empty table.
+    REQUIRE_THROWS(tracker.initRound(0, 1, 0, 0, std::nullopt));
+    CHECK(tracker.roundType == RoundType::Normal);
+
+    tracker.recordRoundEnd({}, {});
+
+    for(const OpponentModel& model : tracker.opponentModels)
+        CHECK(model.sampleCount == 0);
 }

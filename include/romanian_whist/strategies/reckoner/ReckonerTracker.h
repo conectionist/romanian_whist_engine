@@ -60,8 +60,7 @@ public:
     // is shared, so that no player is favoured by their seat number.
     std::optional<unsigned int> scoreLeaderSeat;
 
-    // A Forehead or Hidden bid was made without seeing the own card, so it says nothing about how
-    // the player judges a hand: recordRoundEnd() learns no bias from such a round.
+    // Of the round in play, as initRound() was told.
     RoundType roundType = RoundType::Normal;
 
     unsigned int myConsecutiveWins = 0;

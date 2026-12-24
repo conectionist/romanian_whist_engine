@@ -32,8 +32,7 @@ std::string_view tableKey(Table table);
 std::string_view tableTitle(Table table);
 std::optional<Table> tableFromKey(std::string_view key);
 
-// How the games are played. The defaults are the engine's own, and what every result file written
-// before these could be chosen was measured with.
+// How the games are played. The defaults are the engine's own.
 struct GameRules
 {
     GameStructure structure = GameStructure::S_181;

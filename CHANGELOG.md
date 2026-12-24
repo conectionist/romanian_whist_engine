@@ -112,9 +112,9 @@ Removed, below, for what to write instead.
 - **The Reckoner no longer takes a bid the last bidder was pushed into for their own reading of the
   hand.** The last bidder may not make the bids add up to the number of tricks. A player who wanted
   exactly that bid has to bid another, and LowRisk, for one, then bids one less, which the Reckoner
-  learned as bidding below the hand. Now it skips the last bidder when the forbidden bid is nearer
-  than the bid they made to what it expects from their hand, counting what it has learned about
-  them. In a trial what it learned came about twice as close to what it learns when it never uses
+  learned as bidding below the hand. Now it skips the last bidder when the forbidden bid is next to
+  the bid they made and nearer than it to what it expects from their hand, counting what it has
+  learned about them. In a trial what it learned came about twice as close to what it learns when it never uses
   such a bid. Games with a Reckoner and rounds of two cards or more play out differently, so Beta's
   pinned scores in `ReckonerStrategyTests.cpp` and the Reckoner's line in `docs/STRATEGIES.md`
   move.

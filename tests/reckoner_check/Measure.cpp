@@ -138,6 +138,7 @@ Result measure(const RunOptions& options, const ProgressFunction& progress)
         settings.reckonerGames = 0;
         settings.tables.clear();
         settings.players.clear();
+        settings.rules = {};
     }
     else
     {

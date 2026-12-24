@@ -1021,11 +1021,15 @@ TEST_CASE("Reckoner check: only the situations", "[reckoner][check]")
     RunOptions options = tinyOptions(2);
     options.situationsOnly = true;
     options.settings.games = 250;
+    options.settings.rules = { GameStructure::S_818, true };
 
     const Result result = measure(options);
     CHECK(result.games.empty());
     CHECK(result.settings.games == 0);
     CHECK(result.settings.tables.empty());
+
+    // No game was played by them, so they can't keep it from being compared with another run.
+    CHECK(result.settings.rules == GameRules{});
     CHECK(parseResult(writeResult(result), "situations.txt") == result);
     CHECK_THAT(reportOne(result, "situations.txt"), ContainsSubstring("not measured"));
 }

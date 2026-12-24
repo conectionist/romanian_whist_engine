@@ -34,11 +34,12 @@ int forbiddenBid(const RoundMemory& round, unsigned int lastBidder)
     return forbidden;
 }
 
-// When the forbidden bid is nearer than their own to what their hand leads us to expect, the last
-// bidder was probably pushed off it, and their bid is no reading of the hand.
+// A player pushed off the forbidden bid moves one away from it. When it is next to theirs and nearer
+// than theirs to what their hand leads us to expect, they were probably pushed, and their bid is no
+// reading of the hand.
 bool pushedOff(int bid, int forbidden, float expected)
 {
-    return forbidden >= 0
+    return forbidden >= 0 && std::abs(bid - forbidden) == 1
         && std::abs(static_cast<float>(forbidden) - expected)
                < std::abs(static_cast<float>(bid) - expected);
 }
@@ -50,10 +51,10 @@ void ReckonerTracker::initRound(unsigned int n, unsigned int r, unsigned int myS
     // The base clamps the seat count to the array width, resets every slot
     // rather than only the seats in play, and raises roundInitialised: these
     // are properties of the memory, not of Reckoner's reading of it.
+    roundType = type;
     common::RoundMemory::initRound(n, r, mySeatIdx, openerSeat, trump);
 
     constraints.clear();
-    roundType = type;
 
     // Compute initial context for o's starting hand evaluation
     initialContext.playerCount = playerCount;
@@ -274,12 +275,17 @@ void ReckonerTracker::recordRoundEnd(const std::vector<int>& /*roundScores*/,
         }
     }
 
+    // A Forehead or Hidden bid was made without seeing the own card, so it is no reading of a hand.
     if(roundType == RoundType::Normal)
         learnHowOpponentsBid();
 }
 
 void ReckonerTracker::learnHowOpponentsBid()
 {
+    // initRound() leaves 0 seats when it refuses an empty table, and the last bidder needs one.
+    if(playerCount < 2)
+        return;
+
     const unsigned int lastBidder = (opener + playerCount - 1) % playerCount;
     const int forbidden = forbiddenBid(*this, lastBidder);
 
