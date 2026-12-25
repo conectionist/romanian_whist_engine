@@ -107,12 +107,12 @@ TEST_CASE("ReckonerStrategy: pinned scores across every deck profile",
 
     // Every player count and both structures: the card masks depend on the player count, so a
     // mistake in them can show up at one table size only.
-    REQUIRE(run(2, GameStructure::S_181, 10) == std::vector<int>{ 79, -33 });
-    REQUIRE(run(3, GameStructure::S_181, 11) == std::vector<int>{ 82, 43, 53 });
-    REQUIRE(run(4, GameStructure::S_181, 12) == std::vector<int>{ 86, 66, 52, 73 });
-    REQUIRE(run(4, GameStructure::S_818, 13) == std::vector<int>{ 83, 52, 102, 31 });
-    REQUIRE(run(5, GameStructure::S_181, 14) == std::vector<int>{ 80, 119, 109, 89, 75 });
-    REQUIRE(run(6, GameStructure::S_818, 15) == std::vector<int>{ 156, 117, 125, 55, 102, 85 });
+    REQUIRE(run(2, GameStructure::S_181, 10) == std::vector<int>{ 86, -13 });
+    REQUIRE(run(3, GameStructure::S_181, 11) == std::vector<int>{ 62, 43, 32 });
+    REQUIRE(run(4, GameStructure::S_181, 12) == std::vector<int>{ 67, 43, 68, 81 });
+    REQUIRE(run(4, GameStructure::S_818, 13) == std::vector<int>{ 122, 19, 80, 55 });
+    REQUIRE(run(5, GameStructure::S_181, 14) == std::vector<int>{ 71, 112, 109, 89, 73 });
+    REQUIRE(run(6, GameStructure::S_818, 15) == std::vector<int>{ 132, 76, 119, 87, 117, 85 });
 }
 #endif
 
@@ -396,5 +396,30 @@ TEST_CASE("ReckonerStrategy: when no card makes the bid in any deal, it plays on
             CAPTURE(std::string(check::levelName(level)));
             CHECK(timesPlayed(lines, level, "KH", 5) == 5);
         }
+    }
+}
+
+TEST_CASE("ReckonerStrategy: it plans its own later cards when it can work out every card",
+          "[reckoner]")
+{
+    // Every card is known: seat 1 has no diamonds, so it holds KC JH KH QS KS. Seat 0 has won all
+    // three tricks and needs two of the last five, so seat 1, who bid 0, has to take three. The
+    // reviewed answer, the ace of spades now, shows only when seat 0's later cards are played well.
+    const std::vector<std::string> lines{ "situation 53",
+                                          "players: 2",
+                                          "cards: 8",
+                                          "trump: none",
+                                          "opener: 0",
+                                          "bids: 0:5 1:0",
+                                          "played: 0:QC 1:JC | 0:JD 1:AH | 0:QD 1:AC",
+                                          "hand: QH AD KD AS JS",
+                                          "decision: card",
+                                          "realistically best: AS",
+                                          "realistically wrong: QH AD KD JS" };
+
+    for(const check::Level level : { check::Level::Gamma, check::Level::Delta })
+    {
+        CAPTURE(std::string(check::levelName(level)));
+        CHECK(timesPlayed(lines, level, "AS", 5) == 5);
     }
 }

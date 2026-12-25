@@ -15,7 +15,7 @@ Five components, layered:
 | **Evaluator** (§2) | Fast, round-shape-aware estimate of a hand's expected tricks | ~0.1–0.3 µs |
 | **Sampler** (§3) | Draws plausible full deals of the unseen cards consistent with the Tracker, weighted by bid plausibility and play consistency | ~3–5 µs per deal |
 | **Base policy** (§4) | Rule-based target-hitting player: DUCK / TAKE / BALANCE modes, sure-win logic, 1-ply "alignment" lookahead. Runs inside every simulation; also the fallback move | ~0.3–2.5 µs per decision |
-| **Decision layer** (§5, §6) | Bidding and card play by Monte-Carlo rollouts: for each candidate (bid or card), play out the rest of the round over many sampled deals with everyone using the base policy; label each candidate by its own expected score (streak bonus included) and how often it makes the bid, and play one of the best labels (§5.5) | 1–50 ms per play, 20–80 ms per bid |
+| **Decision layer** (§5, §6) | Bidding and card play by Monte-Carlo rollouts: for each candidate (bid or card), play out the rest of the round over many sampled deals with everyone using the base policy, except my own cards in the last tricks of a card's rollouts (§5.2); label each candidate by its own expected score (streak bonus included) and how often it makes the bid, and play one of the best labels (§5.5) | 1–50 ms per play, 20–80 ms per bid |
 
 The base policy alone already beats LowRisk (memory, sure-win/sure-lose logic, and real
 exact-hit decisions). The MC layer adds lookahead and opponent modeling and is what makes it hard
@@ -442,7 +442,8 @@ rollout(sample s, my card c, or none):
     state = copy of: my hand, hands from s, current trick so far, won[], live, void[]
     if c is given: play c for me, and record the voids it proves (§1.3), as for every card
     finish the trick: each remaining player q plays basePolicy(q, hand_q, target = bid[q])
-                      using public info of `state` plus hand_q only
+                      using public info of `state` plus hand_q only;
+                      my own cards, once ≤ ownLookAheadTricks tricks are left: lookAhead (below)
     resolve winner; winner leads; repeat until the round ends
     return (own points, utility, myTricks)                // §5.3
 ```
@@ -458,6 +459,27 @@ exactly when you debug.
 
 Inside rollouts the simulated players use `bid[q]` as targets. A simulated opponent who has already
 missed will duck or grab per §4.1, exactly like a real one.
+
+The base policy can't plan: even with every card known, it may cash its winners in the wrong order
+and leave itself without an entry. So in a rollout for a card, once at most `ownLookAheadTricks`
+(6) tricks are left, my own cards come from a short look-ahead instead:
+
+```
+lookAhead(state):
+    cand = one card per equivalence class of my legal cards (§5.1), the other seats' cards
+           of `state` and the card winning the trick as separators
+    deals = state, then ownLookAheadDeals − 1 deals of the other seats' cards dealt again
+            among them, each seat keeping its number of cards and the suits it is known to lack
+    for c in cand: pts[c] = Σ over deals of own points after c, every seat playing on by basePolicy
+    return basePolicy's card if its class has the most pts, else the first card with the most
+```
+
+`ownLookAheadDeals` is 4. The deals dealt again leave out the bids and the rank-gap hints, which
+the sampled deal already weighs, and they are seeded from the position, so a rollout still depends
+on its deal alone. Each rollout costs more this way, so Gamma and Delta simulate a card over 50 and
+100 deals (§9). Alpha and Beta keep 60: with 15, a card certain to miss the bid could come out
+ahead when no card made it in any deal. Bids don't use the look-ahead: over a bid's many rollouts
+it would cost the most time.
 
 ### 5.3 Own points, streak, sabotage
 
@@ -497,9 +519,9 @@ is how you make sure it is not you.
 
 ### 5.4 Regularization
 
-`MARGIN` (≈ 0.15 points with K = 200) is the size of a difference in own points that rollout noise
-can make. Among the cards with the label that is played, the ones within MARGIN of the most points
-count as equal, and the one with the highest `value` wins. The base policy's card is kept unless
+`MARGIN` (0.1 to 0.3 points by level, §9) is the size of a difference in own points that rollout
+noise can make. Among the cards with the label that is played, the ones within MARGIN of the most
+points count as equal, and the one with the highest `value` wins. The base policy's card is kept unless
 that winner is ahead of it by MARGIN or more in `value`. So noise cannot flip a decision away from
 the base policy's choice when the candidates are near-equal. A bid has no base policy's choice and
 a margin of 0, and the opponents' points do not count for it at all.
@@ -629,9 +651,9 @@ What this captures that LowRisk cannot:
 - **Voids from round shape.** In short rounds the sampler deals opponents 2–3 cards each, so
   voids and ruffs dominate the rollouts and aces are discounted automatically.
 
-The rollouts use the base policy for me, which is weaker than the MC player that will actually
-play the hand, so the points are slightly conservative. That bias is in the safe direction (it
-prefers bids with a high simulated hit rate).
+The rollouts use the base policy for me, without the look-ahead of §5.2, which is weaker than the
+MC player that will actually play the hand, so the points are slightly conservative. That bias is
+in the safe direction (it prefers bids with a high simulated hit rate).
 
 A bid is met when the tricks I take equal the bid, not when the points are above 0.
 
@@ -709,11 +731,13 @@ constraints are not wired correctly.
 
 | Knob | Meaning | Alpha | Beta | Gamma | Delta |
 |---|---|---|---|---|---|
-| `K_play` | samples per play decision (0 = base policy only) | 60 | 60 | 200 | 400 |
+| `K_play` | samples per play decision (0 = base policy only) | 60 | 60 | 50 | 100 |
 | `K_bid` | samples per bid (0 = bid `round(evalHand)` with the ±1 restriction fix) | 100 | 100 | 250 | 500 |
 | rank-gap `conf` scale | multiplier on §1.4 confidences | 0 | 0.5 | 1.0 | 1.0 |
 | `lambda` | sabotage weight (default / leader) | 0 | 0.15 / 0.15 | 0.25 / 0.5 | 0.4 / 0.6 |
 | `margin` | how close to the best a card must be to count as equal (§5.4) | 0.3 | 0.3 | 0.15 | 0.1 |
+| `ownLookAheadTricks` | in a card's rollouts, my own cards come from the look-ahead once at most this many tricks are left (0 = base policy only, §5.2) | 6 | 6 | 6 | 6 |
+| `ownLookAheadDeals` | deals each look-ahead plays its cards on | 4 | 4 | 4 | 4 |
 | `arguablePercent` | weight of playing an arguable choice (§5.5) | 100 | 5 | 0 | 0 |
 | `reasonablyGoodPercent` | weight of playing a reasonably good choice | 0 | 95 | 0 | 0 |
 | `bestPercent` | weight of playing the best choice | 0 | 0 | 100 | 100 |

@@ -32,6 +32,10 @@ Removed, below, for what to write instead.
   complete a run of five. The labels count the streak bonus in only then.
 - **`BasePolicy::fitToNeed()`**: of the cards that can't win the trick, the one whose loss leaves
   the rest of the hand worth closest to the tricks still needed.
+- **`ReckonerKnobs::ownLookAheadTricks` and `ownLookAheadDeals`**: in the rounds simulated for a
+  card, the Reckoner's own cards come from a short look-ahead once at most `ownLookAheadTricks`
+  tricks are left (6), each card played out on `ownLookAheadDeals` deals (4). With 0 tricks the
+  base policy plays them all.
 
 ### Fixed
 
@@ -169,6 +173,13 @@ Removed, below, for what to write instead.
   answering from the rule-based policy alone; its percentages are 100, 0 and 0, so it plays an
   arguable choice whenever there is one. `K_play` or `K_bid` set to 0 still gives the policy's own
   card or the bid from the hand's estimate, at any level.
+- **In the rounds it simulates for a card, the Reckoner plans its own later cards.** The base
+  policy played them, and it can't plan: even with every card known it could cash its winners in
+  the wrong order. In the last six tricks, each of its cards is now played out on four deals, the
+  simulated one and three with the other players' cards dealt again, and the one with the most
+  points is played. Bids are simulated as before. Gamma and Delta simulate a card over a quarter
+  of the deals, `K_play` 50 and 100; Alpha and Beta keep 60, as with fewer deals they could play a
+  card certain to miss the bid.
 - **The presets set the percentages**: Alpha 100, 0 and 0, with `margin` 0.3; Beta 5, 95 and 0,
   `margin` 0.3; Gamma and Delta 0, 0 and 100. Their other numbers are as before.
 - **A simulating level looks at every card.** It used to drop the cards that win the trick when it
