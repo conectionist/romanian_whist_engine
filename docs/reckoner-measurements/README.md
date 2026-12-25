@@ -19,6 +19,7 @@ Ducking, beginners, and a mix):
 | 7. The levels choose by labels and percentages | [7-labels.txt](7-labels.txt) | 79.4 | 90.3 | 101.7 | 102.3 |
 | #89. It learns only from bids that show how a player judges a hand | [89-learn-from-seen-bids.txt](89-learn-from-seen-bids.txt) | 79.3 | 90.8 | 101.7 | 102.0 |
 | 8a. Simulated players keep the winners they still need | [8a-keep-winners.txt](8a-keep-winners.txt) | 80.7 | 93.2 | 104.5 | 105.4 |
+| 8b. A card that can still make the bid, when none does in any deal | [8b-can-still-make-it.txt](8b-can-still-make-it.txt) | 80.9 | 93.4 | 104.6 | 105.5 |
 
 Steps 4 and 6 made things worse and were taken back, so they have no result here. The smaller faults listed in issue #81
 are named by their issue number. #88 (nobody leads the score while the top is shared) has no row, because it hardly
@@ -43,6 +44,12 @@ and 30 and random 103 and 278. Random 151 gets worse: they bid 6 there, which is
 4 before. Random 117 stays clearly wrong. Both come from the hand estimate, which counts a card as a likely winner even
 when its owner never gets to lead its suit.
 
+8b (when no card makes the bid in any simulated deal, it plays one that still can) gains a little at every level,
+because the rule applies in few positions, and each gain is beyond the margin: Alpha +0.23 points a game, Beta +0.14,
+Gamma +0.09 and Delta +0.12 against 8a, with margins of 0.05 to 0.12. In 8-1-8 it gains Alpha +0.6, Beta +0.7, Gamma
++0.3 and Delta +0.2, also beyond the margin. No situation gets worse. Random 119 is now right for every level, and
+random 117 for Gamma and Delta, so no level plays a clearly wrong card on the random list any more.
+
 Beta loses points in step 7 on purpose: it now settles for a reasonably good choice most of the time, where it used to
 try for its best one and play at random now and then. Alpha settles for less too, but its random moves cost it more.
 
@@ -59,6 +66,7 @@ situations / on the random ones:
 | 7. The levels choose by labels and percentages | 12.8% / 4.2% | 8.2% / 1.5% | 7.2% / 1.1% | 7.4% / 1.0% |
 | #89. It learns only from bids that show how a player judges a hand | 12.8% / 4.2% | 8.2% / 1.5% | 7.2% / 1.1% | 7.4% / 1.0% |
 | 8a. Simulated players keep the winners they still need | 9.3% / 2.7% | 5.4% / 1.0% | 4.5% / 1.0% | 4.5% / 1.0% |
+| 8b. A card that can still make the bid, when none does in any deal | 9.3% / 2.5% | 5.4% / 0.7% | 4.5% / 0.5% | 4.5% / 0.5% |
 | Target | at most 5% | at most 1% | 0% | 0% |
 
 The result files hold much more than this. `reckoner_check compare` shows it for two or three of them.

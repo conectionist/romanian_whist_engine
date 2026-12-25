@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
 #include <utility>
 
 namespace romanian_whist::reckoner
@@ -57,57 +58,10 @@ LabelPercentages percentagesOf(const ReckonerKnobs& knobs)
     return { knobs.arguablePercent, knobs.reasonablyGoodPercent, knobs.bestPercent };
 }
 
-} // namespace
-
-RolloutEngine::RolloutResult RolloutEngine::scoreUtility(unsigned int myTricks,
-                                                         const std::array<unsigned int, 6>& won,
-                                                         int myBid, const std::array<int, 6>& bids,
-                                                         const ReckonerTracker& tracker,
-                                                         const ReckonerKnobs& knobs)
+// The deal of `sample` as it stands now, with `myCard` played if it is given.
+RolloutState startingState(const DealSample& sample, std::optional<CardId> myCard, Mask myHand,
+                           const ReckonerTracker& tracker, const DeckProfile& profile)
 {
-    float own = static_cast<float>(scoreRound(static_cast<unsigned int>(myBid), myTricks));
-
-    if(countsForStreaks(tracker.roundTrickCount))
-    {
-        if(std::cmp_equal(myTricks, myBid))
-        {
-            if(tracker.myConsecutiveWins + 1 == StreakLength)
-                own += static_cast<float>(StreakBonus);
-        }
-        else
-        {
-            if(tracker.myConsecutiveLosses + 1 == StreakLength)
-                own -= static_cast<float>(StreakBonus);
-        }
-    }
-
-    float sab = 0.0f;
-    for(unsigned int o = 0; o < tracker.playerCount; ++o)
-    {
-        if(o != tracker.mySeat && bids[o] != UNBID)
-        {
-            const int oppBid = bids[o];
-            const unsigned int oppTricks = won[o];
-            const float oppScore = static_cast<float>(scoreRound(static_cast<unsigned int>(oppBid),
-                                                                 oppTricks));
-            const float lam = (o == tracker.scoreLeaderSeat) ? knobs.lambdaLeader
-                                                             : knobs.lambdaDefault;
-            sab += lam * oppScore;
-        }
-    }
-
-    return { own, own - sab, myTricks };
-}
-
-// NOLINTNEXTLINE(readability-function-cognitive-complexity): laid out like the Reckoner doc, §5.2
-RolloutEngine::RolloutResult RolloutEngine::rollout(const DealSample& sample,
-                                                    std::optional<CardId> myCard, Mask myHand,
-                                                    const ReckonerTracker& tracker,
-                                                    const ReckonerKnobs& knobs,
-                                                    const std::array<int, 6>& targets)
-{
-    const auto& profile = getDeckProfile(tracker.playerCount);
-
     RolloutState state{};
     state.hands[tracker.mySeat] = myHand;
     for(unsigned int o = 0; o < tracker.playerCount; ++o)
@@ -197,6 +151,196 @@ RolloutEngine::RolloutResult RolloutEngine::rollout(const DealSample& sample,
             state.trick.playersYetToPlay.erase(it);
         }
     }
+
+    return state;
+}
+
+// A deal seen whole, while a way of playing it out is looked for.
+struct Position
+{
+    std::array<Mask, 6> hands{};
+    std::array<unsigned int, 6> won{};
+    std::optional<Suit> leadSuit;
+    CardId bestCard = INVALID_CARD_ID;
+    unsigned int bestHolder = 0;
+    unsigned int next = 0;      // the seat to play next
+    unsigned int toPlay = 0;    // the seats still to play in this trick, `next` among them
+    unsigned int remTricks = 0; // the trick being played among them
+};
+
+Position positionOf(const RolloutState& state)
+{
+    Position p{};
+    p.hands = state.hands;
+    p.won = state.won;
+    p.leadSuit = state.trick.leadSuit;
+    p.bestCard = state.trick.bestCard;
+    p.bestHolder = state.trick.bestHolder;
+    p.toPlay = static_cast<unsigned int>(state.trick.playersYetToPlay.size());
+    p.next = state.trick.playersYetToPlay.empty() ? 0 : state.trick.playersYetToPlay.front();
+    p.remTricks = state.remTricks;
+    return p;
+}
+
+struct BidSearch
+{
+    const ReckonerTracker& tracker;
+    const DeckProfile& profile;
+    unsigned int seat;
+    unsigned int target;
+    int budget;
+};
+
+// Whether some way of playing on, every seat free to play any legal card, leaves the seat with
+// exactly its target. Out of budget it stops at once and says yes, with the budget below 0.
+bool canReach(BidSearch& search, Position p)
+{
+    if(--search.budget < 0)
+        return true;
+
+    if(p.toPlay == 0)
+    {
+        p.won[p.bestHolder]++;
+        p.remTricks--;
+        if(p.remTricks == 0)
+            return p.won[search.seat] == search.target;
+
+        p.leadSuit = std::nullopt;
+        p.bestCard = INVALID_CARD_ID;
+        p.next = p.bestHolder;
+        p.toPlay = search.tracker.playerCount;
+    }
+
+    if(p.won[search.seat] > search.target || p.won[search.seat] + p.remTricks < search.target)
+        return false;
+
+    const unsigned int q = p.next;
+    const Mask legal = BasePolicy::legalCards(p.hands[q], p.leadSuit, search.tracker.trumpSuit,
+                                              search.profile);
+
+    // Two cards of a suit with no other card left between them play the same.
+    Mask others = (p.bestCard != INVALID_CARD_ID) ? cardBit(p.bestCard) : 0;
+    for(unsigned int o = 0; o < search.tracker.playerCount; ++o)
+    {
+        if(o != q)
+            others |= p.hands[o];
+    }
+
+    CardId previous = INVALID_CARD_ID;
+    for(Mask rem = legal; rem != 0; rem &= rem - 1ULL)
+    {
+        const CardId c = static_cast<CardId>(std::countr_zero(rem));
+        const bool sameAsPrevious = previous != INVALID_CARD_ID
+                                 && cardSuit(previous, search.profile.ranksPerSuit)
+                                        == cardSuit(c, search.profile.ranksPerSuit)
+                                 && (others & maskBetween(previous, c, search.profile)) == 0;
+        previous = c;
+        if(sameAsPrevious)
+            continue;
+
+        Position after = p;
+        after.hands[q] &= ~cardBit(c);
+        if(!after.leadSuit)
+        {
+            after.leadSuit = static_cast<Suit>(cardSuit(c, search.profile.ranksPerSuit));
+            after.bestCard = c;
+            after.bestHolder = q;
+        }
+        else if(search.tracker.cardBeats(c, after.bestCard, *after.leadSuit))
+        {
+            after.bestCard = c;
+            after.bestHolder = q;
+        }
+        after.next = (q + 1) % search.tracker.playerCount;
+        after.toPlay--;
+
+        if(canReach(search, after))
+            return true;
+    }
+
+    return false;
+}
+
+} // namespace
+
+RolloutEngine::BidReach RolloutEngine::reachBid(CardId card, const std::vector<DealSample>& samples,
+                                                Mask myHand, const ReckonerTracker& tracker,
+                                                unsigned int bid, int dealBudget, int cardBudget)
+{
+    const auto& profile = getDeckProfile(tracker.playerCount);
+
+    int left = cardBudget;
+    bool gaveUp = false;
+    for(const DealSample& sample : samples)
+    {
+        if(sample.weight <= 0.0f)
+            continue;
+        if(left <= 0)
+            return BidReach::GaveUp;
+
+        const int budget = std::min(dealBudget, left);
+        BidSearch search{ tracker, profile, tracker.mySeat, bid, budget };
+        const bool reached =
+            canReach(search, positionOf(startingState(sample, card, myHand, tracker, profile)));
+        left -= budget - std::max(search.budget, 0);
+
+        if(search.budget < 0)
+            gaveUp = true;
+        else if(reached)
+            return BidReach::Found;
+    }
+
+    return gaveUp ? BidReach::GaveUp : BidReach::Impossible;
+}
+
+RolloutEngine::RolloutResult RolloutEngine::scoreUtility(unsigned int myTricks,
+                                                         const std::array<unsigned int, 6>& won,
+                                                         int myBid, const std::array<int, 6>& bids,
+                                                         const ReckonerTracker& tracker,
+                                                         const ReckonerKnobs& knobs)
+{
+    float own = static_cast<float>(scoreRound(static_cast<unsigned int>(myBid), myTricks));
+
+    if(countsForStreaks(tracker.roundTrickCount))
+    {
+        if(std::cmp_equal(myTricks, myBid))
+        {
+            if(tracker.myConsecutiveWins + 1 == StreakLength)
+                own += static_cast<float>(StreakBonus);
+        }
+        else
+        {
+            if(tracker.myConsecutiveLosses + 1 == StreakLength)
+                own -= static_cast<float>(StreakBonus);
+        }
+    }
+
+    float sab = 0.0f;
+    for(unsigned int o = 0; o < tracker.playerCount; ++o)
+    {
+        if(o != tracker.mySeat && bids[o] != UNBID)
+        {
+            const int oppBid = bids[o];
+            const unsigned int oppTricks = won[o];
+            const float oppScore = static_cast<float>(scoreRound(static_cast<unsigned int>(oppBid),
+                                                                 oppTricks));
+            const float lam = (o == tracker.scoreLeaderSeat) ? knobs.lambdaLeader
+                                                             : knobs.lambdaDefault;
+            sab += lam * oppScore;
+        }
+    }
+
+    return { own, own - sab, myTricks };
+}
+
+RolloutEngine::RolloutResult RolloutEngine::rollout(const DealSample& sample,
+                                                    std::optional<CardId> myCard, Mask myHand,
+                                                    const ReckonerTracker& tracker,
+                                                    const ReckonerKnobs& knobs,
+                                                    const std::array<int, 6>& targets)
+{
+    const auto& profile = getDeckProfile(tracker.playerCount);
+    RolloutState state = startingState(sample, myCard, myHand, tracker, profile);
 
     // Finish current trick with remaining players
     while(!state.trick.playersYetToPlay.empty())
@@ -454,6 +598,37 @@ CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
         if(c == baseRep)
             baseChoice = estimates.size();
         estimates.push_back(tally.estimate(std::max(bid, 0)));
+    }
+
+    // When no card makes the bid in any deal, the points tell the cards apart only by how far the
+    // bid is missed. A card that no way of playing any deal makes it with is then out, when a way
+    // has been found for another one. A card whose search gave up stays in.
+    const unsigned int won = tracker.won[tracker.mySeat];
+    const bool bidStillOpen = bid >= 0 && std::cmp_less_equal(won, bid)
+                           && std::cmp_less_equal(bid, static_cast<int>(won) + rem);
+    if(bidStillOpen && std::ranges::all_of(estimates, [](const ChoiceEstimate& e) {
+        return e.madeShare <= 0.0f;
+    }))
+    {
+        std::vector<BidReach> reach;
+        for(CardId c : candidates)
+            reach.push_back(reachBid(c, samples, myHand, tracker, static_cast<unsigned int>(bid),
+                                     SearchDealBudget, SearchCardBudget));
+
+        if(std::ranges::find(reach, BidReach::Found) != reach.end())
+        {
+            for(std::size_t i = candidates.size(); i-- > 0;)
+            {
+                if(reach[i] != BidReach::Impossible)
+                    continue;
+                candidates.erase(candidates.begin() + static_cast<std::ptrdiff_t>(i));
+                estimates.erase(estimates.begin() + static_cast<std::ptrdiff_t>(i));
+                if(baseChoice == i)
+                    baseChoice = std::nullopt;
+                else if(baseChoice && *baseChoice > i)
+                    --*baseChoice;
+            }
+        }
     }
 
     const std::vector<ChoiceLabel> labels = labelChoices(estimates, knobs.margin,

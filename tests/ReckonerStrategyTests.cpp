@@ -1,6 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "GameHarness.h"
+#include "reckoner_check/Situations.h"
 
 #include <romanian_whist/AiMoveProvider.h>
 #include <romanian_whist/GameEngine.h>
@@ -318,4 +319,82 @@ TEST_CASE("ReckonerStrategy: the engine-free round hook passes on the round type
 
     strategy.onRoundStart(3, 2, std::nullopt, 0, 0);
     CHECK(strategy.getTracker().roundType == RoundType::Normal);
+}
+
+namespace
+{
+// How often `level` plays `card` in `tries` asks of the situation in `lines`.
+unsigned int timesPlayed(const std::vector<std::string>& lines, check::Level level,
+                         const std::string& card, unsigned int tries)
+{
+    std::string text;
+    for(const std::string& line : lines)
+        text += line + "\n";
+
+    const check::SituationList list = check::parseSituations(text, "situation.txt");
+    const check::Situation& situation = list.situations.front();
+    const std::vector<unsigned int> counts = check::countChoices(situation, level, tries, 7);
+
+    for(std::size_t i = 0; i < situation.choices.size(); ++i)
+    {
+        if(situation.choices[i].text == card)
+            return counts[i];
+    }
+    FAIL("no choice " << card);
+    return 0;
+}
+} // namespace
+
+TEST_CASE("ReckonerStrategy: when no card makes the bid in any deal, it plays one that still can",
+          "[reckoner]")
+{
+    SECTION("it keeps the one card that can still take a trick")
+    {
+        // Seat 0 bid 1, has no trick, and can't win this one. Thrown away, the king of diamonds
+        // leaves two clubs nobody else can lead to; either club leaves a way to one trick.
+        const std::vector<std::string> lines{
+            "situation 119",
+            "players: 4",
+            "cards: 8",
+            "trump: none",
+            "opener: 0",
+            "bids: 0:1 1:4 2:2 3:0",
+            "played: 0:JS 1:10S 2:KS 3:8S | 2:AC 3:9C 0:7C 1:KC | 2:9S 3:AD 0:QS 1:AS | 1:AH 2:7S "
+            "3:7H 0:QH | 1:KH 2:JC 3:8H 0:QD | 1:JH 2:QC 3:9H",
+            "hand: KD 10C 8C",
+            "decision: card",
+            "realistically best: 8C",
+            "reasonably good: 10C",
+            "clearly wrong: KD"
+        };
+
+        for(const check::Level level : { check::Level::Gamma, check::Level::Delta })
+        {
+            CAPTURE(std::string(check::levelName(level)));
+            CHECK(timesPlayed(lines, level, "KD", 5) == 0);
+        }
+    }
+
+    SECTION("it takes the trick it needs while it is sure to")
+    {
+        // Seat 0 bid 3 and has 2; seat 1 has no clubs and no trumps. Only the king of trumps,
+        // led now, still makes the bid.
+        const std::vector<std::string> lines{ "situation 117",
+                                              "players: 2",
+                                              "cards: 5",
+                                              "trump: AH",
+                                              "opener: 0",
+                                              "bids: 0:3 1:1",
+                                              "played: 0:AD 1:QD | 0:QC 1:JS",
+                                              "hand: KH JD AC",
+                                              "decision: card",
+                                              "clearly correct: KH",
+                                              "clearly wrong: JD AC" };
+
+        for(const check::Level level : { check::Level::Gamma, check::Level::Delta })
+        {
+            CAPTURE(std::string(check::levelName(level)));
+            CHECK(timesPlayed(lines, level, "KH", 5) == 5);
+        }
+    }
 }

@@ -136,6 +136,15 @@ Removed, below, for what to write instead.
   winner even when its owner never gets to lead its suit. Games with a Reckoner play out
   differently, so Beta's pinned scores in `ReckonerStrategyTests.cpp` and the Reckoner's line in
   `docs/STRATEGIES.md` move.
+- **When no card makes its bid in any simulated deal, the Reckoner plays one that still can.** Its
+  points then only say how far the bid is missed, so a card that could no longer make it at all
+  could come out ahead: with a bid of 1, no trick yet and the king of diamonds and two clubs nobody
+  else can lead to, Gamma and Delta threw the king and were sure to miss. Now each card is checked
+  for a way of playing on, every seat free to play any legal card, that still makes the bid in one
+  of the deals. The cards without one are left out once a way is found for another card; a card
+  whose search is too big to finish stays in. The rule applies in few positions, so every level
+  gains a little, each beyond the margin: 0.1 to 0.2 points a game in 1-8-1 and 0.2 to 0.7 in
+  8-1-8. No level plays a clearly wrong card in the random situations any more.
 
 ### Changed
 

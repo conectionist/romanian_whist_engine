@@ -27,6 +27,24 @@ public:
                                   const ReckonerTracker& tracker, const ReckonerKnobs& knobs,
                                   std::mt19937& rng);
 
+    // What a search of the rest of the round finds for one card.
+    enum class BidReach
+    {
+        Found,     // some deal has a way of playing on that makes the bid
+        GaveUp,    // none found, but a deal was too big to search through
+        Impossible // no deal has one
+    };
+
+    // A deal is searched through at most this many positions, a card's deals at most the other.
+    static constexpr int SearchDealBudget = 2000;
+    static constexpr int SearchCardBudget = 200000;
+
+    // After the Reckoner plays `card`, whether one of the deals has a way of playing on, every seat
+    // free to play any legal card, that gives it exactly `bid` tricks.
+    static BidReach reachBid(common::CardId card, const std::vector<DealSample>& samples,
+                             common::Mask myHand, const ReckonerTracker& tracker, unsigned int bid,
+                             int dealBudget, int cardBudget);
+
 private:
     struct RolloutResult
     {

@@ -140,3 +140,51 @@ TEST_CASE("RolloutEngine: a trump that is winning counts as a card between two h
         requireEverySeedPlays(preset, 0, last, nine);
     }
 }
+
+TEST_CASE(
+    "RolloutEngine: the search for a way to the bid tells a way found from a search that gave up",
+    "[reckoner][play]")
+{
+    // Seat 0 leads with a bid of 1 and holds the ace of hearts and the 7 of diamonds; the 8 of
+    // diamonds is the only other diamond, and nobody holds a trump. Led first, the ace wins and the
+    // 8 can then take the 7. Led first, the 7 loses to the 8 and the ace never gets the lead.
+    ReckonerTracker tracker;
+    tracker.initRound(playerCount, 2, 0, 0, Card{ Rank::King, Suit::Spades });
+    tracker.bids[0] = 1;
+
+    const Card ace{ Rank::Ace, Suit::Hearts };
+    const Card seven{ Rank::Seven, Suit::Diamonds };
+    const common::Mask hand = common::cardsToMask({ ace, seven }, playerCount);
+
+    DealSample deal;
+    deal.hands[1] = common::cardsToMask({ Card{ Rank::Eight, Suit::Diamonds },
+                                          Card{ Rank::Nine, Suit::Clubs } },
+                                        playerCount);
+    deal.hands[2] = common::cardsToMask({ Card{ Rank::Nine, Suit::Hearts },
+                                          Card{ Rank::Ten, Suit::Clubs } },
+                                        playerCount);
+    deal.hands[3] = common::cardsToMask({ Card{ Rank::Ten, Suit::Hearts },
+                                          Card{ Rank::Jack, Suit::Clubs } },
+                                        playerCount);
+    const std::vector<DealSample> deals{ deal };
+
+    const auto reach = [&](const Card& card, int dealBudget, int cardBudget)
+    {
+        return RolloutEngine::reachBid(common::cardToId(card, playerCount), deals, hand, tracker, 1,
+                                       dealBudget, cardBudget);
+    };
+
+    SECTION("with room to search, the ace has a way and the 7 has none")
+    {
+        CHECK(reach(ace, RolloutEngine::SearchDealBudget, RolloutEngine::SearchCardBudget)
+              == RolloutEngine::BidReach::Found);
+        CHECK(reach(seven, RolloutEngine::SearchDealBudget, RolloutEngine::SearchCardBudget)
+              == RolloutEngine::BidReach::Impossible);
+    }
+
+    SECTION("a search that runs out of room has proved nothing")
+    {
+        CHECK(reach(seven, 1, RolloutEngine::SearchCardBudget) == RolloutEngine::BidReach::GaveUp);
+        CHECK(reach(seven, RolloutEngine::SearchDealBudget, 1) == RolloutEngine::BidReach::GaveUp);
+    }
+}
