@@ -20,6 +20,7 @@ Ducking, beginners, and a mix):
 | #89. It learns only from bids that show how a player judges a hand | [89-learn-from-seen-bids.txt](89-learn-from-seen-bids.txt) | 79.3 | 90.8 | 101.7 | 102.0 |
 | 8a. Simulated players keep the winners they still need | [8a-keep-winners.txt](8a-keep-winners.txt) | 80.7 | 93.2 | 104.5 | 105.4 |
 | 8b. A card that can still make the bid, when none does in any deal | [8b-can-still-make-it.txt](8b-can-still-make-it.txt) | 80.9 | 93.4 | 104.6 | 105.5 |
+| 8c. In the simulated rounds, it plans its own later cards | [8c-look-ahead.txt](8c-look-ahead.txt) | 80.2 | 93.6 | 105.7 | 106.4 |
 
 Steps 4 and 6 made things worse and were taken back, so they have no result here. The smaller faults listed in issue #81
 are named by their issue number. #88 (nobody leads the score while the top is shared) has no row, because it hardly
@@ -50,6 +51,17 @@ Gamma +0.09 and Delta +0.12 against 8a, with margins of 0.05 to 0.12. In 8-1-8 i
 +0.3 and Delta +0.2, also beyond the margin. No situation gets worse. Random 119 is now right for every level, and
 random 117 for Gamma and Delta, so no level plays a clearly wrong card on the random list any more.
 
+8c (in the rounds it simulates for a card, the Reckoner plans its own later cards in the last six tricks) makes each of
+those rounds about twelve times as costly, so Gamma and Delta simulate a card over half the deals, 100 and 200. Against 8b,
+Gamma gains 1.06 points a game and Delta 0.97, beyond margins of 0.55 and 0.52; Alpha −0.65 and Beta +0.23 could be
+luck. In 8-1-8, Delta gains 1.67 beyond its margin of 1.44, and Alpha −0.09, Beta +1.07 and Gamma −0.32 could be luck.
+Reviewed situation 53, where every card can be worked out, is now right at every level, so no level makes a
+realistically wrong choice on the reviewed list. In 52 the best card now comes out in 15 of Gamma's 50 tries and 9 of
+Delta's, against none. Beta plays the probably bad card in reviewed 29 more often, 14 times in 50 against 5. With a
+quarter of the deals, 50 and 100, Gamma lost 2.08 points a game in 8-1-8, beyond its margin of 1.63; at 100 that loss is
+gone, and in 1-8-1 Gamma gains 0.94 over 50, beyond its margin of 0.55. Delta at 200 gains 0.32 over 100, which could be
+luck, so Delta at 100 is still to be measured. A full measurement now takes 2 h 53 min, against 1 h 17 min for 8b.
+
 Beta loses points in step 7 on purpose: it now settles for a reasonably good choice most of the time, where it used to
 try for its best one and play at random now and then. Alpha settles for less too, but its random moves cost it more.
 
@@ -67,6 +79,7 @@ situations / on the random ones:
 | #89. It learns only from bids that show how a player judges a hand | 12.8% / 4.2% | 8.2% / 1.5% | 7.2% / 1.1% | 7.4% / 1.0% |
 | 8a. Simulated players keep the winners they still need | 9.3% / 2.7% | 5.4% / 1.0% | 4.5% / 1.0% | 4.5% / 1.0% |
 | 8b. A card that can still make the bid, when none does in any deal | 9.3% / 2.5% | 5.4% / 0.7% | 4.5% / 0.5% | 4.5% / 0.5% |
+| 8c. In the simulated rounds, it plans its own later cards | 7.0% / 2.4% | 3.5% / 0.6% | 2.6% / 0.6% | 2.8% / 0.5% |
 | Target | at most 5% | at most 1% | 0% | 0% |
 
 The result files hold much more than this. `reckoner_check compare` shows it for two or three of them.

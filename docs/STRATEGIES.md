@@ -200,8 +200,8 @@ plays the next better one.
 |---|---|---|---|
 | `ReckonerKnobs::alpha()` | 60 | 100 | Plays an arguable choice when there is one; ignores the opponents' points |
 | `ReckonerKnobs::beta()` | 60 | 100 | Plays a reasonably good choice 95% of the time and an arguable one 5% |
-| `ReckonerKnobs::gamma()` | 50 | 250 | Plays the best choice; weighs breaking the score leader's bid at double |
-| `ReckonerKnobs::delta()` | 100 | 500 | Plays the best choice; weighs the opponents' points the most |
+| `ReckonerKnobs::gamma()` | 100 | 250 | Plays the best choice; weighs breaking the score leader's bid at double |
+| `ReckonerKnobs::delta()` | 200 | 500 | Plays the best choice; weighs the opponents' points the most |
 
 Every knob behind them is tabulated in
 [romanian-whist-reckoner-ai.md](romanian-whist-reckoner-ai.md) §9. A decision costs more the

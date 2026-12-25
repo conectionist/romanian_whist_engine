@@ -1,7 +1,8 @@
 # "Reckoner" — a tracking + Monte-Carlo AI for Romanian Whist
 
 Design goals, in priority order: (1) consistently beat LowRisk, (2) be a hard opponent for a skilled
-human, (3) decide in well under 100 ms per move on one core. Everything below is meant to be
+human, (3) decide in well under 100 ms per move on one core, as a rule: the first cards of a large
+round can take up to about a quarter of a second (§10). Everything below is meant to be
 implementable directly from the pseudocode. Numbers that are guesses rather than derivations are
 listed as knobs in §9.
 
@@ -15,7 +16,7 @@ Five components, layered:
 | **Evaluator** (§2) | Fast, round-shape-aware estimate of a hand's expected tricks | ~0.1–0.3 µs |
 | **Sampler** (§3) | Draws plausible full deals of the unseen cards consistent with the Tracker, weighted by bid plausibility and play consistency | ~3–5 µs per deal |
 | **Base policy** (§4) | Rule-based target-hitting player: DUCK / TAKE / BALANCE modes, sure-win logic, 1-ply "alignment" lookahead. Runs inside every simulation; also the fallback move | ~0.3–2.5 µs per decision |
-| **Decision layer** (§5, §6) | Bidding and card play by Monte-Carlo rollouts: for each candidate (bid or card), play out the rest of the round over many sampled deals with everyone using the base policy, except my own cards in the last tricks of a card's rollouts (§5.2); label each candidate by its own expected score (streak bonus included) and how often it makes the bid, and play one of the best labels (§5.5) | 1–50 ms per play, 20–80 ms per bid |
+| **Decision layer** (§5, §6) | Bidding and card play by Monte-Carlo rollouts: for each candidate (bid or card), play out the rest of the round over many sampled deals with everyone using the base policy, except my own cards in the last tricks of a card's rollouts (§5.2); label each candidate by its own expected score (streak bonus included) and how often it makes the bid, and play one of the best labels (§5.5) | 1–250 ms per play, 20–80 ms per bid |
 
 The base policy alone already beats LowRisk (memory, sure-win/sure-lose logic, and real
 exact-hit decisions). The MC layer adds lookahead and opponent modeling and is what makes it hard
@@ -477,10 +478,11 @@ lookAhead(state):
 `ownLookAheadDeals` is 4. None of them is the rollout's own deal: playing my later cards on it
 would plan them with hands I won't see at the table (strategy fusion, §0). They leave out the bids
 and the rank-gap hints, which cost too much for so few deals, and they are seeded from the
-position, so a rollout still depends on its deal alone. Each rollout costs more this way, so Gamma and Delta simulate a card over 50 and
-100 deals (§9). Alpha and Beta keep 60: with 15, a card certain to miss the bid could come out
-ahead when no card made it in any deal. Bids don't use the look-ahead: over a bid's many rollouts
-it would cost the most time.
+position, so a rollout still depends on its deal alone. Each rollout costs more this way, so
+Gamma and Delta simulate a card over half the deals they would without it, 100 and 200 (§9): with
+a quarter, Gamma lost points at the larger tables. Alpha and Beta keep 60: with 15, a card certain
+to miss the bid could come out ahead when no card made it in any deal. Bids don't use the
+look-ahead: over a bid's many rollouts it would cost the most time.
 
 ### 5.3 Own points, streak, sabotage
 
@@ -732,7 +734,7 @@ constraints are not wired correctly.
 
 | Knob | Meaning | Alpha | Beta | Gamma | Delta |
 |---|---|---|---|---|---|
-| `K_play` | samples per play decision (0 = base policy only) | 60 | 60 | 50 | 100 |
+| `K_play` | samples per play decision (0 = base policy only) | 60 | 60 | 100 | 200 |
 | `K_bid` | samples per bid (0 = bid `round(evalHand)` with the ±1 restriction fix) | 100 | 100 | 250 | 500 |
 | rank-gap `conf` scale | multiplier on §1.4 confidences | 0 | 0.5 | 1.0 | 1.0 |
 | `lambda` | sabotage weight (default / leader) | 0 | 0.15 / 0.15 | 0.25 / 0.5 | 0.4 / 0.6 |
@@ -778,13 +780,13 @@ Single-threaded, modern x86, C++ with bitmasks (all estimates; measure):
 | Base-policy decision (incl. up to one `evalHand` call per card in BALANCE) | 0.3–2.5 µs |
 | Sample (constrained deal + weights) | 3–5 µs |
 | Rollout (≤ 8 tricks × ≤ 6 players, hands shrinking), base policy for every seat | 10–40 µs |
-| Rollout for a card, with the look-ahead (§5.2) in its last six tricks | about 10 times a rollout without it |
-| **Play decision**, worst case (trick 1 of an 8-card round, 6 players, 8 distinct candidates, K = 100 → 800 rollouts) | 90 ms on average, 160 ms at most (measured: Delta, 20 deals, no trump); 7 ms without the look-ahead |
-| **Play decision**, typical (later tricks, 2–4 candidates after the equivalence classes) | 1–10 ms |
+| Rollout for a card, with the look-ahead (§5.2) in its last six tricks | about 12 times a rollout without it |
+| **Play decision**, worst case (trick 1 of an 8-card round, 6 players, 8 distinct candidates, K = 200 → 1,600 rollouts) | 180 ms on average, 245 ms at most (measured: Delta, 20 deals, no trump); 14 ms without the look-ahead |
+| **Play decision**, typical (the 213 card situations of `reckoner_check`'s two lists) | 6 ms on average for Gamma, 12 ms for Delta (measured) |
 | **Bid**, K = 250 × 9 targets = 2,250 rollouts | 30–80 ms, once per round |
 
 Samples are independent, so `K` splits across cores trivially (std::thread / OpenMP); with 4
-cores every decision lands under ~15 ms. If you want a hard real-time budget, make `K` adaptive:
+cores every decision lands under ~65 ms. If you want a hard real-time budget, make `K` adaptive:
 run in batches of 50 samples until either the leader's margin over the runner-up exceeds
 2·(standard error) or the time budget is spent.
 

@@ -177,9 +177,13 @@ Removed, below, for what to write instead.
   policy played them, and it can't plan: even with every card known it could cash its winners in
   the wrong order. In the last six tricks, each of its cards is now played out on four deals of the
   cards it can't see, and the one with the most points is played. Bids are simulated as before.
-  Gamma and Delta simulate a card over a quarter of the deals, `K_play` 50 and 100, and so does a
-  default `ReckonerKnobs{}`, which has Gamma's numbers; Alpha and Beta keep 60, as with fewer deals
-  they could play a card certain to miss the bid.
+  Gamma and Delta simulate a card over half the deals, `K_play` 100 and 200, and so does a
+  default `ReckonerKnobs{}`, which has Gamma's numbers; with a quarter, Gamma lost points at the
+  larger tables. Alpha and Beta keep 60, as with fewer deals they could play a card certain to
+  miss the bid. Gamma and Delta gain about 1 point a game, beyond the margin, and the reviewed
+  situation in which every card can be worked out is now right at every level. A card takes
+  longer to choose: Delta's slowest case, the first lead of an 8-card round at 6 players, now
+  takes about 0.18 s, against 0.03 s.
 - **The presets set the percentages**: Alpha 100, 0 and 0, with `margin` 0.3; Beta 5, 95 and 0,
   `margin` 0.3; Gamma and Delta 0, 0 and 100. Their other numbers are as before, except Gamma's and
   Delta's `K_play` (above).

@@ -14,7 +14,7 @@ enum class ReckonerPreset
 
 struct ReckonerKnobs
 {
-    unsigned int K_play = 50;
+    unsigned int K_play = 100;
     unsigned int K_bid = 250;
     float rankGapConfScale = 1.0f;
     float lambdaDefault = 0.25f;
@@ -66,7 +66,7 @@ struct ReckonerKnobs
     static constexpr ReckonerKnobs gamma()
     {
         ReckonerKnobs k{};
-        k.K_play = 50;
+        k.K_play = 100;
         k.K_bid = 250;
         k.rankGapConfScale = 1.0f;
         k.lambdaDefault = 0.25f;
@@ -81,7 +81,7 @@ struct ReckonerKnobs
     static constexpr ReckonerKnobs delta()
     {
         ReckonerKnobs k{};
-        k.K_play = 100;
+        k.K_play = 200;
         k.K_bid = 500;
         k.rankGapConfScale = 1.0f;
         k.lambdaDefault = 0.40f;
