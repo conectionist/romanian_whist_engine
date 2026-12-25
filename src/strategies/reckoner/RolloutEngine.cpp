@@ -5,9 +5,13 @@
 #include <romanian_whist/strategies/reckoner/ReckonerKnobs.h>
 
 #include <algorithm>
+#include <bit>
 #include <cmath>
 #include <cstddef>
+#include <cstdint>
+#include <functional>
 #include <utility>
+#include <vector>
 
 namespace romanian_whist::reckoner
 {
@@ -56,6 +60,79 @@ CardId findEquivalentRepresentative(CardId card, const std::vector<CardId>& cand
 LabelPercentages percentagesOf(const ReckonerKnobs& knobs)
 {
     return { knobs.arguablePercent, knobs.reasonablyGoodPercent, knobs.bestPercent };
+}
+
+// One card of each group of legal cards that play the same: cards of a suit with no separator
+// between them.
+std::vector<CardId> distinctCards(Mask legal, Mask separators, const DeckProfile& profile)
+{
+    std::vector<CardId> cards;
+
+    for(unsigned int s = 0; s < 4; ++s)
+    {
+        Mask inSuit = legal & maskSuit(s, profile);
+        std::vector<CardId> suitCards;
+        while(inSuit != 0)
+        {
+            const CardId c = static_cast<CardId>(std::countr_zero(inSuit));
+            suitCards.push_back(c);
+            inSuit &= inSuit - 1ULL;
+        }
+
+        std::ranges::sort(suitCards, [&](CardId a, CardId b)
+        { return cardRank(a, profile.ranksPerSuit) < cardRank(b, profile.ranksPerSuit); });
+
+        for(std::size_t i = 0; i < suitCards.size(); ++i)
+        {
+            if(i == 0 || (separators & maskBetween(cards.back(), suitCards[i], profile)) != 0)
+                cards.push_back(suitCards[i]);
+        }
+    }
+
+    return cards;
+}
+
+// Plays `card` for `seat` in the trick under way, and records the voids it shows.
+void playCard(RolloutState& state, unsigned int seat, CardId card, const ReckonerTracker& tracker,
+              const DeckProfile& profile)
+{
+    state.hands[seat] &= ~cardBit(card);
+    state.live &= ~cardBit(card);
+    if(state.handSize[seat] > 0)
+        state.handSize[seat]--;
+
+    // Nobody has led yet, so this card sets the suit and cannot fail to follow it
+    if(!state.trick.leadSuit)
+    {
+        state.trick.leadSuit = static_cast<Suit>(cardSuit(card, profile.ranksPerSuit));
+        state.trick.bestCard = card;
+        state.trick.bestHolder = seat;
+        return;
+    }
+
+    state.voidMask[seat] |= voidsShownBy(card, *state.trick.leadSuit, tracker.trumpSuit,
+                                         profile.ranksPerSuit);
+
+    if(tracker.cardBeats(card, state.trick.bestCard, *state.trick.leadSuit))
+    {
+        state.trick.bestCard = card;
+        state.trick.bestHolder = seat;
+    }
+}
+
+// The trick goes to its winner, who leads the next one.
+void closeTrick(RolloutState& state, unsigned int playerCount)
+{
+    state.won[state.trick.bestHolder]++;
+    state.remTricks--;
+    state.currentLeader = state.trick.bestHolder;
+
+    state.trick.leadSuit = std::nullopt;
+    state.trick.bestCard = INVALID_CARD_ID;
+    state.trick.bestHolder = state.currentLeader;
+    state.trick.playersYetToPlay.clear();
+    for(unsigned int i = 0; i < playerCount; ++i)
+        state.trick.playersYetToPlay.push_back((state.currentLeader + i) % playerCount);
 }
 
 // The deal of `sample` as it stands now, with `myCard` played if it is given.
@@ -122,28 +199,7 @@ RolloutState startingState(const DealSample& sample, std::optional<CardId> myCar
 
     if(myCard)
     {
-        state.hands[tracker.mySeat] &= ~cardBit(*myCard);
-        state.live &= ~cardBit(*myCard);
-        if(state.handSize[tracker.mySeat] > 0)
-            state.handSize[tracker.mySeat]--;
-
-        if(!state.trick.leadSuit)
-        {
-            state.trick.leadSuit = static_cast<Suit>(cardSuit(*myCard, profile.ranksPerSuit));
-            state.trick.bestCard = *myCard;
-            state.trick.bestHolder = tracker.mySeat;
-        }
-        else
-        {
-            state.voidMask[tracker.mySeat] |= voidsShownBy(*myCard, *state.trick.leadSuit,
-                                                           tracker.trumpSuit, profile.ranksPerSuit);
-
-            if(tracker.cardBeats(*myCard, state.trick.bestCard, *state.trick.leadSuit))
-            {
-                state.trick.bestCard = *myCard;
-                state.trick.bestHolder = tracker.mySeat;
-            }
-        }
+        playCard(state, tracker.mySeat, *myCard, tracker, profile);
 
         auto it = std::ranges::find(state.trick.playersYetToPlay, tracker.mySeat);
         if(it != state.trick.playersYetToPlay.end())
@@ -153,6 +209,200 @@ RolloutState startingState(const DealSample& sample, std::optional<CardId> myCar
     }
 
     return state;
+}
+
+// The Reckoner's points for its tricks, with the streak bonus when a run of five is at stake.
+float ownPoints(unsigned int myTricks, int myBid, const ReckonerTracker& tracker)
+{
+    float own = static_cast<float>(scoreRound(static_cast<unsigned int>(myBid), myTricks));
+
+    if(countsForStreaks(tracker.roundTrickCount))
+    {
+        if(std::cmp_equal(myTricks, myBid))
+        {
+            if(tracker.myConsecutiveWins + 1 == StreakLength)
+                own += static_cast<float>(StreakBonus);
+        }
+        else
+        {
+            if(tracker.myConsecutiveLosses + 1 == StreakLength)
+                own -= static_cast<float>(StreakBonus);
+        }
+    }
+
+    return own;
+}
+
+// How a simulated round is played on.
+struct Playout
+{
+    const ReckonerTracker& tracker;
+    const DeckProfile& profile;
+    const std::array<int, 6>& targets;
+    unsigned int lookAheadTricks; // the Reckoner looks ahead once at most this many are left
+    unsigned int lookAheadDeals;  // the deals each look-ahead plays its cards on
+};
+
+CardId policyCard(const RolloutState& state, unsigned int seat, const Playout& play)
+{
+    EvalContext ctx{};
+    ctx.playerCount = play.tracker.playerCount;
+    ctx.live = state.live;
+    ctx.handSize = state.handSize;
+    ctx.voidMask = state.voidMask;
+    ctx.trumpSuit = play.tracker.trumpSuit;
+
+    return BasePolicy::chooseCard(state.hands[seat], seat, play.targets[seat], state.won[seat],
+                                  state.remTricks, state.trick, ctx);
+}
+
+// SplitMix64's step.
+std::uint64_t mix(std::uint64_t x)
+{
+    x += 0x9E3779B97F4A7C15ULL;
+    x = (x ^ (x >> 30U)) * 0xBF58476D1CE4E5B9ULL;
+    x = (x ^ (x >> 27U)) * 0x94D049BB133111EBULL;
+    return x ^ (x >> 31U);
+}
+
+// Gives each of `seats`, in turn, the first cards of `cards` it may hold, as many as it holds in
+// `state`. False when a seat runs short.
+bool dealInOrder(const std::vector<CardId>& cards, const std::vector<unsigned int>& seats,
+                 RolloutState& state, const DeckProfile& profile)
+{
+    std::array<Mask, 6> hands{};
+    Mask dealt = 0;
+    for(const unsigned int o : seats)
+    {
+        int need = popcount(state.hands[o]);
+        for(const CardId c : cards)
+        {
+            if(need == 0)
+                break;
+            const bool lacksSuit = ((state.voidMask[o] >> cardSuit(c, profile.ranksPerSuit)) & 1U)
+                                != 0;
+            if((dealt & cardBit(c)) != 0 || lacksSuit)
+                continue;
+            hands[o] |= cardBit(c);
+            dealt |= cardBit(c);
+            --need;
+        }
+        if(need > 0)
+            return false;
+    }
+
+    for(const unsigned int o : seats)
+        state.hands[o] = hands[o];
+    return true;
+}
+
+// Deals the cards `seat` can't see, undealt ones included, to the other seats, each keeping its
+// number of cards and the suits it is known to lack; the seats with the most voids are dealt first.
+// If 20 tries find no such deal, the deal stays as it was.
+void dealAgain(RolloutState& state, unsigned int seat, const Playout& play, std::uint64_t& seed)
+{
+    const Mask pool = state.live & ~state.hands[seat];
+    std::vector<unsigned int> seats;
+    for(unsigned int o = 0; o < play.tracker.playerCount; ++o)
+    {
+        if(o != seat)
+            seats.push_back(o);
+    }
+    std::ranges::stable_sort(seats, std::ranges::greater{},
+                             [&](unsigned int o) { return std::popcount(state.voidMask[o]); });
+
+    std::vector<CardId> cards;
+    for(Mask m = pool; m != 0; m &= m - 1ULL)
+        cards.push_back(static_cast<CardId>(std::countr_zero(m)));
+
+    for(int attempt = 0; attempt < 20; ++attempt)
+    {
+        for(std::size_t i = cards.size(); i > 1; --i)
+        {
+            seed = mix(seed);
+            std::swap(cards[i - 1], cards[seed % i]);
+        }
+        if(dealInOrder(cards, seats, state, play.profile))
+            return;
+    }
+}
+
+void playOn(RolloutState& state, const Playout& play);
+
+// The Reckoner's own card later in a simulated round. Each distinct legal card is played out by
+// the base policy on a few deals of the cards it can't see, never the simulated deal itself, which
+// it would not know at the table. The card with the most points over them is played; the policy's
+// own card, if it is among them.
+CardId lookAheadCard(const RolloutState& state, unsigned int seat, const Playout& play)
+{
+    const Mask legal = BasePolicy::legalCards(state.hands[seat], state.trick.leadSuit,
+                                              play.tracker.trumpSuit, play.profile);
+    Mask separators = (state.trick.bestCard != INVALID_CARD_ID) ? cardBit(state.trick.bestCard) : 0;
+    for(unsigned int o = 0; o < play.tracker.playerCount; ++o)
+    {
+        if(o != seat)
+            separators |= state.hands[o];
+    }
+
+    const std::vector<CardId> candidates = distinctCards(legal, separators, play.profile);
+    if(candidates.size() < 2)
+        return candidates.empty() ? policyCard(state, seat, play) : candidates.front();
+
+    Playout byPolicy = play;
+    byPolicy.lookAheadTricks = 0;
+
+    // Seeded from the position, so a rollout depends on its deal alone and draws nothing from the
+    // decision's generator.
+    std::uint64_t seed = state.live;
+    for(const Mask hand : state.hands)
+        seed = mix(seed ^ hand);
+
+    const int bid = std::max(play.targets[seat], 0);
+    std::vector<float> points(candidates.size(), 0.0f);
+    for(unsigned int d = 0; d < play.lookAheadDeals; ++d)
+    {
+        RolloutState deal = state;
+        dealAgain(deal, seat, play, seed);
+
+        for(std::size_t i = 0; i < candidates.size(); ++i)
+        {
+            RolloutState after = deal;
+            playCard(after, seat, candidates[i], play.tracker, play.profile);
+            playOn(after, byPolicy);
+            points[i] += ownPoints(after.won[seat], bid, play.tracker);
+        }
+    }
+
+    const float most = *std::ranges::max_element(points);
+    const CardId policy = findEquivalentRepresentative(policyCard(state, seat, play), candidates,
+                                                       separators, play.profile);
+    const auto chosen = std::ranges::find(candidates, policy);
+    if(chosen != candidates.end()
+       && points[static_cast<std::size_t>(chosen - candidates.begin())] == most)
+        return policy;
+    return candidates[static_cast<std::size_t>(std::ranges::find(points, most) - points.begin())];
+}
+
+// Plays the round to its end. The Reckoner's own cards come from a look-ahead once at most
+// `lookAheadTricks` tricks are left, every other card from the base policy.
+void playOn(RolloutState& state, const Playout& play)
+{
+    do
+    {
+        while(!state.trick.playersYetToPlay.empty())
+        {
+            const unsigned int q = state.trick.playersYetToPlay.front();
+            state.trick.playersYetToPlay.erase(state.trick.playersYetToPlay.begin());
+
+            const bool lookAhead = q == play.tracker.mySeat && play.lookAheadDeals > 0
+                                && state.remTricks <= play.lookAheadTricks;
+            const CardId c = lookAhead ? lookAheadCard(state, q, play) : policyCard(state, q, play);
+            playCard(state, q, c, play.tracker, play.profile);
+        }
+
+        closeTrick(state, play.tracker.playerCount);
+    }
+    while(state.remTricks > 0);
 }
 
 // A deal seen whole, while a way of playing it out is looked for.
@@ -299,21 +549,7 @@ RolloutEngine::RolloutResult RolloutEngine::scoreUtility(unsigned int myTricks,
                                                          const ReckonerTracker& tracker,
                                                          const ReckonerKnobs& knobs)
 {
-    float own = static_cast<float>(scoreRound(static_cast<unsigned int>(myBid), myTricks));
-
-    if(countsForStreaks(tracker.roundTrickCount))
-    {
-        if(std::cmp_equal(myTricks, myBid))
-        {
-            if(tracker.myConsecutiveWins + 1 == StreakLength)
-                own += static_cast<float>(StreakBonus);
-        }
-        else
-        {
-            if(tracker.myConsecutiveLosses + 1 == StreakLength)
-                own -= static_cast<float>(StreakBonus);
-        }
-    }
+    const float own = ownPoints(myTricks, myBid, tracker);
 
     float sab = 0.0f;
     for(unsigned int o = 0; o < tracker.playerCount; ++o)
@@ -333,129 +569,14 @@ RolloutEngine::RolloutResult RolloutEngine::scoreUtility(unsigned int myTricks,
     return { own, own - sab, myTricks };
 }
 
-RolloutEngine::RolloutResult RolloutEngine::rollout(const DealSample& sample,
-                                                    std::optional<CardId> myCard, Mask myHand,
-                                                    const ReckonerTracker& tracker,
-                                                    const ReckonerKnobs& knobs,
-                                                    const std::array<int, 6>& targets)
+RolloutEngine::RolloutResult
+RolloutEngine::rollout(const DealSample& sample, std::optional<CardId> myCard, Mask myHand,
+                       const ReckonerTracker& tracker, const ReckonerKnobs& knobs,
+                       const std::array<int, 6>& targets, unsigned int lookAheadTricks)
 {
     const auto& profile = getDeckProfile(tracker.playerCount);
     RolloutState state = startingState(sample, myCard, myHand, tracker, profile);
-
-    // Finish current trick with remaining players
-    while(!state.trick.playersYetToPlay.empty())
-    {
-        const unsigned int q = state.trick.playersYetToPlay.front();
-        state.trick.playersYetToPlay.erase(state.trick.playersYetToPlay.begin());
-
-        EvalContext ctx{};
-        ctx.playerCount = tracker.playerCount;
-        ctx.live = state.live;
-        ctx.handSize = state.handSize;
-        ctx.voidMask = state.voidMask;
-        ctx.trumpSuit = tracker.trumpSuit;
-
-        const CardId c = BasePolicy::chooseCard(state.hands[q], q, targets[q], state.won[q],
-                                                state.remTricks, state.trick, ctx);
-
-        state.hands[q] &= ~cardBit(c);
-        state.live &= ~cardBit(c);
-        if(state.handSize[q] > 0)
-            state.handSize[q]--;
-
-        // Nobody has led yet, so this card sets the suit and cannot fail to follow it
-        if(!state.trick.leadSuit)
-        {
-            state.trick.leadSuit = static_cast<Suit>(cardSuit(c, profile.ranksPerSuit));
-            state.trick.bestCard = c;
-            state.trick.bestHolder = q;
-            continue;
-        }
-
-        state.voidMask[q] |= voidsShownBy(c, *state.trick.leadSuit, tracker.trumpSuit,
-                                          profile.ranksPerSuit);
-
-        if(tracker.cardBeats(c, state.trick.bestCard, *state.trick.leadSuit))
-        {
-            state.trick.bestCard = c;
-            state.trick.bestHolder = q;
-        }
-    }
-
-    state.won[state.trick.bestHolder]++;
-    state.remTricks--;
-    state.currentLeader = state.trick.bestHolder;
-
-    // Play remaining tricks to end of round
-    while(state.remTricks > 0)
-    {
-        state.trick.leadSuit = std::nullopt;
-        state.trick.bestCard = INVALID_CARD_ID;
-        state.trick.bestHolder = state.currentLeader;
-        state.trick.playersYetToPlay.clear();
-
-        for(unsigned int i = 1; i < tracker.playerCount; ++i)
-        {
-            state.trick.playersYetToPlay.push_back((state.currentLeader + i) % tracker.playerCount);
-        }
-
-        // Leader plays
-        const unsigned int leader = state.currentLeader;
-        EvalContext leadCtx{};
-        leadCtx.playerCount = tracker.playerCount;
-        leadCtx.live = state.live;
-        leadCtx.handSize = state.handSize;
-        leadCtx.voidMask = state.voidMask;
-        leadCtx.trumpSuit = tracker.trumpSuit;
-
-        const CardId leadC = BasePolicy::chooseCard(state.hands[leader], leader, targets[leader],
-                                                    state.won[leader], state.remTricks, state.trick,
-                                                    leadCtx);
-
-        state.hands[leader] &= ~cardBit(leadC);
-        state.live &= ~cardBit(leadC);
-        if(state.handSize[leader] > 0)
-            state.handSize[leader]--;
-
-        state.trick.leadSuit = static_cast<Suit>(cardSuit(leadC, profile.ranksPerSuit));
-        state.trick.bestCard = leadC;
-        state.trick.bestHolder = leader;
-
-        // Followers play
-        while(!state.trick.playersYetToPlay.empty())
-        {
-            const unsigned int q = state.trick.playersYetToPlay.front();
-            state.trick.playersYetToPlay.erase(state.trick.playersYetToPlay.begin());
-
-            EvalContext ctx{};
-            ctx.playerCount = tracker.playerCount;
-            ctx.live = state.live;
-            ctx.handSize = state.handSize;
-            ctx.voidMask = state.voidMask;
-            ctx.trumpSuit = tracker.trumpSuit;
-
-            const CardId c = BasePolicy::chooseCard(state.hands[q], q, targets[q], state.won[q],
-                                                    state.remTricks, state.trick, ctx);
-
-            state.hands[q] &= ~cardBit(c);
-            state.live &= ~cardBit(c);
-            if(state.handSize[q] > 0)
-                state.handSize[q]--;
-
-            state.voidMask[q] |= voidsShownBy(c, *state.trick.leadSuit, tracker.trumpSuit,
-                                              profile.ranksPerSuit);
-
-            if(tracker.cardBeats(c, state.trick.bestCard, *state.trick.leadSuit))
-            {
-                state.trick.bestCard = c;
-                state.trick.bestHolder = q;
-            }
-        }
-
-        state.won[state.trick.bestHolder]++;
-        state.remTricks--;
-        state.currentLeader = state.trick.bestHolder;
-    }
+    playOn(state, Playout{ tracker, profile, targets, lookAheadTricks, knobs.ownLookAheadDeals });
 
     const unsigned int myTricks = state.won[tracker.mySeat];
     return scoreUtility(myTricks, state.won, targets[tracker.mySeat], targets, tracker, knobs);
@@ -501,40 +622,7 @@ CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
     if(bestCard != INVALID_CARD_ID)
         separators |= cardBit(bestCard);
 
-    std::vector<CardId> candidates;
-
-    for(unsigned int s = 0; s < 4; ++s)
-    {
-        Mask inSuit = legal & maskSuit(s, profile);
-        std::vector<CardId> suitCards;
-        while(inSuit != 0)
-        {
-            const CardId c = static_cast<CardId>(std::countr_zero(inSuit));
-            suitCards.push_back(c);
-            inSuit &= inSuit - 1ULL;
-        }
-
-        std::ranges::sort(suitCards, [&](CardId a, CardId b)
-        { return cardRank(a, profile.ranksPerSuit) < cardRank(b, profile.ranksPerSuit); });
-
-        for(std::size_t i = 0; i < suitCards.size(); ++i)
-        {
-            if(i == 0)
-            {
-                candidates.push_back(suitCards[i]);
-            }
-            else
-            {
-                const CardId prev = candidates.back();
-                const CardId curr = suitCards[i];
-                if((separators & maskBetween(prev, curr, profile)) != 0)
-                {
-                    candidates.push_back(curr);
-                }
-            }
-        }
-    }
-
+    std::vector<CardId> candidates = distinctCards(legal, separators, profile);
     if(candidates.size() == 1)
         return candidates.front();
 
@@ -590,7 +678,8 @@ CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
         DealTally tally;
         for(const auto& s : samples)
         {
-            const RolloutResult result = rollout(s, c, myHand, tracker, knobs, targets);
+            const RolloutResult result = rollout(s, c, myHand, tracker, knobs, targets,
+                                                 knobs.ownLookAheadTricks);
             tally.add(s.weight, result.own, result.utility,
                       std::cmp_equal(result.myTricks, targets[tracker.mySeat]));
         }
@@ -818,7 +907,9 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
                 cur = (cur + 1) % tracker.playerCount;
             }
 
-            const RolloutResult result = rollout(s, std::nullopt, myHand, tracker, knobs, targets);
+            // Without the look-ahead: over a bid's many rollouts it would cost the most time.
+            const RolloutResult result = rollout(s, std::nullopt, myHand, tracker, knobs, targets,
+                                                 0);
             tally.add(s.weight, result.own, result.own, result.myTricks == b);
         }
 
