@@ -211,6 +211,28 @@ RolloutState startingState(const DealSample& sample, std::optional<CardId> myCar
     return state;
 }
 
+// The Reckoner's points for its tricks, with the streak bonus when a run of five is at stake.
+float ownPoints(unsigned int myTricks, int myBid, const ReckonerTracker& tracker)
+{
+    float own = static_cast<float>(scoreRound(static_cast<unsigned int>(myBid), myTricks));
+
+    if(countsForStreaks(tracker.roundTrickCount))
+    {
+        if(std::cmp_equal(myTricks, myBid))
+        {
+            if(tracker.myConsecutiveWins + 1 == StreakLength)
+                own += static_cast<float>(StreakBonus);
+        }
+        else
+        {
+            if(tracker.myConsecutiveLosses + 1 == StreakLength)
+                own -= static_cast<float>(StreakBonus);
+        }
+    }
+
+    return own;
+}
+
 // How a simulated round is played on.
 struct Playout
 {
@@ -274,19 +296,17 @@ bool dealInOrder(const std::vector<CardId>& cards, const std::vector<unsigned in
     return true;
 }
 
-// Deals the cards of every seat but `seat` again among them, each keeping its number of cards and
-// the suits it is known to lack; the seats with the most voids are dealt first. If 20 tries find
-// no such deal, the deal stays as it was.
+// Deals the cards `seat` can't see, undealt ones included, to the other seats, each keeping its
+// number of cards and the suits it is known to lack; the seats with the most voids are dealt first.
+// If 20 tries find no such deal, the deal stays as it was.
 void dealAgain(RolloutState& state, unsigned int seat, const Playout& play, std::uint64_t& seed)
 {
-    Mask pool = 0;
+    const Mask pool = state.live & ~state.hands[seat];
     std::vector<unsigned int> seats;
     for(unsigned int o = 0; o < play.tracker.playerCount; ++o)
     {
-        if(o == seat)
-            continue;
-        pool |= state.hands[o];
-        seats.push_back(o);
+        if(o != seat)
+            seats.push_back(o);
     }
     std::ranges::stable_sort(seats, std::ranges::greater{},
                              [&](unsigned int o) { return std::popcount(state.voidMask[o]); });
@@ -310,8 +330,9 @@ void dealAgain(RolloutState& state, unsigned int seat, const Playout& play, std:
 void playOn(RolloutState& state, const Playout& play);
 
 // The Reckoner's own card later in a simulated round. Each distinct legal card is played out by
-// the base policy on a few deals, the simulated one and then the others' cards dealt again, and
-// the card with the most points over them is played; the policy's own card, if it is among them.
+// the base policy on a few deals of the cards it can't see, never the simulated deal itself, which
+// it would not know at the table. The card with the most points over them is played; the policy's
+// own card, if it is among them.
 CardId lookAheadCard(const RolloutState& state, unsigned int seat, const Playout& play)
 {
     const Mask legal = BasePolicy::legalCards(state.hands[seat], state.trick.leadSuit,
@@ -336,24 +357,23 @@ CardId lookAheadCard(const RolloutState& state, unsigned int seat, const Playout
     for(const Mask hand : state.hands)
         seed = mix(seed ^ hand);
 
-    const unsigned int target = static_cast<unsigned int>(std::max(play.targets[seat], 0));
-    std::vector<int> points(candidates.size(), 0);
+    const int bid = std::max(play.targets[seat], 0);
+    std::vector<float> points(candidates.size(), 0.0f);
     for(unsigned int d = 0; d < play.lookAheadDeals; ++d)
     {
         RolloutState deal = state;
-        if(d > 0)
-            dealAgain(deal, seat, play, seed);
+        dealAgain(deal, seat, play, seed);
 
         for(std::size_t i = 0; i < candidates.size(); ++i)
         {
             RolloutState after = deal;
             playCard(after, seat, candidates[i], play.tracker, play.profile);
             playOn(after, byPolicy);
-            points[i] += scoreRound(target, after.won[seat]);
+            points[i] += ownPoints(after.won[seat], bid, play.tracker);
         }
     }
 
-    const int most = *std::ranges::max_element(points);
+    const float most = *std::ranges::max_element(points);
     const CardId policy = findEquivalentRepresentative(policyCard(state, seat, play), candidates,
                                                        separators, play.profile);
     const auto chosen = std::ranges::find(candidates, policy);
@@ -529,21 +549,7 @@ RolloutEngine::RolloutResult RolloutEngine::scoreUtility(unsigned int myTricks,
                                                          const ReckonerTracker& tracker,
                                                          const ReckonerKnobs& knobs)
 {
-    float own = static_cast<float>(scoreRound(static_cast<unsigned int>(myBid), myTricks));
-
-    if(countsForStreaks(tracker.roundTrickCount))
-    {
-        if(std::cmp_equal(myTricks, myBid))
-        {
-            if(tracker.myConsecutiveWins + 1 == StreakLength)
-                own += static_cast<float>(StreakBonus);
-        }
-        else
-        {
-            if(tracker.myConsecutiveLosses + 1 == StreakLength)
-                own -= static_cast<float>(StreakBonus);
-        }
-    }
+    const float own = ownPoints(myTricks, myBid, tracker);
 
     float sab = 0.0f;
     for(unsigned int o = 0; o < tracker.playerCount; ++o)

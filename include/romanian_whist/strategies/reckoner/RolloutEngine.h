@@ -53,9 +53,9 @@ private:
         unsigned int myTricks;
     };
 
-    // Without myCard, the policy plays every seat still to play in the current trick, mine
-    // included, and the first card played sets the suit. My own later cards come from a look-ahead
-    // once at most `lookAheadTricks` tricks are left, and from the policy before.
+    // Without myCard, every seat still to play in the current trick plays, mine included, and the
+    // first card played sets the suit. My own cards come from a look-ahead once at most
+    // `lookAheadTricks` tricks are left (0: never), every other card from the policy.
     static RolloutResult rollout(const DealSample& sample, std::optional<common::CardId> myCard,
                                  common::Mask myHand, const ReckonerTracker& tracker,
                                  const ReckonerKnobs& knobs, const std::array<int, 6>& targets,

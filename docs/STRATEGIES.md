@@ -162,7 +162,7 @@ through every seat). The tests check the order of the players, not these figures
 | Table | Cyborg | Others |
 |---|---|---|
 | 1 Cyborg, 3 LowRisk (80 games) | **76.2** | LowRisk 61.0 |
-| 1 Cyborg, 1 Reckoner `beta()`, 2 LowRisk (15 games) | 75.7 | Reckoner **86.3**, LowRisk 58.9 |
+| 1 Cyborg, 1 Reckoner `beta()`, 2 LowRisk (15 games) | 69.9 | Reckoner **82.2**, LowRisk 59.5 |
 
 Against LowRisk it is ahead at every table size — by 17.2, 11.3, 15.1 and 10.9 points a game
 at 2, 3, 5 and 6 players, and by 7.2 in the 8-1-8 structure (smaller samples). The Reckoner is
@@ -200,8 +200,8 @@ plays the next better one.
 |---|---|---|---|
 | `ReckonerKnobs::alpha()` | 60 | 100 | Plays an arguable choice when there is one; ignores the opponents' points |
 | `ReckonerKnobs::beta()` | 60 | 100 | Plays a reasonably good choice 95% of the time and an arguable one 5% |
-| `ReckonerKnobs::gamma()` | 200 | 250 | Plays the best choice; weighs breaking the score leader's bid at double |
-| `ReckonerKnobs::delta()` | 400 | 500 | Plays the best choice; weighs the opponents' points the most |
+| `ReckonerKnobs::gamma()` | 50 | 250 | Plays the best choice; weighs breaking the score leader's bid at double |
+| `ReckonerKnobs::delta()` | 100 | 500 | Plays the best choice; weighs the opponents' points the most |
 
 Every knob behind them is tabulated in
 [romanian-whist-reckoner-ai.md](romanian-whist-reckoner-ai.md) §9. A decision costs more the

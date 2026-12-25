@@ -175,13 +175,14 @@ Removed, below, for what to write instead.
   card or the bid from the hand's estimate, at any level.
 - **In the rounds it simulates for a card, the Reckoner plans its own later cards.** The base
   policy played them, and it can't plan: even with every card known it could cash its winners in
-  the wrong order. In the last six tricks, each of its cards is now played out on four deals, the
-  simulated one and three with the other players' cards dealt again, and the one with the most
-  points is played. Bids are simulated as before. Gamma and Delta simulate a card over a quarter
-  of the deals, `K_play` 50 and 100; Alpha and Beta keep 60, as with fewer deals they could play a
-  card certain to miss the bid.
+  the wrong order. In the last six tricks, each of its cards is now played out on four deals of the
+  cards it can't see, and the one with the most points is played. Bids are simulated as before.
+  Gamma and Delta simulate a card over a quarter of the deals, `K_play` 50 and 100, and so does a
+  default `ReckonerKnobs{}`, which has Gamma's numbers; Alpha and Beta keep 60, as with fewer deals
+  they could play a card certain to miss the bid.
 - **The presets set the percentages**: Alpha 100, 0 and 0, with `margin` 0.3; Beta 5, 95 and 0,
-  `margin` 0.3; Gamma and Delta 0, 0 and 100. Their other numbers are as before.
+  `margin` 0.3; Gamma and Delta 0, 0 and 100. Their other numbers are as before, except Gamma's and
+  Delta's `K_play` (above).
 - **A simulating level looks at every card.** It used to drop the cards that win the trick when it
   needed no more tricks, and the cards that lose it when it needed every one left, before it
   compared them. Such a card can now be labelled, so the level can tell it is bad. Cards that are

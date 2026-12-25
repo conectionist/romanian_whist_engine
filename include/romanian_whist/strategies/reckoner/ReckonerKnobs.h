@@ -21,9 +21,9 @@ struct ReckonerKnobs
     float lambdaLeader = 0.5f;
     float margin = 0.15f;
 
-    // In a simulated round, the Reckoner's own cards come from a short look-ahead once at most
-    // this many tricks are left, each distinct card played out on this many deals. 0 tricks leave
-    // them all to the base policy.
+    // In the rounds simulated for a card, not for a bid, the Reckoner's own cards come from a short
+    // look-ahead once at most this many tricks are left, each distinct card played out on this many
+    // deals. 0 for either leaves them all to the base policy.
     unsigned int ownLookAheadTricks = 6;
     unsigned int ownLookAheadDeals = 4;
 

@@ -468,15 +468,16 @@ and leave itself without an entry. So in a rollout for a card, once at most `own
 lookAhead(state):
     cand = one card per equivalence class of my legal cards (§5.1), the other seats' cards
            of `state` and the card winning the trick as separators
-    deals = state, then ownLookAheadDeals − 1 deals of the other seats' cards dealt again
-            among them, each seat keeping its number of cards and the suits it is known to lack
-    for c in cand: pts[c] = Σ over deals of own points after c, every seat playing on by basePolicy
+    deals = ownLookAheadDeals deals of the cards I can't see, undealt ones included, to the
+            other seats, each keeping its number of cards and the suits it is known to lack
+    for c in cand: pts[c] = Σ over deals of points(c) (§5.3), every seat playing on by basePolicy
     return basePolicy's card if its class has the most pts, else the first card with the most
 ```
 
-`ownLookAheadDeals` is 4. The deals dealt again leave out the bids and the rank-gap hints, which
-the sampled deal already weighs, and they are seeded from the position, so a rollout still depends
-on its deal alone. Each rollout costs more this way, so Gamma and Delta simulate a card over 50 and
+`ownLookAheadDeals` is 4. None of them is the rollout's own deal: playing my later cards on it
+would plan them with hands I won't see at the table (strategy fusion, §0). They leave out the bids
+and the rank-gap hints, which cost too much for so few deals, and they are seeded from the
+position, so a rollout still depends on its deal alone. Each rollout costs more this way, so Gamma and Delta simulate a card over 50 and
 100 deals (§9). Alpha and Beta keep 60: with 15, a card certain to miss the bid could come out
 ahead when no card made it in any deal. Bids don't use the look-ahead: over a bid's many rollouts
 it would cost the most time.
@@ -776,8 +777,9 @@ Single-threaded, modern x86, C++ with bitmasks (all estimates; measure):
 | `evalHand` (≤ 8 cards, ≤ 5 opponents, hypergeometric via 8-step products or a lookup table) | 0.1–0.3 µs |
 | Base-policy decision (incl. up to one `evalHand` call per card in BALANCE) | 0.3–2.5 µs |
 | Sample (constrained deal + weights) | 3–5 µs |
-| Rollout (≤ 8 tricks × ≤ 6 players, hands shrinking) | 10–40 µs |
-| **Play decision**, worst case (trick 1 of an 8-card round, 6 players, 8 distinct candidates, K = 200 → 1,600 rollouts) | 20–60 ms |
+| Rollout (≤ 8 tricks × ≤ 6 players, hands shrinking), base policy for every seat | 10–40 µs |
+| Rollout for a card, with the look-ahead (§5.2) in its last six tricks | about 10 times a rollout without it |
+| **Play decision**, worst case (trick 1 of an 8-card round, 6 players, 8 distinct candidates, K = 100 → 800 rollouts) | 90 ms on average, 160 ms at most (measured: Delta, 20 deals, no trump); 7 ms without the look-ahead |
 | **Play decision**, typical (later tricks, 2–4 candidates after the equivalence classes) | 1–10 ms |
 | **Bid**, K = 250 × 9 targets = 2,250 rollouts | 30–80 ms, once per round |
 
@@ -791,7 +793,7 @@ Implementation notes:
 - Precompute `hyper0` as a table `[n ≤ 48][k ≤ 16][h ≤ 8]` of floats; that removes the only
   division loops from the hot path.
 - Keep one `RoundState` struct that is trivially copyable (a few masks and small arrays) so a
-  rollout is `copy; loop; return`. No heap allocation inside rollouts.
+  rollout is `copy; loop; return`. The look-ahead (§5.2) copies it for every card and deal it tries.
 - Determinism: seed the RNG from (game seed, round, trick, seat) so a decision can be replayed
   when you debug a bad play.
 - Sanity assertions that catch rules bugs early: the sampler never needs the void-relaxation
@@ -803,7 +805,8 @@ Implementation notes:
   inference.
 - Strategy-fusion check: if the AI starts making "hero" plays that only work when it knows the
   deal, lower `K_play`'s reliance by raising `margin`, or make sure the base policy inside
-  rollouts is really information-limited (no peeking at sampled hands).
+  rollouts is really information-limited (no peeking at sampled hands). The look-ahead deals the
+  cards it can't see afresh for the same reason.
 
 ---
 
