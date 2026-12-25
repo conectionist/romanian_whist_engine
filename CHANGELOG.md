@@ -140,8 +140,9 @@ Removed, below, for what to write instead.
   points then only say how far the bid is missed, so a card that could no longer make it at all
   could come out ahead: with a bid of 1, no trick yet and the king of diamonds and two clubs nobody
   else can lead to, Gamma and Delta threw the king and were sure to miss. Now each card is checked
-  for a way of playing on, every seat free to play any card, that still makes the bid in one of the
-  deals, and the cards without one are left out.
+  for a way of playing on, every seat free to play any legal card, that still makes the bid in one
+  of the deals. The cards without one are left out once a way is found for another card; a card
+  whose search is too big to finish stays in.
 
 ### Changed
 

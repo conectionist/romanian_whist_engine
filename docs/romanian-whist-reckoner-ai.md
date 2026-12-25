@@ -523,18 +523,20 @@ The scale is what missing the bid by one trick costs: 6 + the bid (for a bid, th
 choice), plus the streak bonus, 10, when a streak is at stake, that is when the round counts for
 streaks and one more exact bid or one more miss would complete a run.
 
-When no card makes the bid in any deal, the points only say how far the bid is missed, so a card
-that can't make it at all may come out ahead of one that leaves a way. Each card is then checked
-before the labels: in some deal, is there any way of playing on, every seat free to play any
-legal card, that gives the Reckoner exactly its bid? A search over the rest of the round answers
-it. It counts as one card two cards of a suit with no other card left between them, and past
-20,000 positions it gives up and keeps the card. The cards with no such deal are dropped, as long
-as one card has one. Bids are not checked this way.
-
 `reckoner_check` uses the same limits except one: it calls a choice probably bad under 40%, not 60%.
 The difference is deliberate. A level labels its choices from a few hundred deals at most, the
 measuring tool from far more, and with 40% some of the choices a level takes for arguable are
 really bad.
+
+When no card makes the bid in any deal, the points only say how far the bid is missed, so a card
+that can't make it at all may come out ahead of one that leaves a way. Each card is then checked
+before the labels: in some deal, is there any way of playing on, every seat free to play any
+legal card, that gives the Reckoner exactly its bid? A search over the rest of the round answers
+it, counting as one card two cards of a suit with no other card left between them. It searches a
+deal through at most 2,000 positions, and a card's deals through at most 200,000. A card with no
+way in any deal is dropped, as long as a way has been found for another card; a card whose search
+gave up stays in. Nothing is searched when the bid is already missed or out of reach, and bids
+are not checked this way.
 
 A level then plays the best choice of one label:
 

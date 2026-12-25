@@ -192,7 +192,7 @@ struct BidSearch
 };
 
 // Whether some way of playing on, every seat free to play any legal card, leaves the seat with
-// exactly its target. Out of budget it says yes, so that no card is ruled out on a guess.
+// exactly its target. Out of budget it stops at once and says yes, with the budget below 0.
 bool canReach(BidSearch& search, Position p)
 {
     if(--search.budget < 0)
@@ -261,26 +261,37 @@ bool canReach(BidSearch& search, Position p)
     return false;
 }
 
-// A search that gives up past this many positions leaves the card in.
-constexpr int SearchBudget = 20000;
+} // namespace
 
-// Whether the Reckoner makes its bid after playing `card` in at least one of the deals, by some
-// way of playing on.
-bool someDealCanMake(CardId card, const std::vector<DealSample>& samples, Mask myHand,
-                     const ReckonerTracker& tracker, unsigned int bid, const DeckProfile& profile)
+RolloutEngine::BidReach RolloutEngine::reachBid(CardId card, const std::vector<DealSample>& samples,
+                                                Mask myHand, const ReckonerTracker& tracker,
+                                                unsigned int bid, int dealBudget, int cardBudget)
 {
-    BidSearch search{ tracker, profile, tracker.mySeat, bid, SearchBudget };
+    const auto& profile = getDeckProfile(tracker.playerCount);
+
+    int left = cardBudget;
+    bool gaveUp = false;
     for(const DealSample& sample : samples)
     {
         if(sample.weight <= 0.0f)
             continue;
-        if(canReach(search, positionOf(startingState(sample, card, myHand, tracker, profile))))
-            return true;
-    }
-    return false;
-}
+        if(left <= 0)
+            return BidReach::GaveUp;
 
-} // namespace
+        const int budget = std::min(dealBudget, left);
+        BidSearch search{ tracker, profile, tracker.mySeat, bid, budget };
+        const bool reached =
+            canReach(search, positionOf(startingState(sample, card, myHand, tracker, profile)));
+        left -= budget - std::max(search.budget, 0);
+
+        if(search.budget < 0)
+            gaveUp = true;
+        else if(reached)
+            return BidReach::Found;
+    }
+
+    return gaveUp ? BidReach::GaveUp : BidReach::Impossible;
+}
 
 RolloutEngine::RolloutResult RolloutEngine::scoreUtility(unsigned int myTricks,
                                                          const std::array<unsigned int, 6>& won,
@@ -590,22 +601,25 @@ CardId RolloutEngine::choosePlay(Mask myHand, const ReckonerTracker& tracker,
     }
 
     // When no card makes the bid in any deal, the points tell the cards apart only by how far the
-    // bid is missed. A card that no way of playing any deal makes it with is then out, when
-    // another one can still make it.
-    if(bid >= 0 && std::ranges::all_of(estimates, [](const ChoiceEstimate& e) {
+    // bid is missed. A card that no way of playing any deal makes it with is then out, when a way
+    // has been found for another one. A card whose search gave up stays in.
+    const unsigned int won = tracker.won[tracker.mySeat];
+    const bool bidStillOpen = bid >= 0 && std::cmp_less_equal(won, bid)
+                           && std::cmp_less_equal(bid, static_cast<int>(won) + rem);
+    if(bidStillOpen && std::ranges::all_of(estimates, [](const ChoiceEstimate& e) {
         return e.madeShare <= 0.0f;
     }))
     {
-        std::vector<bool> canMake;
+        std::vector<BidReach> reach;
         for(CardId c : candidates)
-            canMake.push_back(someDealCanMake(c, samples, myHand, tracker,
-                                              static_cast<unsigned int>(bid), profile));
+            reach.push_back(reachBid(c, samples, myHand, tracker, static_cast<unsigned int>(bid),
+                                     SearchDealBudget, SearchCardBudget));
 
-        if(std::ranges::find(canMake, true) != canMake.end())
+        if(std::ranges::find(reach, BidReach::Found) != reach.end())
         {
             for(std::size_t i = candidates.size(); i-- > 0;)
             {
-                if(canMake[i])
+                if(reach[i] != BidReach::Impossible)
                     continue;
                 candidates.erase(candidates.begin() + static_cast<std::ptrdiff_t>(i));
                 estimates.erase(estimates.begin() + static_cast<std::ptrdiff_t>(i));
