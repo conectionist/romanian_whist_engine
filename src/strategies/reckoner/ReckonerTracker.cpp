@@ -161,9 +161,9 @@ void ReckonerTracker::applyRankGapInferences(unsigned int p, CardId c, CardId be
             }
             else
             {
-                // Forced win: no L-card below rank(B) and none above rank(c)
-                Mask excl = maskBelow(bestBefore, profile) | maskAbove(c, profile);
-                addConstraint(excl, 0.85f);
+                // Forced win: no L-card below rank(B), or it could have ducked. The card it took the
+                // trick with says nothing more: players differ in which winner they give up.
+                addConstraint(maskBelow(bestBefore, profile), 0.85f);
             }
         }
         else if(mode == Mode::Take)
@@ -299,12 +299,18 @@ void ReckonerTracker::learnHowOpponentsBid()
 
             auto& model = opponentModels[o];
 
-            if(o == lastBidder && pushedOff(bids[o], forbidden, eO + model.bias))
+            if(o == lastBidder && pushedOff(bids[o], forbidden, eO + biasFor(o)))
                 continue;
 
             model.sampleCount++;
             model.sumResiduals += rO;
             model.sumSqResiduals += rO * rO;
+
+            if(roundTrickCount >= 1 && roundTrickCount <= MaxRoundSize)
+            {
+                model.sampleCountBySize[roundTrickCount - 1]++;
+                model.sumResidualsBySize[roundTrickCount - 1] += rO;
+            }
 
             // Bayesian prior: prior_mean = 0, prior_sigma = 1.2, prior_var = 1.44, pseudo-count M = 3
             constexpr float M = 3.0f;
@@ -319,6 +325,21 @@ void ReckonerTracker::learnHowOpponentsBid()
             model.sigma = std::sqrt(std::max(0.1f, var));
         }
     }
+}
+
+float ReckonerTracker::biasFor(unsigned int seat) const
+{
+    // One bid at a round size says little, so that size's own average counts as much as the bias
+    // over every size only once it rests on this many bids.
+    constexpr float WeightOfEverySize = 4.0f;
+
+    const OpponentModel& model = opponentModels[seat];
+    if(roundTrickCount < 1 || roundTrickCount > MaxRoundSize)
+        return model.bias;
+
+    const unsigned int size = roundTrickCount - 1;
+    return (WeightOfEverySize * model.bias + model.sumResidualsBySize[size])
+         / (WeightOfEverySize + static_cast<float>(model.sampleCountBySize[size]));
 }
 
 EvalContext ReckonerTracker::makeCurrentEvalContext() const

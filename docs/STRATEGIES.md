@@ -162,7 +162,7 @@ through every seat). The tests check the order of the players, not these figures
 | Table | Cyborg | Others |
 |---|---|---|
 | 1 Cyborg, 3 LowRisk (80 games) | **76.2** | LowRisk 61.0 |
-| 1 Cyborg, 1 Reckoner `beta()`, 2 LowRisk (15 games) | 69.9 | Reckoner **82.2**, LowRisk 59.5 |
+| 1 Cyborg, 1 Reckoner `beta()`, 2 LowRisk (15 games) | 70.7 | Reckoner **82.3**, LowRisk 59.5 |
 
 Against LowRisk it is ahead at every table size — by 17.2, 11.3, 15.1 and 10.9 points a game
 at 2, 3, 5 and 6 players, and by 7.2 in the 8-1-8 structure (smaller samples). The Reckoner is

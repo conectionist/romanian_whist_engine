@@ -20,6 +20,9 @@ struct SoftConstraint
     float conf = 0.8f;
 };
 
+// A round deals each player at most this many cards.
+inline constexpr unsigned int MaxRoundSize = 8;
+
 struct OpponentModel
 {
     float bias = 0.0f;
@@ -27,6 +30,10 @@ struct OpponentModel
     unsigned int sampleCount = 0;
     float sumResiduals = 0.0f;
     float sumSqResiduals = 0.0f;
+
+    // The same count and sum for each round size, a round of r cards at index r - 1.
+    std::array<unsigned int, MaxRoundSize> sampleCountBySize{};
+    std::array<float, MaxRoundSize> sumResidualsBySize{};
 };
 
 // Round memory plus the two things only Reckoner does with it: soft "rank-gap"
@@ -92,6 +99,10 @@ public:
     // One more exact bid, or one more miss, would complete a streak, and this round counts for
     // streaks.
     [[nodiscard]] bool streakAtStake() const;
+
+    // How far `seat` tends to bid from what its hand is worth, in a round of this round's size: the
+    // average of its bids at this size, pulled towards its bias over every size.
+    [[nodiscard]] float biasFor(unsigned int seat) const;
 
 private:
     // Cross-round calibration (§1.5): how far each opponent bid from what their hand was worth.

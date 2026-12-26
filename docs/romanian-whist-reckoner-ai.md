@@ -104,7 +104,7 @@ When `p` follows suit (`suit(c) == L`), with `B` the current best card:
 |---|---|---|
 | DUCK, c does not beat B, B is in suit L | no L-card with rank in (rank(c), rank(B)) — they dump the *highest* loser | 0.80 |
 | DUCK, c does not beat B, B is a trump | no L-card above rank(c) | 0.80 |
-| DUCK, c beats B (forced win) | no L-card below rank(B) (they had no loser) and none above rank(c) (they shed their highest) | 0.85 |
+| DUCK, c beats B (forced win) | no L-card below rank(B) (they had no loser); which winner they gave up varies from player to player, so nothing about the cards above c | 0.85 |
 | TAKE, c does not beat B, B in suit L | no L-card above rank(B) (they would have won if they could) | 0.90 |
 | TAKE, c beats B | no L-card with rank in (rank(B), rank(c)) — they win as cheaply as possible | 0.70 |
 | BALANCE, either | same intervals as above depending on win/lose | 0.35 |
@@ -125,15 +125,22 @@ When a round ends, every card has been seen, so each opponent's *starting* hand 
 E_o = evalHand(playedBy[o], o, initialContext)     // §2, evaluated as at bid time
 r_o = bid[o] − E_o
 update running mean bias[o] and std sigma[o] with a prior (bias 0, sigma 1.2, pseudo-count 3)
+add r_o to sum[o][R] and count it in n[o][R]                  // R: this round's size
+
+bias(o, R) = (4·bias[o] + sum[o][R]) / (4 + n[o][R])           // read in a round of R cards
 ```
 
-`bias[o]` ("this human under-bids by 0.6") and `sigma[o]` ("this one is erratic") sharpen the
-bid-plausibility weights next round (§3). Keep them across the whole game.
+`bias(o, R)` ("this human under-bids by 0.6") and `sigma[o]` ("this one is erratic") sharpen the
+bid-plausibility weights next round (§3) and the bids guessed for the opponents still to bid (§6.1).
+Keep them across the whole game. A player's habit can differ with the round size: Ducking bids 0
+whatever it holds, which is far below what a hand of eight is worth and close to what one card is.
+So `bias(o, R)` is the average over the rounds of that size, pulled towards `bias[o]`: one bid at a
+size says little, so the size's own average counts as much as `bias[o]` only once it rests on 4.
 
 Learn only from bids that show how a player judges a hand. After a Forehead or Hidden round, learn
 nothing: the bidders could not see their own card, so their bids are not a reading of it. Skip the
 last bidder too when the bid forbidden to them (the one that would make the bids add up to `R`) is
-next to the bid they made and nearer than it to `E_o + bias[o]`, what the hand and what is known of
+next to the bid they made and nearer than it to `E_o + bias(o, R)`, what the hand and what is known of
 them lead you to expect. They were probably pushed off it: a player pushed off a bid moves one away,
 and LowRisk, for one, bids one less. Any other bid is learned from as usual.
 
@@ -215,34 +222,40 @@ drawSamples(K):
     random order within a suit
     samples = []
     repeat K times:
-        hand[o] = 0 ∀o;  cap' = cap;  deadLeft = dead
+        hand[o] = 0 ∀o;  cap' = cap;  deadLeft = dead;  q = 1
         for c in U (order above):
             elig = { o : cap'[o] > 0 and not void[o][suit(c)] }  ∪  { DEAD if deadLeft > 0 }
             if elig is empty: restart this sample (after 50 restarts: ignore voids for this sample and
                               log it — contradictory hard constraints mean a rules bug)
             pick o in elig with probability ∝ remaining capacity (cap'[o], or deadLeft)
-            assign c to o
+            q *= that probability;  assign c to o
         w = 1
         for each opponent o:
             startHand = hand[o] | playedBy[o]                       // its full starting hand under this sample
             if bid[o] != UNBID: w *= bidLik(o, bid[o], evalHand(startHand, o, initialContext))
             for (p, excluded, conf) in constraints with p == o:
                 if hand[o] & excluded: w *= (1 − conf)
-        samples.push((hand[], w))
+        samples.push((hand[], w, q))                 // q = 0 if this sample ignored the voids
+    w *= min(q) / q for each sample with q > 0, and w = 0 for the others, unless none has q > 0
     normalize w;  ESS = (Σw)² / Σw²
     if ESS < ESS_MIN · K:      // e.g. ESS_MIN = 0.25: the weights are too peaked to be trustworthy
         relax (sigma ×2, every conf ×0.5) and redraw once; if still low, use uniform weights
     return samples
 
 bidLik(o, b, E):
-    exp(−(b − E − bias[o])² / (2·sigma[o]²))          // sigma default 1.2
+    exp(−(b − E − bias(o, R))² / (2·sigma[o]²))       // sigma default 1.2; bias(o, R) in §1.5
 ```
 
 `initialContext` is the round's starting state from `o`'s point of view (`live` = full deck minus
 the turn-up, `handSize` = R for everyone), computed once per round.
 
-The capacity-proportional pick approximates uniform dealing under the void constraints well
-enough; exact uniformity is not needed because the weights dominate anyway.
+Without voids, the capacity-proportional pick deals every possible deal with the same chance. With
+them it doesn't: a card only some seats may hold goes where it can, whatever that leaves for the
+cards after it, so some deals come up more often than others. In one reviewed situation the deal in
+which a card fails came up 12% of the time where it is one of three equally likely deals. Weighting
+each sample by `1/q`, the inverse of the chance with which it was dealt, makes every deal that keeps
+the voids count the same. A sample that had to ignore them can't be the real deal, so it counts
+only when none kept them.
 
 Cost: O(|U|) per sample plus one `evalHand` per opponent → ~3–5 µs. Draw the samples once per
 decision and reuse them for every candidate (see §5.2).
@@ -617,7 +630,7 @@ chooseBid(R, hand, trumpCard, bidsSoFar, forbidden):
     if S is empty: the same as without a simulation
     for s in S:
         for each opponent o with bid[o] == UNBID, in seat order:
-            tgt[o] = clamp(round(evalHand(startHand_o) + bias[o]), 0, R)
+            tgt[o] = clamp(round(evalHand(startHand_o) + bias(o, R)), 0, R)
             if o is the last bidder and the bids would sum to R: move tgt[o] one step (up if the
                 fractional part of the estimate was >= 0.5, else down; clamp to [0, R]).
                 This depends on my own candidate b, so evaluate the last bidder's target per b.
@@ -697,7 +710,7 @@ higher-variance, higher-payoff bids; if far ahead, set RISK < 0. Default RISK = 
 |---|---|---|
 | Fails to follow suit | void in that suit | hard |
 | Discards a non-trump when unable to follow | void in trump too (must-trump rule) | hard |
-| Declared bid vs. Evaluator's estimate of a sampled hand | sample weight (Gaussian, per-opponent bias/σ learned from reconstructed hands, §1.5) | soft |
+| Declared bid vs. Evaluator's estimate of a sampled hand | sample weight (Gaussian, per-opponent bias for the round size and σ, learned from reconstructed hands, §1.5) | soft |
 | Which loser/winner was played, given the player's mode | rank-gap constraints (§1.4) | soft, conf 0.35–0.90 |
 | Bids and tricks of everyone | targets for simulated opponents, so rollouts predict who fights and who ducks | model |
 | Score standings | sabotage weights λ (default / leader) | policy |
@@ -749,7 +762,8 @@ The three percentages are weights of their sum, so 5 and 95 mean the same as 50 
 that is all 0 plays the best choice.
 
 Evaluator / base-policy constants, same at every level: `CATCH` 0.7, `RUFF_W` 0.4, `LONG_W` 0.5,
-`WASTE_BONUS` 0.4, `ESS_MIN` 0.25. Tune them by tournament, not by hand.
+`WASTE_BONUS` 0.4, `ESS_MIN` 0.25, and the weight 4 of a player's bias over every round size in
+`bias(o, R)` (§1.5). Tune them by tournament, not by hand.
 
 The presets differ in how much they simulate and in how often they settle for less. Alpha simulates
 few deals, ignores the rank-gap hints and the opponents' points, and often settles for an arguable

@@ -9,12 +9,40 @@ namespace romanian_whist::reckoner
 
 using namespace common;
 
+namespace
+{
+// Once seats lack suits, the dealing makes some deals likelier than others, so each deal is
+// weighted by the inverse of its chance (`dealChances`): every deal that keeps the voids then
+// counts the same. One that broke a void (chance 0) counts only when none kept them all.
+void evenOutDeals(std::vector<DealSample>& samples, const std::vector<double>& dealChances)
+{
+    bool anyKept = false;
+    double lowest = 1.0;
+    for(const double chance : dealChances)
+    {
+        if(chance > 0.0)
+        {
+            anyKept = true;
+            lowest = std::min(lowest, chance);
+        }
+    }
+    if(!anyKept)
+        return;
+
+    for(std::size_t i = 0; i < samples.size(); ++i)
+    {
+        const double factor = dealChances[i] > 0.0 ? lowest / dealChances[i] : 0.0;
+        samples[i].weight = std::max(1e-9f, samples[i].weight * static_cast<float>(factor));
+    }
+}
+} // namespace
+
 float Sampler::computeBidLikelihood(const ReckonerTracker& tracker, unsigned int opponent, int bid,
                                     Mask startHand, float sigmaMultiplier)
 {
     const auto& model = tracker.opponentModels[opponent];
     const float eO = evalHand(startHand, opponent, tracker.initialContext);
-    const float diff = static_cast<float>(bid) - eO - model.bias;
+    const float diff = static_cast<float>(bid) - eO - tracker.biasFor(opponent);
     const float sig = std::max(0.2f, model.sigma * sigmaMultiplier);
     const float lik = std::exp(-(diff * diff) / (2.0f * sig * sig));
     return std::max(1e-6f, lik);
@@ -92,6 +120,8 @@ std::vector<DealSample> Sampler::drawSamples(unsigned int K, const ReckonerTrack
 
     std::vector<DealSample> samples;
     samples.reserve(K);
+    std::vector<double> dealChances;
+    dealChances.reserve(K);
 
     for(unsigned int k = 0; k < K; ++k)
     {
@@ -100,6 +130,7 @@ std::vector<DealSample> Sampler::drawSamples(unsigned int K, const ReckonerTrack
 
         bool success = false;
         unsigned int restarts = 0;
+        double dealChance = 1.0;
 
         while(!success && restarts < 50)
         {
@@ -109,6 +140,7 @@ std::vector<DealSample> Sampler::drawSamples(unsigned int K, const ReckonerTrack
             auto cap = initialCap;
             unsigned int deadLeft = initialDead;
             bool failed = false;
+            dealChance = 1.0;
 
             for(CardId c : orderedU)
             {
@@ -145,16 +177,19 @@ std::vector<DealSample> Sampler::drawSamples(unsigned int K, const ReckonerTrack
                 std::uniform_int_distribution<unsigned int> dist(0, totalWeight - 1);
                 const unsigned int pick = dist(rng);
                 unsigned int cum = 0;
-                unsigned int chosen = elig.back();
+                std::size_t chosenAt = elig.size() - 1;
                 for(std::size_t i = 0; i < elig.size(); ++i)
                 {
                     cum += weights[i];
                     if(pick < cum)
                     {
-                        chosen = elig[i];
+                        chosenAt = i;
                         break;
                     }
                 }
+                const unsigned int chosen = elig[chosenAt];
+                dealChance *= static_cast<double>(weights[chosenAt])
+                            / static_cast<double>(totalWeight);
 
                 if(chosen == tracker.playerCount)
                 {
@@ -267,7 +302,10 @@ std::vector<DealSample> Sampler::drawSamples(unsigned int K, const ReckonerTrack
 
         sample.weight = std::max(1e-9f, w);
         samples.push_back(sample);
+        dealChances.push_back(success ? dealChance : 0.0);
     }
+
+    evenOutDeals(samples, dealChances);
 
     // Normalize weights and compute ESS
     float sumW = 0.0f;
