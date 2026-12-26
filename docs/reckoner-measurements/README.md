@@ -21,6 +21,7 @@ Ducking, beginners, and a mix):
 | 8a. Simulated players keep the winners they still need | [8a-keep-winners.txt](8a-keep-winners.txt) | 80.7 | 93.2 | 104.5 | 105.4 |
 | 8b. A card that can still make the bid, when none does in any deal | [8b-can-still-make-it.txt](8b-can-still-make-it.txt) | 80.9 | 93.4 | 104.6 | 105.5 |
 | 8c. In the simulated rounds, it plans its own later cards | [8c-look-ahead.txt](8c-look-ahead.txt) | 80.2 | 93.6 | 105.7 | 106.4 |
+| 8d. Every deal that fits what it knows counts the same | [8d-closer-to-the-truth.txt](8d-closer-to-the-truth.txt) | 80.5 | 93.8 | 105.5 | 106.6 |
 
 Steps 4 and 6 made things worse and were taken back, so they have no result here. The smaller faults listed in issue #81
 are named by their issue number. #88 (nobody leads the score while the top is shared) has no row, because it hardly
@@ -62,6 +63,17 @@ quarter of the deals, 50 and 100, Gamma lost 2.08 points a game in 8-1-8, beyond
 gone, and in 1-8-1 Gamma gains 0.94 over 50, beyond its margin of 0.55. Delta at 200 gains 0.32 over 100, which could be
 luck, so Delta at 100 is still to be measured. A full measurement now takes 2 h 53 min, against 1 h 17 min for 8b.
 
+8d brings three of the Reckoner's conclusions closer to the truth. Every deal that fits what it knows counts the same,
+where the order in which it dealt the cards it can't see made some deals likelier than others. A player forced to win a
+trick is no longer taken to have played its highest card. And each player's bias is learned per round size. No level's
+points change beyond the margin: against 8c, Alpha +0.27 points a game, Beta +0.17, Gamma −0.16 and Delta +0.18, with
+margins of 0.41 to 0.58. In 8-1-8, Alpha −0.09, Beta +0.54, Gamma −0.33 and Delta −1.07 could be luck too, with margins
+of 1.30 to 1.94. In reviewed situation 32 the best card now comes out in 28 of Beta's 50 tries, 38 of Gamma's and 39 of
+Delta's, against 2, 0 and 0. Alpha plays the probably bad card there in 27 tries, against 8: it plays an arguable choice
+whenever its estimate finds one, and the estimate now puts the best card first. In random 391 it plays a probably bad
+card in 7 tries of 10, against none. Gamma's and Delta's mistakes on the reviewed list fall to 1.4% and 1.6%. A full
+measurement takes 2 h 55 min.
+
 Beta loses points in step 7 on purpose: it now settles for a reasonably good choice most of the time, where it used to
 try for its best one and play at random now and then. Alpha settles for less too, but its random moves cost it more.
 
@@ -80,6 +92,7 @@ situations / on the random ones:
 | 8a. Simulated players keep the winners they still need | 9.3% / 2.7% | 5.4% / 1.0% | 4.5% / 1.0% | 4.5% / 1.0% |
 | 8b. A card that can still make the bid, when none does in any deal | 9.3% / 2.5% | 5.4% / 0.7% | 4.5% / 0.5% | 4.5% / 0.5% |
 | 8c. In the simulated rounds, it plans its own later cards | 7.0% / 2.4% | 3.5% / 0.6% | 2.6% / 0.6% | 2.8% / 0.5% |
+| 8d. Every deal that fits what it knows counts the same | 7.6% / 2.7% | 2.8% / 0.7% | 1.4% / 0.6% | 1.6% / 0.5% |
 | Target | at most 5% | at most 1% | 0% | 0% |
 
 The result files hold much more than this. `reckoner_check compare` shows it for two or three of them.

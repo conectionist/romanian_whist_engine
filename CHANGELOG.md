@@ -170,7 +170,13 @@ Removed, below, for what to write instead.
   were from what its hands were worth, on average, in rounds of the same size, pulled towards the
   bias over every size, which counts as four bids. It is used where the bias was: to weigh the deals
   by the bids made, to guess the bids still to come, and to tell whether a last bidder was pushed
-  off the forbidden bid.
+  off the forbidden bid. Together with the two fixes above, no level's points change beyond the
+  margin, in 1-8-1 or 8-1-8. In one reviewed situation Beta, Gamma and Delta now play the best card
+  most of the time, where they played a probably bad one, so Gamma's and Delta's mistakes on the
+  reviewed list fall from 2.6% and 2.8% to 1.4% and 1.6%. Alpha, which plays an arguable choice
+  whenever it finds one, now plays the probably bad card there more often, as its estimate now puts
+  the best card first. Games with a Reckoner play out differently, so Beta's pinned scores in
+  `ReckonerStrategyTests.cpp` and the Reckoner's line in `docs/STRATEGIES.md` move.
 
 ### Changed
 
