@@ -1,3 +1,4 @@
+#include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 
 #include <romanian_whist/RoundType.h>
@@ -11,6 +12,7 @@
 using namespace romanian_whist;
 using namespace romanian_whist::common;
 using namespace romanian_whist::reckoner;
+using Catch::Approx;
 
 TEST_CASE("ReckonerTracker: must-trump rule and fail-to-follow void inference",
           "[reckoner][tracker]")
@@ -91,6 +93,28 @@ TEST_CASE("ReckonerTracker: rank-gap constraint recording", "[reckoner][tracker]
 
     const CardId nineSpades = cardToId(Card{ Rank::Nine, Suit::Spades }, n);
     REQUIRE((c.excluded & cardBit(nineSpades)) != 0);
+}
+
+TEST_CASE("ReckonerTracker: a forced win says nothing about the cards above the winner",
+          "[reckoner][tracker]")
+{
+    ReckonerTracker tracker;
+    const unsigned int n = 4;
+
+    tracker.initRound(n, 4, 0, 1, Card{ Rank::Eight, Suit::Diamonds });
+    tracker.recordBid(2, 0);
+
+    // Seat 2 wants no trick and takes the ten of spades with the king, so it holds no spade below
+    // the ten. LowRisk and Ducking take such a trick with their lowest winner, so it may well hold
+    // the ace.
+    tracker.recordCardPlayed(1, Card{ Rank::Ten, Suit::Spades });
+    tracker.recordCardPlayed(2, Card{ Rank::King, Suit::Spades });
+
+    REQUIRE(tracker.constraints.size() == 1);
+    const SoftConstraint& constraint = tracker.constraints.front();
+    CHECK(constraint.player == 2);
+    CHECK((constraint.excluded & cardBit(cardToId(Card{ Rank::Nine, Suit::Spades }, n))) != 0);
+    CHECK((constraint.excluded & cardBit(cardToId(Card{ Rank::Ace, Suit::Spades }, n))) == 0);
 }
 
 TEST_CASE("ReckonerTracker: a streak starts over once it pays, as the scoreboard's does",
@@ -358,4 +382,38 @@ TEST_CASE("ReckonerTracker: a round end after a refused start learns nothing",
 
     for(const OpponentModel& model : tracker.opponentModels)
         CHECK(model.sampleCount == 0);
+}
+
+TEST_CASE("ReckonerTracker: a player's bias is learned for each round size", "[reckoner][tracker]")
+{
+    // Seat 2 bids 0 on a lone nine of clubs in the rounds of one card, and 2 on the ace and king of
+    // trumps in the rounds of two.
+    ReckonerTracker tracker;
+    playOneCardRound(tracker, RoundType::Normal);
+    playTwoCardRound(tracker, { 1, 0, 2 });
+    playOneCardRound(tracker, RoundType::Normal);
+    playTwoCardRound(tracker, { 1, 0, 2 });
+
+    const OpponentModel& model = tracker.opponentModels[2];
+    REQUIRE(model.sampleCount == 4);
+    CHECK(model.sampleCountBySize[0] == 2);
+    CHECK(model.sampleCountBySize[1] == 2);
+    CHECK(model.sampleCountBySize[2] == 0);
+
+    const float oneCard = model.sumResidualsBySize[0] / 2.0f;
+    const float twoCards = model.sumResidualsBySize[1] / 2.0f;
+    REQUIRE(oneCard < twoCards);
+
+    // Each size's average, pulled towards the bias over every size, which counts as four bids.
+    tracker.initRound(3, 1, 0, 0, std::nullopt);
+    CHECK(tracker.biasFor(2) == Approx((4.0f * model.bias + 2.0f * oneCard) / 6.0f));
+    CHECK(tracker.biasFor(2) < model.bias);
+
+    tracker.initRound(3, 2, 0, 0, std::nullopt);
+    CHECK(tracker.biasFor(2) == Approx((4.0f * model.bias + 2.0f * twoCards) / 6.0f));
+    CHECK(tracker.biasFor(2) > model.bias);
+
+    // No round of three yet, so only the bias over every size is known.
+    tracker.initRound(3, 3, 0, 0, std::nullopt);
+    CHECK(tracker.biasFor(2) == model.bias);
 }

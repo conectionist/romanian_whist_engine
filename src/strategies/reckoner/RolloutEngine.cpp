@@ -883,7 +883,7 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
                     {
                         const Mask startHand = s.hands[cur];
                         const float eO = evalHand(startHand, cur, tracker.initialContext);
-                        const float est = eO + tracker.opponentModels[cur].bias;
+                        const float est = eO + tracker.biasFor(cur);
                         int tgt = std::clamp(static_cast<int>(std::round(est)), 0,
                                              static_cast<int>(R));
 
