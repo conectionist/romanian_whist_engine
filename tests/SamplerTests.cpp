@@ -5,6 +5,9 @@
 #include <romanian_whist/strategies/reckoner/ReckonerTracker.h>
 #include <romanian_whist/strategies/reckoner/Sampler.h>
 
+#include <bit>
+#include <initializer_list>
+
 using namespace romanian_whist;
 using namespace romanian_whist::common;
 using namespace romanian_whist::reckoner;
@@ -59,10 +62,9 @@ TEST_CASE("Sampler: samples respect hand sizes and void constraints", "[reckoner
 
 TEST_CASE("Sampler: every deal that keeps the known voids counts the same", "[reckoner][sampler]")
 {
-    // Three hidden aces. Seat 1 holds one card and has no diamonds, seat 2 holds one and has no
-    // hearts, and one card is undealt, so three deals fit. Dealing hearts first sends the ace of
-    // hearts to seat 1 or to the undealt pile at even odds, and from the pile on seat 1 must take the
-    // spade, so that deal comes up half the time.
+    // Three hidden aces: seat 1 holds one and lacks diamonds, seat 2 holds one and lacks hearts, and
+    // one is undealt, so three deals fit. The ace of hearts, dealt first, goes undealt half the time,
+    // and then seat 1 must take the spade.
     const unsigned int n = 3;
     const Card aceHearts{ Rank::Ace, Suit::Hearts };
     const Card aceDiamonds{ Rank::Ace, Suit::Diamonds };
@@ -86,4 +88,47 @@ TEST_CASE("Sampler: every deal that keeps the known voids counts the same", "[re
     }
 
     CHECK(spadeWithSeat1 == Approx(1.0f / 3.0f).margin(0.03f));
+}
+
+TEST_CASE("Sampler: deals count the same even when the dealing makes them very uneven",
+          "[reckoner][sampler]")
+{
+    // Three seats lacking different suits make some deals so much likelier than others that the
+    // weights look too uneven to trust. Seat 3 holds three or more of the six hidden hearts in 88% of
+    // the deals that fit, though it is dealt them only a third of the time.
+    const unsigned int n = 4;
+    const auto& profile = getDeckProfile(n);
+    const auto suitMask = [&](Suit s)
+    {
+        return profile.suitMasks[static_cast<unsigned int>(s)];
+    };
+    const auto lacks = [](std::initializer_list<Suit> suits)
+    {
+        unsigned int mask = 0;
+        for(const Suit s : suits)
+            mask |= 1U << static_cast<unsigned int>(s);
+        return static_cast<std::uint8_t>(mask);
+    };
+
+    ReckonerTracker tracker;
+    tracker.initRound(n, 5, 0, 0, std::nullopt);
+    const Mask shownHearts =
+        cardsToMask({ { Rank::Seven, Suit::Hearts }, { Rank::Eight, Suit::Hearts } }, n);
+    tracker.live = (suitMask(Suit::Hearts) & ~shownHearts) | suitMask(Suit::Diamonds)
+                 | suitMask(Suit::Spades);
+    tracker.voidMask[1] = lacks({ Suit::Hearts, Suit::Diamonds });
+    tracker.voidMask[2] = lacks({ Suit::Hearts, Suit::Spades });
+    tracker.voidMask[3] = lacks({ Suit::Diamonds });
+
+    std::mt19937 rng(2026);
+    const auto samples = Sampler::drawSamples(2000, tracker, 0, rng);
+
+    float threeHeartsWithSeat3 = 0.0f;
+    for(const auto& s : samples)
+    {
+        if(std::popcount(s.hands[3] & suitMask(Suit::Hearts)) >= 3)
+            threeHeartsWithSeat3 += s.weight;
+    }
+
+    CHECK(threeHeartsWithSeat3 == Approx(0.881f).margin(0.06f));
 }

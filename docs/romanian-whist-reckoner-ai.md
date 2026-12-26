@@ -236,10 +236,11 @@ drawSamples(K):
             for (p, excluded, conf) in constraints with p == o:
                 if hand[o] & excluded: w *= (1 − conf)
         samples.push((hand[], w, q))                 // q = 0 if this sample ignored the voids
-    w *= min(q) / q for each sample with q > 0, and w = 0 for the others, unless none has q > 0
     normalize w;  ESS = (Σw)² / Σw²
     if ESS < ESS_MIN · K:      // e.g. ESS_MIN = 0.25: the weights are too peaked to be trustworthy
         relax (sigma ×2, every conf ×0.5) and redraw once; if still low, use uniform weights
+    w *= min(q) / q for each sample with q > 0, and w = 0 for the others, unless none has q > 0
+    normalize w
     return samples
 
 bidLik(o, b, E):
@@ -255,7 +256,10 @@ cards after it, so some deals come up more often than others. In one reviewed si
 which a card fails came up 12% of the time where it is one of three equally likely deals. Weighting
 each sample by `1/q`, the inverse of the chance with which it was dealt, makes every deal that keeps
 the voids count the same. A sample that had to ignore them can't be the real deal, so it counts
-only when none kept them.
+only when none kept them. The ESS is read before this correction: a looser redraw changes how the
+bids and inferences weigh the deals, never how often each deal is dealt. Read after it, a very
+uneven dealing would end in uniform weights and lose the bids, the inferences and the correction
+alike.
 
 Cost: O(|U|) per sample plus one `evalHand` per opponent → ~3–5 µs. Draw the samples once per
 decision and reuse them for every candidate (see §5.2).

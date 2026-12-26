@@ -37,8 +37,9 @@ Removed, below, for what to write instead.
   tricks are left (6), each card played out on `ownLookAheadDeals` deals (4). With 0 tricks the
   base policy plays them all.
 - **`ReckonerTracker::biasFor()`**: how far an opponent tends to bid from what its hand is worth,
-  in a round of the current round's size. `OpponentModel` counts and sums its bids per round size
-  (`sampleCountBySize`, `sumResidualsBySize`), up to `MaxRoundSize` cards.
+  in a round of the current round's size. `OpponentModel` counts its bids per round size and sums
+  how far each was from what the hand was worth (`sampleCountBySize`, `sumResidualsBySize`), up to
+  `MaxRoundSize` cards.
 
 ### Fixed
 
@@ -152,12 +153,12 @@ Removed, below, for what to write instead.
   whose search is too big to finish stays in. The rule applies in few positions, so every level
   gains a little, each beyond the margin: 0.1 to 0.2 points a game in 1-8-1 and 0.2 to 0.7 in
   8-1-8. No level plays a clearly wrong card in the random situations any more.
-- **The Reckoner's simulated deals count every deal that fits what it knows the same.** It deals
-  the cards it can't see one at a time, each to a seat that may hold it. Once some seats lack a
-  suit, that makes some deals likelier than others: in one reviewed situation the deal in which a
-  card fails came up 12% of the time where it is one of three equally likely deals. Each deal is
-  now weighted by the inverse of the chance with which it was dealt. A deal that had to break a
-  known void counts only when none kept them all.
+- **The deals the Reckoner draws for a decision count every deal that fits what it knows the same.**
+  It deals the cards it can't see one at a time, each to a seat that may hold it. Once some seats
+  lack a suit, that makes some deals likelier than others: in one reviewed situation the deal in
+  which a card fails came up 12% of the time where it is one of three equally likely deals. Each
+  deal is now weighted by the inverse of the chance with which it was dealt. A deal that had to
+  break a known void counts only when none kept them all.
 - **A player forced to win a trick it didn't want is no longer assumed to have played its highest
   card.** The Reckoner concluded that such a player held no higher card of the suit. LowRisk and
   Ducking take such a trick with their lowest winner, so the conclusion was wrong in about a
@@ -165,10 +166,11 @@ Removed, below, for what to write instead.
   have lost the trick.
 - **The Reckoner learns how each opponent bids for each round size.** One learned bias covered
   rounds of every size, so a player who bids 0 whatever it holds still looked, in a round of eight,
-  like one that bids a little low. The bias it reads in a round is now the average of that
-  player's bids in rounds of the same size, pulled towards the bias over every size, which counts
-  as four bids. It is used where the bias was: to weigh the deals by the bids made, to guess the
-  bids still to come, and to tell whether a last bidder was pushed off the forbidden bid.
+  like one that bids a little low. The bias it reads in a round is now how far that player's bids
+  were from what its hands were worth, on average, in rounds of the same size, pulled towards the
+  bias over every size, which counts as four bids. It is used where the bias was: to weigh the deals
+  by the bids made, to guess the bids still to come, and to tell whether a last bidder was pushed
+  off the forbidden bid.
 
 ### Changed
 

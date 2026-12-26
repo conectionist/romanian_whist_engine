@@ -100,8 +100,8 @@ public:
     // streaks.
     [[nodiscard]] bool streakAtStake() const;
 
-    // How far `seat` tends to bid from what its hand is worth, in a round of this round's size: the
-    // average of its bids at this size, pulled towards its bias over every size.
+    // How far `seat` tends to bid from what its hand is worth, in a round of this round's size: its
+    // average gap at this size, pulled towards its bias over every size.
     [[nodiscard]] float biasFor(unsigned int seat) const;
 
 private:

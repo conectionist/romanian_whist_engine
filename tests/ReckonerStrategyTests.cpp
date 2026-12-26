@@ -109,9 +109,9 @@ TEST_CASE("ReckonerStrategy: pinned scores across every deck profile",
     // mistake in them can show up at one table size only.
     REQUIRE(run(2, GameStructure::S_181, 10) == std::vector<int>{ 74, -13 });
     REQUIRE(run(3, GameStructure::S_181, 11) == std::vector<int>{ 51, 50, 46 });
-    REQUIRE(run(4, GameStructure::S_181, 12) == std::vector<int>{ 51, 56, 77, 78 });
+    REQUIRE(run(4, GameStructure::S_181, 12) == std::vector<int>{ 64, 60, 84, 65 });
     REQUIRE(run(4, GameStructure::S_818, 13) == std::vector<int>{ 72, 63, 87, 29 });
-    REQUIRE(run(5, GameStructure::S_181, 14) == std::vector<int>{ 65, 119, 109, 96, 76 });
+    REQUIRE(run(5, GameStructure::S_181, 14) == std::vector<int>{ 81, 119, 109, 89, 76 });
     REQUIRE(run(6, GameStructure::S_818, 15) == std::vector<int>{ 139, 76, 119, 78, 111, 88 });
 }
 #endif

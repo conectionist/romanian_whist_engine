@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <numeric>
 
 namespace romanian_whist::reckoner
@@ -29,10 +30,22 @@ void evenOutDeals(std::vector<DealSample>& samples, const std::vector<double>& d
     if(!anyKept)
         return;
 
+    // In double, so that a deal's weight keeps its factor however small both are.
+    std::vector<double> evened(samples.size(), 0.0);
+    double total = 0.0;
     for(std::size_t i = 0; i < samples.size(); ++i)
     {
-        const double factor = dealChances[i] > 0.0 ? lowest / dealChances[i] : 0.0;
-        samples[i].weight = std::max(1e-9f, samples[i].weight * static_cast<float>(factor));
+        if(dealChances[i] > 0.0)
+            evened[i] = static_cast<double>(samples[i].weight) * (lowest / dealChances[i]);
+        total += evened[i];
+    }
+
+    for(std::size_t i = 0; i < samples.size(); ++i)
+    {
+        // A deal that keeps the voids stays possible, however little it weighs.
+        samples[i].weight = dealChances[i] > 0.0 ? std::max(std::numeric_limits<float>::min(),
+                                                            static_cast<float>(evened[i] / total))
+                                                 : 0.0f;
     }
 }
 } // namespace
@@ -305,8 +318,6 @@ std::vector<DealSample> Sampler::drawSamples(unsigned int K, const ReckonerTrack
         dealChances.push_back(success ? dealChance : 0.0);
     }
 
-    evenOutDeals(samples, dealChances);
-
     // Normalize weights and compute ESS
     float sumW = 0.0f;
     for(const auto& s : samples)
@@ -331,6 +342,8 @@ std::vector<DealSample> Sampler::drawSamples(unsigned int K, const ReckonerTrack
         }
     }
 
+    // Judged before the deals are evened out: a looser redraw changes how the bids and inferences
+    // weigh the deals, never how often each deal is dealt.
     const float ess = (sumW2 > 0.0f) ? (1.0f / sumW2) : 0.0f;
 
     if(ess < ESS_MIN * static_cast<float>(K) && sigmaMultiplier == 1.0f)
@@ -350,6 +363,7 @@ std::vector<DealSample> Sampler::drawSamples(unsigned int K, const ReckonerTrack
         }
     }
 
+    evenOutDeals(samples, dealChances);
     return samples;
 }
 
