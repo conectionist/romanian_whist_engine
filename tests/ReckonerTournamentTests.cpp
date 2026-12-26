@@ -56,10 +56,13 @@ TEST_CASE("Reckoner beats LowRisk in multi-game tournament and satisfies latency
     // Goal 1: Reckoner consistently beats LowRisk
     REQUIRE(reckonerAvg > lowRiskAvg);
 
-    // Goal 3: Average move latency well under 100 ms
-    // In 15 games of 24 rounds, each round has average ~4 tricks.
-    // That's ~15 * 24 = 360 bids and ~15 * 24 * 4 ≈ 1440 plays, total ~1800 decisions.
-    // Total elapsed time should be well under 1800 * 100ms = 180 seconds.
-    // In practice with Beta preset on 1 core, it takes only ~2-4 seconds total (~1-2 ms per decision).
-    REQUIRE(elapsedMs < 60000);
+    // About 1800 decisions. An optimised build plays them in a few seconds, so 60 s still catches
+    // a large slowdown. Under ASan they take about twenty times as long, on CI runners whose speed
+    // varies twofold, so an unoptimised build gets 100 ms a decision.
+#ifdef NDEBUG
+    constexpr long long kLimitMs = 60000;
+#else
+    constexpr long long kLimitMs = 180000;
+#endif
+    REQUIRE(elapsedMs < kLimitMs);
 }
