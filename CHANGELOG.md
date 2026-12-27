@@ -225,8 +225,9 @@ Removed, below, for what to write instead.
   no likelier than 6, where careful play makes 4 in 86% of the deals and 6 in 32%. The two bids with
   the most points, and any other that then comes out ahead, are now simulated again on 200 of the
   same deals, with the Reckoner's own cards in the last six tricks from the look-ahead it uses for a
-  card. Alpha and Beta bid as before. A bid takes longer: Delta's slowest, 8 cards at 6 players,
-  about 0.1 s against 0.05 s.
+  card. Alpha and Beta bid as before. Gamma gains about 1.5 points a game and Delta about 1.1,
+  beyond the margin, and their mistakes on the random list fall from 0.6% and 0.5% to 0.3% and 0.4%.
+  A bid takes longer: Delta's slowest, 8 cards at 6 players, about 0.1 s against 0.05 s.
 - **The presets set the percentages**: Alpha 100, 0 and 0, with `margin` 0.3; Beta 5, 95 and 0,
   `margin` 0.3; Gamma and Delta 0, 0 and 100. Their other numbers are as before, except Gamma's and
   Delta's `K_play` (above).

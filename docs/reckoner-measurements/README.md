@@ -22,6 +22,7 @@ Ducking, beginners, and a mix):
 | 8b. A card that can still make the bid, when none does in any deal | [8b-can-still-make-it.txt](8b-can-still-make-it.txt) | 80.9 | 93.4 | 104.6 | 105.5 |
 | 8c. In the simulated rounds, it plans its own later cards | [8c-look-ahead.txt](8c-look-ahead.txt) | 80.2 | 93.6 | 105.7 | 106.4 |
 | 8d. Every deal that fits what it knows counts the same | [8d-closer-to-the-truth.txt](8d-closer-to-the-truth.txt) | 80.5 | 93.8 | 105.5 | 106.6 |
+| 8e. Its most promising bids are simulated as it will play them | [8e-bid-look-ahead.txt](8e-bid-look-ahead.txt) | 80.5 | 93.8 | 107.1 | 107.7 |
 
 Steps 4 and 6 made things worse and were taken back, so they have no result here. The smaller faults listed in issue #81
 are named by their issue number. #88 (nobody leads the score while the top is shared) has no row, because it hardly
@@ -74,6 +75,17 @@ whenever its estimate finds one, and the estimate now puts the best card first. 
 card in 7 tries of 10, against none. Gamma's and Delta's mistakes on the reviewed list fall to 1.4% and 1.6%. A full
 measurement takes 2 h 55 min.
 
+8e simulates Gamma's and Delta's two most promising bids a second time, on 200 of the deals, with the Reckoner's own
+cards in the last six tricks planned by the look-ahead of 8c, and then any bid that comes out ahead of them. Until now a
+bid was simulated with the simple rules for every card, which play a bid that needs careful play worse than the Reckoner
+does. Against 8d, Gamma gains 1.52 points a game and Delta 1.11, beyond margins of 0.49 and 0.48; Alpha and Beta play
+the same games. In 8-1-8, Gamma gains 2.09 and Delta 2.64, beyond margins of 1.47 and 1.49. Their mistakes on the random
+list fall to 0.3% and 0.4%: in random 151 Gamma now bids the best 4 in all 10 tries and Delta in 6, where both bid 6,
+which is probably bad. On the random list 11 of Gamma's most frequent choices get better and 3 worse, and 15 of Delta's
+better and 5 worse; none of the worse ones is probably bad. In reviewed 65, Gamma now bids 8, which is arguable, in 39
+tries of 50 and Delta in 38, against 20 and 17, and the best 7 falls to 5 and 4 tries. A full measurement now takes 3 h
+56 min, against 2 h 55 min for 8d.
+
 Beta loses points in step 7 on purpose: it now settles for a reasonably good choice most of the time, where it used to
 try for its best one and play at random now and then. Alpha settles for less too, but its random moves cost it more.
 
@@ -93,6 +105,7 @@ situations / on the random ones:
 | 8b. A card that can still make the bid, when none does in any deal | 9.3% / 2.5% | 5.4% / 0.7% | 4.5% / 0.5% | 4.5% / 0.5% |
 | 8c. In the simulated rounds, it plans its own later cards | 7.0% / 2.4% | 3.5% / 0.6% | 2.6% / 0.6% | 2.8% / 0.5% |
 | 8d. Every deal that fits what it knows counts the same | 7.6% / 2.7% | 2.8% / 0.7% | 1.4% / 0.6% | 1.6% / 0.5% |
+| 8e. Its most promising bids are simulated as it will play them | 7.6% / 2.7% | 2.8% / 0.7% | 1.4% / 0.3% | 1.6% / 0.4% |
 | Target | at most 5% | at most 1% | 0% | 0% |
 
 The result files hold much more than this. `reckoner_check compare` shows it for two or three of them.
