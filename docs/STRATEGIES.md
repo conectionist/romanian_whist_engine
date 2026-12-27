@@ -198,14 +198,15 @@ plays the next better one.
 
 | Preset | Deals sampled per card | Deals sampled per bid | Notable |
 |---|---|---|---|
-| `ReckonerKnobs::alpha()` | 60 | 100 | Plays an arguable choice 45% of the time and a reasonably good one 55%; ignores the opponents' points |
-| `ReckonerKnobs::beta()` | 60 | 100 | Plays a reasonably good choice |
-| `ReckonerKnobs::gamma()` | 100 | 250 | Plays the best choice 60% of the time and a reasonably good one 40%; weighs breaking the score leader's bid at double |
+| `ReckonerKnobs::alpha()` | 60 | 100 | Plays an arguable choice 45% of the time when there is one, and a reasonably good one 55%; ignores the opponents' points |
+| `ReckonerKnobs::beta()` | 60 | 100 | Plays a reasonably good choice when there is one |
+| `ReckonerKnobs::gamma()` | 100 | 250 | Plays the best choice 60% of the time, and a reasonably good one 40% when there is one; weighs breaking the score leader's bid at double |
 | `ReckonerKnobs::delta()` | 200 | 500 | Plays the best choice; weighs the opponents' points the most |
 
-`gamma()` and `delta()` then simulate their two most promising bids again on 200 of the deals,
-with their own later cards chosen by the same short look-ahead as in card play. The simple rules
-the simulation plays by would otherwise underrate a bid that needs careful play.
+`gamma()` and `delta()` then simulate their two most promising bids, and any other they can then
+play, again on 200 of the deals, with their own later cards chosen by the same short look-ahead as
+in card play. The simple rules the simulation plays by would otherwise underrate a bid that needs
+careful play.
 
 Every knob behind them is tabulated in
 [romanian-whist-reckoner-ai.md](romanian-whist-reckoner-ai.md) §9. A decision costs more the

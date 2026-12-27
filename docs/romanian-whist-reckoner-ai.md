@@ -499,7 +499,7 @@ position, so a rollout still depends on its deal alone. Each rollout costs more 
 Gamma and Delta simulate a card over half the deals they would without it, 100 and 200 (§9): with
 a quarter, Gamma lost points at the larger tables. Alpha and Beta keep 60: with 15, a card certain
 to miss the bid could come out ahead when no card made it in any deal. A bid uses it only in a
-second pass over its two most promising values, and any that then comes out ahead (§6.1): over all
+second pass over its two most promising values, and any other it can then play (§6.1): over all
 of a bid's rollouts it would cost the most time.
 
 ### 5.3 Own points, streak, sabotage
@@ -599,11 +599,13 @@ reasonably good choice as often as theirs say, but never for a probably bad or a
 never for anything else when a choice is always right. A weaker level then plays like a weaker
 player, not a careless one.
 
-The presets' percentages bring the levels' choices as near the target shares of
-`docs/reckoner-measurements` as they come without adding mistakes. A choice a level's own deals call
-arguable is often one the measuring tool calls probably bad, so a level that settles for those
-more often comes nearer its arguable share but makes more mistakes. Alpha settles for one about
-half the time, and the other levels never do.
+The presets' percentages weigh the target shares of `docs/reckoner-measurements` against mistakes. A
+choice a level's own deals call arguable or reasonably good is often one the measuring tool calls
+probably bad, so a level that settles more often comes nearer those shares but makes more mistakes.
+Alpha settles for an arguable choice about half the time, which keeps it within its limit of
+mistakes, and the other levels never do. Gamma settles for a reasonably good one 40% of the time,
+which costs it a few more mistakes in the reviewed situations than playing its best every time
+would.
 
 ### 5.6 Worked example (why a human finds this unpleasant)
 
@@ -658,7 +660,7 @@ chooseBid(R, hand, trumpCard, bidsSoFar, forbidden):
                        cards from lookAhead (§5.2) once ≤ ownLookAheadTricks tricks are left
                    always[b] = always[b] and the same over those samples
         replay the bidLookAheadBids values of b with the most points
-        while the b with the most points has not been replayed: replay(b)
+        while a b the level can play (§5.5) has not been replayed: replay(b)
     labels = labelChoices(points, made, always, margin = 0)  // §5.5
     return the b that pickChoice() plays
 ```
@@ -690,11 +692,12 @@ With A♠ K♠ J♠ 10♠, K♥ J♥ and two small cards against only the Q♠ a
 the base policy ducks with spades it can never get the lead back to cash, so 4 came out no likelier
 than 6, where careful play (the referee of the random situations) makes 4 in 86% of the deals and 6
 in 32%. So the bids with the most points are simulated again with the look-ahead of §5.2. The
-look-ahead can also lower a bid's points, and a bid it never played can then come out ahead, so that
-bid is simulated again too, until the best one has been. It makes a rollout about twelve times
-dearer, which is why it plays only two bids, on 200 of the deals: in measured games that kept the
-gain of playing every bid with it, for about a seventh of the time that added. Alpha and Beta don't
-use it: neither gained beyond the margin in measured games.
+look-ahead can also lower a bid's points, and a bid it never played can then come out ahead; a level
+that settles can also play a bid behind the best. So every bid the level can play (§5.5) is
+simulated again too, until none is left that the look-ahead has not played. It makes a rollout about
+twelve times dearer, which is why it starts with only two bids, on 200 of the deals: in measured
+games that kept the gain of playing every bid with it, for about a seventh of the time that added.
+Alpha and Beta don't use it: neither gained beyond the margin in measured games.
 
 A bid is met when the tricks I take equal the bid, not when the points are above 0.
 
@@ -779,7 +782,7 @@ constraints are not wired correctly.
 | `margin` | how close to the best a card must be to count as equal (§5.4) | 0.3 | 0.3 | 0.15 | 0.1 |
 | `ownLookAheadTricks` | in a card's rollouts, and in a bid's second pass, my own cards come from the look-ahead once at most this many tricks are left (0 = base policy only, §5.2) | 6 | 6 | 6 | 6 |
 | `ownLookAheadDeals` | deals each look-ahead plays its cards on | 4 | 4 | 4 | 4 |
-| `bidLookAheadBids` | bids with the most points that a second pass simulates again with the look-ahead, followed by any bid that then comes out ahead (0 = none, §6.1) | 0 | 0 | 2 | 2 |
+| `bidLookAheadBids` | bids with the most points that a second pass simulates again with the look-ahead, followed by any bid the level can then play (0 = none, §6.1) | 0 | 0 | 2 | 2 |
 | `bidLookAheadDeals` | deals of that second pass, the first of the bid's samples | 200 | 200 | 200 | 200 |
 | `arguablePercent` | weight of playing an arguable choice (§5.5) | 45 | 0 | 0 | 0 |
 | `reasonablyGoodPercent` | weight of playing a reasonably good choice | 55 | 100 | 40 | 0 |
@@ -797,9 +800,9 @@ few deals, ignores the rank-gap hints and the opponents' points, and settles for
 about half the time and a reasonably good one otherwise. Beta simulates as many deals but takes the
 opponents' play into account and settles for a reasonably good choice. Gamma is the target "skilled
 human" setting and plays the best choice 60% of the time and a reasonably good one otherwise. Delta
-samples more deals, weighs the opponents' points more and always plays the best choice. In measured games Alpha is
-the weakest, Beta comes next, and Gamma and Delta are about equally strong, which is why the presets
-carry neutral names rather than difficulty labels.
+samples more deals, weighs the opponents' points more and always plays the best choice. In measured
+games Alpha is the weakest, Beta comes next, and Gamma and Delta are about equally strong, which is
+why the presets carry neutral names rather than difficulty labels.
 
 Tuning method: round-robin tournaments of ≥ 5,000 rounds per configuration, fixed RNG seeds,
 coordinate-descent on one knob at a time, metric = mean points per round at a mixed table

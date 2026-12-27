@@ -80,6 +80,22 @@ ChoiceLabel drawLabel(std::span<const ChoiceLabel> labels, const LabelPercentage
     return ChoiceLabel::Best;
 }
 
+// The worst label pickChoice() can play. A choice that is always right is always played; otherwise
+// a label drawn that no choice has moves to the next better one, so every label above the worst one
+// drawn can be played too.
+ChoiceLabel worstLabelPlayed(std::span<const ChoiceLabel> labels,
+                             const LabelPercentages& percentages)
+{
+    if(std::ranges::find(labels, ChoiceLabel::AlwaysRight) != labels.end())
+        return ChoiceLabel::AlwaysRight;
+    if(percentages.arguable > 0.0f)
+        return ChoiceLabel::Arguable;
+    if(percentages.reasonablyGood > 0.0f)
+        return ChoiceLabel::ReasonablyGood;
+
+    return ChoiceLabel::Best;
+}
+
 std::size_t bestWithLabel(std::span<const ChoiceEstimate> choices,
                           std::span<const ChoiceLabel> labels, ChoiceLabel label, float margin,
                           std::optional<std::size_t> baseChoice)
@@ -185,6 +201,29 @@ std::size_t pickChoice(std::span<const ChoiceEstimate> choices, std::span<const 
     const ChoiceLabel label = drawLabel(labels, percentages, rng);
 
     return bestWithLabel(choices, labels, label, margin, baseChoice);
+}
+
+void replayPlayable(std::span<const ChoiceEstimate> choices, std::vector<bool>& replayed,
+                    const LabelPercentages& percentages, float margin, bool streakAtStake,
+                    const std::function<void(std::size_t)>& replay)
+{
+    bool replayedOne = true;
+    while(replayedOne)
+    {
+        replayedOne = false;
+        const std::vector<ChoiceLabel> labels = labelChoices(choices, margin, streakAtStake);
+        const ChoiceLabel worst = worstLabelPlayed(labels, percentages);
+
+        for(std::size_t i = 0; i < choices.size(); ++i)
+        {
+            if(!replayed[i] && labels[i] >= worst)
+            {
+                replay(i);
+                replayed[i] = true;
+                replayedOne = true;
+            }
+        }
+    }
 }
 
 } // namespace romanian_whist::reckoner

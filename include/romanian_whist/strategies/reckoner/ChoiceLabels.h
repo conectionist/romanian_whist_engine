@@ -2,6 +2,7 @@
 #define ROMANIAN_WHIST_CHOICE_LABELS_H
 
 #include <cstddef>
+#include <functional>
 #include <optional>
 #include <random>
 #include <span>
@@ -72,6 +73,13 @@ struct LabelPercentages
                                      std::span<const ChoiceLabel> labels,
                                      const LabelPercentages& percentages, float margin,
                                      std::optional<std::size_t> baseChoice, std::mt19937& rng);
+
+// Calls `replay(i)` for each choice i that pickChoice() can play with these percentages and that
+// `replayed` does not mark yet, and marks it. `replay` changes choices[i], which can put another
+// choice ahead, so the choices are labelled again until none is left to replay.
+void replayPlayable(std::span<const ChoiceEstimate> choices, std::vector<bool>& replayed,
+                    const LabelPercentages& percentages, float margin, bool streakAtStake,
+                    const std::function<void(std::size_t)>& replay);
 
 } // namespace romanian_whist::reckoner
 

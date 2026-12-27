@@ -928,8 +928,8 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
     }
 
     // The base policy plays a bid that needs careful play worse than the Reckoner will. The
-    // look-ahead makes a rollout about twelve times dearer, so it replays only the bids that can
-    // come out best, on fewer deals.
+    // look-ahead makes a rollout about twelve times dearer, so it replays only the bids with the
+    // most points and those the level can play, on fewer deals.
     if(knobs.bidLookAheadBids > 0 && knobs.bidLookAheadDeals > 0 && knobs.ownLookAheadTricks > 0
        && knobs.ownLookAheadDeals > 0)
     {
@@ -944,7 +944,6 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
             const bool alwaysMade = estimates[i].alwaysMade && again.alwaysMade;
             estimates[i] = again;
             estimates[i].alwaysMade = alwaysMade;
-            replayed[i] = true;
         };
 
         std::vector<std::size_t> order(estimates.size());
@@ -952,22 +951,15 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
         std::ranges::stable_sort(order, [&](std::size_t a, std::size_t c)
         { return estimates[a].points > estimates[c].points; });
         for(std::size_t i = 0; i < std::min<std::size_t>(knobs.bidLookAheadBids, order.size()); ++i)
-            replay(order[i]);
-
-        // The look-ahead can also lower a bid's points, and then a bid it never played comes out
-        // ahead. Replaying that one too keeps every bid that can be played checked by it.
-        while(true)
         {
-            std::size_t best = 0;
-            for(std::size_t i = 1; i < estimates.size(); ++i)
-            {
-                if(estimates[i].points > estimates[best].points)
-                    best = i;
-            }
-            if(replayed[best])
-                break;
-            replay(best);
+            replay(order[i]);
+            replayed[order[i]] = true;
         }
+
+        // A level that settles plays a bid behind the best, and the look-ahead can lower a bid's
+        // points and put one it never played ahead.
+        replayPlayable(estimates, replayed, percentagesOf(knobs), 0.0f, tracker.streakAtStake(),
+                       replay);
     }
 
     const std::vector<ChoiceLabel> labels = labelChoices(estimates, 0.0f, tracker.streakAtStake());

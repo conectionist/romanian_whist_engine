@@ -28,8 +28,8 @@ struct ReckonerKnobs
     unsigned int ownLookAheadDeals = 4;
 
     // A bid is first simulated with the base policy. Then this many bids with the most points, and
-    // any bid that then comes out ahead, are simulated again with the look-ahead, on this many of
-    // the same deals. 0 for any of these four knobs leaves bids to the base policy.
+    // any bid the level can then play, are simulated again with the look-ahead, on this many of the
+    // same deals. 0 for any of these four knobs leaves bids to the base policy.
     unsigned int bidLookAheadBids = 2;
     unsigned int bidLookAheadDeals = 200;
 
