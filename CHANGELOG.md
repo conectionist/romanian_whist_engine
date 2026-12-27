@@ -37,8 +37,9 @@ Removed, below, for what to write instead.
   tricks are left (6), each card played out on `ownLookAheadDeals` deals (4). With 0 tricks the
   base policy plays them all.
 - **`ReckonerKnobs::bidLookAheadBids` and `bidLookAheadDeals`**: after a bid's simulation, the
-  `bidLookAheadBids` bids with the most points (2) are simulated again on the first
-  `bidLookAheadDeals` of its deals (200), the Reckoner's own cards from that look-ahead. `alpha()`
+  `bidLookAheadBids` bids with the most points (2), and any bid that then comes out ahead, are
+  simulated again on the first `bidLookAheadDeals` of its deals (200), the Reckoner's own cards
+  from that look-ahead. `alpha()`
   and `beta()` set 0 bids, which leaves every bid to the base policy.
 - **`ReckonerTracker::biasFor()`**: how far an opponent tends to bid from what its hand is worth,
   in a round of the current round's size. `OpponentModel` counts its bids per round size and sums
@@ -221,10 +222,11 @@ Removed, below, for what to write instead.
   simulated with the base policy for every card, which plays a bid that needs careful play worse
   than the Reckoner does. Holding the ace, king, jack and 10 of spades against only the queen and
   the 9, with no trump, it ducked with spades it could never get the lead back to cash, so 4 looked
-  no likelier than 6, which misses in most deals. The two bids with the most points are now
-  simulated again on 200 of the same deals, with the Reckoner's own cards in the last six tricks
-  from the look-ahead it uses for a card. Alpha and Beta bid as before. A bid takes longer:
-  Delta's slowest, 8 cards at 6 players, about 0.1 s against 0.05 s.
+  no likelier than 6, where careful play makes 4 in 86% of the deals and 6 in 32%. The two bids with
+  the most points, and any other that then comes out ahead, are now simulated again on 200 of the
+  same deals, with the Reckoner's own cards in the last six tricks from the look-ahead it uses for a
+  card. Alpha and Beta bid as before. A bid takes longer: Delta's slowest, 8 cards at 6 players,
+  about 0.1 s against 0.05 s.
 - **The presets set the percentages**: Alpha 100, 0 and 0, with `margin` 0.3; Beta 5, 95 and 0,
   `margin` 0.3; Gamma and Delta 0, 0 and 100. Their other numbers are as before, except Gamma's and
   Delta's `K_play` (above).

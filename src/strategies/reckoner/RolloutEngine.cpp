@@ -930,18 +930,44 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
     // The base policy plays a bid that needs careful play worse than the Reckoner will. The
     // look-ahead makes a rollout about twelve times dearer, so it replays only the bids that can
     // come out best, on fewer deals.
-    if(knobs.bidLookAheadBids > 0 && knobs.bidLookAheadDeals > 0 && knobs.ownLookAheadTricks > 0)
+    if(knobs.bidLookAheadBids > 0 && knobs.bidLookAheadDeals > 0 && knobs.ownLookAheadTricks > 0
+       && knobs.ownLookAheadDeals > 0)
     {
+        const std::size_t dealCount = std::min<std::size_t>(knobs.bidLookAheadDeals,
+                                                            samples.size());
+        std::vector<bool> replayed(estimates.size(), false);
+        const auto replay = [&](std::size_t i)
+        {
+            const ChoiceEstimate again = estimateBid(bids[i], dealCount, knobs.ownLookAheadTricks);
+            // Made in every deal only if both passes say so: the first saw more deals, the second
+            // played them better.
+            const bool alwaysMade = estimates[i].alwaysMade && again.alwaysMade;
+            estimates[i] = again;
+            estimates[i].alwaysMade = alwaysMade;
+            replayed[i] = true;
+        };
+
         std::vector<std::size_t> order(estimates.size());
         std::iota(order.begin(), order.end(), std::size_t{ 0 });
         std::ranges::stable_sort(order, [&](std::size_t a, std::size_t c)
         { return estimates[a].points > estimates[c].points; });
+        for(std::size_t i = 0; i < std::min<std::size_t>(knobs.bidLookAheadBids, order.size()); ++i)
+            replay(order[i]);
 
-        const std::size_t again = std::min<std::size_t>(knobs.bidLookAheadBids, order.size());
-        const std::size_t dealCount = std::min<std::size_t>(knobs.bidLookAheadDeals,
-                                                            samples.size());
-        for(std::size_t i = 0; i < again; ++i)
-            estimates[order[i]] = estimateBid(bids[order[i]], dealCount, knobs.ownLookAheadTricks);
+        // The look-ahead can also lower a bid's points, and then a bid it never played comes out
+        // ahead. Replaying that one too keeps every bid that can be played checked by it.
+        while(true)
+        {
+            std::size_t best = 0;
+            for(std::size_t i = 1; i < estimates.size(); ++i)
+            {
+                if(estimates[i].points > estimates[best].points)
+                    best = i;
+            }
+            if(replayed[best])
+                break;
+            replay(best);
+        }
     }
 
     const std::vector<ChoiceLabel> labels = labelChoices(estimates, 0.0f, tracker.streakAtStake());
