@@ -203,9 +203,9 @@ Removed, below, for what to write instead.
   random situations. Beta loses about 7, because it now settles for less on purpose. Gamma gains
   0.5 and Delta 1.1 (`docs/reckoner-measurements/`).
 - **Alpha simulates.** It samples 60 deals for a card and 100 for a bid, as Beta does, in place of
-  answering from the rule-based policy alone; its percentages are 100, 0 and 0, so it plays an
-  arguable choice whenever there is one. `K_play` or `K_bid` set to 0 still gives the policy's own
-  card or the bid from the hand's estimate, at any level.
+  answering from the rule-based policy alone; its percentages are 45, 55 and 0, so it plays an
+  arguable choice about half the time when there is one. `K_play` or `K_bid` set to 0 still gives
+  the policy's own card or the bid from the hand's estimate, at any level.
 - **In the rounds it simulates for a card, the Reckoner plans its own later cards.** The base
   policy played them, and it can't plan: even with every card known it could cash its winners in
   the wrong order. In the last six tricks, each of its cards is now played out on four deals of the
@@ -228,9 +228,11 @@ Removed, below, for what to write instead.
   card. Alpha and Beta bid as before. Gamma gains about 1.5 points a game and Delta about 1.1,
   beyond the margin, and their mistakes on the random list fall from 0.6% and 0.5% to 0.3% and 0.4%.
   A bid takes longer: Delta's slowest, 8 cards at 6 players, about 0.1 s against 0.05 s.
-- **The presets set the percentages**: Alpha 100, 0 and 0, with `margin` 0.3; Beta 5, 95 and 0,
-  `margin` 0.3; Gamma and Delta 0, 0 and 100. Their other numbers are as before, except Gamma's and
-  Delta's `K_play` (above).
+- **The presets set the percentages**: Alpha 45, 55 and 0, with `margin` 0.3; Beta 0, 100 and 0,
+  `margin` 0.3; Gamma 0, 40 and 60; Delta 0, 0 and 100. They bring each level's choices as near its
+  target shares as they come without adding mistakes: a choice a level's own deals call arguable is
+  often probably bad. Their other numbers are as before, except Gamma's and Delta's `K_play`
+  (above).
 - **A simulating level looks at every card.** It used to drop the cards that win the trick when it
   needed no more tricks, and the cards that lose it when it needed every one left, before it
   compared them. Such a card can now be labelled, so the level can tell it is bad. Cards that are

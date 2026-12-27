@@ -49,8 +49,8 @@ struct ReckonerKnobs
         k.lambdaDefault = 0.0f;
         k.lambdaLeader = 0.0f;
         k.margin = 0.3f;
-        k.arguablePercent = 100.0f;
-        k.reasonablyGoodPercent = 0.0f;
+        k.arguablePercent = 45.0f;
+        k.reasonablyGoodPercent = 55.0f;
         k.bestPercent = 0.0f;
         return k;
     }
@@ -65,8 +65,8 @@ struct ReckonerKnobs
         k.lambdaDefault = 0.15f;
         k.lambdaLeader = 0.15f;
         k.margin = 0.3f;
-        k.arguablePercent = 5.0f;
-        k.reasonablyGoodPercent = 95.0f;
+        k.arguablePercent = 0.0f;
+        k.reasonablyGoodPercent = 100.0f;
         k.bestPercent = 0.0f;
         return k;
     }
@@ -83,8 +83,8 @@ struct ReckonerKnobs
         k.lambdaLeader = 0.50f;
         k.margin = 0.15f;
         k.arguablePercent = 0.0f;
-        k.reasonablyGoodPercent = 0.0f;
-        k.bestPercent = 100.0f;
+        k.reasonablyGoodPercent = 40.0f;
+        k.bestPercent = 60.0f;
         return k;
     }
 

@@ -198,9 +198,9 @@ plays the next better one.
 
 | Preset | Deals sampled per card | Deals sampled per bid | Notable |
 |---|---|---|---|
-| `ReckonerKnobs::alpha()` | 60 | 100 | Plays an arguable choice when there is one; ignores the opponents' points |
-| `ReckonerKnobs::beta()` | 60 | 100 | Plays a reasonably good choice 95% of the time and an arguable one 5% |
-| `ReckonerKnobs::gamma()` | 100 | 250 | Plays the best choice; weighs breaking the score leader's bid at double |
+| `ReckonerKnobs::alpha()` | 60 | 100 | Plays an arguable choice 45% of the time and a reasonably good one 55%; ignores the opponents' points |
+| `ReckonerKnobs::beta()` | 60 | 100 | Plays a reasonably good choice |
+| `ReckonerKnobs::gamma()` | 100 | 250 | Plays the best choice 60% of the time and a reasonably good one 40%; weighs breaking the score leader's bid at double |
 | `ReckonerKnobs::delta()` | 200 | 500 | Plays the best choice; weighs the opponents' points the most |
 
 `gamma()` and `delta()` then simulate their two most promising bids again on 200 of the deals,

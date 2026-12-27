@@ -258,6 +258,13 @@ TEST_CASE("RolloutEngine: a bid that needs careful play is judged by how the Rec
 
     const std::string preset = GENERATE(as<std::string>{}, "Gamma", "Delta");
 
+    // The estimate is what is tested, so both levels play their best bid: Gamma's percentages
+    // would otherwise let it settle for a reasonably good one now and then.
+    ReckonerKnobs knobs = presetNamed(preset);
+    knobs.arguablePercent = 0.0f;
+    knobs.reasonablyGoodPercent = 0.0f;
+    knobs.bestPercent = 100.0f;
+
     unsigned int fours = 0;
     for(std::uint32_t seed = 0; seed < seedCount; ++seed)
     {
@@ -267,7 +274,7 @@ TEST_CASE("RolloutEngine: a bid that needs careful play is judged by how the Rec
         tracker.bids[2] = 2;
 
         std::mt19937 rng(seed);
-        if(RolloutEngine::chooseBid(cards, hand, 5, tracker, presetNamed(preset), rng) == 4)
+        if(RolloutEngine::chooseBid(cards, hand, 5, tracker, knobs, rng) == 4)
             ++fours;
     }
 

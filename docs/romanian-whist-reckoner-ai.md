@@ -594,10 +594,16 @@ pickChoice(labels, percentages):
 
 The three percentages (`arguablePercent`, `reasonablyGoodPercent`, `bestPercent`) are weights of
 their sum, so a set that does not add up to 100 still works, and a set of zeros plays the best.
-Gamma and Delta play the best choice every time. Alpha and Beta settle for an arguable or a
+Delta plays the best choice every time. Alpha, Beta and Gamma settle for an arguable or a
 reasonably good choice as often as theirs say, but never for a probably bad or a wrong one, and
 never for anything else when a choice is always right. A weaker level then plays like a weaker
 player, not a careless one.
+
+The presets' percentages bring the levels' choices as near the target shares of
+`docs/reckoner-measurements` as they come without adding mistakes. A choice a level's own deals call
+arguable is often one the measuring tool calls probably bad, so a level that settles for those
+more often comes nearer its arguable share but makes more mistakes. Alpha settles for one about
+half the time, and the other levels never do.
 
 ### 5.6 Worked example (why a human finds this unpleasant)
 
@@ -775,9 +781,9 @@ constraints are not wired correctly.
 | `ownLookAheadDeals` | deals each look-ahead plays its cards on | 4 | 4 | 4 | 4 |
 | `bidLookAheadBids` | bids with the most points that a second pass simulates again with the look-ahead, followed by any bid that then comes out ahead (0 = none, §6.1) | 0 | 0 | 2 | 2 |
 | `bidLookAheadDeals` | deals of that second pass, the first of the bid's samples | 200 | 200 | 200 | 200 |
-| `arguablePercent` | weight of playing an arguable choice (§5.5) | 100 | 5 | 0 | 0 |
-| `reasonablyGoodPercent` | weight of playing a reasonably good choice | 0 | 95 | 0 | 0 |
-| `bestPercent` | weight of playing the best choice | 0 | 0 | 100 | 100 |
+| `arguablePercent` | weight of playing an arguable choice (§5.5) | 45 | 0 | 0 | 0 |
+| `reasonablyGoodPercent` | weight of playing a reasonably good choice | 55 | 100 | 40 | 0 |
+| `bestPercent` | weight of playing the best choice | 0 | 0 | 60 | 100 |
 
 The three percentages are weights of their sum, so 5 and 95 mean the same as 50 and 950. A set
 that is all 0 plays the best choice.
@@ -787,10 +793,11 @@ Evaluator / base-policy constants, same at every level: `CATCH` 0.7, `RUFF_W` 0.
 `bias(o, R)` (§1.5). Tune them by tournament, not by hand.
 
 The presets differ in how much they simulate and in how often they settle for less. Alpha simulates
-few deals, ignores the rank-gap hints and the opponents' points, and often settles for an arguable
-choice. Beta simulates as many deals but takes the opponents' play into account and settles for a
-reasonably good choice. Gamma is the target "skilled human" setting and always plays the best
-choice. Delta samples more deals and weighs the opponents' points more. In measured games Alpha is
+few deals, ignores the rank-gap hints and the opponents' points, and settles for an arguable choice
+about half the time and a reasonably good one otherwise. Beta simulates as many deals but takes the
+opponents' play into account and settles for a reasonably good choice. Gamma is the target "skilled
+human" setting and plays the best choice 60% of the time and a reasonably good one otherwise. Delta
+samples more deals, weighs the opponents' points more and always plays the best choice. In measured games Alpha is
 the weakest, Beta comes next, and Gamma and Delta are about equally strong, which is why the presets
 carry neutral names rather than difficulty labels.
 
