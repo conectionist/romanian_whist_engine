@@ -240,3 +240,37 @@ TEST_CASE("RolloutEngine: five near-certain tricks and one doubtful one bid for 
                            Card{ Rank::Queen, Suit::Diamonds }, Card{ Rank::King, Suit::Clubs } },
                          5);
 }
+
+TEST_CASE("RolloutEngine: a bid that needs careful play is judged by how the Reckoner plays",
+          "[reckoner][bidding]")
+{
+    // Three players, no trump, the whole pack dealt. Once led, the spades take four tricks, as the
+    // others hold only the queen and the 9, and the rest can lose every trick. Played by the base
+    // policy alone, the round makes 4 no more often than 6, which misses in most deals.
+    constexpr unsigned int playerCount = 3;
+    constexpr unsigned int cards = 8;
+    const common::Mask hand =
+        common::cardsToMask({ Card{ Rank::King, Suit::Hearts }, Card{ Rank::Jack, Suit::Hearts },
+                              Card{ Rank::Nine, Suit::Diamonds }, Card{ Rank::Ace, Suit::Spades },
+                              Card{ Rank::King, Suit::Spades }, Card{ Rank::Jack, Suit::Spades },
+                              Card{ Rank::Ten, Suit::Spades }, Card{ Rank::Ten, Suit::Clubs } },
+                            playerCount);
+
+    const std::string preset = GENERATE(as<std::string>{}, "Gamma", "Delta");
+
+    unsigned int fours = 0;
+    for(std::uint32_t seed = 0; seed < seedCount; ++seed)
+    {
+        ReckonerTracker tracker;
+        tracker.initRound(playerCount, cards, 0, 1, std::nullopt);
+        tracker.bids[1] = 1;
+        tracker.bids[2] = 2;
+
+        std::mt19937 rng(seed);
+        if(RolloutEngine::chooseBid(cards, hand, 5, tracker, presetNamed(preset), rng) == 4)
+            ++fours;
+    }
+
+    CAPTURE(preset);
+    REQUIRE(fours >= 7);
+}

@@ -21,11 +21,17 @@ struct ReckonerKnobs
     float lambdaLeader = 0.5f;
     float margin = 0.15f;
 
-    // In the rounds simulated for a card, not for a bid, the Reckoner's own cards come from a short
-    // look-ahead once at most this many tricks are left, each distinct card played out on this many
-    // deals. 0 for either leaves them all to the base policy.
+    // In the rounds simulated for a card, the Reckoner's own cards come from a short look-ahead once
+    // at most this many tricks are left, each distinct card played out on this many deals. 0 for
+    // either leaves them all to the base policy.
     unsigned int ownLookAheadTricks = 6;
     unsigned int ownLookAheadDeals = 4;
+
+    // A bid is first simulated with the base policy for every card. Then this many bids, those with
+    // the most points, are simulated again with the look-ahead, on this many of the same deals.
+    // 0 bids leaves every bid to the base policy.
+    unsigned int bidLookAheadBids = 2;
+    unsigned int bidLookAheadDeals = 200;
 
     // How often a choice is played that is arguable, reasonably good or the best one. They are
     // weights of their sum, and a set that is all 0 plays the best.
@@ -38,6 +44,7 @@ struct ReckonerKnobs
         ReckonerKnobs k{};
         k.K_play = 60;
         k.K_bid = 100;
+        k.bidLookAheadBids = 0;
         k.rankGapConfScale = 0.0f;
         k.lambdaDefault = 0.0f;
         k.lambdaLeader = 0.0f;
@@ -53,6 +60,7 @@ struct ReckonerKnobs
         ReckonerKnobs k{};
         k.K_play = 60;
         k.K_bid = 100;
+        k.bidLookAheadBids = 0;
         k.rankGapConfScale = 0.5f;
         k.lambdaDefault = 0.15f;
         k.lambdaLeader = 0.15f;
@@ -68,6 +76,8 @@ struct ReckonerKnobs
         ReckonerKnobs k{};
         k.K_play = 100;
         k.K_bid = 250;
+        k.bidLookAheadBids = 2;
+        k.bidLookAheadDeals = 200;
         k.rankGapConfScale = 1.0f;
         k.lambdaDefault = 0.25f;
         k.lambdaLeader = 0.50f;
@@ -83,6 +93,8 @@ struct ReckonerKnobs
         ReckonerKnobs k{};
         k.K_play = 200;
         k.K_bid = 500;
+        k.bidLookAheadBids = 2;
+        k.bidLookAheadDeals = 200;
         k.rankGapConfScale = 1.0f;
         k.lambdaDefault = 0.40f;
         k.lambdaLeader = 0.60f;

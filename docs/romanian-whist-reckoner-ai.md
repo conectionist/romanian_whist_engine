@@ -498,8 +498,9 @@ and the rank-gap hints, which cost too much for so few deals, and they are seede
 position, so a rollout still depends on its deal alone. Each rollout costs more this way, so
 Gamma and Delta simulate a card over half the deals they would without it, 100 and 200 (§9): with
 a quarter, Gamma lost points at the larger tables. Alpha and Beta keep 60: with 15, a card certain
-to miss the bid could come out ahead when no card made it in any deal. Bids don't use the
-look-ahead: over a bid's many rollouts it would cost the most time.
+to miss the bid could come out ahead when no card made it in any deal. A bid uses it only in a
+second pass over its two most promising values (§6.1): over all of a bid's rollouts it would cost
+the most time.
 
 ### 5.3 Own points, streak, sabotage
 
@@ -646,6 +647,10 @@ chooseBid(R, hand, trumpCard, bidsSoFar, forbidden):
                     where score(t, b) = (t == b) ? 5 + b : −|b − t|
         made[b]   = Σ_s w_s · [t_s[b] == b] / Σ_s w_s        // the share of samples where I make my bid
         always[b] = every sample with w_s > 0 has t_s[b] == b
+    if bidLookAheadBids > 0:                                  // Gamma and Delta: 2 bids, 200 deals
+        for the bidLookAheadBids values of b with the most points:
+            points[b], made[b], always[b] = the same over the first bidLookAheadDeals samples, my
+                own cards from lookAhead (§5.2) once ≤ ownLookAheadTricks tricks are left
     labels = labelChoices(points, made, always, margin = 0)  // §5.5
     return the b that pickChoice() plays
 ```
@@ -671,9 +676,15 @@ What this captures that LowRisk cannot:
 - **Voids from round shape.** In short rounds the sampler deals opponents 2–3 cards each, so
   voids and ruffs dominate the rollouts and aces are discounted automatically.
 
-The rollouts use the base policy for me, without the look-ahead of §5.2, which is weaker than the
-MC player that will actually play the hand, so the points are slightly conservative. That bias is
-in the safe direction (it prefers bids with a high simulated hit rate).
+With the base policy for me, the rollouts play the hand worse than the Reckoner will, and worst
+the bids that need careful play: cashing winners while I hold the lead, or giving up the right
+card. With A♠ K♠ J♠ 10♠, K♥ J♥ and two small cards against only the Q♠ and the 9♠ (3 players, no
+trump), the base policy ducks with spades it can never get the lead back to cash, so 4 looked no
+likelier than 6, which misses in most deals. So the bids with the most points are simulated again
+with the look-ahead of §5.2. It makes a rollout about twelve times dearer, which is why it plays
+only two bids, on 200 of the deals: in measured games that kept the gain of playing every bid with
+it, for about a seventh of the time that added. Alpha and Beta don't use it: neither gained beyond
+the margin in measured games.
 
 A bid is met when the tricks I take equal the bid, not when the points are above 0.
 
@@ -756,8 +767,10 @@ constraints are not wired correctly.
 | rank-gap `conf` scale | multiplier on §1.4 confidences | 0 | 0.5 | 1.0 | 1.0 |
 | `lambda` | sabotage weight (default / leader) | 0 | 0.15 / 0.15 | 0.25 / 0.5 | 0.4 / 0.6 |
 | `margin` | how close to the best a card must be to count as equal (§5.4) | 0.3 | 0.3 | 0.15 | 0.1 |
-| `ownLookAheadTricks` | in a card's rollouts, my own cards come from the look-ahead once at most this many tricks are left (0 = base policy only, §5.2) | 6 | 6 | 6 | 6 |
+| `ownLookAheadTricks` | in a card's rollouts, and in a bid's second pass, my own cards come from the look-ahead once at most this many tricks are left (0 = base policy only, §5.2) | 6 | 6 | 6 | 6 |
 | `ownLookAheadDeals` | deals each look-ahead plays its cards on | 4 | 4 | 4 | 4 |
+| `bidLookAheadBids` | bids with the most points that a second pass simulates again with the look-ahead (0 = none, §6.1) | 0 | 0 | 2 | 2 |
+| `bidLookAheadDeals` | deals of that second pass, the first of the bid's samples | 200 | 200 | 200 | 200 |
 | `arguablePercent` | weight of playing an arguable choice (§5.5) | 100 | 5 | 0 | 0 |
 | `reasonablyGoodPercent` | weight of playing a reasonably good choice | 0 | 95 | 0 | 0 |
 | `bestPercent` | weight of playing the best choice | 0 | 0 | 100 | 100 |
@@ -801,7 +814,7 @@ Single-threaded, modern x86, C++ with bitmasks (all estimates; measure):
 | Rollout for a card, with the look-ahead (§5.2) in its last six tricks | about 12 times a rollout without it |
 | **Play decision**, worst case (trick 1 of an 8-card round, 6 players, 8 distinct candidates, K = 200 → 1,600 rollouts) | 180 ms on average, 245 ms at most (measured: Delta, 20 deals, no trump); 14 ms without the look-ahead |
 | **Play decision**, typical (the 213 card situations of `reckoner_check`'s two lists) | 6 ms on average for Gamma, 12 ms for Delta (measured) |
-| **Bid**, K = 250 × 9 targets = 2,250 rollouts | 30–80 ms, once per round |
+| **Bid**, 8 cards, first to bid: every value over K deals, then the second pass (§6.1) | Delta 97 ms on average and 146 ms at most with 6 players, 54 and 69 ms with 3; Gamma 75 and 119 ms with 6 players (measured, 20 hands); without the second pass, 50 ms for Delta and 25 for Gamma with 6 players |
 
 Samples are independent, so `K` splits across cores trivially (std::thread / OpenMP); with 4
 cores every decision lands under ~65 ms. If you want a hard real-time budget, make `K` adaptive:
