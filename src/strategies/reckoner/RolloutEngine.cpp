@@ -10,6 +10,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <functional>
+#include <numeric>
 #include <utility>
 #include <vector>
 
@@ -854,15 +855,17 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
     std::vector<ChoiceEstimate> estimates;
     std::vector<unsigned int> bids;
 
-    for(unsigned int b = 0; b <= R; ++b)
+    // A bid's estimate over the first `deals` deals, the Reckoner's own cards from the look-ahead
+    // once at most `lookAhead` tricks are left. The deals are drawn independently, so the first
+    // ones are a fair share of them.
+    // NOLINTNEXTLINE(readability-function-cognitive-complexity): laid out like the Reckoner doc, §6.1
+    const auto estimateBid = [&](unsigned int b, std::size_t deals, unsigned int lookAhead)
     {
-        if(forbiddenBet && b == *forbiddenBet)
-            continue;
-
         DealTally tally;
 
-        for(const auto& s : samples)
+        for(std::size_t d = 0; d < deals; ++d)
         {
+            const DealSample& s = samples[d];
             // Determine targets for simulated opponents (§6.1)
             std::array<int, 6> targets{};
             targets[tracker.mySeat] = static_cast<int>(b);
@@ -907,14 +910,64 @@ unsigned int RolloutEngine::chooseBid(unsigned int R, Mask myHand,
                 cur = (cur + 1) % tracker.playerCount;
             }
 
-            // Without the look-ahead: over a bid's many rollouts it would cost the most time.
             const RolloutResult result = rollout(s, std::nullopt, myHand, tracker, knobs, targets,
-                                                 0);
+                                                 lookAhead);
             tally.add(s.weight, result.own, result.own, result.myTricks == b);
         }
 
-        estimates.push_back(tally.estimate(static_cast<int>(b)));
+        return tally.estimate(static_cast<int>(b));
+    };
+
+    for(unsigned int b = 0; b <= R; ++b)
+    {
+        if(forbiddenBet && b == *forbiddenBet)
+            continue;
+
+        estimates.push_back(estimateBid(b, samples.size(), 0));
         bids.push_back(b);
+    }
+
+    // The base policy plays a bid that needs careful play worse than the Reckoner will. The
+    // look-ahead makes a rollout about twelve times dearer, so it replays only the bids that can
+    // come out best, on fewer deals.
+    if(knobs.bidLookAheadBids > 0 && knobs.bidLookAheadDeals > 0 && knobs.ownLookAheadTricks > 0
+       && knobs.ownLookAheadDeals > 0)
+    {
+        const std::size_t dealCount = std::min<std::size_t>(knobs.bidLookAheadDeals,
+                                                            samples.size());
+        std::vector<bool> replayed(estimates.size(), false);
+        const auto replay = [&](std::size_t i)
+        {
+            const ChoiceEstimate again = estimateBid(bids[i], dealCount, knobs.ownLookAheadTricks);
+            // Made in every deal only if both passes say so: the first saw more deals, the second
+            // played them better.
+            const bool alwaysMade = estimates[i].alwaysMade && again.alwaysMade;
+            estimates[i] = again;
+            estimates[i].alwaysMade = alwaysMade;
+            replayed[i] = true;
+        };
+
+        std::vector<std::size_t> order(estimates.size());
+        std::iota(order.begin(), order.end(), std::size_t{ 0 });
+        std::ranges::stable_sort(order, [&](std::size_t a, std::size_t c)
+        { return estimates[a].points > estimates[c].points; });
+        for(std::size_t i = 0; i < std::min<std::size_t>(knobs.bidLookAheadBids, order.size()); ++i)
+            replay(order[i]);
+
+        // The look-ahead can also lower a bid's points, and then a bid it never played comes out
+        // ahead. Replaying that one too keeps every bid that can be played checked by it.
+        while(true)
+        {
+            std::size_t best = 0;
+            for(std::size_t i = 1; i < estimates.size(); ++i)
+            {
+                if(estimates[i].points > estimates[best].points)
+                    best = i;
+            }
+            if(replayed[best])
+                break;
+            replay(best);
+        }
     }
 
     const std::vector<ChoiceLabel> labels = labelChoices(estimates, 0.0f, tracker.streakAtStake());

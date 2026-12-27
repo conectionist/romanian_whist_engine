@@ -36,6 +36,11 @@ Removed, below, for what to write instead.
   card, the Reckoner's own cards come from a short look-ahead once at most `ownLookAheadTricks`
   tricks are left (6), each card played out on `ownLookAheadDeals` deals (4). With 0 tricks the
   base policy plays them all.
+- **`ReckonerKnobs::bidLookAheadBids` and `bidLookAheadDeals`**: after a bid's simulation, the
+  `bidLookAheadBids` bids with the most points (2), and any bid that then comes out ahead, are
+  simulated again on the first `bidLookAheadDeals` of its deals (200), the Reckoner's own cards
+  from that look-ahead. `alpha()`
+  and `beta()` set 0 bids, which leaves every bid to the base policy.
 - **`ReckonerTracker::biasFor()`**: how far an opponent tends to bid from what its hand is worth,
   in a round of the current round's size. `OpponentModel` counts its bids per round size and sums
   how far each was from what the hand was worth (`sampleCountBySize`, `sumResidualsBySize`), up to
@@ -204,7 +209,8 @@ Removed, below, for what to write instead.
 - **In the rounds it simulates for a card, the Reckoner plans its own later cards.** The base
   policy played them, and it can't plan: even with every card known it could cash its winners in
   the wrong order. In the last six tricks, each of its cards is now played out on four deals of the
-  cards it can't see, and the one with the most points is played. Bids are simulated as before.
+  cards it can't see, and the one with the most points is played. Bids are simulated as before,
+  except Gamma's and Delta's two most promising (below).
   Gamma and Delta simulate a card over half the deals, `K_play` 100 and 200, and so does a
   default `ReckonerKnobs{}`, which has Gamma's numbers; with a quarter, Gamma lost points at the
   larger tables. Alpha and Beta keep 60, as with fewer deals they could play a card certain to
@@ -212,6 +218,16 @@ Removed, below, for what to write instead.
   situation in which every card can be worked out is now right at every level. A card takes
   longer to choose: Delta's slowest case, the first lead of an 8-card round at 6 players, now
   takes about 0.18 s, against 0.03 s.
+- **Gamma and Delta judge their two most promising bids by how they will play them.** A bid was
+  simulated with the base policy for every card, which plays a bid that needs careful play worse
+  than the Reckoner does. Holding the ace, king, jack and 10 of spades against only the queen and
+  the 9, with no trump, it ducked with spades it could never get the lead back to cash, so 4 looked
+  no likelier than 6, where careful play makes 4 in 86% of the deals and 6 in 32%. The two bids with
+  the most points, and any other that then comes out ahead, are now simulated again on 200 of the
+  same deals, with the Reckoner's own cards in the last six tricks from the look-ahead it uses for a
+  card. Alpha and Beta bid as before. Gamma gains about 1.5 points a game and Delta about 1.1,
+  beyond the margin, and their mistakes on the random list fall from 0.6% and 0.5% to 0.3% and 0.4%.
+  A bid takes longer: Delta's slowest, 8 cards at 6 players, about 0.1 s against 0.05 s.
 - **The presets set the percentages**: Alpha 100, 0 and 0, with `margin` 0.3; Beta 5, 95 and 0,
   `margin` 0.3; Gamma and Delta 0, 0 and 100. Their other numbers are as before, except Gamma's and
   Delta's `K_play` (above).
