@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!-- The template of docs/reckoner-situations/index.html: tools/situations.py puts the data in place of /*DATA*/null. -->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Reckoner's reviewed situations</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1230);--ink:light-dark(#141a2e,#eef1fb);--mut:light-dark(#545d78,#a9b4d6);--line:light-dark(#d5dbea,#2b3868);--soft:light-dark(#eef2fb,#141e48);--band:#1e3f8f;--table:light-dark(#1e3f8f,#1a2f74);--red:#c8102e;--focus:light-dark(#c8102e,#ff8b98);
+--l0:light-dark(#8f0c20,#a8122a);--l1:light-dark(#d23b3f,#e2474a);--l2:light-dark(#efa497,#f0aa9d);--l3:#b4bac8;--l4:light-dark(#93b8f0,#7fa6e6);--l5:light-dark(#2f6fd6,#3f86f0);--l6:light-dark(#12307f,#f2f6ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+a{color:inherit}
+.in{max-width:1240px;margin:auto;padding-inline:16px}
+header{background:var(--band);color:#fff;padding-block:20px}
+h1{font-size:clamp(28px,5vw,40px)}
+header p{margin:6px 0 0;max-width:72ch}
+main{padding-block:20px 60px}
+.note{background:var(--soft);border-inline-start:5px solid var(--l5);border-radius:10px;padding:10px 14px;margin:0 0 16px;max-width:none}
+details.about{margin:0 0 20px}details.about>summary{cursor:pointer;font-weight:700;padding:8px 0}
+table{border-collapse:collapse;margin:8px 0 16px;font-size:15px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
+.wrap{overflow-x:auto}
+.sit{display:grid;gap:24px}
+@media(min-width:1000px){.sit{grid-template-columns:290px minmax(0,1fr)}#list{max-height:calc(100vh - 140px);overflow:auto;position:sticky;top:12px}}
+@media(max-width:999px){#list{display:none}}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+select{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;width:100%;min-height:44px}
+label>span{display:block;font-size:14px;color:var(--mut)}
+#list button{display:flex;gap:10px;align-items:center;width:100%;text-align:start;background:none;border:0;border-radius:8px;padding:8px;min-height:44px;line-height:1.25}
+#list button:hover{background:var(--soft)}#list button[aria-current]{background:var(--soft);font-weight:700}
+.no{flex:none;width:30px;text-align:end;color:var(--mut);font-variant-numeric:tabular-nums}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--mut);font-size:15px}
+h2{font-size:clamp(26px,4vw,34px);margin:6px 0}
+.felt{background:var(--table);color:#fff;border-radius:16px;padding:16px;margin:14px 0 20px}
+.felt .top{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.goal{font-size:18px;font-weight:600;max-width:46ch}
+.trump{display:flex;align-items:center;gap:10px}
+.seats{display:flex;flex-wrap:wrap;gap:10px}
+.seat{flex:1 1 92px;max-width:170px;background:#ffffff17;border-radius:12px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.seat.me{background:#ffffff38;font-weight:600}.seat small{font-size:14px;opacity:.92}
+.card{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:#14161c;border-radius:7px;width:44px;height:60px;font:700 21px/1 Georgia,serif;box-shadow:0 1px 0 #0003,0 3px 8px #0003;flex:none}
+.card i{font-style:normal;font-size:19px;line-height:1}.card.r{color:var(--red)}
+.card.s{width:34px;height:46px;font-size:17px}.card.s i{font-size:15px}
+.card.x{background:none;border:2px dashed #ffffff80;box-shadow:none;color:#fff;font-size:15px}
+.seat .card{margin-top:8px}
+.hand{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lab{margin:16px 0 0;font-weight:600}
+.felt details{margin-top:12px}.felt summary{cursor:pointer;padding:8px 0;font-weight:600}
+.trk{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:8px;font-size:15px}.trk span{display:flex;gap:4px;align-items:center}
+.trk .w{outline:3px solid #ffd9de;outline-offset:1px}
+.un{display:grid;grid-template-columns:28px 1fr;gap:2px 8px;font-weight:600}
+.ch{display:grid;grid-template-columns:54px minmax(150px,1.1fr) minmax(170px,1.3fr) minmax(190px,1fr);gap:8px 18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.ch .num{font:700 30px/1 Georgia,serif;text-align:center}
+.ch .card{border:1px solid var(--line)}
+.lb{display:flex;gap:10px;align-items:center;font-weight:700;line-height:1.2}.lb i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--c)}
+.why{display:block;color:var(--mut);font-weight:400;font-size:14px;margin-top:4px}
+.odds{font-size:15px}.b{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin-bottom:3px}.b i{display:block;height:100%;background:var(--ink)}
+.lv{display:grid;grid-template-columns:auto 1fr 40px;gap:2px 8px;align-items:center;font-size:14px}
+.lv .b{margin:0}.lv .b i{background:var(--l5)}.lv .p{text-align:end;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.ch{grid-template-columns:50px minmax(0,1fr)}.ch .odds,.ch .lv{grid-column:2}}
+.act{display:flex;gap:8px;margin-top:18px}
+.act button{min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:700}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;font-size:14px}.key span{display:flex;gap:6px;align-items:center}.key i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+p{max-width:72ch}
+[hidden]{display:none!important}
+</style></head><body>
+<header><div class="in"><h1>The Reckoner's reviewed situations</h1><p id="sub"></p></div></header>
+<main class="in">
+<p class="note" id="asof"></p>
+<details class="about"><summary>What the labels and numbers mean</summary>
+<p>Every legal choice has one of seven labels. “Clearly wrong” and “clearly correct” are proven from the rules: certain to miss the bid while another choice can still make it, or certain to make it if the rest is played well (or the only choice that isn’t clearly wrong). The others come from a separate program, the referee, which played every choice to the end of the round 4,500 times: 1,500 deals of the unseen cards that fit the bids and the cards played, against each of three groups of opponents (only Cyborgs, only LowRisk, and a mix with Ducking). It uses none of the Reckoner’s code.</p>
+<p>The choice with the most points on average is realistically best. The others go by how far behind they are, against what a missed bid costs (6 + the bid): up to 15% is reasonably good, up to 40% arguable, and more is probably bad, as is a choice that makes the bid less than 40% as often as the best one. A probably bad choice that makes the bid less than 2% of the time, while another makes it at least 10% of the time, is realistically wrong. A person then checked every label and changed some, so a label doesn’t always follow the referee’s numbers shown next to it. Those numbers are a record of the review: they don’t change with the engine.</p>
+<p>The four bars of each choice show how often each level chose it.</p>
+<h3>How each level chooses on this list</h3>
+<div class="wrap"><table id="totals"></table></div>
+<p>The labels, the targets for each level and how they were set are in <code>docs/reckoner-measurements/README.md</code>; this page is built from <code>tests/reckoner_check/reviewed.txt</code> by <code>tools/situations.py</code>.</p>
+</details>
+<div class="sit"><aside><div class="filters" id="filters"></div><div id="list"></div></aside><article id="art"></article></div>
+</main>
+<script>{
+const DATA=/*DATA*/null;
+const S=DATA.situations,M=DATA.measured;
+const LN=['Clearly wrong','Realistically wrong','Probably bad','Arguable','Reasonably good','Realistically best','Clearly correct'];
+const NM=['You','Ana','Bogdan','Carmen','Doru','Elena'],LV=['Alpha','Beta','Gamma','Delta'],SU={H:'♥',D:'♦',S:'♠',C:'♣'};
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const red=c=>/[HD]$/.test(c),name=c=>c.slice(0,-1)+SU[c.slice(-1)];
+const card=(c,x='')=>c?`<span class="card ${red(c)?'r':''} ${x}" role="img" aria-label="${E(name(c))}">${c.slice(0,-1)}<i>${SU[c.slice(-1)]}</i></span>`:'<span class="card x">…</span>';
+const pct=v=>v>=1||v===0?Math.round(v)+'%':v.toFixed(1)+'%';
+const F={k:'',n:''};
+let cur=S[0].n;
+
+$('sub').textContent=`${S.length} decisions the Reckoner is judged by: every legal bid or card labelled from clearly wrong to clearly correct, the referee’s numbers for each, and how often each level chooses it.`;
+$('asof').innerHTML=`<b>The levels’ bars are from engine ${E(M.version)}, measured on ${E(M.date)}</b> (${E(M.file)}, ${S[0].tries} tries per situation). Keep them up to date: after a change to the Reckoner, measure it again, point <code>MEASUREMENT</code> and <code>MEASURED</code> in <code>tools/situations.py</code> at the result, and run the script.`;
+$('totals').innerHTML=`<tr><th>Level</th>${LN.map(l=>`<th class="num">${l}</th>`).join('')}</tr>`+LV.map(l=>`<tr><th>${l}</th>${DATA.totals[l].map(v=>`<td class="num">${v.toFixed(1)}%</td>`).join('')}</tr>`).join('');
+
+const list=()=>S.filter(z=>(!F.k||z.kind===F.k)&&(!F.n||z.players==F.n));
+function drawList(){ $('list').innerHTML=list().map(z=>`<button data-n="${z.n}" ${z.n===cur?'aria-current="true"':''}><span class="no">${z.n}</span><span>${E(z.title)}</span></button>`).join('')||'<p>Nothing matches these filters.</p>';
+ $('jump').innerHTML=S.map(z=>`<option value="${z.n}" ${z.n===cur?'selected':''}>${z.n}. ${E(z.title)}</option>`).join(''); }
+function seats(z){ const from=z.kind==='bid'?z.opener:z.leader,on=Object.fromEntries(z.current);
+ return [...Array(z.players).keys()].map(k=>(from+k)%z.players).map(p=>{ const b=z.bids[p];
+  const said=b===null?(p?'still to bid':'your bid?'):`bid ${b}`+(z.kind==='card'?`, has ${z.won[p]}`:'');
+  return `<div class="seat ${p?'':'me'}"><b>${NM[p]}</b><small>${said}</small>${z.kind==='card'?(p?card(on[p]):'<span class="card x">you</span>'):''}</div>`; }).join(''); }
+function row(z,c){ const lead=z.kind==='bid'?`<span class="num">${c.c}</span>`:card(c.c);
+ const odds=`<div class="odds">${c.makes===null?'':`<div class="b"><i style="width:${c.makes}%"></i></div>${pct(c.makes)} make the bid, `}${c.points>0?'+':c.points<0?'−':''}${Math.abs(c.points).toFixed(1)} points on average</div>`;
+ const lv=`<div class="lv" aria-label="How often each level chose it">${LV.map((l,i)=>`<span>${l}</span><div class="b"><i style="width:${c.levels[i]}%"></i></div><span class="p">${c.levels[i]}%</span>`).join('')}</div>`;
+ return `<div class="ch">${lead}<div class="lb" style="--c:var(--l${c.l})"><i></i><span>${LN[c.l]}${c.why?`<span class="why">${E(c.why)}</span>`:''}</span></div>${odds}${lv}</div>`; }
+function drawSit(){ const z=S.find(x=>x.n===cur);
+ $('art').innerHTML=`<div class="meta"><span>Situation ${z.n} of ${S.length}</span><span>${z.kind==='bid'?'Bidding':'Playing a card'}</span><span>${z.players} players</span><span>${z.cards} card${z.cards>1?'s':''} each</span></div>
+ <h2>${E(z.title)}</h2>
+ <div class="felt"><div class="top"><span class="goal">${E(z.goal)}</span><span class="trump">${z.trump?`Trump, turned up ${card(z.trump,'s')}`:'No trump: the whole deck is dealt'}</span></div>
+ <div class="seats">${seats(z)}</div>
+ <p class="lab">Your hand</p><div class="hand">${z.hand.map(c=>card(c)).join('')}</div>
+ ${z.past.length?`<details><summary>Earlier tricks (${z.past.length})</summary>${z.past.map(t=>`<div class="trk">${t.cards.map(x=>`<span>${NM[x[0]]} ${card(x[1],'s'+(x[0]===t.winner?' w':''))}</span>`).join('')}<b>${t.winner?NM[t.winner]+' won':'You won'}</b></div>`).join('')}</details>`:''}
+ <details ${z.kind==='card'?'open':''}><summary>Cards you haven’t seen</summary><div class="un">${Object.entries(z.unseen).map(([u,r])=>`<span>${SU[u]}</span><span>${r.join(' ')||'none'}</span>`).join('')}</div></details></div>
+ <h3 style="font-size:24px">The ${z.kind==='bid'?'bids':'cards'}, best first</h3>
+ <div class="key">${LN.map((l,i)=>`<span style="--c:var(--l${i})"><i></i>${l}</span>`).join('')}</div>
+ ${z.choices.map(c=>row(z,c)).join('')}
+ <div class="act"><button id="prev" aria-label="Previous situation">←</button><button id="next" aria-label="Next situation">→</button></div>`; }
+function go(n,top=true){ cur=n; drawSit(); drawList(); if(location.hash!=='#'+n) history.replaceState(null,'','#'+n); if(top){ const y=$('art').getBoundingClientRect().top+scrollY-12; if(scrollY>y) scrollTo(0,y); } }
+function step(d){ const L=list().length?list():S; let i=L.findIndex(z=>z.n===cur); i=i<0?0:(i+d+L.length)%L.length; go(L[i].n); }
+$('filters').innerHTML=[['k','Decision',[['','All'],['bid','Bidding'],['card','Playing a card']]],['n','Players',[['','All'],...[2,3,4,5,6].map(n=>[n,n+' players'])]]].map(([k,n,o])=>`<label><span>${n}</span><select data-f="${k}">${o.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></label>`).join('')+'<label style="grid-column:1/-1"><span>Go to</span><select id="jump"></select></label>';
+$('filters').addEventListener('change',e=>{ if(e.target.id==='jump') return go(+e.target.value); F[e.target.dataset.f]=e.target.value; const L=list(); if(L.length&&!L.some(z=>z.n===cur)) go(L[0].n,false); else drawList(); });
+$('list').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) go(+b.dataset.n); });
+$('art').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b?.id==='prev') step(-1); else if(b?.id==='next') step(1); });
+addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if(e.key==='ArrowLeft') step(-1); else if(e.key==='ArrowRight') step(1); });
+const fromHash=()=>{ const n=+location.hash.slice(1); return S.some(z=>z.n===n)?n:null; };
+addEventListener('hashchange',()=>{ const n=fromHash(); if(n&&n!==cur) go(n); });
+go(fromHash()||S[0].n,false);
+}</script></body></html>
