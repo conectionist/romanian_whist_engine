@@ -249,8 +249,8 @@ cmake --build --preset release --target reckoner_check
 build-release/tests/reckoner_check run result.txt
 ```
 
-The full run takes over an hour on the two threads it uses by default, and the situations alone
-(`--situations-only`) about two minutes. It writes the result file, and prints a report with the
+The full run takes about four hours on the two threads it uses by default, and the situations alone
+(`--situations-only`) about four minutes. It writes the result file, and prints a report with the
 share of each level's choices that has each label next to its target, and the average points by
 table and by number of players. `reckoner_check --help` lists the other options.
 
@@ -930,7 +930,7 @@ whatever you set up before the call, because nothing else will.
 | `LowRiskStrategy` | Bids the tricks its hand will take whether it wants them or not — usually 0 — then plays to that bid: takes tricks as cheaply as it can while it still owes some, and ducks every trick after that |
 | `DuckingStrategy` | Bids 0 come what may and never chases a trick, dumping its highest cards at the moments they cannot win |
 | `CyborgStrategy` | Counts every card played and prices each one exactly, then bids for the best expected score and plays to hit that bid. Rule-based and deterministic, with one strength; about half a microsecond a decision. **Needs registering as an observer — see below.** |
-| `ReckonerStrategy` | Counts every card played and searches imagined deals before each decision. Four presets, `Alpha` to `Delta`, that differ in how many deals they sample, how much they weigh the opponents' points and how often they settle for a choice that is not the best; the names are neutral, not a difficulty ladder: `Alpha` is the weakest and `Beta` comes next, but `Gamma` and `Delta` are about equally strong. **Needs registering as an observer — see below.** |
+| `ReckonerStrategy` | Counts every card played and searches imagined deals before each decision. Four presets, `Alpha` to `Delta`, that differ in how many deals they sample, how much they weigh the opponents' points and how often they settle for a choice that is not the best; the names are neutral, and in measured games they rank from `Alpha`, the weakest, through `Beta` and `Gamma` to `Delta`, the strongest. **Needs registering as an observer — see below.** |
 
 The two low-risk strategies share their judgement calls through
 `<romanian_whist/strategies/TrickHeuristics.h>`, which is public — reuse it rather than

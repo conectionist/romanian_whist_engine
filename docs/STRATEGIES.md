@@ -183,11 +183,11 @@ of them, the Reckoner keeps a model of the whole round — every card played, wh
 void in which suit, what everyone bid — and searches over deals consistent with it before
 each decision.
 
-Four presets, which differ only in the numbers behind them. Their names are deliberately
-neutral, not a difficulty ladder. All four keep the model of the whole round. They differ in
-how many deals they sample, how much they weigh the opponents' points, and how often they settle
-for a choice that is not the best. In measured games `alpha()` is the weakest, `beta()` comes next,
-and `gamma()` and `delta()` are about equally strong (`docs/reckoner-measurements/`).
+Four presets, which differ only in the numbers behind them. Their names are deliberately neutral.
+All four keep the model of the whole round. They differ in how many deals they sample, how much they
+weigh the opponents' points, and how often they settle for a choice that is not the best. In
+measured games they rank from `alpha()`, the weakest, through `beta()` and `gamma()` to `delta()`,
+the strongest (`docs/reckoner-measurements/`).
 
 For each card or bid it can play, the Reckoner plays out the rest of the round over the sampled
 deals and gives the choice a label from the results: wrong, probably bad, arguable, reasonably

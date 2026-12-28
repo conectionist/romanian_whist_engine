@@ -801,8 +801,8 @@ about half the time and a reasonably good one otherwise. Beta simulates as many 
 opponents' play into account and settles for a reasonably good choice. Gamma is the target "skilled
 human" setting and plays the best choice 60% of the time and a reasonably good one otherwise. Delta
 samples more deals, weighs the opponents' points more and always plays the best choice. In measured
-games Alpha is the weakest, Beta comes next, and Gamma and Delta are about equally strong, which is
-why the presets carry neutral names rather than difficulty labels.
+games they rank from Alpha, the weakest, through Beta and Gamma to Delta, the strongest; their names
+stay neutral rather than difficulty labels.
 
 Tuning method: round-robin tournaments of ≥ 5,000 rounds per configuration, fixed RNG seeds,
 coordinate-descent on one knob at a time, metric = mean points per round at a mixed table

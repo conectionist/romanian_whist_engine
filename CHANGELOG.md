@@ -232,8 +232,10 @@ Removed, below, for what to write instead.
   against its mistakes, as a choice a level's own deals call arguable or reasonably good is often
   probably bad. In the reviewed situations Alpha's mistakes fall from 7.6% to 4.6%, within its 5%
   limit, and Beta's from 2.8% to 2.5%; Gamma's rise from 1.4% to 1.8%, as it now settles for a
-  reasonably good choice 40% of the time. Their other numbers are as before, except Gamma's and
-  Delta's `K_play` (above).
+  reasonably good choice 40% of the time. In measured games Alpha gains about 7 points a game and
+  Beta about 1, beyond the margin, and Gamma loses about 4, so the levels now rank from Alpha to
+  Delta, with Delta about 5 points ahead of Gamma. Their other numbers are as before, except Gamma's
+  and Delta's `K_play` (above).
 - **A simulating level looks at every card.** It used to drop the cards that win the trick when it
   needed no more tricks, and the cards that lose it when it needed every one left, before it
   compared them. Such a card can now be labelled, so the level can tell it is bad. Cards that are
