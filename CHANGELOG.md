@@ -3,7 +3,7 @@
 This project follows [Semantic Versioning](https://semver.org/). The version lives in
 `CMakeLists.txt` and reaches consumers as `romanian_whist::VersionString`.
 
-## Unreleased
+## 7.0.0
 
 **The Reckoner's random moves and six of its `ReckonerKnobs` fields are gone, which breaks source
 compatibility for code that sets or reads them.** Each level now labels the cards or bids it can
@@ -12,6 +12,13 @@ its three new percentages say. It never plays a wrong or probably bad choice on 
 simulates deals too. `ReckonerTracker::scoreLeaderSeat` also has a new type, and
 `OpponentModel::isDeterministic` is gone, which can break code that reads them. See Changed and
 Removed, below, for what to write instead.
+
+Gamma and Delta no longer bid far too high, and the Reckoner's simulations play closer to the truth:
+the players it simulates keep the winners they still need, it plans its own later cards, Gamma and
+Delta judge a bid by how they will play it, and it reads the other players' hands and bids more
+truly. A Reckoner that missed the start of a round no longer hangs. In measured games the four
+levels now rank from Alpha to Delta. Games with a Reckoner play out differently; the other
+strategies play as before.
 
 ### Added
 
