@@ -27,7 +27,9 @@ Removed, below, for what to write instead.
   one of six labels (`ChoiceLabel`: wrong, probably bad, arguable, reasonably good, best, always
   right) from its `ChoiceEstimate`, which holds the points it scores, how often it makes the bid and
   whether it makes it in every deal. `pickChoice()` plays one of them by the `LabelPercentages`.
-  `DealTally` adds up the deals a choice was simulated in.
+  `DealTally` adds up the deals a choice was simulated in. `replayPlayable()` calls back for each
+  choice that `pickChoice()` can play and that has not been simulated again yet, until there is
+  none.
 - **`ReckonerTracker::streakAtStake()`**: true when one more exact bid or one more miss would
   complete a run of five. The labels count the streak bonus in only then.
 - **`BasePolicy::fitToNeed()`**: of the cards that can't win the trick, the one whose loss leaves
