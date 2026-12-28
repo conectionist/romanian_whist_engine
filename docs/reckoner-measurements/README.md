@@ -23,6 +23,7 @@ Ducking, beginners, and a mix):
 | 8c. In the simulated rounds, it plans its own later cards | [8c-look-ahead.txt](8c-look-ahead.txt) | 80.2 | 93.6 | 105.7 | 106.4 |
 | 8d. Every deal that fits what it knows counts the same | [8d-closer-to-the-truth.txt](8d-closer-to-the-truth.txt) | 80.5 | 93.8 | 105.5 | 106.6 |
 | 8e. Its most promising bids are simulated as it will play them | [8e-bid-look-ahead.txt](8e-bid-look-ahead.txt) | 80.5 | 93.8 | 107.1 | 107.7 |
+| 8f. The levels' percentages set again | [8f-percentages.txt](8f-percentages.txt) | 87.7 | 94.6 | 102.8 | 107.7 |
 
 Steps 4 and 6 made things worse and were taken back, so they have no result here. The smaller faults listed in issue #81
 are named by their issue number. #88 (nobody leads the score while the top is shared) has no row, because it hardly
@@ -86,6 +87,18 @@ better and 5 worse; none of the worse ones is probably bad. In reviewed 65, Gamm
 tries of 50 and Delta in 38, against 20 and 17, and the best 7 falls to 5 and 4 tries. A full measurement now takes 3 h
 56 min, against 2 h 55 min for 8d.
 
+8f sets the levels' percentages (arguable/reasonably good/best) again, after the fixes of step 8: Alpha 45/55/0, against
+100/0/0, Beta 0/100/0, against 5/95/0, and Gamma 0/40/60, against 0/0/100; Delta keeps 0/0/100. A choice a level's own
+deals call arguable or reasonably good is often one this tool calls probably bad, so the percentages weigh the target
+shares against mistakes. Gamma and Delta now also simulate with the look-ahead every bid they can play, not only the two
+most promising. Against 8e, Alpha gains 7.22 points a game and Beta 0.85, beyond margins of 0.73 and 0.38, and Gamma
+loses 4.29, beyond a margin of 0.63; Delta's +0.01 could be luck. In 8-1-8, Alpha gains 9.11 and Beta 1.27, and Gamma
+loses 5.86, beyond margins of 2.18, 1.26 and 1.90; Delta's −0.01 could be luck. The levels now rank in points from Alpha
+to Delta, and Delta leads Gamma by 5.0 points a game, against 0.7. Alpha's mistakes on the reviewed list fall to 4.6%,
+within its limit of 5%, and Beta's to 2.5%; Gamma's rise to 1.8%, as it settles for a reasonably good choice 40% of the
+time. On the random list 16 of Alpha's most frequent choices get better and 5 worse, and 5 of Gamma's better and 7
+worse, none of them to a probably bad one. A full measurement takes 3 h 59 min.
+
 Beta loses points in step 7 on purpose: it now settles for a reasonably good choice most of the time, where it used to
 try for its best one and play at random now and then. Alpha settles for less too, but its random moves cost it more.
 
@@ -106,6 +119,7 @@ situations / on the random ones:
 | 8c. In the simulated rounds, it plans its own later cards | 7.0% / 2.4% | 3.5% / 0.6% | 2.6% / 0.6% | 2.8% / 0.5% |
 | 8d. Every deal that fits what it knows counts the same | 7.6% / 2.7% | 2.8% / 0.7% | 1.4% / 0.6% | 1.6% / 0.5% |
 | 8e. Its most promising bids are simulated as it will play them | 7.6% / 2.7% | 2.8% / 0.7% | 1.4% / 0.3% | 1.6% / 0.4% |
+| 8f. The levels' percentages set again | 4.6% / 1.6% | 2.5% / 0.5% | 1.8% / 0.4% | 1.6% / 0.4% |
 | Target | at most 5% | at most 1% | 0% | 0% |
 
 The result files hold much more than this. `reckoner_check compare` shows it for two or three of them.

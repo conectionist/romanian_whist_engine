@@ -27,7 +27,9 @@ Removed, below, for what to write instead.
   one of six labels (`ChoiceLabel`: wrong, probably bad, arguable, reasonably good, best, always
   right) from its `ChoiceEstimate`, which holds the points it scores, how often it makes the bid and
   whether it makes it in every deal. `pickChoice()` plays one of them by the `LabelPercentages`.
-  `DealTally` adds up the deals a choice was simulated in.
+  `DealTally` adds up the deals a choice was simulated in. `replayPlayable()` calls back for each
+  choice that `pickChoice()` can play and that has not been simulated again yet, until there is
+  none.
 - **`ReckonerTracker::streakAtStake()`**: true when one more exact bid or one more miss would
   complete a run of five. The labels count the streak bonus in only then.
 - **`BasePolicy::fitToNeed()`**: of the cards that can't win the trick, the one whose loss leaves
@@ -37,7 +39,7 @@ Removed, below, for what to write instead.
   tricks are left (6), each card played out on `ownLookAheadDeals` deals (4). With 0 tricks the
   base policy plays them all.
 - **`ReckonerKnobs::bidLookAheadBids` and `bidLookAheadDeals`**: after a bid's simulation, the
-  `bidLookAheadBids` bids with the most points (2), and any bid that then comes out ahead, are
+  `bidLookAheadBids` bids with the most points (2), and any bid the level can then play, are
   simulated again on the first `bidLookAheadDeals` of its deals (200), the Reckoner's own cards
   from that look-ahead. `alpha()`
   and `beta()` set 0 bids, which leaves every bid to the base policy.
@@ -178,9 +180,9 @@ Removed, below, for what to write instead.
   off the forbidden bid. Together with the two fixes above, no level's points change beyond the
   margin, in 1-8-1 or 8-1-8. In one reviewed situation Beta, Gamma and Delta now play the best card
   most of the time, where they played a probably bad one, so Gamma's and Delta's mistakes on the
-  reviewed list fall from 2.6% and 2.8% to 1.4% and 1.6%. Alpha, which plays an arguable choice
-  whenever it finds one, now plays the probably bad card there more often, as its estimate now puts
-  the best card first. Games with a Reckoner play out differently, so Beta's pinned scores in
+  reviewed list fall from 2.6% and 2.8% to 1.4% and 1.6%. Alpha, which then played an arguable
+  choice whenever it found one, played the probably bad card there more often, as its estimate now
+  puts the best card first. Games with a Reckoner play out differently, so Beta's pinned scores in
   `ReckonerStrategyTests.cpp` and the Reckoner's line in `docs/STRATEGIES.md` move.
 
 ### Changed
@@ -203,34 +205,39 @@ Removed, below, for what to write instead.
   random situations. Beta loses about 7, because it now settles for less on purpose. Gamma gains
   0.5 and Delta 1.1 (`docs/reckoner-measurements/`).
 - **Alpha simulates.** It samples 60 deals for a card and 100 for a bid, as Beta does, in place of
-  answering from the rule-based policy alone; its percentages are 100, 0 and 0, so it plays an
-  arguable choice whenever there is one. `K_play` or `K_bid` set to 0 still gives the policy's own
-  card or the bid from the hand's estimate, at any level.
-- **In the rounds it simulates for a card, the Reckoner plans its own later cards.** The base
-  policy played them, and it can't plan: even with every card known it could cash its winners in
-  the wrong order. In the last six tricks, each of its cards is now played out on four deals of the
-  cards it can't see, and the one with the most points is played. Bids are simulated as before,
-  except Gamma's and Delta's two most promising (below).
-  Gamma and Delta simulate a card over half the deals, `K_play` 100 and 200, and so does a
-  default `ReckonerKnobs{}`, which has Gamma's numbers; with a quarter, Gamma lost points at the
-  larger tables. Alpha and Beta keep 60, as with fewer deals they could play a card certain to
-  miss the bid. Gamma and Delta gain about 1 point a game, beyond the margin, and the reviewed
-  situation in which every card can be worked out is now right at every level. A card takes
-  longer to choose: Delta's slowest case, the first lead of an 8-card round at 6 players, now
-  takes about 0.18 s, against 0.03 s.
-- **Gamma and Delta judge their two most promising bids by how they will play them.** A bid was
-  simulated with the base policy for every card, which plays a bid that needs careful play worse
-  than the Reckoner does. Holding the ace, king, jack and 10 of spades against only the queen and
-  the 9, with no trump, it ducked with spades it could never get the lead back to cash, so 4 looked
-  no likelier than 6, where careful play makes 4 in 86% of the deals and 6 in 32%. The two bids with
-  the most points, and any other that then comes out ahead, are now simulated again on 200 of the
-  same deals, with the Reckoner's own cards in the last six tricks from the look-ahead it uses for a
-  card. Alpha and Beta bid as before. Gamma gains about 1.5 points a game and Delta about 1.1,
-  beyond the margin, and their mistakes on the random list fall from 0.6% and 0.5% to 0.3% and 0.4%.
-  A bid takes longer: Delta's slowest, 8 cards at 6 players, about 0.1 s against 0.05 s.
-- **The presets set the percentages**: Alpha 100, 0 and 0, with `margin` 0.3; Beta 5, 95 and 0,
-  `margin` 0.3; Gamma and Delta 0, 0 and 100. Their other numbers are as before, except Gamma's and
-  Delta's `K_play` (above).
+  answering from the rule-based policy alone; its percentages are 45, 55 and 0, so it plays an
+  arguable choice about half the time when there is one. `K_play` or `K_bid` set to 0 still gives
+  the policy's own card or the bid from the hand's estimate, at any level.
+- **In the rounds it simulates for a card, the Reckoner plans its own later cards.** The base policy
+  played them, and it can't plan: even with every card known it could cash its winners in the wrong
+  order. In the last six tricks, each of its cards is now played out on four deals of the cards it
+  can't see, and the one with the most points is played. Bids are simulated as before, except the
+  ones Gamma and Delta can play (below). Gamma and Delta simulate a card over half the deals,
+  `K_play` 100 and 200, and so does a default `ReckonerKnobs{}`, which has Gamma's numbers but
+  always plays the best choice; with a quarter, Gamma lost points at the larger tables. Alpha and
+  Beta keep 60, as with fewer deals they could play a card certain to miss the bid. Gamma and Delta
+  gain about 1 point a game, beyond the margin, and the reviewed situation in which every card can
+  be worked out is now right at every level. A card takes longer to choose: Delta's slowest case,
+  the first lead of an 8-card round at 6 players, now takes about 0.18 s, against 0.03 s.
+- **Gamma and Delta judge the bids they can play by how they will play them.** A bid was simulated
+  with the base policy for every card, which plays a bid that needs careful play worse than the
+  Reckoner does. Holding the ace, king, jack and 10 of spades against only the queen and the 9, with
+  no trump, it ducked with spades it could never get the lead back to cash, so 4 looked no likelier
+  than 6, where careful play makes 4 in 86% of the deals and 6 in 32%. The two bids with the most
+  points, and any other the level can then play, are now simulated again on 200 of the same deals,
+  with the Reckoner's own cards in the last six tricks from the look-ahead it uses for a card. Alpha
+  and Beta bid as before. Gamma gains about 1.5 points a game and Delta about 1.1, beyond the
+  margin, and their mistakes on the random list fall from 0.6% and 0.5% to 0.3% and 0.4%. A bid
+  takes longer: Delta's slowest, 8 cards at 6 players, about 0.1 s against 0.05 s.
+- **The presets set the percentages**: Alpha 45, 55 and 0, with `margin` 0.3; Beta 0, 100 and 0,
+  `margin` 0.3; Gamma 0, 40 and 60; Delta 0, 0 and 100. They weigh each level's target shares
+  against its mistakes, as a choice a level's own deals call arguable or reasonably good is often
+  probably bad. In the reviewed situations Alpha's mistakes fall from 7.6% to 4.6%, within its 5%
+  limit, and Beta's from 2.8% to 2.5%; Gamma's rise from 1.4% to 1.8%, as it now settles for a
+  reasonably good choice 40% of the time. In measured games Alpha gains about 7 points a game and
+  Beta about 1, beyond the margin, and Gamma loses about 4, so the levels now rank from Alpha to
+  Delta, with Delta about 5 points ahead of Gamma. Their other numbers are as before, except Gamma's
+  and Delta's `K_play` (above).
 - **A simulating level looks at every card.** It used to drop the cards that win the trick when it
   needed no more tricks, and the cards that lose it when it needed every one left, before it
   compared them. Such a card can now be labelled, so the level can tell it is bad. Cards that are

@@ -28,8 +28,8 @@ struct ReckonerKnobs
     unsigned int ownLookAheadDeals = 4;
 
     // A bid is first simulated with the base policy. Then this many bids with the most points, and
-    // any bid that then comes out ahead, are simulated again with the look-ahead, on this many of
-    // the same deals. 0 for any of these four knobs leaves bids to the base policy.
+    // any bid the level can then play, are simulated again with the look-ahead, on this many of the
+    // same deals. 0 for any of these four knobs leaves bids to the base policy.
     unsigned int bidLookAheadBids = 2;
     unsigned int bidLookAheadDeals = 200;
 
@@ -49,8 +49,8 @@ struct ReckonerKnobs
         k.lambdaDefault = 0.0f;
         k.lambdaLeader = 0.0f;
         k.margin = 0.3f;
-        k.arguablePercent = 100.0f;
-        k.reasonablyGoodPercent = 0.0f;
+        k.arguablePercent = 45.0f;
+        k.reasonablyGoodPercent = 55.0f;
         k.bestPercent = 0.0f;
         return k;
     }
@@ -65,8 +65,8 @@ struct ReckonerKnobs
         k.lambdaDefault = 0.15f;
         k.lambdaLeader = 0.15f;
         k.margin = 0.3f;
-        k.arguablePercent = 5.0f;
-        k.reasonablyGoodPercent = 95.0f;
+        k.arguablePercent = 0.0f;
+        k.reasonablyGoodPercent = 100.0f;
         k.bestPercent = 0.0f;
         return k;
     }
@@ -83,8 +83,8 @@ struct ReckonerKnobs
         k.lambdaLeader = 0.50f;
         k.margin = 0.15f;
         k.arguablePercent = 0.0f;
-        k.reasonablyGoodPercent = 0.0f;
-        k.bestPercent = 100.0f;
+        k.reasonablyGoodPercent = 40.0f;
+        k.bestPercent = 60.0f;
         return k;
     }
 

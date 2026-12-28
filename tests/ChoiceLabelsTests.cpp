@@ -32,6 +32,22 @@ std::vector<ChoiceLabel> labels(const std::vector<ChoiceEstimate>& choices, floa
     return labelChoices(choices, margin, streakAtStake);
 }
 
+// The choices replayPlayable() replays, in order, when a replay gives choice i the estimate
+// `after[i]`.
+std::vector<std::size_t> replaysOf(std::vector<ChoiceEstimate> choices, std::vector<bool> replayed,
+                                   const LabelPercentages& percentages,
+                                   const std::vector<ChoiceEstimate>& after)
+{
+    std::vector<std::size_t> calls;
+    replayPlayable(choices, replayed, percentages, 0.0f, noStreak, [&](std::size_t i)
+    {
+        calls.push_back(i);
+        choices[i] = after[i];
+    });
+
+    return calls;
+}
+
 using L = ChoiceLabel;
 } // namespace
 
@@ -555,5 +571,65 @@ TEST_CASE("pickChoice: the base policy's card is kept unless the winner is ahead
 
         CHECK(pick(withWinnerValue(5.25f), twoGood, { 0.0f, 100.0f, 0.0f }, rng, 0.5f, 0) == 0);
         CHECK(pick(withWinnerValue(5.5f), twoGood, { 0.0f, 100.0f, 0.0f }, rng, 0.5f, 0) == 1);
+    }
+}
+
+TEST_CASE("replayPlayable: every choice the percentages can play is replayed, and no other",
+          "[reckoner][labels]")
+{
+    // The best choice was replayed already; the others are reasonably good, arguable and probably
+    // bad. A replay leaves every estimate as it was.
+    const std::vector<ChoiceEstimate> choices = { choice(10.0f, 0.9f), choice(9.5f, 0.9f),
+                                                  choice(8.0f, 0.9f), choice(4.0f, 0.9f) };
+    const std::vector<bool> replayed = { true, false, false, false };
+    REQUIRE(labels(choices)
+            == std::vector<ChoiceLabel>{ L::Best, L::ReasonablyGood, L::Arguable, L::ProbablyBad });
+
+    CHECK(replaysOf(choices, replayed, { 0.0f, 0.0f, 100.0f }, choices).empty());
+    CHECK(replaysOf(choices, replayed, { 0.0f, 100.0f, 0.0f }, choices)
+          == std::vector<std::size_t>{ 1 });
+    CHECK(replaysOf(choices, replayed, { 0.0f, 40.0f, 60.0f }, choices)
+          == std::vector<std::size_t>{ 1 });
+    CHECK(replaysOf(choices, replayed, { 45.0f, 55.0f, 0.0f }, choices)
+          == std::vector<std::size_t>{ 1, 2 });
+
+    SECTION("and each one replayed is marked")
+    {
+        std::vector<ChoiceEstimate> estimates = choices;
+        std::vector<bool> marks = replayed;
+        replayPlayable(estimates, marks, { 45.0f, 55.0f, 0.0f }, 0.0f, noStreak,
+                       [](std::size_t) {});
+
+        CHECK(marks == std::vector<bool>{ true, true, true, false });
+    }
+}
+
+TEST_CASE("replayPlayable: a choice that a replay puts ahead is replayed too", "[reckoner][labels]")
+{
+    // Each replay lowers the best choice below the next one, until the last one stays ahead.
+    const std::vector<ChoiceEstimate> choices = { choice(10.0f, 0.9f), choice(9.5f, 0.9f),
+                                                  choice(9.0f, 0.9f) };
+    const std::vector<ChoiceEstimate> after = { choice(7.0f, 0.9f), choice(8.0f, 0.9f),
+                                                choice(8.5f, 0.9f) };
+
+    CHECK(replaysOf(choices, { false, false, false }, { 0.0f, 0.0f, 100.0f }, after)
+          == std::vector<std::size_t>{ 0, 1, 2 });
+}
+
+TEST_CASE("replayPlayable: with a choice that is always right, only that one can be played",
+          "[reckoner][labels]")
+{
+    const std::vector<ChoiceEstimate> choices = { choice(10.0f, 0.9f), choice(6.0f, 1.0f, true) };
+    REQUIRE(labels(choices) == std::vector<ChoiceLabel>{ L::Best, L::AlwaysRight });
+
+    CHECK(replaysOf(choices, { false, false }, { 0.0f, 40.0f, 60.0f }, choices)
+          == std::vector<std::size_t>{ 1 });
+
+    SECTION("until a replay finds a deal it misses")
+    {
+        const std::vector<ChoiceEstimate> after = { choices[0], choice(6.0f, 0.8f) };
+
+        CHECK(replaysOf(choices, { false, false }, { 0.0f, 40.0f, 60.0f }, after)
+              == std::vector<std::size_t>{ 1, 0 });
     }
 }

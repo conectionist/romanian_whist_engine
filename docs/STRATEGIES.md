@@ -183,11 +183,11 @@ of them, the Reckoner keeps a model of the whole round — every card played, wh
 void in which suit, what everyone bid — and searches over deals consistent with it before
 each decision.
 
-Four presets, which differ only in the numbers behind them. Their names are deliberately
-neutral, not a difficulty ladder. All four keep the model of the whole round. They differ in
-how many deals they sample, how much they weigh the opponents' points, and how often they settle
-for a choice that is not the best. In measured games `alpha()` is the weakest, `beta()` comes next,
-and `gamma()` and `delta()` are about equally strong (`docs/reckoner-measurements/`).
+Four presets, which differ only in the numbers behind them. Their names are deliberately neutral.
+All four keep the model of the whole round. They differ in how many deals they sample, how much they
+weigh the opponents' points, and how often they settle for a choice that is not the best. In
+measured games they rank from `alpha()`, the weakest, through `beta()` and `gamma()` to `delta()`,
+the strongest (`docs/reckoner-measurements/`).
 
 For each card or bid it can play, the Reckoner plays out the rest of the round over the sampled
 deals and gives the choice a label from the results: wrong, probably bad, arguable, reasonably
@@ -198,14 +198,15 @@ plays the next better one.
 
 | Preset | Deals sampled per card | Deals sampled per bid | Notable |
 |---|---|---|---|
-| `ReckonerKnobs::alpha()` | 60 | 100 | Plays an arguable choice when there is one; ignores the opponents' points |
-| `ReckonerKnobs::beta()` | 60 | 100 | Plays a reasonably good choice 95% of the time and an arguable one 5% |
-| `ReckonerKnobs::gamma()` | 100 | 250 | Plays the best choice; weighs breaking the score leader's bid at double |
+| `ReckonerKnobs::alpha()` | 60 | 100 | Plays an arguable choice 45% of the time when there is one, and a reasonably good one 55%; ignores the opponents' points |
+| `ReckonerKnobs::beta()` | 60 | 100 | Plays a reasonably good choice when there is one |
+| `ReckonerKnobs::gamma()` | 100 | 250 | Plays the best choice 60% of the time, and a reasonably good one 40% when there is one; weighs breaking the score leader's bid at double |
 | `ReckonerKnobs::delta()` | 200 | 500 | Plays the best choice; weighs the opponents' points the most |
 
-`gamma()` and `delta()` then simulate their two most promising bids again on 200 of the deals,
-with their own later cards chosen by the same short look-ahead as in card play. The simple rules
-the simulation plays by would otherwise underrate a bid that needs careful play.
+`gamma()` and `delta()` then simulate their two most promising bids, and any other they can then
+play, again on 200 of the deals, with their own later cards chosen by the same short look-ahead as
+in card play. The simple rules the simulation plays by would otherwise underrate a bid that needs
+careful play.
 
 Every knob behind them is tabulated in
 [romanian-whist-reckoner-ai.md](romanian-whist-reckoner-ai.md) §9. A decision costs more the

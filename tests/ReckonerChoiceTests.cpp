@@ -310,7 +310,7 @@ TEST_CASE("Reckoner levels: without a simulation the simple rule answers and no 
 TEST_CASE("Reckoner levels: a level that plays the best choice draws only what the sampler does",
           "[reckoner][labels]")
 {
-    const ReckonerKnobs knobs = ReckonerKnobs::gamma();
+    const ReckonerKnobs knobs = ReckonerKnobs::delta();
 
     SECTION("a card")
     {
