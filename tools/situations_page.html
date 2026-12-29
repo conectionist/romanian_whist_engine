@@ -105,10 +105,10 @@ function seats(z){ const from=z.kind==='bid'?z.opener:z.leader,on=Object.fromEnt
   return `<div class="seat ${p?'':'me'}"><b>${NM[p]}</b><small>${said}</small>${z.kind==='card'?(p?card(on[p]):'<span class="card x">you</span>'):''}</div>`; }).join(''); }
 function row(z,c){ const lead=z.kind==='bid'?`<span class="num">${c.c}</span>`:card(c.c);
  const odds=`<div class="odds">${c.makes===null?'':`<div class="b"><i style="width:${c.makes}%"></i></div>${c.makesText} make the bid, `}${c.pointsText} points on average</div>`;
- const lv=`<div class="lv" aria-label="How often each level chose it">${LV.map((l,i)=>`<span>${l}</span><div class="b"><i style="width:${c.levels[i]}%"></i></div><span class="p">${c.levels[i]}%</span>`).join('')}</div>`;
+ const lv=`<div class="lv" role="group" aria-label="How often each level chose it">${LV.map((l,i)=>`<span>${l}</span><div class="b"><i style="width:${c.levels[i]}%"></i></div><span class="p">${c.levels[i]}%</span>`).join('')}</div>`;
  return `<div class="ch">${lead}<div class="lb" style="--c:var(--l${c.l})"><i></i><span>${LN[c.l]}${c.why?`<span class="why">${E(c.why)}</span>`:''}</span></div>${odds}${lv}</div>`; }
 function drawSit(){ const z=S.find(x=>x.n===cur);
- $('art').innerHTML=`<div class="meta"><span>Situation ${z.n} of ${S.length}</span><span>${z.kind==='bid'?'Bidding':'Playing a card'}</span><span>${z.players} players</span><span>${z.cards} card${z.cards>1?'s':''} each</span></div>
+ $('art').innerHTML=`<div class="meta"><span>Situation ${z.n}${S.indexOf(z)+1===z.n?` of ${S.length}`:` (${S.indexOf(z)+1} of ${S.length})`}</span><span>${z.kind==='bid'?'Bidding':'Playing a card'}</span><span>${z.players} players</span><span>${z.cards} card${z.cards>1?'s':''} each</span></div>
  <h2>${E(z.title)}</h2>
  <div class="felt"><div class="top"><span class="goal">${E(z.goal)}</span><span class="trump">${z.trump?`Trump, turned up ${card(z.trump,'s')}`:'No trump: the whole deck is dealt'}</span></div>
  <div class="seats">${seats(z)}</div>
@@ -123,7 +123,10 @@ function go(n,top=true){ const f=document.activeElement,inList=$('list').contain
  cur=n; drawSit(); drawList(); if(location.hash!=='#'+n) history.replaceState(null,'','#'+n); if(top){ const y=$('art').getBoundingClientRect().top+scrollY-12; if(scrollY>y) scrollTo(0,y); }
  // The old button is gone, so keyboard focus moves to the one that took its place.
  const g=inList?$('list').querySelector('[aria-current]'):id?$(id):null; g?.focus({preventScroll:true}); }
-function step(d){ const L=list().length?list():S; let i=L.findIndex(z=>z.n===cur); i=i<0?0:(i+d+L.length)%L.length; go(L[i].n); }
+function step(d){ const L=list().length?list():S; let i=L.findIndex(z=>z.n===cur);
+ // "Go to" can show a situation the filters leave out: step to the nearest match on that side.
+ if(i<0){ const at=S.findIndex(z=>z.n===cur); i=d>0?L.findIndex(z=>S.indexOf(z)>at):L.findLastIndex(z=>S.indexOf(z)<at); if(i<0) i=d>0?0:L.length-1; }
+ else i=(i+d+L.length)%L.length; go(L[i].n); }
 $('filters').innerHTML=[['k','Decision',[['','All'],['bid','Bidding'],['card','Playing a card']]],['n','Players',[['','All'],...[2,3,4,5,6].map(n=>[n,n+' players'])]]].map(([k,n,o])=>`<label><span>${n}</span><select data-f="${k}">${o.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></label>`).join('')+'<label style="grid-column:1/-1"><span>Go to</span><select id="jump"></select></label>';
 $('filters').addEventListener('change',e=>{ if(e.target.id==='jump') return go(+e.target.value); F[e.target.dataset.f]=e.target.value; const L=list(); if(L.length&&!L.some(z=>z.n===cur)) go(L[0].n,false); else drawList(); });
 $('list').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) go(+b.dataset.n); });

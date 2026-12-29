@@ -68,16 +68,35 @@ def read_reviewed():
 
 def read_referee():
     numbers, current = {}, None
-    for line in REFEREE.read_text(encoding="utf-8").splitlines():
-        if not line.strip() or line.startswith("#"):
+    for line_number, raw in enumerate(REFEREE.read_text(encoding="utf-8").splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
             continue
-        number = re.fullmatch(r"situation (\d+)", line)
+        where = f"referee.txt:{line_number}"
+        number = re.fullmatch(r"situation\s+(\d+)", line)
         if number:
-            current = numbers.setdefault(int(number.group(1)), {})
+            if int(number.group(1)) in numbers:
+                fail(f"{where}: situation {number.group(1)} appears twice")
+            current = numbers[int(number.group(1))] = {}
             continue
-        choice, makes, points, *reason = line.split(" ", 3)
-        current[choice] = {"makes": float(makes.rstrip("%")), "points": float(points), "reason": " ".join(reason)}
+        parts = re.fullmatch(r"(\S+)\s+(\d+(?:\.\d+)?)%\s+([+-]?\d+(?:\.\d+)?)(?:\s+(.*))?", line)
+        if current is None or not parts:
+            fail(f"{where}: expected 'situation N' or '<choice> <makes>% <points> [reason]'")
+        choice, makes, points, reason = parts.groups()
+        if choice in current:
+            fail(f"{where}: choice {choice} appears twice")
+        current[choice] = {"makes": float(makes), "points": float(points), "reason": reason or ""}
     return numbers
+
+
+def fingerprint(path):
+    """reckoner_check's fingerprint of a situations file: FNV-1a over its bytes, CRLF read as LF."""
+    data, value = path.read_bytes(), 14695981039346656037
+    for i, byte in enumerate(data):
+        if byte == 13 and data[i + 1:i + 2] == b"\n":
+            continue
+        value = ((value ^ byte) * 1099511628211) & 0xFFFFFFFFFFFFFFFF
+    return f"{value:016x}"
 
 
 def read_measurement():
@@ -92,10 +111,15 @@ def read_measurement():
                  "Set MEASURED to that result's commit, version and date.")
         if words[0] == "list":
             in_reviewed = words[1] == "reviewed"
+            if in_reviewed and words[2:4] != ["fingerprint", fingerprint(REVIEWED)]:
+                fail(f"reviewed.txt has changed since {MEASUREMENT.name} was measured, so its counts may belong to "
+                     "other labels. Measure it again and point MEASUREMENT and MEASURED at the result.")
         elif not in_reviewed:
             continue
         elif words[0] == "situation":
-            current = chosen.setdefault(int(words[1]), {"title": ""})
+            if int(words[1]) in chosen:
+                fail(f"{MEASUREMENT.name}: situation {words[1]} appears twice in the reviewed list")
+            current = chosen[int(words[1])] = {"title": ""}
         elif words[0] == "title":
             current["title"] = line[len("title "):]
         elif words[0] == "choices":
@@ -237,7 +261,8 @@ def rounded(value, places=0):
 
 
 def percent(value):
-    return f"{rounded(value)}%" if value >= 1 or value == 0 else f"{rounded(value, 1)}%"
+    """Whole percent, with one decimal near 0 and 100, so only a certain result reads as 0% or 100%."""
+    return f"{rounded(value, 1 if 0 < value < 1 or 99.5 <= value < 100 else 0)}%"
 
 
 def signed(value):
@@ -312,16 +337,24 @@ def html(data, totals):
     payload = {"situations": data, "totals": totals, "measured": {**MEASURED, "file": MEASUREMENT.name}}
     text = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     marker = "const DATA=/*DATA*/null;"
-    if page.count(marker) != 1:
-        fail(f"{TEMPLATE.name} needs exactly one line {marker}")
-    return page.replace(marker, f"const DATA={text};")
+    note = re.compile(r"<!-- The template of .*? -->")
+    if page.count(marker) != 1 or len(note.findall(page)) != 1:
+        fail(f"{TEMPLATE.name} needs exactly one line {marker} and one comment '<!-- The template of ... -->'")
+    written = ("<!-- Written by tools/situations.py from tools/situations_page.html, tests/reckoner_check/reviewed.txt,\n"
+               "     referee.txt and a reckoner_check result. Edit those and run the script; don't edit this file. -->")
+    return note.sub(lambda _: written, page).replace(marker, f"const DATA={text};")
 
 
 def main():
     referee = read_referee()
     chosen = read_measurement()
+    reviewed = read_reviewed()
+    for name, numbers in (("referee.txt", referee), (MEASUREMENT.name, chosen)):
+        extra = sorted(set(numbers) - {situation["n"] for situation in reviewed})
+        if extra:
+            fail(f"{name} has situations reviewed.txt doesn't: {', '.join(map(str, extra))}")
     data = []
-    for situation in read_reviewed():
+    for situation in reviewed:
         number = situation["n"]
         if number not in referee or number not in chosen:
             fail(f"situation {number} is missing from {'referee.txt' if number not in referee else MEASUREMENT.name}")

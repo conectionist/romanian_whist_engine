@@ -5,7 +5,8 @@ name: CI
 # tag rebuilt a commit master had already built. A branch with no PR can still
 # be built by hand with "Run workflow".
 #
-# Markdown alone starts no run, except README.md: ReadmeQuickStartTests reads it.
+# Markdown alone starts no run, except README.md, which ReadmeQuickStartTests reads,
+# and docs/reckoner-situations/, which the situations job checks against its sources.
 # The order matters, as the last pattern a file matches decides.
 on:
   push:
