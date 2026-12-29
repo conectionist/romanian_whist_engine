@@ -14,11 +14,13 @@ on:
       - '**'
       - '!**/*.md'
       - 'README.md'
+      - 'docs/reckoner-situations/**'
   pull_request:
     paths:
       - '**'
       - '!**/*.md'
       - 'README.md'
+      - 'docs/reckoner-situations/**'
   workflow_dispatch:
 
 # A new push to a PR cancels that PR's older run. Runs on master are never

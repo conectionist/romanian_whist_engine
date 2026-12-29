@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- The template of docs/reckoner-situations/index.html: tools/situations.py puts the data in place of /*DATA*/null. -->
+<!-- The template of docs/reckoner-situations/index.html: tools/situations.py fills in the DATA line of the script. -->
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Reckoner's reviewed situations</title>
@@ -89,13 +89,12 @@ const NM=['You','Ana','Bogdan','Carmen','Doru','Elena'],LV=['Alpha','Beta','Gamm
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const red=c=>/[HD]$/.test(c),name=c=>c.slice(0,-1)+SU[c.slice(-1)];
 const card=(c,x='')=>c?`<span class="card ${red(c)?'r':''} ${x}" role="img" aria-label="${E(name(c))}">${c.slice(0,-1)}<i>${SU[c.slice(-1)]}</i></span>`:'<span class="card x">…</span>';
-const pct=v=>v>=1||v===0?Math.round(v)+'%':v.toFixed(1)+'%';
 const F={k:'',n:''};
 let cur=S[0].n;
 
 $('sub').textContent=`${S.length} decisions the Reckoner is judged by: every legal bid or card labelled from clearly wrong to clearly correct, the referee’s numbers for each, and how often each level chooses it.`;
 $('asof').innerHTML=`<b>The levels’ bars are from engine ${E(M.version)}, measured on ${E(M.date)}</b> (${E(M.file)}, ${S[0].tries} tries per situation). Keep them up to date: after a change to the Reckoner, measure it again, point <code>MEASUREMENT</code> and <code>MEASURED</code> in <code>tools/situations.py</code> at the result, and run the script.`;
-$('totals').innerHTML=`<tr><th>Level</th>${LN.map(l=>`<th class="num">${l}</th>`).join('')}</tr>`+LV.map(l=>`<tr><th>${l}</th>${DATA.totals[l].map(v=>`<td class="num">${v.toFixed(1)}%</td>`).join('')}</tr>`).join('');
+$('totals').innerHTML=`<tr><th>Level</th>${LN.map(l=>`<th class="num">${l}</th>`).join('')}</tr>`+LV.map(l=>`<tr><th>${l}</th>${DATA.totals[l].map(v=>`<td class="num">${v}</td>`).join('')}</tr>`).join('');
 
 const list=()=>S.filter(z=>(!F.k||z.kind===F.k)&&(!F.n||z.players==F.n));
 function drawList(){ $('list').innerHTML=list().map(z=>`<button data-n="${z.n}" ${z.n===cur?'aria-current="true"':''}><span class="no">${z.n}</span><span>${E(z.title)}</span></button>`).join('')||'<p>Nothing matches these filters.</p>';
@@ -105,7 +104,7 @@ function seats(z){ const from=z.kind==='bid'?z.opener:z.leader,on=Object.fromEnt
   const said=b===null?(p?'still to bid':'your bid?'):`bid ${b}`+(z.kind==='card'?`, has ${z.won[p]}`:'');
   return `<div class="seat ${p?'':'me'}"><b>${NM[p]}</b><small>${said}</small>${z.kind==='card'?(p?card(on[p]):'<span class="card x">you</span>'):''}</div>`; }).join(''); }
 function row(z,c){ const lead=z.kind==='bid'?`<span class="num">${c.c}</span>`:card(c.c);
- const odds=`<div class="odds">${c.makes===null?'':`<div class="b"><i style="width:${c.makes}%"></i></div>${pct(c.makes)} make the bid, `}${c.points>0?'+':c.points<0?'−':''}${Math.abs(c.points).toFixed(1)} points on average</div>`;
+ const odds=`<div class="odds">${c.makes===null?'':`<div class="b"><i style="width:${c.makes}%"></i></div>${c.makesText} make the bid, `}${c.pointsText} points on average</div>`;
  const lv=`<div class="lv" aria-label="How often each level chose it">${LV.map((l,i)=>`<span>${l}</span><div class="b"><i style="width:${c.levels[i]}%"></i></div><span class="p">${c.levels[i]}%</span>`).join('')}</div>`;
  return `<div class="ch">${lead}<div class="lb" style="--c:var(--l${c.l})"><i></i><span>${LN[c.l]}${c.why?`<span class="why">${E(c.why)}</span>`:''}</span></div>${odds}${lv}</div>`; }
 function drawSit(){ const z=S.find(x=>x.n===cur);
@@ -120,7 +119,10 @@ function drawSit(){ const z=S.find(x=>x.n===cur);
  <div class="key">${LN.map((l,i)=>`<span style="--c:var(--l${i})"><i></i>${l}</span>`).join('')}</div>
  ${z.choices.map(c=>row(z,c)).join('')}
  <div class="act"><button id="prev" aria-label="Previous situation">←</button><button id="next" aria-label="Next situation">→</button></div>`; }
-function go(n,top=true){ cur=n; drawSit(); drawList(); if(location.hash!=='#'+n) history.replaceState(null,'','#'+n); if(top){ const y=$('art').getBoundingClientRect().top+scrollY-12; if(scrollY>y) scrollTo(0,y); } }
+function go(n,top=true){ const f=document.activeElement,inList=$('list').contains(f),id=$('art').contains(f)&&f.id;
+ cur=n; drawSit(); drawList(); if(location.hash!=='#'+n) history.replaceState(null,'','#'+n); if(top){ const y=$('art').getBoundingClientRect().top+scrollY-12; if(scrollY>y) scrollTo(0,y); }
+ // The old button is gone, so keyboard focus moves to the one that took its place.
+ const g=inList?$('list').querySelector('[aria-current]'):id?$(id):null; g?.focus({preventScroll:true}); }
 function step(d){ const L=list().length?list():S; let i=L.findIndex(z=>z.n===cur); i=i<0?0:(i+d+L.length)%L.length; go(L[i].n); }
 $('filters').innerHTML=[['k','Decision',[['','All'],['bid','Bidding'],['card','Playing a card']]],['n','Players',[['','All'],...[2,3,4,5,6].map(n=>[n,n+' players'])]]].map(([k,n,o])=>`<label><span>${n}</span><select data-f="${k}">${o.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></label>`).join('')+'<label style="grid-column:1/-1"><span>Go to</span><select id="jump"></select></label>';
 $('filters').addEventListener('change',e=>{ if(e.target.id==='jump') return go(+e.target.value); F[e.target.dataset.f]=e.target.value; const L=list(); if(L.length&&!L.some(z=>z.n===cur)) go(L[0].n,false); else drawList(); });

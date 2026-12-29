@@ -19,7 +19,8 @@ For each choice:
 > **Keep the levels' columns up to date.**
 > They are from engine 7.0.0, measured on 28 December 2026 (8f-percentages.txt).
 > After a change to the Reckoner, measure it, point `MEASUREMENT` and `MEASURED` in `tools/situations.py` at the
-> new result, and run the script.
+> new result, and run the script. A change to `reviewed.txt` needs a new measurement too, and a new situation
+> also needs its referee lines added to [referee.txt](referee.txt) by hand: the referee isn't in this repository.
 
 ## How each level chooses on this list
 
@@ -123,7 +124,7 @@ For each choice:
 
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
-| 0 | Realistically best | 82% | +4.0 |  | 100% | 100% | 100% | 100% |
+| 0 | Realistically best | 83% | +4.0 |  | 100% | 100% | 100% | 100% |
 | 1 | Probably bad | 18% | +0.2 |  |  |  |  |  |
 
 ### 3. The highest trump
@@ -137,7 +138,7 @@ For each choice:
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | 1 | Clearly correct | 100% | +6.0 | Nothing can beat it. | 100% | 100% | 100% | 100% |
-| 0 | Clearly wrong | 0% | -1.0 | You're certain to win at least 1. |  |  |  |  |
+| 0 | Clearly wrong | 0% | −1.0 | You're certain to win at least 1. |  |  |  |  |
 
 ### 4. A low card against four opponents
 
@@ -150,7 +151,7 @@ For each choice:
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | 0 | Realistically best | 97% | +4.8 |  | 100% | 100% | 100% | 100% |
-| 1 | Probably bad | 3% | -0.8 |  |  |  |  |  |
+| 1 | Probably bad | 3% | −0.8 |  |  |  |  |  |
 
 ### 5. Someone already wants both tricks
 
@@ -163,8 +164,8 @@ For each choice:
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | 0 | Realistically best | 96% | +4.7 |  | 100% | 100% | 100% | 100% |
-| 1 | Probably bad | 14% | -0.0 |  |  |  |  |  |
-| 2 | Realistically wrong | 0% | -1.9 |  |  |  |  |  |
+| 1 | Probably bad | 14% | 0.0 |  |  |  |  |  |
+| 2 | Realistically wrong | 0% | −1.9 |  |  |  |  |  |
 
 ### 6. The bid you can't make is 1
 
@@ -177,8 +178,8 @@ For each choice:
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | 2 | Realistically best | 55% | +3.4 |  | 100% | 100% | 100% | 100% |
-| 3 | Probably bad | 10% | -0.5 |  |  |  |  |  |
-| 0 | Clearly wrong | 0% | -1.5 | You're certain to win at least 1. |  |  |  |  |
+| 3 | Probably bad | 10% | −0.5 |  |  |  |  |  |
+| 0 | Clearly wrong | 0% | −1.5 | You're certain to win at least 1. |  |  |  |  |
 
 ### 7. Nothing worth much
 
@@ -191,9 +192,9 @@ For each choice:
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | 0 | Realistically best | 91% | +4.5 |  | 100% | 100% | 100% | 100% |
-| 1 | Probably bad | 10% | -0.3 |  |  |  |  |  |
-| 2 | Realistically wrong | 1% | -1.8 |  |  |  |  |  |
-| 3 | Realistically wrong | 0% | -2.9 |  |  |  |  |  |
+| 1 | Probably bad | 10% | −0.3 |  |  |  |  |  |
+| 2 | Realistically wrong | 1% | −1.8 |  |  |  |  |  |
+| 3 | Realistically wrong | 0% | −2.9 |  |  |  |  |  |
 
 ### 8. The bid you can't make is 2
 
@@ -207,10 +208,10 @@ For each choice:
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | 1 | Realistically best | 75% | +4.2 |  | 100% | 100% | 100% | 100% |
 | 3 | Arguable | 21% | +0.5 |  |  |  |  |  |
-| 4 | Probably bad | 2% | -1.9 |  |  |  |  |  |
-| 5 | Realistically wrong | 0% | -3.1 |  |  |  |  |  |
-| 6 | Realistically wrong | 0% | -4.1 |  |  |  |  |  |
-| 0 | Clearly wrong | 0% | -1.2 | You're certain to win at least 1. |  |  |  |  |
+| 4 | Probably bad | 2% | −1.9 |  |  |  |  |  |
+| 5 | Realistically wrong | 0% | −3.1 |  |  |  |  |  |
+| 6 | Realistically wrong | 0% | −4.1 |  |  |  |  |  |
+| 0 | Clearly wrong | 0% | −1.3 | You're certain to win at least 1. |  |  |  |  |
 
 ### 9. No aces and no kings
 
@@ -224,13 +225,13 @@ For each choice:
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | 0 | Realistically best | 90% | +4.4 |  | 100% | 100% | 100% | 100% |
 | 1 | Arguable | 36% | +1.5 |  |  |  |  |  |
-| 2 | Arguable | 17% | -0.3 |  |  |  |  |  |
-| 3 | Probably bad | 3% | -2.3 |  |  |  |  |  |
-| 4 | Realistically wrong | 0% | -3.4 |  |  |  |  |  |
-| 5 | Realistically wrong | 0% | -4.4 |  |  |  |  |  |
-| 6 | Realistically wrong | 0% | -5.4 |  |  |  |  |  |
-| 7 | Realistically wrong | 0% | -6.4 |  |  |  |  |  |
-| 8 | Realistically wrong | 0% | -7.4 |  |  |  |  |  |
+| 2 | Arguable | 17% | −0.3 |  |  |  |  |  |
+| 3 | Probably bad | 3% | −2.3 |  |  |  |  |  |
+| 4 | Realistically wrong | 0% | −3.4 |  |  |  |  |  |
+| 5 | Realistically wrong | 0% | −4.4 |  |  |  |  |  |
+| 6 | Realistically wrong | 0% | −5.4 |  |  |  |  |  |
+| 7 | Realistically wrong | 0% | −6.4 |  |  |  |  |  |
+| 8 | Realistically wrong | 0% | −7.4 |  |  |  |  |  |
 
 ### 10. You need both of the last two tricks
 
@@ -250,7 +251,7 @@ For each choice:
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | Q♠ | Clearly correct | 100% | +9.0 | It wins, and so does every card you have left. | 100% | 100% | 100% | 100% |
-| 10♠ | Clearly wrong | 0% | -1.8 | You need every trick left, and this card is already beaten. |  |  |  |  |
+| 10♠ | Clearly wrong | 0% | −1.8 | You need every trick left, and this card is already beaten. |  |  |  |  |
 
 ### 11. Which card could still win a trick?
 
@@ -279,7 +280,7 @@ For each choice:
 
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
-| 10♠ | Realistically best | 72% | +4.0 |  | 100% | 98% | 100% | 100% |
+| 10♠ | Realistically best | 73% | +4.0 |  | 100% | 98% | 100% | 100% |
 | K♠ | Probably bad | 21% | +0.4 |  |  | 2% |  |  |
 
 ### 13. Beat the king, or save the ace?
@@ -295,7 +296,7 @@ For each choice:
 
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
-| A♥ | Realistically best | 79% | +5.2 |  | 100% | 100% | 100% | 100% |
+| A♥ | Realistically best | 79% | +5.3 |  | 100% | 100% | 100% | 100% |
 | Q♥ | Probably bad | 25% | +0.8 |  |  |  |  |  |
 
 ### 14. Stay under the queen
@@ -311,7 +312,7 @@ For each choice:
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | 9♠ | Clearly correct | 91% | +4.5 | Every other choice is clearly wrong. | 100% | 100% | 100% | 100% |
-| K♠ | Clearly wrong | 0% | -1.1 | It's certain to win a trick you don't want. |  |  |  |  |
+| K♠ | Clearly wrong | 0% | −1.1 | It's certain to win a trick you don't want. |  |  |  |  |
 
 ### 15. You need all three of the last tricks
 
@@ -331,7 +332,7 @@ For each choice:
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | A♣ | Clearly correct | 100% | +8.0 | It wins, and so does every card you have left. |  |  |  |  |
 | K♣ | Clearly correct | 100% | +8.0 | It wins, and so does every card you have left. | 100% | 100% | 100% | 100% |
-| 10♣ | Clearly wrong | 0% | -2.4 | You need every trick left, and this card is already beaten. |  |  |  |  |
+| 10♣ | Clearly wrong | 0% | −2.4 | You need every trick left, and this card is already beaten. |  |  |  |  |
 
 ### 16. Stay under the jack
 
@@ -370,8 +371,8 @@ For each choice:
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | 2 | Clearly correct | 100% | +7.0 | Every other choice is clearly wrong. | 100% | 100% | 100% | 100% |
-| 1 | Clearly wrong | 0% | -1.0 | You're certain to win at least 2. |  |  |  |  |
-| 0 | Clearly wrong | 0% | -2.0 | You're certain to win at least 2. |  |  |  |  |
+| 1 | Clearly wrong | 0% | −1.0 | You're certain to win at least 2. |  |  |  |  |
+| 0 | Clearly wrong | 0% | −2.0 | You're certain to win at least 2. |  |  |  |  |
 
 ### 19. Two aces, and you bid first
 
@@ -386,7 +387,7 @@ For each choice:
 | 4 | Arguable | 54% | +3.7 |  | 32% | 34% | 6% | 4% |
 | 3 | Arguable | 39% | +1.9 |  | 8% |  |  |  |
 | 2 | Arguable | 22% | +0.2 |  |  |  |  |  |
-| 0 | Clearly wrong | 0% | -1.4 | You're certain to win at least 1. |  |  |  |  |
+| 0 | Clearly wrong | 0% | −1.4 | You're certain to win at least 1. |  |  |  |  |
 
 ### 20. The highest trump and a second ace
 
@@ -398,12 +399,12 @@ For each choice:
 
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
-| 1 | Realistically best | 87% | +5.0 |  | 100% | 100% | 100% | 100% |
+| 1 | Realistically best | 87% | +5.1 |  | 100% | 100% | 100% | 100% |
 | 2 | Reasonably good | 38% | +2.0 |  |  |  |  |  |
-| 3 | Probably bad | 5% | -1.2 |  |  |  |  |  |
-| 4 | Realistically wrong | 0.3% | -2.5 |  |  |  |  |  |
-| 5 | Realistically wrong | 0% | -3.6 |  |  |  |  |  |
-| 0 | Clearly wrong | 0% | -1.1 | You're certain to win at least 1. |  |  |  |  |
+| 3 | Probably bad | 5% | −1.2 |  |  |  |  |  |
+| 4 | Realistically wrong | 0.3% | −2.5 |  |  |  |  |  |
+| 5 | Realistically wrong | 0% | −3.6 |  |  |  |  |  |
+| 0 | Clearly wrong | 0% | −1.1 | You're certain to win at least 1. |  |  |  |  |
 
 ### 21. A strong hand with one trump
 
@@ -418,10 +419,10 @@ For each choice:
 | 3 | Reasonably good | 95% | +7.5 |  |  |  |  |  |
 | 4 | Reasonably good | 63% | +5.1 |  | 2% | 2% | 64% | 100% |
 | 5 | Reasonably good | 46% | +4.0 |  | 98% | 98% | 36% |  |
-| 2 | Probably bad | 14% | +0.0 |  |  |  |  |  |
-| 7 | Probably bad | 9% | -0.4 |  |  |  |  |  |
-| 1 | Realistically wrong | 0% | -2.0 |  |  |  |  |  |
-| 0 | Clearly wrong | 0% | -3.0 | You're certain to win at least 1. |  |  |  |  |
+| 2 | Probably bad | 14% | 0.0 |  |  |  |  |  |
+| 7 | Probably bad | 9% | −0.4 |  |  |  |  |  |
+| 1 | Realistically wrong | 0% | −2.0 |  |  |  |  |  |
+| 0 | Clearly wrong | 0% | −3.0 | You're certain to win at least 1. |  |  |  |  |
 
 ### 22. Three certain tricks, and maybe more
 
@@ -438,9 +439,9 @@ For each choice:
 | 6 | Arguable | 64% | +6.5 |  | 56% | 92% | 54% | 38% |
 | 7 | Arguable | 57% | +6.0 |  |  |  |  |  |
 | 3 | Probably bad | 45% | +2.9 |  |  |  |  |  |
-| 2 | Clearly wrong | 0% | -1.3 | You're certain to win at least 3. |  |  |  |  |
-| 1 | Clearly wrong | 0% | -2.2 | You're certain to win at least 3. |  |  |  |  |
-| 0 | Clearly wrong | 0% | -3.2 | You're certain to win at least 3. |  |  |  |  |
+| 2 | Clearly wrong | 0% | −1.3 | You're certain to win at least 3. |  |  |  |  |
+| 1 | Clearly wrong | 0% | −2.2 | You're certain to win at least 3. |  |  |  |  |
+| 0 | Clearly wrong | 0% | −3.2 | You're certain to win at least 3. |  |  |  |  |
 
 ### 23. Three high diamonds and another ace
 
@@ -455,11 +456,11 @@ For each choice:
 | 4 | Realistically best | 82% | +7.1 |  | 58% | 86% | 98% | 100% |
 | 3 | Reasonably good | 78% | +5.9 |  | 40% | 14% | 2% |  |
 | 2 | Probably bad | 52% | +2.6 |  | 2% |  |  |  |
-| 6 | Probably bad | 19% | +0.8 |  |  |  |  |  |
-| 1 | Probably bad | 25% | -0.2 |  |  |  |  |  |
-| 0 | Probably bad | 2% | -2.6 |  |  |  |  |  |
-| 7 | Realistically wrong | 1% | -2.4 |  |  |  |  |  |
-| 8 | Realistically wrong | 0% | -3.3 |  |  |  |  |  |
+| 6 | Probably bad | 19% | +0.9 |  |  |  |  |  |
+| 1 | Probably bad | 25% | −0.2 |  |  |  |  |  |
+| 0 | Probably bad | 2% | −2.6 |  |  |  |  |  |
+| 7 | Realistically wrong | 1% | −2.4 |  |  |  |  |  |
+| 8 | Realistically wrong | 0% | −3.3 |  |  |  |  |  |
 
 ### 24. The ace and king of one suit
 
@@ -470,15 +471,15 @@ For each choice:
 
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
-| 2 | Realistically best | 86% | +5.8 |  | 82% | 100% | 100% | 100% |
+| 2 | Realistically best | 86% | +5.9 |  | 82% | 100% | 100% | 100% |
 | 3 | Reasonably good | 65% | +4.7 |  |  |  |  |  |
 | 1 | Probably bad | 65% | +3.4 |  | 18% |  |  |  |
 | 4 | Probably bad | 33% | +1.8 |  |  |  |  |  |
-| 0 | Probably bad | 18% | -0.3 |  |  |  |  |  |
-| 5 | Probably bad | 12% | -0.7 |  |  |  |  |  |
-| 6 | Realistically wrong | 1% | -2.7 |  |  |  |  |  |
-| 7 | Realistically wrong | 0% | -3.9 |  |  |  |  |  |
-| 8 | Realistically wrong | 0% | -4.9 |  |  |  |  |  |
+| 0 | Probably bad | 18% | −0.3 |  |  |  |  |  |
+| 5 | Probably bad | 12% | −0.7 |  |  |  |  |  |
+| 6 | Realistically wrong | 1% | −2.7 |  |  |  |  |  |
+| 7 | Realistically wrong | 0% | −3.9 |  |  |  |  |  |
+| 8 | Realistically wrong | 0% | −4.9 |  |  |  |  |  |
 
 ### 25. One ace in a weak hand
 
@@ -493,12 +494,12 @@ For each choice:
 | 1 | Realistically best | 88% | +5.2 |  | 70% | 96% | 98% | 100% |
 | 2 | Arguable | 60% | +3.8 |  | 30% | 4% | 2% |  |
 | 3 | Probably bad | 33% | +1.6 |  |  |  |  |  |
-| 0 | Probably bad | 8% | -0.6 |  |  |  |  |  |
-| 4 | Probably bad | 11% | -1.0 |  |  |  |  |  |
-| 5 | Realistically wrong | 2% | -2.6 |  |  |  |  |  |
-| 6 | Realistically wrong | 0.1% | -3.8 |  |  |  |  |  |
-| 7 | Realistically wrong | 0% | -4.8 |  |  |  |  |  |
-| 8 | Realistically wrong | 0% | -5.8 |  |  |  |  |  |
+| 0 | Probably bad | 8% | −0.6 |  |  |  |  |  |
+| 4 | Probably bad | 11% | −1.0 |  |  |  |  |  |
+| 5 | Realistically wrong | 2% | −2.7 |  |  |  |  |  |
+| 6 | Realistically wrong | 0.1% | −3.8 |  |  |  |  |  |
+| 7 | Realistically wrong | 0% | −4.8 |  |  |  |  |  |
+| 8 | Realistically wrong | 0% | −5.8 |  |  |  |  |  |
 
 ### 26. One discard makes your bid safe
 
@@ -546,8 +547,8 @@ For each choice:
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | J♣ | Clearly correct | 69% | +3.7 | Every other choice is clearly wrong. | 100% | 100% | 100% | 100% |
-| 9♣ | Clearly wrong | 0% | -1.2 | Your remaining trumps are then certain to win more tricks than you need. |  |  |  |  |
-| A♣ | Clearly wrong | 0% | -1.7 | It wins this trick, and your other trumps are certain to win more than you need. |  |  |  |  |
+| 9♣ | Clearly wrong | 0% | −1.2 | Your remaining trumps are then certain to win more tricks than you need. |  |  |  |  |
+| A♣ | Clearly wrong | 0% | −1.7 | It wins this trick, and your other trumps are certain to win more than you need. |  |  |  |  |
 
 ### 29. Your bid is lost: limit the damage
 
@@ -562,8 +563,8 @@ For each choice:
 
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
-| J♣ | Realistically best |  | -1.2 |  | 50% | 80% | 94% | 100% |
-| K♣ | Probably bad |  | -2.2 |  | 50% | 20% | 6% |  |
+| J♣ | Realistically best |  | −1.2 |  | 50% | 80% | 94% | 100% |
+| K♣ | Probably bad |  | −2.2 |  | 50% | 20% | 6% |  |
 
 ### 30. You need half of the tricks left
 
@@ -579,7 +580,7 @@ For each choice:
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | A♦ | Realistically best | 64% | +5.1 |  | 100% | 100% | 100% | 100% |
-| 9♦ | Realistically wrong | 0% | -2.0 |  |  |  |  |  |
+| 9♦ | Realistically wrong | 0% | −2.0 |  |  |  |  |  |
 
 ### 31. The 10 or the ace of hearts
 
@@ -640,7 +641,7 @@ For each choice:
 
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
-| 8♦ | Realistically best | 92% | +4.5 |  | 52% | 96% | 98% | 100% |
+| 8♦ | Realistically best | 93% | +4.5 |  | 52% | 96% | 98% | 100% |
 | A♦ | Probably bad | 65% | +2.7 |  | 48% | 4% | 2% |  |
 
 ### 35. You must trump: the 7 or the king?
@@ -656,7 +657,7 @@ For each choice:
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | K♠ | Realistically best | 81% | +4.7 |  | 100% | 100% | 100% | 100% |
-| 7♠ | Probably bad | 11% | -0.3 |  |  |  |  |  |
+| 7♠ | Probably bad | 11% | −0.3 |  |  |  |  |  |
 
 ### 36. Too many trumps for a bid of 1
 
@@ -671,9 +672,9 @@ For each choice:
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | J♣ | Clearly correct | 28% | +0.8 | Every other choice is clearly wrong. | 100% | 100% | 100% | 100% |
-| 4♣ | Clearly wrong | 0% | -1.1 | Your remaining trumps are then certain to win more tricks than you need. |  |  |  |  |
-| 3♣ | Clearly wrong | 0% | -1.1 | Your remaining trumps are then certain to win more tricks than you need. |  |  |  |  |
-| A♣ | Clearly wrong | 0% | -1.9 | It wins this trick, and your other trumps are certain to win more than you need. |  |  |  |  |
+| 4♣ | Clearly wrong | 0% | −1.2 | Your remaining trumps are then certain to win more tricks than you need. |  |  |  |  |
+| 3♣ | Clearly wrong | 0% | −1.2 | Your remaining trumps are then certain to win more tricks than you need. |  |  |  |  |
+| A♣ | Clearly wrong | 0% | −1.9 | It wins this trick, and your other trumps are certain to win more than you need. |  |  |  |  |
 
 ### 37. A free discard
 
@@ -748,7 +749,7 @@ For each choice:
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | 0 | Reasonably good | 56% | +2.2 |  | 76% | 74% | 92% | 100% |
 | 1 | Arguable | 30% | +1.1 |  | 24% | 26% | 8% |  |
-| 2 | Probably bad | 15% | -0.3 |  |  |  |  |  |
+| 2 | Probably bad | 15% | −0.3 |  |  |  |  |  |
 
 ### 42. Three kings
 
@@ -760,10 +761,10 @@ For each choice:
 
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
-| 2 | Reasonably good | 45% | +2.5 |  | 44% | 54% | 80% | 98% |
+| 2 | Reasonably good | 45% | +2.6 |  | 44% | 54% | 80% | 98% |
 | 3 | Reasonably good | 33% | +1.6 |  | 44% | 44% | 20% | 2% |
 | 1 | Reasonably good | 30% | +0.8 |  | 12% | 2% |  |  |
-| 0 | Probably bad | 2% | -1.8 |  |  |  |  |  |
+| 0 | Probably bad | 3% | −1.8 |  |  |  |  |  |
 
 ### 43. One good trump and two spades
 
@@ -776,9 +777,9 @@ For each choice:
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | 1 | Realistically best | 72% | +4.0 |  | 100% | 100% | 100% | 100% |
-| 2 | Arguable | 14% | -0.1 |  |  |  |  |  |
-| 0 | Probably bad | 15% | -0.3 |  |  |  |  |  |
-| 3 | Probably bad | 5% | -1.5 |  |  |  |  |  |
+| 2 | Arguable | 14% | −0.1 |  |  |  |  |  |
+| 0 | Probably bad | 15% | −0.3 |  |  |  |  |  |
+| 3 | Probably bad | 5% | −1.5 |  |  |  |  |  |
 
 ### 44. One middling trump among six players
 
@@ -792,8 +793,8 @@ For each choice:
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | 1 | Realistically best | 71% | +4.0 |  | 100% | 100% | 100% | 100% |
 | 0 | Probably bad | 28% | +0.6 |  |  |  |  |  |
-| 2 | Probably bad | 7% | -0.7 |  |  |  |  |  |
-| 3 | Realistically wrong | 2% | -2.0 |  |  |  |  |  |
+| 2 | Probably bad | 7% | −0.7 |  |  |  |  |  |
+| 3 | Realistically wrong | 2% | −2.0 |  |  |  |  |  |
 
 ### 45. A small trump and a king
 
@@ -807,8 +808,8 @@ For each choice:
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | 1 | Realistically best | 61% | +3.2 |  | 52% | 76% | 94% | 100% |
 | 0 | Arguable | 46% | +1.8 |  | 48% | 24% | 6% |  |
-| 2 | Probably bad | 11% | -0.5 |  |  |  |  |  |
-| 4 | Realistically wrong | 0% | -3.2 |  |  |  |  |  |
+| 2 | Probably bad | 11% | −0.5 |  |  |  |  |  |
+| 4 | Realistically wrong | 0% | −3.3 |  |  |  |  |  |
 
 ### 46. The bid you can't make is 5
 
@@ -822,10 +823,10 @@ For each choice:
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | 4 | Realistically best | 79% | +6.9 |  | 100% | 100% | 100% | 100% |
 | 3 | Arguable | 32% | +1.6 |  |  |  |  |  |
-| 6 | Probably bad | 5% | -0.6 |  |  |  |  |  |
-| 2 | Probably bad | 4% | -1.6 |  |  |  |  |  |
-| 1 | Realistically wrong | 0.4% | -2.8 |  |  |  |  |  |
-| 0 | Clearly wrong | 0% | -3.8 | You're certain to win at least 1. |  |  |  |  |
+| 6 | Probably bad | 5% | −0.6 |  |  |  |  |  |
+| 2 | Probably bad | 4% | −1.7 |  |  |  |  |  |
+| 1 | Realistically wrong | 0.4% | −2.8 |  |  |  |  |  |
+| 0 | Clearly wrong | 0% | −3.8 | You're certain to win at least 1. |  |  |  |  |
 
 ### 47. Four trumps, with ace and king of spades
 
@@ -841,9 +842,9 @@ For each choice:
 | 4 | Reasonably good | 57% | +4.7 |  | 46% | 50% | 30% |  |
 | 6 | Arguable | 50% | +4.9 |  |  |  |  |  |
 | 3 | Arguable | 27% | +1.2 |  |  |  |  |  |
-| 2 | Probably bad | 10% | -1.2 |  |  |  |  |  |
-| 1 | Realistically wrong | 0.6% | -2.8 |  |  |  |  |  |
-| 0 | Clearly wrong | 0% | -3.8 | You're certain to win at least 1. |  |  |  |  |
+| 2 | Probably bad | 10% | −1.2 |  |  |  |  |  |
+| 1 | Realistically wrong | 0.6% | −2.8 |  |  |  |  |  |
+| 0 | Clearly wrong | 0% | −3.8 | You're certain to win at least 1. |  |  |  |  |
 
 ### 48. Two trumps against one opponent
 
@@ -857,11 +858,11 @@ For each choice:
 | 4 | Reasonably good | 60% | +5.0 |  | 70% | 98% | 88% | 100% |
 | 5 | Reasonably good | 46% | +3.8 |  |  |  |  |  |
 | 3 | Reasonably good | 51% | +3.5 |  | 30% | 2% | 12% |  |
-| 2 | Probably bad | 10% | -0.7 |  |  |  |  |  |
-| 6 | Probably bad | 4% | -1.6 |  |  |  |  |  |
-| 1 | Probably bad | 2% | -2.1 |  |  |  |  |  |
-| 7 | Realistically wrong | 0% | -3.0 |  |  |  |  |  |
-| 0 | Clearly wrong | 0% | -3.2 | You're certain to win at least 1. |  |  |  |  |
+| 2 | Probably bad | 11% | −0.7 |  |  |  |  |  |
+| 6 | Probably bad | 4% | −1.6 |  |  |  |  |  |
+| 1 | Probably bad | 2% | −2.1 |  |  |  |  |  |
+| 7 | Realistically wrong | 0% | −3.0 |  |  |  |  |  |
+| 0 | Clearly wrong | 0% | −3.2 | You're certain to win at least 1. |  |  |  |  |
 
 ### 49. Choosing between 0 and 2
 
@@ -874,12 +875,12 @@ For each choice:
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | 2 | Realistically best | 41% | +2.2 |  | 98% | 94% | 100% | 100% |
-| 0 | Arguable | 17% | -0.2 |  |  |  |  |  |
-| 3 | Probably bad | 9% | -0.8 |  | 2% | 6% |  |  |
-| 4 | Realistically wrong | 0.7% | -2.5 |  |  |  |  |  |
-| 5 | Realistically wrong | 0% | -3.5 |  |  |  |  |  |
-| 6 | Realistically wrong | 0% | -4.5 |  |  |  |  |  |
-| 7 | Realistically wrong | 0% | -5.5 |  |  |  |  |  |
+| 0 | Arguable | 17% | −0.2 |  |  |  |  |  |
+| 3 | Probably bad | 9% | −0.8 |  | 2% | 6% |  |  |
+| 4 | Realistically wrong | 0.7% | −2.5 |  |  |  |  |  |
+| 5 | Realistically wrong | 0% | −3.5 |  |  |  |  |  |
+| 6 | Realistically wrong | 0% | −4.5 |  |  |  |  |  |
+| 7 | Realistically wrong | 0% | −5.5 |  |  |  |  |  |
 
 ### 50. You can work out every card, bidding
 
@@ -892,13 +893,13 @@ For each choice:
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | 7 | Realistically best | 100% | +12.0 |  | 100% | 100% | 100% | 100% |
-| 6 | Realistically wrong | 0% | -1.0 |  |  |  |  |  |
-| 4 | Realistically wrong | 0% | -2.7 |  |  |  |  |  |
-| 3 | Realistically wrong | 0% | -3.7 |  |  |  |  |  |
-| 2 | Realistically wrong | 0% | -4.7 |  |  |  |  |  |
-| 1 | Realistically wrong | 0% | -5.7 |  |  |  |  |  |
-| 8 | Clearly wrong | 0% | -1.0 |  |  |  |  |  |
-| 0 | Clearly wrong | 0% | -6.7 |  |  |  |  |  |
+| 6 | Realistically wrong | 0% | −1.0 |  |  |  |  |  |
+| 4 | Realistically wrong | 0% | −2.7 |  |  |  |  |  |
+| 3 | Realistically wrong | 0% | −3.7 |  |  |  |  |  |
+| 2 | Realistically wrong | 0% | −4.7 |  |  |  |  |  |
+| 1 | Realistically wrong | 0% | −5.7 |  |  |  |  |  |
+| 8 | Clearly wrong | 0% | −1.0 |  |  |  |  |  |
+| 0 | Clearly wrong | 0% | −6.7 |  |  |  |  |  |
 
 ### 51. Two aces and two queens, bidding last
 
@@ -913,11 +914,11 @@ For each choice:
 | 3 | Reasonably good | 68% | +5.1 |  | 26% | 50% | 60% | 56% |
 | 2 | Reasonably good | 53% | +3.1 |  | 22% | 4% |  |  |
 | 4 | Arguable | 50% | +3.8 |  | 52% | 46% | 40% | 44% |
-| 5 | Probably bad | 14% | +0.0 |  |  |  |  |  |
-| 1 | Probably bad | 15% | -0.6 |  |  |  |  |  |
-| 0 | Realistically wrong | 0.7% | -2.4 |  |  |  |  |  |
-| 7 | Realistically wrong | 0% | -3.3 |  |  |  |  |  |
-| 8 | Realistically wrong | 0% | -4.3 |  |  |  |  |  |
+| 5 | Probably bad | 15% | 0.0 |  |  |  |  |  |
+| 1 | Probably bad | 15% | −0.6 |  |  |  |  |  |
+| 0 | Realistically wrong | 0.7% | −2.4 |  |  |  |  |  |
+| 7 | Realistically wrong | 0% | −3.3 |  |  |  |  |  |
+| 8 | Realistically wrong | 0% | −4.3 |  |  |  |  |  |
 
 ### 52. A strong hand for a bid of 3
 
@@ -932,11 +933,11 @@ For each choice:
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | J♥ | Realistically best | 95% | +7.6 |  | 30% | 18% | 22% | 18% |
 | J♠ | Reasonably good | 91% | +7.2 |  | 2% | 10% | 2% |  |
-| A♦ | Probably bad | 9% | -0.2 |  |  |  |  |  |
-| K♥ | Probably bad | 9% | -0.5 |  |  | 2% |  |  |
-| A♣ | Probably bad | 5% | -1.1 |  |  |  |  |  |
-| K♣ | Probably bad | 5% | -1.1 |  | 68% | 70% | 50% | 32% |
-| Q♦ | Probably bad | 5% | -1.1 |  |  |  | 26% | 50% |
+| A♦ | Probably bad | 9% | −0.2 |  |  |  |  |  |
+| K♥ | Probably bad | 9% | −0.5 |  |  | 2% |  |  |
+| A♣ | Probably bad | 5% | −1.1 |  |  |  |  |  |
+| K♣ | Probably bad | 5% | −1.1 |  | 68% | 70% | 50% | 32% |
+| Q♦ | Probably bad | 5% | −1.1 |  |  |  | 26% | 50% |
 
 ### 53. You can work out every card, card play
 
@@ -953,10 +954,10 @@ For each choice:
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | A♠ | Realistically best | 100% | +10.0 |  | 100% | 100% | 100% | 100% |
-| Q♥ | Realistically wrong | 0% | -1.3 |  |  |  |  |  |
-| A♦ | Realistically wrong | 0% | -1.3 |  |  |  |  |  |
-| K♦ | Realistically wrong | 0% | -1.3 |  |  |  |  |  |
-| J♠ | Realistically wrong | 0% | -2.0 |  |  |  |  |  |
+| Q♥ | Realistically wrong | 0% | −1.3 |  |  |  |  |  |
+| A♦ | Realistically wrong | 0% | −1.3 |  |  |  |  |  |
+| K♦ | Realistically wrong | 0% | −1.3 |  |  |  |  |  |
+| J♠ | Realistically wrong | 0% | −2.0 |  |  |  |  |  |
 
 ### 54. Throw away your most dangerous card
 
@@ -976,7 +977,7 @@ For each choice:
 | Q♦ | Probably bad | 35% | +0.8 |  | 12% | 2% |  |  |
 | 10♦ | Probably bad | 35% | +0.8 |  |  |  |  |  |
 | 9♦ | Probably bad | 35% | +0.8 |  | 8% | 4% |  |  |
-| 10♠ | Probably bad | 22% | -0.2 |  | 4% |  |  |  |
+| 10♠ | Probably bad | 22% | −0.2 |  | 4% |  |  |  |
 
 ### 55. One more trick, with two aces in hand
 
@@ -996,7 +997,7 @@ For each choice:
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | A♣ | Realistically best | 97% | +10.6 |  | 100% | 100% | 100% | 100% |
 | 10♠ | Probably bad | 26% | +2.1 |  |  |  |  |  |
-| A♥ | Probably bad | 20% | +1.2 |  |  |  |  |  |
+| A♥ | Probably bad | 20% | +1.3 |  |  |  |  |  |
 
 ### 56. An ace, a trump or a small card?
 
@@ -1031,7 +1032,7 @@ For each choice:
 | 9♦ | Clearly correct | 99% | +6.9 |  | 100% | 100% | 100% | 100% |
 | A♥ | Probably bad | 31% | +1.1 |  |  |  |  |  |
 | 9♥ | Probably bad | 22% | +0.8 |  |  |  |  |  |
-| K♦ | Probably bad | 5% | -0.8 |  |  |  |  |  |
+| K♦ | Probably bad | 5% | −0.8 |  |  |  |  |  |
 
 ### 58. Use the ace now, or wait?
 
@@ -1061,7 +1062,7 @@ For each choice:
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | A♣ | Clearly correct | 78% | +4.4 | Every other choice is clearly wrong. | 100% | 100% | 100% | 100% |
-| 9♣ | Clearly wrong | 0% | -1.1 | It wins this trick, and your other trumps are certain to win more than you need. |  |  |  |  |
+| 9♣ | Clearly wrong | 0% | −1.1 | It wins this trick, and your other trumps are certain to win more than you need. |  |  |  |  |
 
 ### 60. The safest lead with a bid of 0
 
@@ -1075,9 +1076,9 @@ For each choice:
 | Choice | Label | Makes the bid | Average points | Why | Alpha | Beta | Gamma | Delta |
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | 10♠ | Realistically best | 83% | +4.0 |  | 100% | 100% | 100% | 100% |
-| 4♣ | Probably bad | 38% | +1.2 |  |  |  |  |  |
+| 4♣ | Probably bad | 38% | +1.3 |  |  |  |  |  |
 | 4♦ | Probably bad | 34% | +1.0 |  |  |  |  |  |
-| A♦ | Probably bad | 28% | +0.7 |  |  |  |  |  |
+| A♦ | Probably bad | 29% | +0.7 |  |  |  |  |  |
 
 ### 61. One opponent wants both tricks
 
@@ -1107,10 +1108,10 @@ For each choice:
 | 4 | Reasonably good | 58% | +4.7 |  | 18% | 36% | 66% | 48% |
 | 2 | Arguable | 53% | +3.1 |  | 10% |  |  |  |
 | 5 | Probably bad | 22% | +1.1 |  |  |  |  |  |
-| 1 | Probably bad | 10% | -0.8 |  |  |  |  |  |
-| 6 | Probably bad | 3% | -1.8 |  |  |  |  |  |
-| 7 | Realistically wrong | 0% | -3.1 |  |  |  |  |  |
-| 0 | Clearly wrong | 0% | -2.4 | You're certain to win at least 1. |  |  |  |  |
+| 1 | Probably bad | 10% | −0.8 |  |  |  |  |  |
+| 6 | Probably bad | 3% | −1.8 |  |  |  |  |  |
+| 7 | Realistically wrong | 0% | −3.1 |  |  |  |  |  |
+| 0 | Clearly wrong | 0% | −2.4 | You're certain to win at least 1. |  |  |  |  |
 
 ### 63. The hand from situation 36: the bid
 
@@ -1126,9 +1127,9 @@ For each choice:
 | 4 | Reasonably good | 56% | +4.5 |  | 2% | 2% |  |  |
 | 2 | Reasonably good | 64% | +4.1 |  | 46% | 20% | 6% |  |
 | 1 | Probably bad | 19% | +0.1 |  |  |  |  |  |
-| 5 | Probably bad | 4% | -1.1 |  |  |  |  |  |
-| 6 | Realistically wrong | 0.1% | -2.4 |  |  |  |  |  |
-| 0 | Clearly wrong | 0% | -2.0 | You're certain to win at least 1. |  |  |  |  |
+| 5 | Probably bad | 4% | −1.1 |  |  |  |  |  |
+| 6 | Realistically wrong | 0.1% | −2.4 |  |  |  |  |  |
+| 0 | Clearly wrong | 0% | −2.0 | You're certain to win at least 1. |  |  |  |  |
 
 ### 64. The hand from situation 54: the bid
 
@@ -1143,11 +1144,11 @@ For each choice:
 | 2 | Realistically best | 58% | +3.6 |  | 46% | 84% | 94% | 100% |
 | 0 | Arguable | 46% | +1.5 |  | 38% | 4% |  |  |
 | 3 | Arguable | 30% | +1.3 |  | 16% | 12% | 6% |  |
-| 4 | Probably bad | 14% | -0.6 |  |  |  |  |  |
-| 5 | Probably bad | 5% | -2.2 |  |  |  |  |  |
-| 6 | Realistically wrong | 1% | -3.6 |  |  |  |  |  |
-| 7 | Realistically wrong | 0% | -4.8 |  |  |  |  |  |
-| 8 | Realistically wrong | 0% | -5.8 |  |  |  |  |  |
+| 4 | Probably bad | 15% | −0.6 |  |  |  |  |  |
+| 5 | Probably bad | 5% | −2.2 |  |  |  |  |  |
+| 6 | Realistically wrong | 1% | −3.7 |  |  |  |  |  |
+| 7 | Realistically wrong | 0% | −4.8 |  |  |  |  |  |
+| 8 | Realistically wrong | 0% | −5.8 |  |  |  |  |  |
 
 ### 65. The hand from situation 55: the bid
 
@@ -1163,10 +1164,10 @@ For each choice:
 | 6 | Reasonably good | 81% | +8.6 |  | 28% | 32% | 42% | 16% |
 | 4 | Arguable | 82% | +6.8 |  | 22% |  |  |  |
 | 8 | Arguable | 49% | +5.9 |  | 26% | 36% | 50% | 76% |
-| 3 | Probably bad | 64% | +4.0 |  | 2% |  |  |  |
+| 3 | Probably bad | 64% | +4.1 |  | 2% |  |  |  |
 | 2 | Probably bad | 34% | +0.6 |  | 4% |  |  |  |
-| 1 | Probably bad | 6% | -2.6 |  |  |  |  |  |
-| 0 | Clearly wrong | 0% | -3.8 |  |  |  |  |  |
+| 1 | Probably bad | 6% | −2.6 |  |  |  |  |  |
+| 0 | Clearly wrong | 0% | −3.8 |  |  |  |  |  |
 
 ### 66. The hand from situation 60: the bid
 
@@ -1179,6 +1180,6 @@ For each choice:
 |---|---|---:|---:|---|---:|---:|---:|---:|
 | 0 | Reasonably good | 79% | +3.7 |  | 54% | 10% | 52% | 60% |
 | 1 | Reasonably good | 63% | +3.4 |  | 46% | 90% | 48% | 40% |
-| 2 | Probably bad | 13% | -0.3 |  |  |  |  |  |
-| 3 | Realistically wrong | 0.8% | -2.1 |  |  |  |  |  |
-| 4 | Realistically wrong | 0% | -3.2 |  |  |  |  |  |
+| 2 | Probably bad | 13% | −0.3 |  |  |  |  |  |
+| 3 | Realistically wrong | 0.8% | −2.1 |  |  |  |  |  |
+| 4 | Realistically wrong | 0% | −3.2 |  |  |  |  |  |

@@ -12,11 +12,15 @@ It reads three files:
 - the reckoner_check result file named by MEASUREMENT below: how each level chooses.
 
 After a change to the Reckoner, measure it, point MEASUREMENT and MEASURED at the new result, and run this.
+A change to reviewed.txt needs a new measurement too, since reckoner_check won't compare results across
+lists. A new situation also needs its referee lines added to referee.txt by hand: the referee isn't in
+this repository.
 """
 
 import json
 import re
 import sys
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,9 +29,10 @@ REFEREE = ROOT / "docs/reckoner-situations/referee.txt"
 TEMPLATE = Path(__file__).resolve().parent / "situations_page.html"
 OUT = ROOT / "docs/reckoner-situations"
 
-# How each level chooses: keep these up to date with the Reckoner.
+# How each level chooses: keep these up to date with the Reckoner. A result file's engine-version can be
+# older than the release it measured, so the version is written here, and the commit must match the file's.
 MEASUREMENT = ROOT / "docs/reckoner-measurements/8f-percentages.txt"
-MEASURED = {"date": "28 December 2026", "version": "7.0.0"}
+MEASURED = {"date": "28 December 2026", "version": "7.0.0", "commit": "2e3d7ab17cee"}
 
 LABELS = ["clearly wrong", "realistically wrong", "probably bad", "arguable", "reasonably good",
           "realistically best", "clearly correct"]
@@ -43,15 +48,16 @@ def fail(message):
 
 def read_reviewed():
     situations, current = [], None
-    for line in REVIEWED.read_text(encoding="utf-8").splitlines():
-        if not line.strip() or line.startswith("#"):
+    for raw in REVIEWED.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
             continue
-        number = re.fullmatch(r"situation (\d+)", line)
+        number = re.fullmatch(r"situation\s+(\d+)", line)
         if number:
-            current = {"n": int(number.group(1)), "labels": {}, "bids": "", "played": ""}
+            current = {"n": int(number.group(1)), "title": "", "labels": {}, "bids": "", "played": ""}
             situations.append(current)
             continue
-        key, _, value = line.partition(": ")
+        key, _, value = (part.strip() for part in line.partition(":"))
         if key in LABELS:
             for choice in value.split():
                 current["labels"][choice] = LABELS.index(key)
@@ -81,12 +87,15 @@ def read_measurement():
         words = line.split()
         if not words:
             continue
+        if words[0] == "commit" and words[1:] != [MEASURED["commit"]]:
+            fail(f"{MEASUREMENT.name} measured commit {' '.join(words[1:])}, but MEASURED names {MEASURED['commit']}. "
+                 "Set MEASURED to that result's commit, version and date.")
         if words[0] == "list":
             in_reviewed = words[1] == "reviewed"
         elif not in_reviewed:
             continue
         elif words[0] == "situation":
-            current = chosen.setdefault(int(words[1]), {})
+            current = chosen.setdefault(int(words[1]), {"title": ""})
         elif words[0] == "title":
             current["title"] = line[len("title "):]
         elif words[0] == "choices":
@@ -156,9 +165,11 @@ def build(situation, referee, chosen):
         if need < 0:
             goal = f"You bid {bids[0]} and already have {won[0]}. Which card do you play?"
         elif need > left:
-            goal = f"You bid {bids[0]}, have {won[0]}, and {left} tricks are left. Which card do you play?"
+            goal = (f"You bid {bids[0]}, have {won[0]}, and {left} trick{' is' if left == 1 else 's are'} left. "
+                    "Which card do you play?")
         elif need == 0:
-            goal = f"You bid {bids[0]} and need no more tricks. {left} are left. Which card do you play?"
+            goal = (f"You bid {bids[0]} and need no more tricks. {left} {'is' if left == 1 else 'are'} left. "
+                    "Which card do you play?")
         else:
             wanted = ({1: "the last trick", 2: "both tricks left"}.get(left, f"all {left} tricks left") if need == left
                       else f"{need} of the {left} tricks left")
@@ -170,8 +181,8 @@ def build(situation, referee, chosen):
     deck_ranks = RANKS[13 - 2 * n:]
     unseen = {suit: [r for r in reversed(deck_ranks) if r + suit not in seen] for suit in SUITS}
 
-    if chosen.get("title") != situation["title"]:
-        fail(f"situation {number}: the measurement calls it {chosen.get('title')!r}, reviewed.txt {situation['title']!r}")
+    if chosen["title"] != situation["title"]:
+        fail(f"situation {number}: the measurement calls it {chosen['title']!r}, reviewed.txt {situation['title']!r}")
     if set(chosen["choices"]) != set(situation["labels"]) or set(referee) != set(situation["labels"]):
         fail(f"situation {number}: the choices differ between reviewed.txt, the referee and the measurement")
 
@@ -180,13 +191,16 @@ def build(situation, referee, chosen):
         index = chosen["choices"].index(choice)
         tries = {level: chosen[level][index] for level in LEVELS}
         total = {level: sum(chosen[level]) for level in LEVELS}
+        makes = None if lost else referee[choice]["makes"]
         choices.append({
             "c": choice,
             "l": situation["labels"][choice],
-            "makes": None if lost else referee[choice]["makes"],
+            "makes": makes,
+            "makesText": None if makes is None else percent(makes),
             "points": referee[choice]["points"],
+            "pointsText": signed(referee[choice]["points"]),
             "why": referee[choice]["reason"],
-            "levels": [round(100 * tries[level] / total[level]) for level in LEVELS],
+            "levels": [int(rounded(Decimal(100 * tries[level]) / total[level])) for level in LEVELS],
             "counts": [tries[level] for level in LEVELS],
         })
     # Best first, as a reader compares them.
@@ -207,7 +221,7 @@ def shares(data):
             for choice in situation["choices"]:
                 counts[choice["l"]] += choice["counts"][i]
         total = sum(counts)
-        result[level] = [round(100 * c / total, 1) for c in counts]
+        result[level] = [f"{rounded(Decimal(100 * c) / total, 1)}%" for c in counts]
     return result
 
 
@@ -217,8 +231,19 @@ def anchor(situation):
     return re.sub(r"[^\w\- ]", "", text).replace(" ", "-")
 
 
+def rounded(value, places=0):
+    """Halves rounded away from zero. Both files show text made from this, so they can't disagree."""
+    return Decimal(str(value)).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
+
+
 def percent(value):
-    return f"{value:.0f}%" if value >= 1 or value == 0 else f"{value:.1f}%"
+    return f"{rounded(value)}%" if value >= 1 or value == 0 else f"{rounded(value, 1)}%"
+
+
+def signed(value):
+    """Points with their sign, and none on a value that rounds to zero."""
+    text = rounded(value, 1)
+    return "0.0" if text == 0 else f"{'+' if text > 0 else '−'}{abs(text)}"
 
 
 def markdown(data, totals):
@@ -245,7 +270,8 @@ def markdown(data, totals):
         "> **Keep the levels' columns up to date.**",
         f"> They are from {as_of}.",
         "> After a change to the Reckoner, measure it, point `MEASUREMENT` and `MEASURED` in `tools/situations.py` at the",
-        "> new result, and run the script.",
+        "> new result, and run the script. A change to `reviewed.txt` needs a new measurement too, and a new situation",
+        "> also needs its referee lines added to [referee.txt](referee.txt) by hand: the referee isn't in this repository.",
         "",
         "## How each level chooses on this list",
         "",
@@ -253,7 +279,7 @@ def markdown(data, totals):
         "|---|" + "---:|" * len(LABELS),
     ]
     for level in LEVELS:
-        lines.append(f"| {level} | " + " | ".join(f"{v:.1f}%" for v in totals[level]) + " |")
+        lines.append(f"| {level} | " + " | ".join(totals[level]) + " |")
     lines += ["", "## The situations", "", "| # | Situation | Decision | Players | Cards |", "|---:|---|---|---:|---:|"]
     for s in data:
         lines.append(f"| {s['n']} | [{s['title']}](#{anchor(s)}) | {s['kind']} | {s['players']} | {s['cards']} |")
@@ -274,9 +300,9 @@ def markdown(data, totals):
                   "| Choice | Label | Makes the bid | Average points | Why | " + " | ".join(LEVELS) + " |",
                   "|---|---|---:|---:|---|" + "---:|" * len(LEVELS)]
         for c in s["choices"]:
-            makes = "" if c["makes"] is None else percent(c["makes"])
+            makes = c["makesText"] or ""
             levels = " | ".join(f"{v}%" if v else "" for v in c["levels"])
-            lines.append(f"| {choice_text(c['c'])} | {LABELS[c['l']].capitalize()} | {makes} | {c['points']:+.1f} | "
+            lines.append(f"| {choice_text(c['c'])} | {LABELS[c['l']].capitalize()} | {makes} | {c['pointsText']} | "
                          f"{c['why']} | {levels} |")
     return "\n".join(lines) + "\n"
 
@@ -285,9 +311,10 @@ def html(data, totals):
     page = TEMPLATE.read_text(encoding="utf-8")
     payload = {"situations": data, "totals": totals, "measured": {**MEASURED, "file": MEASUREMENT.name}}
     text = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    if "/*DATA*/null" not in page:
-        fail(f"{TEMPLATE.name} has no /*DATA*/null to replace")
-    return page.replace("/*DATA*/null", text)
+    marker = "const DATA=/*DATA*/null;"
+    if page.count(marker) != 1:
+        fail(f"{TEMPLATE.name} needs exactly one line {marker}")
+    return page.replace(marker, f"const DATA={text};")
 
 
 def main():

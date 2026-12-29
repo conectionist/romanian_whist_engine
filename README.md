@@ -243,7 +243,7 @@ today and with the step before it. It is built with the tests, and measures each
 
 The situations are in `tests/reckoner_check/reviewed.txt` and `random.txt`, whose first lines
 describe the format. [`docs/reckoner-situations/`](docs/reckoner-situations) shows the reviewed
-ones with the table drawn, the referee's numbers for every choice, and how often each level makes
+ones with the table drawn, the referee's numbers for every choice, and how often each level chooses
 it. Build and run the tool in Release, because a Debug build is far too slow:
 
 ```bash

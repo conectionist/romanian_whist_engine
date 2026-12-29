@@ -140,8 +140,9 @@ last step again first. The same goes for a change to the Cyborg, LowRisk or Duck
   out: every card is known there, so the referee below would play the same game over and over.
 
 Both are in [`tests/reckoner_check/`](../../tests/reckoner_check). [`docs/reckoner-situations/`](../reckoner-situations)
-shows the reviewed ones: the table, the referee's numbers for every choice, and how often each level makes it. After a
-new measurement, `python3 tools/situations.py` brings the levels' numbers there up to date.
+shows the reviewed ones: the table, the referee's numbers for every choice, and how often each level chooses it. After a
+new measurement, point `MEASUREMENT` and `MEASURED` in `tools/situations.py` at the new result and run
+`python3 tools/situations.py`, which brings the levels' numbers there up to date.
 
 ## The labels
 
