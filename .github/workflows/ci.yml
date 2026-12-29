@@ -5,7 +5,8 @@ name: CI
 # tag rebuilt a commit master had already built. A branch with no PR can still
 # be built by hand with "Run workflow".
 #
-# Markdown alone starts no run, except README.md: ReadmeQuickStartTests reads it.
+# Markdown alone starts no run, except README.md, which ReadmeQuickStartTests reads,
+# and docs/reckoner-situations/, which the situations job checks against its sources.
 # The order matters, as the last pattern a file matches decides.
 on:
   push:
@@ -14,11 +15,13 @@ on:
       - '**'
       - '!**/*.md'
       - 'README.md'
+      - 'docs/reckoner-situations/**'
   pull_request:
     paths:
       - '**'
       - '!**/*.md'
       - 'README.md'
+      - 'docs/reckoner-situations/**'
   workflow_dispatch:
 
 # A new push to a PR cancels that PR's older run. Runs on master are never
@@ -112,6 +115,17 @@ jobs:
 
       - name: Check include/, src/ and tests/ against .clang-format
         run: python3 tools/format.py --check
+
+  # The page is built from reviewed.txt and a measurement, so it would fall behind them unnoticed.
+  situations:
+    name: Reviewed situations page up to date
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check docs/reckoner-situations/ against what it is built from
+        run: python3 tools/situations.py --check
 
   # Versions of clang-tidy have different checks, so the one tools/tidy.py names is installed.
   clang-tidy:

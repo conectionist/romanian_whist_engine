@@ -242,7 +242,9 @@ today and with the step before it. It is built with the tests, and measures each
   Cyborgs, LowRisk, Ducking, beginners, and a mix of all of those.
 
 The situations are in `tests/reckoner_check/reviewed.txt` and `random.txt`, whose first lines
-describe the format. Build and run it in Release, because a Debug build is far too slow:
+describe the format. [`docs/reckoner-situations/`](docs/reckoner-situations) shows the reviewed
+ones with the table drawn, the referee's numbers for every choice, and how often each level chooses
+it. Build and run the tool in Release, because a Debug build is far too slow:
 
 ```bash
 cmake --preset release
@@ -1063,8 +1065,10 @@ include/romanian_whist/     public headers — this is the include root
 src/                        implementation
 tests/                      Catch2 suite (see Running the tests)
 tests/reckoner_check/       the Reckoner measuring tool (see Measuring the Reckoner)
-tools/                      format.py and tidy.py (see Formatting and Static analysis)
+tools/                      format.py and tidy.py (see Formatting and Static analysis), and
+                            situations.py, which builds docs/reckoner-situations/
 docs/RULES.md               the rules this engine implements
+docs/reckoner-situations/   the reviewed situations, drawn (see Measuring the Reckoner)
 ```
 
 ## Clients
